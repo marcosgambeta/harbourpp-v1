@@ -216,7 +216,7 @@ METHOD CheckBox:display()
 
 METHOD CheckBox:bitmaps(aBitmaps)
 
-   If aBitmaps != NIL
+   If aBitmaps != Nil
       ::aBitmaps := __eInstVar53(Self, "BITMAPS", aBitmaps, "A", 1001)
    EndIf
 
@@ -227,7 +227,7 @@ METHOD CheckBox:buffer()
 
 METHOD CheckBox:capCol(nCapCol)
 
-   If nCapCol != NIL
+   If nCapCol != Nil
       ::nCapCol := __eInstVar53(Self, "CAPCOL", nCapCol, "N", 1001)
    EndIf
 
@@ -235,7 +235,7 @@ METHOD CheckBox:capCol(nCapCol)
 
 METHOD CheckBox:capRow(nCapRow)
 
-   If nCapRow != NIL
+   If nCapRow != Nil
       ::nCapRow := __eInstVar53(Self, "CAPROW", nCapRow, "N", 1001)
    EndIf
 
@@ -243,7 +243,7 @@ METHOD CheckBox:capRow(nCapRow)
 
 METHOD CheckBox:caption(cCaption)
 
-   If cCaption != NIL
+   If cCaption != Nil
       ::cCaption := __eInstVar53(Self, "CAPTION", cCaption, "C", 1001)
    EndIf
 
@@ -251,7 +251,7 @@ METHOD CheckBox:caption(cCaption)
 
 METHOD CheckBox:col(nCol)
 
-   If nCol != NIL
+   If nCol != Nil
       ::nCol := __eInstVar53(Self, "COL", nCol, "N", 1001)
    EndIf
 
@@ -259,7 +259,7 @@ METHOD CheckBox:col(nCol)
 
 METHOD CheckBox:colorSpec(cColorSpec)
 
-   If cColorSpec != NIL
+   If cColorSpec != Nil
       ::cColorSpec := __eInstVar53(Self, "COLORSPEC", cColorSpec, "C", 1001, {||!Empty(hb_ColorIndex(cColorSpec, 3)) .AND. Empty(hb_ColorIndex(cColorSpec, 4))})
    EndIf
 
@@ -268,7 +268,7 @@ METHOD CheckBox:colorSpec(cColorSpec)
 METHOD CheckBox:fBlock(bFBlock)
 
    If PCount() > 0
-      ::bFBlock := IIf(bFBlock == NIL, NIL, __eInstVar53(Self, "FBLOCK", bFBlock, "B", 1001))
+      ::bFBlock := IIf(bFBlock == Nil, Nil, __eInstVar53(Self, "FBLOCK", bFBlock, "B", 1001))
    EndIf
 
    Return ::bFBlock
@@ -278,7 +278,7 @@ METHOD CheckBox:hasFocus()
 
 METHOD CheckBox:message(cMessage)
 
-   If cMessage != NIL
+   If cMessage != Nil
       ::cMessage := __eInstVar53(Self, "MESSAGE", cMessage, "C", 1001)
    EndIf
 
@@ -286,7 +286,7 @@ METHOD CheckBox:message(cMessage)
 
 METHOD CheckBox:row(nRow)
 
-   If nRow != NIL
+   If nRow != Nil
       ::nRow := __eInstVar53(Self, "ROW", nRow, "N", 1001)
    EndIf
 
@@ -295,14 +295,14 @@ METHOD CheckBox:row(nRow)
 METHOD CheckBox:sBlock(bSBlock)
 
    If PCount() > 0
-      ::bSBlock := IIf(bSBlock == NIL, NIL, __eInstVar53(Self, "SBLOCK", bSBlock, "B", 1001))
+      ::bSBlock := IIf(bSBlock == Nil, Nil, __eInstVar53(Self, "SBLOCK", bSBlock, "B", 1001))
    EndIf
 
    Return ::bSBlock
 
 METHOD CheckBox:style(cStyle)
 
-   If cStyle != NIL
+   If cStyle != Nil
       ::cStyle := __eInstVar53(Self, "STYLE", cStyle, "C", 1001, {||Len(cStyle) == 0 .OR. Len(cStyle) == 4})
    EndIf
 

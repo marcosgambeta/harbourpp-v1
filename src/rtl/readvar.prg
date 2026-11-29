@@ -52,7 +52,7 @@ Function ReadVar(cVarName)
    Local cOldVarName
    Local oGetList
 
-   If (oGetList := __GetListActive()) != NIL
+   If (oGetList := __GetListActive()) != Nil
       Return oGetList:ReadVar(cVarName)
    EndIf
 

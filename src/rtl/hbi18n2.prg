@@ -54,7 +54,7 @@
 #define _I18N_PLURAL       4
 #define _I18N_SOURCE       5
 
-#define _I18N_ITEM         {"", {}, {}, False, NIL}
+#define _I18N_ITEM         {"", {}, {}, False, Nil}
 
 #define _I18N_EOL          Chr(10)
 #define _I18N_DELIM        (Chr(0) + Chr(3) + Chr(0))
@@ -76,9 +76,9 @@ Static Function __i18n_strDecode(cLine, cValue, lCont)
    Local cText
 
    cText := hb_StrCDecode(cLine, @lCont)
-   If cText != NIL
+   If cText != Nil
       lRet := True
-      If cValue == NIL
+      If cValue == Nil
          cValue := cText
       Else
          cValue += cText
@@ -130,14 +130,14 @@ Function __i18n_potArrayLoad(cFile, /* @ */ cErrorMsg)
    EndIf
    aLines := hb_ATokens(cValue, _I18N_EOL)
 
-   cErrorMsg := NIL
+   cErrorMsg := Nil
    lCont := False
    nLine := 0
    nIndex := 1
    nMode := _I18N_NONE
    aTrans := {}
    aItem := _I18N_ITEM
-   cValue := NIL
+   cValue := Nil
    For Each cLine In aLines
       cLine := AllTrim(cLine)
       ++nLine
@@ -166,19 +166,19 @@ Function __i18n_potArrayLoad(cFile, /* @ */ cErrorMsg)
          ElseIf hb_LeftEq(cLine, "msgctxt ") .AND. nMode == _I18N_NONE
             cLine := LTrim(SubStr(cLine, 9))
             nMode := _I18N_CONTEXT
-            cValue := NIL
+            cValue := Nil
          ElseIf hb_LeftEq(cLine, "msgid ") .AND. (nMode == _I18N_NONE .OR. nMode == _I18N_CONTEXT)
             nIndex := 1
             cLine := LTrim(SubStr(cLine, 7))
             If nMode == _I18N_CONTEXT
-               If cValue == NIL
+               If cValue == Nil
                   cErrorMsg := "undefined msgctxt value"
                   Exit
                EndIf
                aItem[_I18N_CONTEXT] := cValue
             EndIf
             nMode := _I18N_MSGID
-            cValue := NIL
+            cValue := Nil
          ElseIf hb_LeftEq(cLine, "msgid_plural") .AND. nMode == _I18N_MSGID
             nOldIndex := nIndex
             nIndex := 2
@@ -197,24 +197,24 @@ Function __i18n_potArrayLoad(cFile, /* @ */ cErrorMsg)
                cErrorMsg := "wrong plural form index"
                Exit
             EndIf
-            If cValue == NIL
+            If cValue == Nil
                cErrorMsg := "undefined msgid value"
                Exit
             EndIf
             aItem[_I18N_PLURAL] := True
             AAdd(aItem[_I18N_MSGID], cValue)
             cLine := LTrim(SubStr(cLine, n))
-            cValue := NIL
+            cValue := Nil
          ElseIf hb_LeftEq(cLine, "msgstr ") .AND. nMode == _I18N_MSGID
             nIndex := 0
             cLine := LTrim(SubStr(cLine, 8))
             nMode := _I18N_MSGSTR
-            If cValue == NIL
+            If cValue == Nil
                cErrorMsg := "undefined msgid value"
                Exit
             EndIf
             AAdd(aItem[_I18N_MSGID], cValue)
-            cValue := NIL
+            cValue := Nil
          ElseIf hb_LeftEq(cLine, "msgstr[") .AND. (nMode == _I18N_MSGID .OR. nMode == _I18N_MSGSTR)
             nOldIndex := IIf(nMode == _I18N_MSGSTR, nIndex, -1)
             nIndex := 0
@@ -236,16 +236,16 @@ Function __i18n_potArrayLoad(cFile, /* @ */ cErrorMsg)
                cErrorMsg := "wrong translation index"
                Exit
             EndIf
-            If cValue == NIL
+            If cValue == Nil
                cErrorMsg := hb_StrFormat("undefined %1$s value", IIf(nMode == _I18N_MSGID, "msgid", "msgstr"))
                Exit
             EndIf
             aItem[_I18N_PLURAL] := True
             AAdd(aItem[nMode], cValue)
             nMode := _I18N_MSGSTR
-            cValue := NIL
+            cValue := Nil
          ElseIf Empty(cLine) .AND. nMode == _I18N_MSGSTR
-            If cValue == NIL
+            If cValue == Nil
                cErrorMsg := "undefined msgstr value"
                Exit
             EndIf
@@ -253,7 +253,7 @@ Function __i18n_potArrayLoad(cFile, /* @ */ cErrorMsg)
             AAdd(aTrans, aItem)
             aItem := _I18N_ITEM
             nMode := _I18N_NONE
-            cValue := NIL
+            cValue := Nil
          EndIf
       EndIf
 
@@ -265,11 +265,11 @@ Function __i18n_potArrayLoad(cFile, /* @ */ cErrorMsg)
       EndIf
    Next
 
-   If cErrorMsg == NIL
+   If cErrorMsg == Nil
       If lCont
          cErrorMsg := "unclosed string"
       ElseIf nMode == _I18N_MSGSTR
-         If cValue == NIL
+         If cValue == Nil
             cErrorMsg := "undefined msgstr value"
          Else
             AAdd(aItem[_I18N_MSGSTR], cValue)
@@ -279,13 +279,13 @@ Function __i18n_potArrayLoad(cFile, /* @ */ cErrorMsg)
          cErrorMsg := "unclosed translation definition"
       EndIf
    EndIf
-   If cErrorMsg == NIL .AND. Empty(aTrans)
+   If cErrorMsg == Nil .AND. Empty(aTrans)
       cErrorMsg := "cannot find any translation rules"
    EndIf
 
-   If cErrorMsg != NIL
+   If cErrorMsg != Nil
       cErrorMsg := hb_StrFormat("%1$s:%2$d;%3$s", cFile, nLine, cErrorMsg)
-      aTrans := NIL
+      aTrans := Nil
    EndIf
 
    Return aTrans
@@ -306,7 +306,7 @@ Static Function __i18n_IsBOM_UTF8(cFileName)
    Return False
 
 Function __i18n_potArraySort(aTrans)
-   Return ASort(aTrans, NIL, NIL, {|item1, item2|__i18n_ItemToStr(item1) < __i18n_ItemToStr(item2)})
+   Return ASort(aTrans, Nil, Nil, {|item1, item2|__i18n_ItemToStr(item1) < __i18n_ItemToStr(item2)})
 
 Static Function __i18n_ItemToStr(item)
 
@@ -434,7 +434,7 @@ Function __i18n_potArraySave(cFile, aTrans, /* @ */ cErrorMsg, lVersionNo, lSour
    ElseIf FWrite(hFile, cPOT) != hb_BLen(cPOT)
       cErrorMsg := hb_StrFormat("cannot write to file: %1$s", cFile)
    Else
-      cErrorMsg := NIL
+      cErrorMsg := Nil
       lRet := True
    EndIf
    FClose(hFile)
@@ -554,7 +554,7 @@ Function __i18n_potArrayJoin(aTrans, aTrans2, hIndex)
             Else
                aSrc := hb_ATokens(aDest[_I18N_SOURCE])
                For Each ctx In hb_ATokens(aItem[_I18N_SOURCE])
-                  If hb_AScan(aSrc, ctx, NIL, NIL, True) == 0
+                  If hb_AScan(aSrc, ctx, Nil, Nil, True) == 0
                      aDest[_I18N_SOURCE] += " "
                      aDest[_I18N_SOURCE] += ctx
                   EndIf
@@ -577,11 +577,11 @@ Function hb_i18n_LoadPOT(cFile, pI18N, cErrorMsg)
    Local aTrans
    Local hI18N
 
-   If (aTrans := __i18n_potArrayLoad(cFile, @cErrorMsg)) != NIL
+   If (aTrans := __i18n_potArrayLoad(cFile, @cErrorMsg)) != Nil
       If hb_IsPointer(pI18N)
          hI18N := __i18n_hashTable(pI18N)
       EndIf
-      If hI18N == NIL
+      If hI18N == Nil
          pI18N := __i18n_hashTable(__i18n_potArrayToHash(aTrans))
       Else
          __i18n_potArrayToHash(aTrans, __i18n_hashTable(pI18N))
@@ -606,7 +606,7 @@ Function hb_i18n_SavePOT(cFile, pI18N, /* @ */ cErrorMsg)
    If hb_IsPointer(pI18N)
       hI18N := __i18n_hashTable(pI18N)
    EndIf
-   If hI18N == NIL
+   If hI18N == Nil
       cErrorMsg := "wrong translation set item"
       lRet := False
    Else
@@ -614,10 +614,10 @@ Function hb_i18n_SavePOT(cFile, pI18N, /* @ */ cErrorMsg)
       cFlg := "#, c-format" + cEOL
       cPOT := "#" + cEOL + "# This file is generated by " + hb_Version() + cEOL + "#" + cEOL
       For Each context In hI18N["CONTEXT"]
-         msgctxt := IIf(context:__enumKey() == "", NIL, "msgctxt " + __i18n_strEncode(context:__enumKey()) + cEOL)
+         msgctxt := IIf(context:__enumKey() == "", Nil, "msgctxt " + __i18n_strEncode(context:__enumKey()) + cEOL)
          For Each trans In context
             cPOT += cEOL + cFlg
-            If msgctxt != NIL
+            If msgctxt != Nil
                cPOT += msgctxt
             EndIf
             cPOT += "msgid "
@@ -647,7 +647,7 @@ Function hb_i18n_SavePOT(cFile, pI18N, /* @ */ cErrorMsg)
          cErrorMsg := hb_StrFormat("cannot write to file: %1$s", cFile)
          lRet := False
       Else
-         cErrorMsg := NIL
+         cErrorMsg := Nil
       EndIf
       FClose(hFile)
 

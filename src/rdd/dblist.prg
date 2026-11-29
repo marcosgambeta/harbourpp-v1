@@ -80,8 +80,8 @@ Procedure __dbList(lOff, abEval, lAll, bFor, bWhile, nNext, nRecord, lRest, lToP
       If Empty(lAll) .AND. ;  // => hb_defaultValue(lAll, False)
          Empty(bFor) .AND. ;
          Empty(bWhile) .AND. ;
-         Empty(nNext) .AND. ;  // => nNext == NIL .OR. nNext == 0
-         Empty(nRecord) .AND. ;  // => nRecord == NIL .OR. nRecord == 0
+         Empty(nNext) .AND. ;  // => nNext == Nil .OR. nNext == 0
+         Empty(nRecord) .AND. ;  // => nRecord == Nil .OR. nRecord == 0
          Empty(lRest)  // => hb_defaultValue(lRest, False)
 
          Eval(bOutBlock)

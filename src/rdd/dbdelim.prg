@@ -75,7 +75,7 @@ Function __dbDelim(lExport, cFile, cDelimArg, aFields, bFor, bWhile, nNext, nRec
       dbCreate(cFile, aStruct, cRDD, True, "", cDelimArg)
       nDstArea := Select()
       If nDstArea == nSrcArea
-         nDstArea := NIL
+         nDstArea := Nil
       EndIf
       dbSelectArea(nSrcArea)
    Else
@@ -85,12 +85,12 @@ Function __dbDelim(lExport, cFile, cDelimArg, aFields, bFor, bWhile, nNext, nRec
       nSrcArea := Select()
    EndIf
 
-   If nDstArea != NIL
+   If nDstArea != Nil
       __dbTrans(nDstArea, aStruct, bFor, bWhile, nNext, nRecord, lRest)
    EndIf
 
    If lExport
-      If nDstArea != NIL
+      If nDstArea != Nil
          dbSelectArea(nDstArea)
          dbCloseArea()
       EndIf
@@ -106,7 +106,7 @@ Function __dbDelim(lExport, cFile, cDelimArg, aFields, bFor, bWhile, nNext, nRec
 #else
 
    Return IIf(lExport, ;
-      __dbCopy(cFile, aFields, bFor, bWhile, nNext, nRecord, lRest, "DELIM", NIL, cCodePage, cDelimArg), ;
-      __dbApp(cFile, aFields, bFor, bWhile, nNext, nRecord, lRest, "DELIM", NIL, cCodePage, cDelimArg))
+      __dbCopy(cFile, aFields, bFor, bWhile, nNext, nRecord, lRest, "DELIM", Nil, cCodePage, cDelimArg), ;
+      __dbApp(cFile, aFields, bFor, bWhile, nNext, nRecord, lRest, "DELIM", Nil, cCodePage, cDelimArg))
 
 #endif

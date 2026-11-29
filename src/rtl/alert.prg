@@ -14,7 +14,7 @@
 
 // FIXME: Clipper defines a clipped window for Alert() [vszakats]
 
-// NOTE: Clipper will return NIL if the first parameter is not a string, but
+// NOTE: Clipper will return Nil if the first parameter is not a string, but
 //       this is not documented. [vszakats]
 
 // NOTE: Clipper handles these buttons {"Ok", "", "Cancel"} in a buggy way.
@@ -28,7 +28,7 @@ Function Alert(cMessage, aOptions, cColorNorm)
 
 #ifdef HB_CLP_UNDOC
 
-   If s_lNoAlert == NIL
+   If s_lNoAlert == Nil
       s_lNoAlert := hb_argCheck("NOALERT")
    EndIf
 
@@ -81,7 +81,7 @@ Function hb_Alert(xMessage, aOptions, cColorNorm, nDelay)
 
 #ifdef HB_CLP_UNDOC
 
-   If s_lNoAlert == NIL
+   If s_lNoAlert == Nil
       s_lNoAlert := hb_argCheck("NOALERT")
    EndIf
 

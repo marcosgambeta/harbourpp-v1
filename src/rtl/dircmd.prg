@@ -119,7 +119,7 @@ Static Procedure PutNormal(aDirEntry)
    Local cName
    Local cExt
 
-   hb_FNameSplit(aDirEntry[F_NAME], NIL, @cName, @cExt)
+   hb_FNameSplit(aDirEntry[F_NAME], Nil, @cName, @cExt)
 
    // Strict MS-DOS like formatting, it does not play well with long
    // filenames which do not stick to 8.3 MS-DOS convention

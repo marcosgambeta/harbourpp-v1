@@ -53,7 +53,7 @@
 Function __objHasData(oObject, cSymbol)
 
    If !hb_IsObject(oObject) .OR. !hb_IsString(cSymbol)
-      __errRT_BASE(EG_ARG, 3101, NIL, ProcName(0))
+      __errRT_BASE(EG_ARG, 3101, Nil, ProcName(0))
    EndIf
 
    Return ;
@@ -62,7 +62,7 @@ Function __objHasData(oObject, cSymbol)
 Function __objHasMethod(oObject, cSymbol)
 
    If !hb_IsObject(oObject) .OR. !hb_IsString(cSymbol)
-      __errRT_BASE(EG_ARG, 3101, NIL, ProcName(0))
+      __errRT_BASE(EG_ARG, 3101, Nil, ProcName(0))
    EndIf
 
    Return ;
@@ -76,7 +76,7 @@ Function __objGetMsgList(oObject, lDataMethod, nClassType)
    Local nFirst
 
    If !hb_IsObject(oObject)
-      __errRT_BASE(EG_ARG, 3101, NIL, ProcName(0))
+      __errRT_BASE(EG_ARG, 3101, Nil, ProcName(0))
    EndIf
 
    hb_default(@lDataMethod, True)
@@ -103,7 +103,7 @@ Function __objGetMsgList(oObject, lDataMethod, nClassType)
 Function __objGetMethodList(oObject)
 
    If !hb_IsObject(oObject)
-      __errRT_BASE(EG_ARG, 3101, NIL, ProcName(0))
+      __errRT_BASE(EG_ARG, 3101, Nil, ProcName(0))
    EndIf
 
    Return __objGetMsgList(oObject, False)
@@ -114,14 +114,14 @@ Function __objGetValueList(oObject, aExcept)
    Local cSymbol
 
    If !hb_IsObject(oObject)
-      __errRT_BASE(EG_ARG, 3101, NIL, ProcName(0))
+      __errRT_BASE(EG_ARG, 3101, Nil, ProcName(0))
    EndIf
 
    hb_default(@aExcept, {})
 
    aData := {}
    For Each cSymbol In __objGetMsgList(oObject)
-      If hb_AScan(aExcept, cSymbol, NIL, NIL, True) == 0
+      If hb_AScan(aExcept, cSymbol, Nil, Nil, True) == 0
          AAdd(aData, {cSymbol, __objSendMsg(oObject, cSymbol)})
       EndIf
    Next
@@ -133,7 +133,7 @@ Function __objSetValueList(oObject, aData)
    If hb_IsObject(oObject)
       AEval(aData, {|aItem|__objSendMsg(oObject, "_" + aItem[HB_OO_DATA_SYMBOL], aItem[HB_OO_DATA_VALUE])})
    Else
-      __errRT_BASE(EG_ARG, 3101, NIL, ProcName(0))
+      __errRT_BASE(EG_ARG, 3101, Nil, ProcName(0))
    EndIf
 
    Return oObject
@@ -141,9 +141,9 @@ Function __objSetValueList(oObject, aData)
 Function __objAddMethod(oObject, cSymbol, nFuncPtr)
 
    If !hb_IsObject(oObject) .OR. !hb_IsString(cSymbol) .OR. !hb_IsSymbol(nFuncPtr)
-      __errRT_BASE(EG_ARG, 3101, NIL, ProcName(0))
+      __errRT_BASE(EG_ARG, 3101, Nil, ProcName(0))
    ElseIf !__objHasMsg(oObject, cSymbol)
-      __clsAddMsg(oObject:ClassH, cSymbol, nFuncPtr, HB_OO_MSG_METHOD, NIL, 1)
+      __clsAddMsg(oObject:ClassH, cSymbol, nFuncPtr, HB_OO_MSG_METHOD, Nil, 1)
    EndIf
 
    Return oObject
@@ -151,9 +151,9 @@ Function __objAddMethod(oObject, cSymbol, nFuncPtr)
 Function __objAddInline(oObject, cSymbol, bInline)
 
    If !hb_IsObject(oObject) .OR. !hb_IsString(cSymbol)
-      __errRT_BASE(EG_ARG, 3101, NIL, ProcName(0))
+      __errRT_BASE(EG_ARG, 3101, Nil, ProcName(0))
    ElseIf !__objHasMsg(oObject, cSymbol)
-      __clsAddMsg(oObject:ClassH, cSymbol, bInline, HB_OO_MSG_INLINE, NIL, 1)
+      __clsAddMsg(oObject:ClassH, cSymbol, bInline, HB_OO_MSG_INLINE, Nil, 1)
    EndIf
 
    Return oObject
@@ -164,12 +164,12 @@ Function __objAddData(oObject, cSymbol)
    Local hClass
 
    If !hb_IsObject(oObject) .OR. !hb_IsString(cSymbol)
-      __errRT_BASE(EG_ARG, 3101, NIL, ProcName(0))
+      __errRT_BASE(EG_ARG, 3101, Nil, ProcName(0))
    ElseIf !__objHasMsg(oObject, cSymbol) .AND. !__objHasMsg(oObject, "_" + cSymbol)
       hClass := oObject:ClassH
       nSeq   := __cls_IncData(hClass)         // Allocate new Seq#
-      __clsAddMsg(hClass,       cSymbol, nSeq, HB_OO_MSG_ACCESS, NIL, 1)
-      __clsAddMsg(hClass, "_" + cSymbol, nSeq, HB_OO_MSG_ASSIGN, NIL, 1)
+      __clsAddMsg(hClass,       cSymbol, nSeq, HB_OO_MSG_ACCESS, Nil, 1)
+      __clsAddMsg(hClass, "_" + cSymbol, nSeq, HB_OO_MSG_ASSIGN, Nil, 1)
    EndIf
 
    Return oObject
@@ -177,7 +177,7 @@ Function __objAddData(oObject, cSymbol)
 Function __objModMethod(oObject, cSymbol, nFuncPtr)
 
    If !hb_IsObject(oObject) .OR. !hb_IsString(cSymbol) .OR. !hb_IsSymbol(nFuncPtr)
-      __errRT_BASE(EG_ARG, 3101, NIL, ProcName(0))
+      __errRT_BASE(EG_ARG, 3101, Nil, ProcName(0))
    ElseIf __objHasMethod(oObject, cSymbol)
       __clsModMsg(oObject:ClassH, cSymbol, nFuncPtr)
    EndIf
@@ -187,7 +187,7 @@ Function __objModMethod(oObject, cSymbol, nFuncPtr)
 Function __objModInline(oObject, cSymbol, bInline)
 
    If !hb_IsObject(oObject) .OR. !hb_IsString(cSymbol) .OR. !hb_IsBlock(bInline)
-      __errRT_BASE(EG_ARG, 3101, NIL, ProcName(0))
+      __errRT_BASE(EG_ARG, 3101, Nil, ProcName(0))
    ElseIf __objHasMethod(oObject, cSymbol)
       __clsModMsg(oObject:ClassH, cSymbol, bInline)
    EndIf
@@ -197,7 +197,7 @@ Function __objModInline(oObject, cSymbol, bInline)
 Function __objDelMethod(oObject, cSymbol)
 
    If !hb_IsObject(oObject) .OR. !hb_IsString(cSymbol)
-      __errRT_BASE(EG_ARG, 3101, NIL, ProcName(0))
+      __errRT_BASE(EG_ARG, 3101, Nil, ProcName(0))
    ElseIf __objHasMethod(oObject, cSymbol)
       __clsDelMsg(oObject:ClassH, cSymbol)
    EndIf
@@ -210,7 +210,7 @@ Function __objDelInline(oObject, cSymbol)
 Function __objDelData(oObject, cSymbol)
 
    If !hb_IsObject(oObject) .OR. !hb_IsString(cSymbol)
-      __errRT_BASE(EG_ARG, 3101, NIL, ProcName(0))
+      __errRT_BASE(EG_ARG, 3101, Nil, ProcName(0))
    ElseIf __objHasData(oObject, cSymbol)
       __clsDelMsg(oObject:ClassH, cSymbol)
       __clsDelMsg(oObject:ClassH, "_" + cSymbol)
@@ -224,7 +224,7 @@ Function __objDerivedFrom(oObject, xSuper)
    Local cClassName
 
    If !hb_IsObject(oObject)
-      __errRT_BASE(EG_ARG, 3101, NIL, ProcName(0))
+      __errRT_BASE(EG_ARG, 3101, Nil, ProcName(0))
    EndIf
 
    Do Case
@@ -233,7 +233,7 @@ Function __objDerivedFrom(oObject, xSuper)
    Case hb_IsString(xSuper)
       cClassName := hb_asciiUpper(xSuper)
    Otherwise
-      __errRT_BASE(EG_ARG, 3101, NIL, ProcName(0))
+      __errRT_BASE(EG_ARG, 3101, Nil, ProcName(0))
    EndCase
 
    Return __clsParent(oObject:ClassH, cClassName)

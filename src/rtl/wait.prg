@@ -54,13 +54,13 @@ Function __Wait(xPrompt)
    Local bBlock
 
    // TODO: Here we can use Lang API to localize default message
-   QOut(IIf(xPrompt == NIL, "Press any key to continue...", xPrompt))
+   QOut(IIf(xPrompt == Nil, "Press any key to continue...", xPrompt))
 
    Do While True
 
       nKey := Inkey(0)
 
-      If (bBlock := SetKey(nKey)) != NIL
+      If (bBlock := SetKey(nKey)) != Nil
          Eval(bBlock, ProcName(1), ProcLine(1), "")
       Else
          cKey := hb_keyChar(nKey)

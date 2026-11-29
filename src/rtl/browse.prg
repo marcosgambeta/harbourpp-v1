@@ -136,7 +136,7 @@ Function Browse(nTop, nLeft, nBottom, nRight)
          oBrw:ForceStable()
 
          nKey := Inkey(0)
-         If (bAction := SetKey(nKey)) != NIL
+         If (bAction := SetKey(nKey)) != Nil
             Eval(bAction, ProcName(1), ProcLine(1), "")
             Loop
          EndIf
@@ -337,7 +337,7 @@ Static Function DoGet(oBrw, lAppend)
 
    oCol := oBrw:GetColumn(oBrw:ColPos)
    xValue := Eval(oCol:Block)
-   oGet := GetNew(Row(), Col(), {|xNewVal|IIf(PCount() == 0, xValue, xValue := xNewVal)}, "mGetVar", NIL, oBrw:ColorSpec)
+   oGet := GetNew(Row(), Col(), {|xNewVal|IIf(PCount() == 0, xValue, xValue := xNewVal)}, "mGetVar", Nil, oBrw:ColorSpec)
    lSuccess := False
    If ReadModal({oGet})
       If lAppend .AND. RecNo() == LastRec() + 1

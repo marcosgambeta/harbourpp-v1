@@ -50,7 +50,7 @@ Function hb_GetReadVar(oGet)
    Local cName := hb_asciiUpper(oGet:name)
    Local xSubScript
 
-   If oGet:subScript != NIL
+   If oGet:subScript != Nil
       For Each xSubScript In oGet:subScript
          Switch ValType(xSubScript)
          Case "C"

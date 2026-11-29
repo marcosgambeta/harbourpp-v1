@@ -68,18 +68,18 @@ REQUEST HBObject
 
 Function HBClass()
 
-   STATIC s_hClass  /* NOTE: Automatically defaults to NIL */
+   STATIC s_hClass  /* NOTE: Automatically defaults to Nil */
 
    Local hClass
 
-   If s_hClass == NIL .AND. __clsLockDef(@s_hClass)
+   If s_hClass == Nil .AND. __clsLockDef(@s_hClass)
 
       BEGIN SEQUENCE
 
 #if 0
-         hClass := __clsNew("HBCLASS", 17, NIL, @HBClass())
+         hClass := __clsNew("HBCLASS", 17, Nil, @HBClass())
 #else
-         hClass := __clsNew("HBCLASS", 16, NIL, @HBClass())
+         hClass := __clsNew("HBCLASS", 16, Nil, @HBClass())
 #endif
 
          __clsAddMsg(hClass, "New"            , @New()            , HB_OO_MSG_METHOD)
@@ -99,7 +99,7 @@ Function HBClass()
          __clsAddMsg(hClass, "SetOnError"     , @SetOnError()     , HB_OO_MSG_METHOD)
          __clsAddMsg(hClass, "SetDestructor"  , @SetDestructor()  , HB_OO_MSG_METHOD)
          __clsAddMsg(hClass, "InitClass"      , @InitClass()      , HB_OO_MSG_METHOD)
-         __clsAddMsg(hClass, "cSuper"         , {|Self|IIf(Empty(::asSuper), NIL, ::asSuper[1]:name)}, HB_OO_MSG_INLINE)
+         __clsAddMsg(hClass, "cSuper"         , {|Self|IIf(Empty(::asSuper), Nil, ::asSuper[1]:name)}, HB_OO_MSG_INLINE)
          __clsAddMsg(hClass, "hClass"         ,  1, HB_OO_MSG_ACCESS)
          __clsAddMsg(hClass, "_hClass"        ,  1, HB_OO_MSG_ASSIGN)
          __clsAddMsg(hClass, "cName"          ,  2, HB_OO_MSG_ACCESS)
@@ -151,7 +151,7 @@ Function HBClass()
 /* xSuper is used here as the new preprocessor file (hbclass.ch) send here
    always an array (if no superclass, this will be an empty one)
    In case of direct class creation (without the help of preprocessor) xSuper can be
-   either NIL or contain the name of the superclass. */
+   either Nil or contain the name of the superclass. */
 
 Static Function New(cClassName, xSuper, sClassFunc, lModuleFriendly)
 
@@ -235,17 +235,17 @@ Static Procedure Create(/* MetaClass */)
    Next
 
    For Each n In ::aMethods
-      __clsAddMsg(hClass, n[HB_OO_MTHD_SYMBOL], n[HB_OO_MTHD_PFUNCTION], HB_OO_MSG_METHOD, NIL, n[HB_OO_MTHD_SCOPE])
+      __clsAddMsg(hClass, n[HB_OO_MTHD_SYMBOL], n[HB_OO_MTHD_PFUNCTION], HB_OO_MSG_METHOD, Nil, n[HB_OO_MTHD_SCOPE])
    Next
 
    nClassBegin := __cls_CntClsData(hClass)
    For Each n In ::aClsDatas
       __clsAddMsg(hClass, n[HB_OO_CLSD_SYMBOL], n:__enumIndex() + nClassBegin, HB_OO_MSG_CLSACCESS, n[HB_OO_CLSD_VALUE], n[HB_OO_CLSD_SCOPE])
-      __clsAddMsg(hClass, "_" + n[HB_OO_CLSD_SYMBOL], n:__enumIndex() + nClassBegin, HB_OO_MSG_CLSASSIGN, NIL, n[HB_OO_CLSD_SCOPE])
+      __clsAddMsg(hClass, "_" + n[HB_OO_CLSD_SYMBOL], n:__enumIndex() + nClassBegin, HB_OO_MSG_CLSASSIGN, Nil, n[HB_OO_CLSD_SCOPE])
    Next
 
    For Each n In ::aInlines
-      __clsAddMsg(hClass, n[HB_OO_MTHD_SYMBOL], n[HB_OO_MTHD_PFUNCTION], HB_OO_MSG_INLINE, NIL, n[HB_OO_MTHD_SCOPE])
+      __clsAddMsg(hClass, n[HB_OO_MTHD_SYMBOL], n[HB_OO_MTHD_PFUNCTION], HB_OO_MSG_INLINE, Nil, n[HB_OO_MTHD_SCOPE])
    Next
 
    For Each n In ::aVirtuals
@@ -256,11 +256,11 @@ Static Procedure Create(/* MetaClass */)
       __clsAddMsg(::hClass, n[HB_OO_DELEG_SYMBOL], n[HB_OO_DELEG_MESSAGE], HB_OO_MSG_DELEGATE, n[HB_OO_DELEG_OBJECT], n[HB_OO_DELEG_SCOPE])
    Next
 
-   If ::sOnError != NIL
+   If ::sOnError != Nil
       __clsAddMsg(hClass, "__OnError", ::sOnError, HB_OO_MSG_ONERROR)
    EndIf
 
-   If ::sDestructor != NIL
+   If ::sDestructor != Nil
       __clsAddMsg(hClass, "__Destructor", ::sDestructor, HB_OO_MSG_DESTRUCTOR)
    EndIf
 
@@ -282,7 +282,7 @@ Static Function Instance()
 Static Procedure AddData(cData, xInit, cType, nScope, lNoinit)
 
    /* Default Init for Logical and numeric */
-   If !hb_defaultValue(lNoInit, False) .AND. cType != NIL .AND. xInit == NIL
+   If !hb_defaultValue(lNoInit, False) .AND. cType != Nil .AND. xInit == Nil
 
       Switch Asc(cType)
       Case Asc("L")   /* Logical */
@@ -325,7 +325,7 @@ Static Procedure AddMultiData(cType, xInit, nScope, aData, lNoInit)
 Static Procedure AddClassData(cData, xInit, cType, nScope, lNoInit)
 
    /* Default Init for Logical and numeric */
-   If !hb_defaultValue(lNoInit, False) .AND. cType != NIL .AND. xInit == NIL
+   If !hb_defaultValue(lNoInit, False) .AND. cType != Nil .AND. xInit == Nil
 
       Switch Asc(cType)
       Case Asc("L")   /* Logical */

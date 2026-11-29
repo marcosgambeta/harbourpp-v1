@@ -70,7 +70,7 @@ Function AChoice(nTop, nLeft, nBottom, nRight, acItems, xSelect, xUserFunc, nPos
    //       suppose). [vszakats]
    If Empty(xUserFunc) .AND. ValType(xSelect) $ "CBS"
       xUserFunc := xSelect
-      xSelect := NIL
+      xSelect := Nil
    EndIf
 
    lUserFunc := !Empty(xUserFunc) .AND. ValType(xUserFunc) $ "CBS"
@@ -124,7 +124,7 @@ Function AChoice(nTop, nLeft, nBottom, nRight, acItems, xSelect, xUserFunc, nPos
       EndIf
 
       Do Case
-      Case (bAction := SetKey(nKey)) != NIL
+      Case (bAction := SetKey(nKey)) != Nil
 
          Eval(bAction, ProcName(1), ProcLine(1), "")
          If NextKey() == 0

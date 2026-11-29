@@ -96,11 +96,11 @@ Function _sx_IniInit(nArea)
       hb_HAutoAdd(SxIniInfo, HB_HAUTOADD_ASSIGN)
    EndIf
 
-   If nArea == NIL
+   If nArea == Nil
       Return False
    EndIf
 
-   hIni := hb_iniRead(hb_FNameExtSet((nArea)->(dbInfo(DBI_FULLPATH)), ".ini"), False, NIL, False)
+   hIni := hb_iniRead(hb_FNameExtSet((nArea)->(dbInfo(DBI_FULLPATH)), ".ini"), False, Nil, False)
 
    If !Empty(hIni)
       If HB_SIX_SECTION $ hIni
@@ -120,7 +120,7 @@ Function _sx_IniInit(nArea)
                Exit
             EndSwitch
          Next
-         If xTrigger != NIL
+         If xTrigger != Nil
             (nArea)->(sx_SetTrigger(TRIGGER_INSTALL, xTrigger))
          EndIf
          _sxOpenInit(nArea, xShared, xReadOnly, xAlias)
@@ -145,7 +145,7 @@ Function _sx_IniInit(nArea)
 
 Function sx_IniHeader(cHeaderName, nArea)
 
-   If nArea == NIL
+   If nArea == Nil
       nArea := Select()
    EndIf
 

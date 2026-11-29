@@ -92,10 +92,10 @@ Function __dbTotal(cFile, xKey, aFields, xFor, xWhile, nNext, nRec, lRest, cRDD,
 
    __defaultNIL(@lRest, False)
 
-   If nRec != NIL
+   If nRec != Nil
       dbGoto(nRec)
       nNext := 1
-   ElseIf nNext == NIL
+   ElseIf nNext == Nil
       nNext := -1
       If !lRest
          dbGoTop()
@@ -107,7 +107,7 @@ Function __dbTotal(cFile, xKey, aFields, xFor, xWhile, nNext, nRec, lRest, cRDD,
    nOldArea := Select()
 
    aNewDbStruct := {}
-   AEval(dbStruct(), {| aField | IIf(aField[DBS_TYPE] == "M", NIL, AAdd(aNewDbStruct, aField)) })
+   AEval(dbStruct(), {| aField | IIf(aField[DBS_TYPE] == "M", Nil, AAdd(aNewDbStruct, aField)) })
    If Empty(aNewDbStruct)
       Return False
    EndIf
@@ -123,7 +123,7 @@ Function __dbTotal(cFile, xKey, aFields, xFor, xWhile, nNext, nRec, lRest, cRDD,
          If hb_IsString(xKey) .AND. !Empty(xKey)
             bKeyBlock := hb_macroBlock(xKey)
          Else
-            bKeyBlock := {|| NIL }
+            bKeyBlock := {|| Nil }
          EndIf
       EndIf
 
@@ -132,7 +132,7 @@ Function __dbTotal(cFile, xKey, aFields, xFor, xWhile, nNext, nRec, lRest, cRDD,
       aFieldsSum := Array(Len(aGetField))
 
       // Keep it open after creating it.
-      dbCreate(cFile, aNewDbStruct, cRDD, True, "", NIL, cCodePage, nConnection)
+      dbCreate(cFile, aNewDbStruct, cRDD, True, "", Nil, cCodePage, nConnection)
       nNewArea := Select()
 
       dbSelectArea(nOldArea)
@@ -171,7 +171,7 @@ Function __dbTotal(cFile, xKey, aFields, xFor, xWhile, nNext, nRec, lRest, cRDD,
       lError := True
    END SEQUENCE
 
-   If nNewArea != NIL
+   If nNewArea != Nil
       dbSelectArea(nNewArea)
       dbCloseArea()
    EndIf
@@ -216,4 +216,4 @@ Static Function __GetField(cField)
    Return FieldBlock(cField)
 
 Function __dbTransRec(nDstArea, aFieldsStru)
-   Return __dbTrans(nDstArea, aFieldsStru, NIL, NIL, 1)
+   Return __dbTrans(nDstArea, aFieldsStru, Nil, Nil, 1)

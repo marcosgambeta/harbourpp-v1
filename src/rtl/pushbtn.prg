@@ -64,7 +64,7 @@ CREATE CLASS PushButton Function HBPushButton
 
    EXPORTED:
 
-   VAR cargo                          /* NOTE: CA-Cl*pper 5.3 has a bug, where this var cannot be assigned NIL. */
+   VAR cargo                          /* NOTE: CA-Cl*pper 5.3 has a bug, where this var cannot be assigned Nil. */
 
    VAR bmpXOff    INIT -1             /* NOTE: Fully compatible behaviour not implemented. */
    VAR bmpYOff    INIT -1             /* NOTE: Fully compatible behaviour not implemented. */
@@ -249,7 +249,7 @@ METHOD PushButton:display()
 
 METHOD PushButton:bitmap(cBitmap)
 
-   If cBitmap != NIL
+   If cBitmap != Nil
       ::cBitmap := __eInstVar53(Self, "BITMAP", cBitmap, "C", 1001)
    EndIf
 
@@ -260,7 +260,7 @@ METHOD PushButton:buffer()
 
 METHOD PushButton:caption(cCaption)
 
-   If cCaption != NIL
+   If cCaption != Nil
       ::cCaption := __eInstVar53(Self, "CAPTION", cCaption, "C", 1001)
    EndIf
 
@@ -268,7 +268,7 @@ METHOD PushButton:caption(cCaption)
 
 METHOD PushButton:col(nCol)
 
-   If nCol != NIL
+   If nCol != Nil
       ::nCol := __eInstVar53(Self, "COL", nCol, "N", 1001)
    EndIf
 
@@ -276,7 +276,7 @@ METHOD PushButton:col(nCol)
 
 METHOD PushButton:colorSpec(cColorSpec)
 
-   If cColorSpec != NIL
+   If cColorSpec != Nil
       ::cColorSpec := __eInstVar53(Self, "COLORSPEC", cColorSpec, "C", 1001, {||!Empty(hb_ColorIndex(cColorSpec, 3)) .AND. Empty(hb_ColorIndex(cColorSpec, 5))})
    EndIf
 
@@ -285,7 +285,7 @@ METHOD PushButton:colorSpec(cColorSpec)
 METHOD PushButton:fBlock(bFBlock)
 
    If PCount() > 0
-      ::bFBlock := IIf(bFBlock == NIL, NIL, __eInstVar53(Self, "FBLOCK", bFBlock, "B", 1001))
+      ::bFBlock := IIf(bFBlock == Nil, Nil, __eInstVar53(Self, "FBLOCK", bFBlock, "B", 1001))
    EndIf
 
    Return ::bFBlock
@@ -295,7 +295,7 @@ METHOD PushButton:hasFocus()
 
 METHOD PushButton:message(cMessage)
 
-   If cMessage != NIL
+   If cMessage != Nil
       ::cMessage := __eInstVar53(Self, "MESSAGE", cMessage, "C", 1001)
    EndIf
 
@@ -303,7 +303,7 @@ METHOD PushButton:message(cMessage)
 
 METHOD PushButton:row(nRow)
 
-   If nRow != NIL
+   If nRow != Nil
       ::nRow := __eInstVar53(Self, "ROW", nRow, "N", 1001)
    EndIf
 
@@ -312,7 +312,7 @@ METHOD PushButton:row(nRow)
 METHOD PushButton:sBlock(bSBlock)
 
    If PCount() > 0
-      ::bSBlock := IIf(bSBlock == NIL, NIL, __eInstVar53(Self, "SBLOCK", bSBlock, "B", 1001))
+      ::bSBlock := IIf(bSBlock == Nil, Nil, __eInstVar53(Self, "SBLOCK", bSBlock, "B", 1001))
    EndIf
 
    Return ::bSBlock
@@ -322,7 +322,7 @@ METHOD PushButton:typeOut()
 
 METHOD PushButton:style(cStyle)
 
-   If cStyle != NIL
+   If cStyle != Nil
       ::cStyle := __eInstVar53(Self, "STYLE", cStyle, "C", 1001, {||Len(cStyle) == 0 .OR. Len(cStyle) == 2 .OR. Len(cStyle) == 8})
    EndIf
 

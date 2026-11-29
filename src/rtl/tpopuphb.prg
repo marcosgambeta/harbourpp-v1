@@ -64,7 +64,7 @@ ENDCLASS
 
 METHOD hb_PopupMenu:shadowed(lShadowed)
 
-   If lShadowed != NIL
+   If lShadowed != Nil
       ::lShadowed := __eInstVar53(Self, "SHADOWED", lShadowed, "L", 1001)
    EndIf
 

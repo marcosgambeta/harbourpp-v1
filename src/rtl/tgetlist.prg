@@ -178,7 +178,7 @@ METHOD HBGetList:ReadModal()
    ::nHitCode := 0
    ::nMenuID := 0
 
-   aMsg := {lMsgFlag, nMsgRow, nMsgLeft, nMsgRight, cMsgColor, NIL, NIL, NIL, NIL, NIL}
+   aMsg := {lMsgFlag, nMsgRow, nMsgLeft, nMsgRight, cMsgColor, Nil, Nil, Nil, Nil, Nil}
 #else
    ::nPos := ::Settle(0)
 #endif
@@ -257,7 +257,7 @@ METHOD HBGetList:Reader(oMenu, aMsg)
             oGet:exitState := GE_ENTER
          EndIf
 
-//       If oGet:buffer == NIL
+//       If oGet:buffer == Nil
 //          oGet:exitState := GE_ENTER
 //       EndIf
 
@@ -314,14 +314,14 @@ METHOD HBGetList:GetApplyKey(nKey, oGet, oMenu, aMsg)
 
    hb_default(@oGet, ::oGet)
 
-   If (bKeyBlock := SetKey(nKey)) != NIL
+   If (bKeyBlock := SetKey(nKey)) != Nil
       If ::GetDoSetKey(bKeyBlock, oGet)
          Return Self
       EndIf
    EndIf
 
 #ifdef HB_COMPAT_C53
-   If ::aGetList != NIL .AND. (nHotItem := ::Accelerator(nKey, aMsg)) != 0
+   If ::aGetList != Nil .AND. (nHotItem := ::Accelerator(nKey, aMsg)) != 0
 
       oGet:exitState := GE_SHORTCUT
       ::nNextGet := nHotItem
@@ -432,7 +432,7 @@ METHOD HBGetList:GetApplyKey(nKey, oGet, oMenu, aMsg)
          EndDo
 
       ElseIf nButton != HTNOWHERE
-      ElseIf ::aGetList != NIL .AND. ::hitTest(nMRow, nMCol, aMsg) != 0
+      ElseIf ::aGetList != Nil .AND. ::hitTest(nMRow, nMCol, aMsg) != 0
          oGet:exitState := GE_MOUSEHIT
          ::nLastExitState := GE_MOUSEHIT
       Else
@@ -527,7 +527,7 @@ METHOD HBGetList:GetPreValidate(oGet, aMsg)
 
    hb_default(@oGet, ::oGet)
 
-   If oGet:preBlock != NIL
+   If oGet:preBlock != Nil
 
       lUpdated := ::lUpdated
 
@@ -589,7 +589,7 @@ METHOD HBGetList:GetPostValidate(oGet, aMsg)
    SetCursor(nOldCursor)
 #endif
 
-   If oGet:postBlock != NIL
+   If oGet:postBlock != Nil
 
       lUpdated := ::lUpdated
 
@@ -921,7 +921,7 @@ METHOD HBGetList:GUIApplyKey(oGet, oGUI, nKey, oMenu, aMsg)
    Local cKey
 
    // Check for SET KEY first
-   If (bKeyBlock := SetKey(nKey)) != NIL
+   If (bKeyBlock := SetKey(nKey)) != Nil
       If ::GetDoSetKey(bKeyBlock, oGet)
          Return Self
       EndIf
@@ -1117,7 +1117,7 @@ METHOD HBGetList:GUIPreValidate(oGet, oGUI, aMsg)
 
    hb_default(@oGet, ::oGet)
 
-   If oGet:preBlock != NIL
+   If oGet:preBlock != Nil
 
       lUpdated := ::lUpdated
 
@@ -1178,7 +1178,7 @@ METHOD HBGetList:GUIPostValidate(oGet, oGUI, aMsg)
    EndIf
 
    // Check VALID condition if specified
-   If oGet:postBlock != NIL
+   If oGet:postBlock != Nil
 
       lUpdated := ::lUpdated
 
@@ -1214,7 +1214,7 @@ METHOD HBGetList:TBApplyKey(oGet, oTB, nKey, oMenu, aMsg)
    Local nHotItem
 
    // Check for SET KEY first
-   If (bKeyBlock := SetKey(nKey)) != NIL
+   If (bKeyBlock := SetKey(nKey)) != Nil
       If ::GetDoSetKey(bKeyBlock, oGet)
          Return Self
       EndIf
@@ -1562,7 +1562,7 @@ METHOD HBGetList:ReadStats(nElement, xNewValue)
    Case SCSCRSVMSG     ; xRetVal := ::cMsgSaveS      ; Exit
    Case SNMENUID       ; xRetVal := ::nMenuID        ; Exit
    Case SNSVCURSOR     ; xRetVal := ::nSaveCursor    ; Exit
-   Otherwise           ; xRetVal := NIL
+   Otherwise           ; xRetVal := Nil
    EndSwitch
 
    If PCount() > 1

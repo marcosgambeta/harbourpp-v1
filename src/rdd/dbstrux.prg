@@ -66,11 +66,11 @@ Function __dbCopyXStruct(cFileName)
    BEGIN SEQUENCE
 
       dbSelectArea(0)
-      __dbCreate(cFileName, NIL, NIL, False)
+      __dbCreate(cFileName, Nil, Nil, False)
 
       AEval(aStruct, {| aField | ;
          IIf(aField[DBS_TYPE] == "C" .AND. aField[DBS_LEN] > 255, ;
-            (aField[DBS_DEC] := Int(aField[DBS_LEN] / 256), aField[DBS_LEN] := aField[DBS_LEN] % 256), NIL), ;
+            (aField[DBS_DEC] := Int(aField[DBS_LEN] / 256), aField[DBS_LEN] := aField[DBS_LEN] % 256), Nil), ;
          dbAppend(), ;
          FIELD->FIELD_NAME := aField[DBS_NAME], ;
          FIELD->FIELD_TYPE := aField[DBS_TYPE], ;
@@ -78,7 +78,7 @@ Function __dbCopyXStruct(cFileName)
          FIELD->FIELD_DEC := aField[DBS_DEC] })
 
    // NOTE: CA-Cl*pper has a bug, where only a plain RECOVER statement is
-   //       used here (without the USING keyword), so oError will always be NIL.
+   //       used here (without the USING keyword), so oError will always be Nil.
    RECOVER USING oError
       lError := True
    END SEQUENCE
@@ -105,8 +105,8 @@ Function __dbCreate(cFileName, cFileFrom, cRDD, lNew, cAlias, cCodePage, nConnec
 
    __defaultNIL(@lNew, False)
 
-   If cAlias == NIL
-      hb_FNameSplit(cFileName, NIL, @cAlias)
+   If cAlias == Nil
+      hb_FNameSplit(cFileName, Nil, @cAlias)
    EndIf
 
    If Used() .AND. !lNew
@@ -122,9 +122,9 @@ Function __dbCreate(cFileName, cFileFrom, cRDD, lNew, cAlias, cCodePage, nConnec
             { "FIELD_TYPE", "C",  1, 0 }, ;
             { "FIELD_LEN" , "N",  3, 0 }, ;
             { "FIELD_DEC" , "N",  3, 0 } }, ;
-            cRDD, False, cAlias, NIL, cCodePage, nConnection)
+            cRDD, False, cAlias, Nil, cCodePage, nConnection)
       Else
-         dbUseArea(lNew, NIL, cFileFrom, "")
+         dbUseArea(lNew, Nil, cFileFrom, "")
 
          dbEval({|| AAdd(aStruct, { ;
             FIELD->FIELD_NAME ,;
@@ -141,9 +141,9 @@ Function __dbCreate(cFileName, cFileFrom, cRDD, lNew, cAlias, cCodePage, nConnec
          // and padded/continued strings ("C ", "C...") are also accepted.
 
          AEval(aStruct, {| aField | IIf(hb_LeftEqI(aField[DBS_TYPE], "C") .AND. aField[DBS_DEC] != 0, ;
-            (aField[DBS_LEN] += aField[DBS_DEC] * 256, aField[DBS_DEC] := 0), NIL) })
+            (aField[DBS_LEN] += aField[DBS_DEC] * 256, aField[DBS_DEC] := 0), Nil) })
 
-         dbCreate(cFileName, aStruct, cRDD, lNew, cAlias, NIL, cCodePage, nConnection)
+         dbCreate(cFileName, aStruct, cRDD, lNew, cAlias, Nil, cCodePage, nConnection)
 
       EndIf
 
@@ -174,6 +174,6 @@ Function __dbStructFilter(aStruct, aFieldList)
    AEval(aFieldList, {| cFieldName, nIndex | ;
       cName := RTrim(Upper(cFieldName)), ;
       nIndex := AScan(aStruct, bFindName), ;
-      IIf(nIndex == 0, NIL, AAdd(aStructFiltered, aStruct[nIndex])) })
+      IIf(nIndex == 0, Nil, AAdd(aStructFiltered, aStruct[nIndex])) })
 
    Return aStructFiltered

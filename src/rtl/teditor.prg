@@ -205,7 +205,7 @@ METHOD HBEditor:LoadFile(cFileName)
 
 METHOD HBEditor:LoadText(cText)
 
-   ::aText := Text2Array(cText, IIf(::lWordWrap, ::nWordWrapCol, NIL), ::nTabWidth)
+   ::aText := Text2Array(cText, IIf(::lWordWrap, ::nWordWrapCol, Nil), ::nTabWidth)
    ::lDirty := False
 
    Return IIf(::nNumCols > 0, ::GoTo(1, 1), Self)
@@ -466,8 +466,8 @@ METHOD HBEditor:Edit(nPassedKey)
 
    Do While !::lExitEdit
 
-      If nPassedKey == NIL
-         If (nKey := Inkey(NIL, hb_bitOr(Set(_SET_EVENTMASK), HB_INKEY_EXT))) == 0
+      If nPassedKey == Nil
+         If (nKey := Inkey(Nil, hb_bitOr(Set(_SET_EVENTMASK), HB_INKEY_EXT))) == 0
             ::IdleHook()
             nKey := Inkey(0, hb_bitOr(Set(_SET_EVENTMASK), HB_INKEY_EXT))
          EndIf
@@ -477,7 +477,7 @@ METHOD HBEditor:Edit(nPassedKey)
       nKeyStd := hb_keyStd(nKey)
 
       Do Case
-      Case (bKeyBlock := SetKey(nKeyStd)) != NIL
+      Case (bKeyBlock := SetKey(nKeyStd)) != Nil
          Eval(bKeyBlock)
 
       Case !hb_IsNull(cKey := IIf(nKeyStd == K_TAB .AND. Set(_SET_INSERT), Space(TabCount(::nTabWidth, ::nCol)), hb_keyChar(nKey)))
@@ -584,7 +584,7 @@ METHOD HBEditor:Edit(nPassedKey)
          ::KeyboardHook(nKeyStd)
       EndCase
 
-      If nPassedKey != NIL
+      If nPassedKey != Nil
          Exit
       EndIf
    EndDo
@@ -599,8 +599,8 @@ METHOD HBEditor:BrowseText(nPassedKey)
    Local bKeyBlock
 
    Do While !::lExitEdit
-      If nPassedKey == NIL
-         If (nKey := Inkey(NIL, hb_bitOr(Set(_SET_EVENTMASK), HB_INKEY_EXT))) == 0
+      If nPassedKey == Nil
+         If (nKey := Inkey(Nil, hb_bitOr(Set(_SET_EVENTMASK), HB_INKEY_EXT))) == 0
             ::IdleHook()
             nKey := Inkey(0, hb_bitOr(Set(_SET_EVENTMASK), HB_INKEY_EXT))
          EndIf
@@ -609,7 +609,7 @@ METHOD HBEditor:BrowseText(nPassedKey)
       EndIf
 
       nKeyStd := hb_keyStd(nKey)
-      If (bKeyBlock := SetKey(nKeyStd)) != NIL
+      If (bKeyBlock := SetKey(nKeyStd)) != Nil
          Eval(bKeyBlock)
       ElseIf nKeyStd == K_ESC
          ::lExitEdit := True
@@ -617,7 +617,7 @@ METHOD HBEditor:BrowseText(nPassedKey)
          ::KeyboardHook(nKey)
       EndIf
 
-      If nPassedKey != NIL
+      If nPassedKey != Nil
          Exit
       EndIf
    EndDo
@@ -655,7 +655,7 @@ METHOD HBEditor:ReformParagraph()
    EndDo
 
    nLine := ::nRow
-   hb_MLEval(cText, {|cLine, lSoftCR|::InsertLine(cLine, lSoftCR, nLine++)}, ::nWordWrapCol + 1, ::nTabWidth, NIL, nCol, @nRow, @nCol)
+   hb_MLEval(cText, {|cLine, lSoftCR|::InsertLine(cLine, lSoftCR, nLine++)}, ::nWordWrapCol + 1, ::nTabWidth, Nil, nCol, @nRow, @nCol)
    If nRow > 0
       ::nRow += nRow - 1
       ::nCol := nCol + 1
@@ -736,7 +736,7 @@ Static Function Text2Array(cText, nWordWrapCol, nTabWidth)
    Local aArray := {}
 
    hb_MLEval(cText, {|cLine, lSoftCR|AAdd(aArray, HBTextLine():New(cLine, lSoftCR))}, ;
-             IIf(nWordWrapCol != NIL, nWordWrapCol + 1, 0xFFFF), nTabWidth, nWordWrapCol != NIL)
+             IIf(nWordWrapCol != Nil, nWordWrapCol + 1, 0xFFFF), nTabWidth, nWordWrapCol != Nil)
 
    If Empty(aArray)
       AAdd(aArray, HBTextLine():New())

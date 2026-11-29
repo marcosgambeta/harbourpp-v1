@@ -63,7 +63,7 @@ CREATE CLASS RadioButtn Function HBRadioButton
 
    EXPORTED:
 
-   VAR cargo                                 // NOTE: CA-Cl*pper 5.3 has a bug, where this var is filled with NIL every time its value is read ( cargo := o:cargo ).
+   VAR cargo                                 // NOTE: CA-Cl*pper 5.3 has a bug, where this var is filled with Nil every time its value is read ( cargo := o:cargo ).
 
    METHOD display()
    METHOD hitTest(nMRow, nMCol)
@@ -216,7 +216,7 @@ METHOD RadioButtn:hitTest(nMRow, nMCol)
 
 METHOD RadioButtn:bitmaps(aBitmaps)
 
-   If aBitmaps != NIL
+   If aBitmaps != Nil
       ::aBitmaps := __eInstVar53(Self, "BITMAPS", aBitmaps, "A", 1001, {||Len(aBitmaps) == 2})
    EndIf
 
@@ -228,14 +228,14 @@ METHOD RadioButtn:buffer()
 METHOD RadioButtn:data(cData)
 
    If PCount() > 0
-      ::cData := IIf(cData == NIL, NIL, __eInstVar53(Self, "DATA", cData, "C", 1001))
+      ::cData := IIf(cData == Nil, Nil, __eInstVar53(Self, "DATA", cData, "C", 1001))
    EndIf
 
-   Return IIf(::cData == NIL, __Caption(::Caption), ::cData)
+   Return IIf(::cData == Nil, __Caption(::Caption), ::cData)
 
 METHOD RadioButtn:capCol(nCapCol)
 
-   If nCapCol != NIL
+   If nCapCol != Nil
       ::nCapCol := __eInstVar53(Self, "CAPCOL", nCapCol, "N", 1001)
    EndIf
 
@@ -243,7 +243,7 @@ METHOD RadioButtn:capCol(nCapCol)
 
 METHOD RadioButtn:capRow(nCapRow)
 
-   If nCapRow != NIL
+   If nCapRow != Nil
       ::nCapRow := __eInstVar53(Self, "CAPROW", nCapRow, "N", 1001)
    EndIf
 
@@ -251,7 +251,7 @@ METHOD RadioButtn:capRow(nCapRow)
 
 METHOD RadioButtn:caption(cCaption)
 
-   If cCaption != NIL
+   If cCaption != Nil
       ::cCaption := __eInstVar53(Self, "CAPTION", cCaption, "C", 1001)
    EndIf
 
@@ -259,7 +259,7 @@ METHOD RadioButtn:caption(cCaption)
 
 METHOD RadioButtn:col(nCol)
 
-   If nCol != NIL
+   If nCol != Nil
       ::nCol := __eInstVar53(Self, "COL", nCol, "N", 1001)
    EndIf
 
@@ -267,7 +267,7 @@ METHOD RadioButtn:col(nCol)
 
 METHOD RadioButtn:colorSpec(cColorSpec)
 
-   If cColorSpec != NIL
+   If cColorSpec != Nil
       ::cColorSpec := __eInstVar53(Self, "COLORSPEC", cColorSpec, "C", 1001, {||!Empty(hb_ColorIndex(cColorSpec, 6)) .AND. Empty(hb_ColorIndex(cColorSpec, 7))})
    EndIf
 
@@ -276,7 +276,7 @@ METHOD RadioButtn:colorSpec(cColorSpec)
 METHOD RadioButtn:fBlock(bFBlock)
 
    If PCount() > 0
-      ::bFBlock := IIf(bFBlock == NIL, NIL, __eInstVar53(Self, "FBLOCK", bFBlock, "B", 1001))
+      ::bFBlock := IIf(bFBlock == Nil, Nil, __eInstVar53(Self, "FBLOCK", bFBlock, "B", 1001))
    EndIf
 
    Return ::bFBlock
@@ -286,7 +286,7 @@ METHOD RadioButtn:hasFocus()
 
 METHOD RadioButtn:row(nRow)
 
-   If nRow != NIL
+   If nRow != Nil
       ::nRow := __eInstVar53(Self, "ROW", nRow, "N", 1001)
    EndIf
 
@@ -295,14 +295,14 @@ METHOD RadioButtn:row(nRow)
 METHOD RadioButtn:sBlock(bSBlock)
 
    If PCount() > 0
-      ::bSBlock := IIf(bSBlock == NIL, NIL, __eInstVar53(Self, "SBLOCK", bSBlock, "B", 1001))
+      ::bSBlock := IIf(bSBlock == Nil, Nil, __eInstVar53(Self, "SBLOCK", bSBlock, "B", 1001))
    EndIf
 
    Return ::bSBlock
 
 METHOD RadioButtn:style(cStyle)
 
-   If cStyle != NIL
+   If cStyle != Nil
       ::cStyle := __eInstVar53(Self, "STYLE", cStyle, "C", 1001, {||Len(cStyle) == 0 .OR. Len(cStyle) == 4})
    EndIf
 

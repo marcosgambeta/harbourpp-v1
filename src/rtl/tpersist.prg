@@ -85,7 +85,7 @@ METHOD HBPersistent:LoadFromText(cObjectText, lIgnoreErrors)
 
       BEGIN SEQUENCE WITH bError
 
-         cProp := NIL
+         cProp := Nil
 
          If Empty(cLine) .OR. hb_LeftEq(cLine, "//")
             // ignore comments and empty lines

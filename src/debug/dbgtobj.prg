@@ -87,14 +87,14 @@ METHOD HBDbObject:New(oObject, cVarName, lEditable)
 
    // create list of object messages
    aMessages := oObject:classSel()
-   ASort(aMessages, NIL, NIL, {| x, y | x + Chr(0) < y + Chr(0) })
+   ASort(aMessages, Nil, Nil, {| x, y | x + Chr(0) < y + Chr(0) })
    aMethods := {}
    For Each cMsg In aMessages
       If hb_LeftEq(cMsg, "_") .AND. ;
-         hb_AScan(aMessages, cMsgAcc := SubStr(cMsg, 2), NIL, NIL, True) > 0
+         hb_AScan(aMessages, cMsgAcc := SubStr(cMsg, 2), Nil, Nil, True) > 0
          xValue := __dbgObjGetValue(oObject, cMsgAcc)
          AAdd(::pItems, {cMsgAcc, xValue, True})
-      ElseIf hb_AScan(aMessages, "_" + cMsg, NIL, NIL, True) == 0
+      ElseIf hb_AScan(aMessages, "_" + cMsg, Nil, Nil, True) == 0
          AAdd(aMethods, cMsg)
       EndIf
    Next

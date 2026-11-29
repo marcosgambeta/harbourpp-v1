@@ -206,7 +206,7 @@ ENDCLASS
 
 METHOD Array:Init(nElements)
 
-   ::size := IIf(nElements == NIL, 0, nElements)
+   ::size := IIf(nElements == Nil, 0, nElements)
 
    Return Self
 
@@ -498,7 +498,7 @@ METHOD TimeStamp:AsExpStr()
    Return 'hb_SToT("' + ::AsString() + '")'
 
 METHOD TimeStamp:Date()
-   Return hb_TToC(Self, NIL, "")
+   Return hb_TToC(Self, Nil, "")
 
 METHOD TimeStamp:Time()
    Return hb_TToC(Self, "", "hh:mm:ss")
@@ -545,13 +545,13 @@ METHOD Logical:AsString()
 
 /* --- */
 
-CREATE CLASS NIL INHERIT HBScalar FUNCTION __HBNil
+CREATE CLASS Nil INHERIT HBScalar FUNCTION __HBNil
 
    METHOD AsString()
 
 ENDCLASS
 
-METHOD NIL:AsString()
+METHOD Nil:AsString()
    Return "NIL"
 
 /* --- */

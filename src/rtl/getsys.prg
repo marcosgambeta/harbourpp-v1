@@ -73,7 +73,7 @@ Function ReadModal(GetList)
 #ifdef HB_COMPAT_C53
 // oSaveGetList:ReadStats(SLUPDATED, False)
 // oSaveGetList:ReadStats(SXREADVAR, ReadVar(""))
-// oSaveGetList:ReadStats(SOACTIVEGET, GetActive(NIL))
+// oSaveGetList:ReadStats(SOACTIVEGET, GetActive(Nil))
 #endif
 
    __GetListSetActive(oGetList)
@@ -119,7 +119,7 @@ Function GetActive(oGet)
 
    THREAD STATIC t_oGetActive
 
-   If oGetList == NIL
+   If oGetList == Nil
       // NOTE: For complete compatibility we need to make sure this
       //       function works even if there is no active GetList.
       //       F.e. when 3rd party software manages GetLists on its
@@ -145,7 +145,7 @@ Procedure GetDoSetKey(bKeyBlock, oGet)
 
    Local oGetList := __GetListActive()
 
-   If oGetList != NIL
+   If oGetList != Nil
       oGetList:GetDoSetKey(bKeyBlock, oGet)
    EndIf
 
@@ -163,7 +163,7 @@ Procedure GetApplyKey(oGet, nKey)
    Local oGetList := __GetListActive()
 #endif
 
-   If oGetList != NIL
+   If oGetList != Nil
 #ifdef HB_COMPAT_C53
       oGetList:GetApplyKey(nKey, oGet, oMenu, aMsg)
 #else
@@ -180,7 +180,7 @@ Function GetPreValidate(oGet)
 #endif
    Local oGetList := __GetListActive()
 
-   If oGetList != NIL
+   If oGetList != Nil
 #ifdef HB_COMPAT_C53
       Return oGetList:GetPreValidate(oGet, aMsg)
 #else
@@ -198,7 +198,7 @@ Function GetPostValidate(oGet)
 
    Local oGetList := __GetListActive()
 
-   If oGetList != NIL
+   If oGetList != Nil
 #ifdef HB_COMPAT_C53
       Return oGetList:GetPostValidate(oGet, aMsg)
 #else
@@ -218,13 +218,13 @@ Function Updated()
 
    Local oGetList := __GetListLast()
 
-   Return IIf(oGetList != NIL, oGetList:Updated(), False)
+   Return IIf(oGetList != Nil, oGetList:Updated(), False)
 
 Procedure __KillRead()
 
    Local oGetList := __GetListActive()
 
-   If oGetList != NIL
+   If oGetList != Nil
       oGetList:KillRead(True)
    EndIf
 
@@ -234,7 +234,7 @@ Function ReadUpdated(lUpdated)
 
    Local oGetList := __GetListLast()
 
-   If oGetList != NIL
+   If oGetList != Nil
       If PCount() > 0
          Return oGetList:ReadUpdated(lUpdated)
       Else
@@ -248,7 +248,7 @@ Function ReadKill(lKill)
 
    Local oGetList := __GetListActive()
 
-   If oGetList != NIL
+   If oGetList != Nil
       If PCount() > 0
          Return oGetList:KillRead(lKill)
       Else
@@ -262,7 +262,7 @@ Function ReadFormat(bFormat)
 
    Local oGetList := __GetListActive()
 
-   If oGetList != NIL
+   If oGetList != Nil
       If PCount() > 0
          Return oGetList:SetFormat(bFormat)
       Else
@@ -276,7 +276,7 @@ Procedure __SetFormat(bFormat)
 
    Local oGetList := __GetListActive()
 
-   If oGetList != NIL
+   If oGetList != Nil
       If hb_IsEvalItem(bFormat)
          oGetList:SetFormat(bFormat)
       Else

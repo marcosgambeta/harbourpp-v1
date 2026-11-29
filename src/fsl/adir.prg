@@ -92,7 +92,7 @@ Function ADir(cFileMask, aName, aSize, aDate, aTime, aAttr)
 
    //
 
-   Local aDir := Directory(cFileMask, IIf(hb_IsArray(aAttr), "HSD", NIL))
+   Local aDir := Directory(cFileMask, IIf(hb_IsArray(aAttr), "HSD", Nil))
    Local nDirLen := Len(aDir)
 
    Local nDirPos
@@ -102,19 +102,19 @@ Function ADir(cFileMask, aName, aSize, aDate, aTime, aAttr)
 
       aFileInfo := aDir[nDirPos]
 
-      If nNameLen != NIL .AND. nNameLen >= nDirPos
+      If nNameLen != Nil .AND. nNameLen >= nDirPos
          aName[nDirPos] := aFileInfo[F_NAME]
       EndIf
-      If nSizeLen != NIL .AND. nSizeLen >= nDirPos
+      If nSizeLen != Nil .AND. nSizeLen >= nDirPos
          aSize[nDirPos] := aFileInfo[F_SIZE]
       EndIf
-      If nDateLen != NIL .AND. nDateLen >= nDirPos
+      If nDateLen != Nil .AND. nDateLen >= nDirPos
          aDate[nDirPos] := aFileInfo[F_DATE]
       EndIf
-      If nTimeLen != NIL .AND. nTimeLen >= nDirPos
+      If nTimeLen != Nil .AND. nTimeLen >= nDirPos
          aTime[nDirPos] := aFileInfo[F_TIME]
       EndIf
-      If nAttrLen != NIL .AND. nAttrLen >= nDirPos
+      If nAttrLen != Nil .AND. nAttrLen >= nDirPos
          aAttr[nDirPos] := aFileInfo[F_ATTR]
       EndIf
 

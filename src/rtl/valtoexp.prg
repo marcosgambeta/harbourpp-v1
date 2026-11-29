@@ -63,7 +63,7 @@ Function hb_CStr(xVal)
    Case "H" ; Return "{ Hash of " + hb_ntos(Len(xVal)) + " Items }"
    Case "P" ; Return "<pointer>"
    Otherwise
-      If xVal == NIL
+      If xVal == Nil
          Return "NIL"
       EndIf
    EndSwitch
@@ -95,7 +95,7 @@ Static Function s_valToExp(xVal, lRaw, cInd, hRefs, cRefs, cObjs)
    Case "A"
    Case "H"
       tmp := __vmItemID(xVal)
-      If cInd == NIL
+      If cInd == Nil
          cInd := cRefs := ""
          hRefs := {tmp => cInd}
       ElseIf tmp $ hRefs
@@ -137,7 +137,7 @@ Static Function s_valToExp(xVal, lRaw, cInd, hRefs, cRefs, cObjs)
       EndIf
 
       If v == "O"
-         If cObjs == NIL
+         If cObjs == Nil
             cObjs := ""
          Else
             cObjs += ","
@@ -160,7 +160,7 @@ Static Function s_valToExp(xVal, lRaw, cInd, hRefs, cRefs, cObjs)
    Case "P" ; Return "<pointer>"
    Case "B" ; Return "{|| ... }"
    Otherwise
-      If xVal == NIL
+      If xVal == Nil
          cVal := "NIL"
       Else
          cVal := "???:" + v
@@ -174,7 +174,7 @@ Function __itemSetRef(xVal, aRefs)
    Local aRef
 
    For Each aRef In aRefs
-      xVal[hb_ArrayToParams(aRef[1])] := IIf(aRef[2] == NIL, xVal, xVal[hb_ArrayToParams(aRef[2])])
+      xVal[hb_ArrayToParams(aRef[1])] := IIf(aRef[2] == Nil, xVal, xVal[hb_ArrayToParams(aRef[2])])
    Next
 
    Return xVal
@@ -184,7 +184,7 @@ Function __itemSetObj(xVal, aObjs)
    Local aRef
 
    For Each aRef In aObjs
-      __objRestoreIVars(IIf(aRef[2] == NIL, xVal, xVal[hb_ArrayToParams(aRef[2])]), aRef[1])
+      __objRestoreIVars(IIf(aRef[2] == Nil, xVal, xVal[hb_ArrayToParams(aRef[2])]), aRef[1])
    Next
 
    Return xVal
@@ -194,7 +194,7 @@ Function __itemSetObjRaw(xVal, aObjs)
    Local aRef
 
    For Each aRef In aObjs
-      __objSetClass(IIf(aRef[2] == NIL, xVal, xVal[hb_ArrayToParams(aRef[2])]), aRef[1])
+      __objSetClass(IIf(aRef[2] == Nil, xVal, xVal[hb_ArrayToParams(aRef[2])]), aRef[1])
    Next
 
    Return xVal

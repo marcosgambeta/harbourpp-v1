@@ -223,7 +223,7 @@ Static PROCEDURE ShowTopic(oDlg, aTopics, nTopic, nPageOp)
       EndSwitch
    EndIf
 
-   hb_Scroll(oDlg:nTop + 1, oDlg:nLeft + 14, oDlg:nBottom - 1, oDlg:nRight - 1, NIL, NIL, oDlg:cColor)
+   hb_Scroll(oDlg:nTop + 1, oDlg:nLeft + 14, oDlg:nBottom - 1, oDlg:nRight - 1, Nil, Nil, oDlg:cColor)
 
    nRowsToPaint := Min(nRows, Len(aTopics[nTopic][2]) - ((oDebug:nHelpPage - 1) * nRows))
 

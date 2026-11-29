@@ -105,10 +105,10 @@ Static Function DefError(oError)
 
    // Show alert box
 
-   Do While (nChoice := Alert(cMessage + IIf(cOSError == NIL, "", ";" + cOSError), aOptions)) == 0
+   Do While (nChoice := Alert(cMessage + IIf(cOSError == Nil, "", ";" + cOSError), aOptions)) == 0
    EndDo
 
-   If !Empty(nChoice)  // Alert() may return NIL
+   If !Empty(nChoice)  // Alert() may return Nil
       Switch aOptions[nChoice]
       Case "Break"
          Break(oError)
@@ -121,7 +121,7 @@ Static Function DefError(oError)
 
    // "Quit" selected
 
-   If cOSError != NIL
+   If cOSError != Nil
       cMessage += " " + cOSError
    EndIf
 

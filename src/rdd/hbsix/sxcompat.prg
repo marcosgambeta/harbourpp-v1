@@ -253,7 +253,7 @@ Function sx_TagCount(xIndex)
       Do Case
       Case hb_IsNumeric(xIndex)
          If (nOrder := sx_TagOrder(1, xIndex)) != 0
-            cIndex := dbOrderInfo(DBOI_FULLPATH, NIL, nOrder)
+            cIndex := dbOrderInfo(DBOI_FULLPATH, Nil, nOrder)
          EndIf
       Case hb_IsString(xIndex) .AND. !Empty(xIndex)
          cIndex := xIndex
@@ -283,7 +283,7 @@ Function sx_Tags(xIndex)
          nOrder := ordNumber()
       EndCase
       If nOrder != 0
-         nTags := ordCount(dbOrderInfo(DBOI_FULLPATH, NIL, nOrder))
+         nTags := ordCount(dbOrderInfo(DBOI_FULLPATH, Nil, nOrder))
          Do While --nTags >= 0
             AAdd(aTagNames, ordName(nOrder++))
          EndDo
@@ -318,7 +318,7 @@ Function sx_SetTag(xTag, xIndex)
          Else
             nOrder := sx_TagOrder(1, xIndex)
             If nOrder != 0
-               cIndex := dbOrderInfo(DBOI_FULLPATH, NIL, nOrder)
+               cIndex := dbOrderInfo(DBOI_FULLPATH, Nil, nOrder)
                If Empty(cIndex)
                   nOrder := 0
                Else
@@ -358,7 +358,7 @@ Function sx_KillTag(xTag, xIndex)
          Case hb_IsString(xIndex)
             nOrder := dbOrderInfo(DBOI_BAGORDER, xIndex)
             If nOrder != 0
-               cIndex := dbOrderInfo(DBOI_FULLPATH, NIL, nOrder)
+               cIndex := dbOrderInfo(DBOI_FULLPATH, Nil, nOrder)
             EndIf
          EndCase
          If !Empty(cIndex)
@@ -387,7 +387,7 @@ Function sx_KillTag(xTag, xIndex)
             nOrder := sx_TagOrder(xTag, xIndex)
          Else
             If (nOrder := sx_TagOrder(1, xIndex)) != 0
-               cIndex := dbOrderInfo(DBOI_FULLPATH, NIL, nOrder)
+               cIndex := dbOrderInfo(DBOI_FULLPATH, Nil, nOrder)
                If Empty(cIndex)
                   nOrder := 0
                Else
@@ -437,9 +437,9 @@ Function rdd_Info(xID)
    Case hb_IsString(xID)
       cRDD := Upper(AllTrim(xID))
       If AScan(rddList(), {| x | Upper(x) == cRDD }) == 0
-         cRDD := NIL
+         cRDD := Nil
       EndIf
-   Case xID == NIL
+   Case xID == Nil
       cRDD := rddSetDefault()
    EndCase
 
@@ -450,13 +450,13 @@ Function rdd_Info(xID)
    Return { ;
       cRDD, ;
       True, ;
-      hb_rddInfo(RDDI_TABLEEXT, NIL, cRDD), ;
-      hb_rddInfo(RDDI_ORDBAGEXT, NIL, cRDD), ;
-      hb_rddInfo(RDDI_ORDEREXT, NIL, cRDD), ;
-      hb_rddInfo(RDDI_MEMOEXT, NIL, cRDD) }
+      hb_rddInfo(RDDI_TABLEEXT, Nil, cRDD), ;
+      hb_rddInfo(RDDI_ORDBAGEXT, Nil, cRDD), ;
+      hb_rddInfo(RDDI_ORDEREXT, Nil, cRDD), ;
+      hb_rddInfo(RDDI_MEMOEXT, Nil, cRDD) }
 
 Function sx_IsDBT(cRDD)
-   Return hb_rddInfo(RDDI_MEMOTYPE, NIL, cRDD) == DB_MEMO_DBT
+   Return hb_rddInfo(RDDI_MEMOTYPE, Nil, cRDD) == DB_MEMO_DBT
 
 Function sx_MemoExt(cNewExt, cRDD)
    Return hb_rddInfo(RDDI_MEMOEXT, cNewExt, cRDD)
@@ -559,7 +559,7 @@ Function sx_IsLocked(xRec)
    Local xRecord
 
    If Used()
-      xRecord := IIf(xRec == NIL, RecNo(), xRec)
+      xRecord := IIf(xRec == Nil, RecNo(), xRec)
       /* Don't be confused by function name.
          Even if it looks strange and results are not very usable due
          to possible race condition then this is what SIX3 exactly does. */

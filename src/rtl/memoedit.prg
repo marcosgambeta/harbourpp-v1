@@ -100,8 +100,8 @@ METHOD HBMemoEditor:MemoInit(xUserFunction)
          Case ME_TOGGLEWRAP
          Case ME_TOGGLESCROLL
             // At this time there is no input from user of MemoEdit() only handling
-            // of values returned by ::xUserFunction, so I pass NIL as the key code.
-            ::HandleUserKey(NIL, nUdfReturn)
+            // of values returned by ::xUserFunction, so I pass Nil as the key code.
+            ::HandleUserKey(Nil, nUdfReturn)
             Loop
          EndSwitch
          Exit
@@ -127,13 +127,13 @@ METHOD HBMemoEditor:Edit()
 
          // I need to test this condition here since I never block inside HBEditor:Edit()
          // if there is an user function
-         If (nKey := Inkey(NIL, hb_bitOr(Set(_SET_EVENTMASK), HB_INKEY_EXT))) == 0
+         If (nKey := Inkey(Nil, hb_bitOr(Set(_SET_EVENTMASK), HB_INKEY_EXT))) == 0
             ::IdleHook()
             nKey := Inkey(0, hb_bitOr(Set(_SET_EVENTMASK), HB_INKEY_EXT))
          EndIf
          nKeyStd := hb_keyStd(nKey)
 
-         If (bKeyBlock := SetKey(nKeyStd)) != NIL
+         If (bKeyBlock := SetKey(nKeyStd)) != Nil
             Eval(bKeyBlock)
             Loop
          EndIf

@@ -61,7 +61,7 @@ CREATE CLASS TBColumn
    VAR nWidth       PROTECTED                        /* 02. */
    VAR bBlock       PROTECTED                        /* 03. */
    VAR aDefColor    PROTECTED INIT {1, 2}            /* 04. NOTE: Default value for both CA-Cl*pper 5.2 and 5.3. */
-   VAR bColorBlock  PROTECTED INIT {||NIL}           /* 05. */
+   VAR bColorBlock  PROTECTED INIT {||Nil}           /* 05. */
    VAR cHeading     PROTECTED INIT ""                /* 06. */
    VAR cHeadSep     PROTECTED                        /* 07. */
    VAR cColSep      PROTECTED                        /* 08. */
@@ -96,7 +96,7 @@ ENDCLASS
 
 METHOD TBColumn:block(bBlock)
 
-   If bBlock != NIL
+   If bBlock != Nil
       ::bBlock := __eInstVar53(Self, "BLOCK", bBlock, "B", 1001)
    EndIf
 
@@ -104,7 +104,7 @@ METHOD TBColumn:block(bBlock)
 
 METHOD TBColumn:colorBlock(bColorBlock)
 
-   If bColorBlock != NIL
+   If bColorBlock != Nil
       ::bColorBlock := __eInstVar53(Self, "COLORBLOCK", bColorBlock, "B", 1001)
    EndIf
 
@@ -112,7 +112,7 @@ METHOD TBColumn:colorBlock(bColorBlock)
 
 METHOD TBColumn:defColor(aDefColor)
 
-   If aDefColor != NIL
+   If aDefColor != Nil
       ::aDefColor := __eInstVar53(Self, "DEFCOLOR", aDefColor, "A", 1001)
    EndIf
 
@@ -120,7 +120,7 @@ METHOD TBColumn:defColor(aDefColor)
 
 METHOD TBColumn:colSep(cColSep)
 
-   If cColSep != NIL
+   If cColSep != Nil
       ::cColSep := __eInstVar53(Self, "COLSEP", cColSep, "C", 1001)
    EndIf
 
@@ -128,7 +128,7 @@ METHOD TBColumn:colSep(cColSep)
 
 METHOD TBColumn:heading(cHeading)
 
-   If cHeading != NIL
+   If cHeading != Nil
       ::cHeading := __eInstVar53(Self, "HEADING", cHeading, "C", 1001)
    EndIf
 
@@ -136,7 +136,7 @@ METHOD TBColumn:heading(cHeading)
 
 METHOD TBColumn:footing(cFooting)
 
-   If cFooting != NIL
+   If cFooting != Nil
       ::cFooting := __eInstVar53(Self, "FOOTING", cFooting, "C", 1001)
    EndIf
 
@@ -144,7 +144,7 @@ METHOD TBColumn:footing(cFooting)
 
 METHOD TBColumn:headSep(cHeadSep)
 
-   If cHeadSep != NIL
+   If cHeadSep != Nil
       ::cHeadSep := __eInstVar53(Self, "HEADSEP", cHeadSep, "C", 1001)
    EndIf
 
@@ -152,7 +152,7 @@ METHOD TBColumn:headSep(cHeadSep)
 
 METHOD TBColumn:footSep(cFootSep)
 
-   If cFootSep != NIL
+   If cFootSep != Nil
       ::cFootSep := __eInstVar53(Self, "FOOTSEP", cFootSep, "C", 1001)
    EndIf
 
@@ -160,7 +160,7 @@ METHOD TBColumn:footSep(cFootSep)
 
 METHOD TBColumn:width(nWidth)
 
-   If nWidth != NIL
+   If nWidth != Nil
       ::nWidth := __eInstVar53(Self, "WIDTH", nWidth, "N", 1001)
    EndIf
 
@@ -170,7 +170,7 @@ METHOD TBColumn:width(nWidth)
 
 METHOD TBColumn:preBlock(bPreBlock)
 
-   If bPreBlock != NIL
+   If bPreBlock != Nil
       ::bPreBlock := __eInstVar53(Self, "PREBLOCK", bPreBlock, "B", 1001)
    EndIf
 
@@ -178,7 +178,7 @@ METHOD TBColumn:preBlock(bPreBlock)
 
 METHOD TBColumn:postBlock(bPostBlock)
 
-   If bPostBlock != NIL
+   If bPostBlock != Nil
       ::bPostBlock := __eInstVar53(Self, "POSTBLOCK", bPostBlock, "B", 1001)
    EndIf
 

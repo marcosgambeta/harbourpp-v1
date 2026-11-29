@@ -103,11 +103,11 @@ CREATE CLASS HBBrwText
    METHOD GoTop() INLINE ::oBrw:GoTop():ForceStable(), Self
    METHOD GoBottom() INLINE ::oBrw:GoBottom():ForceStable(), Self
 
-   METHOD Home() INLINE IIf(::nLineOffset > 1, (::nLineOffset := 1, ::oBrw:RefreshAll():ForceStable()), NIL), Self
+   METHOD Home() INLINE IIf(::nLineOffset > 1, (::nLineOffset := 1, ::oBrw:RefreshAll():ForceStable()), Nil), Self
    METHOD End() INLINE ::nLineOffset := Max(1, ::nMaxLineLen - (::nWidth - IIf(::lLineNumbers, ::nLineNoLen, 0)) + 1), ::oBrw:RefreshAll():ForceStable(), Self
 
-   METHOD Right() INLINE IIf(::nLineOffset < ::nMaxLineLen + IIf(::lLineNumbers, ::nLineNoLen, 0), (::nLineOffset++, ::oBrw:RefreshAll():ForceStable()), NIL), Self
-   METHOD Left() INLINE IIf(::nLineOffset > 1, (::nLineOffset--, ::oBrw:RefreshAll():ForceStable()), NIL), Self
+   METHOD Right() INLINE IIf(::nLineOffset < ::nMaxLineLen + IIf(::lLineNumbers, ::nLineNoLen, 0), (::nLineOffset++, ::oBrw:RefreshAll():ForceStable()), Nil), Self
+   METHOD Left() INLINE IIf(::nLineOffset > 1, (::nLineOffset--, ::oBrw:RefreshAll():ForceStable()), Nil), Self
 
    METHOD RowPos() INLINE ::nRow
 

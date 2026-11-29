@@ -205,7 +205,7 @@ Function hb_mvRestore(cFileName, lAdditive, cMask, lIncludeMask)
          Return False
       EndIf
 
-      xValue := NIL
+      xValue := Nil
 
       If hb_FReadLen(fhnd, _HBMEM_SIG_LEN) == _HBMEM_SIGNATURE
 
@@ -215,7 +215,7 @@ Function hb_mvRestore(cFileName, lAdditive, cMask, lIncludeMask)
          FClose(fhnd)
 
          aVars := hb_Deserialize(cBuffer)
-         cBuffer := NIL
+         cBuffer := Nil
 
          If hb_IsArray(aVars)
             For Each item In aVars
@@ -224,7 +224,7 @@ Function hb_mvRestore(cFileName, lAdditive, cMask, lIncludeMask)
                   cName := item[1]
                   lMatch := hb_WildMatchI(cMask, cName)
                   If IIf(lIncludeMask, lMatch, !lMatch)
-                     If xValue == NIL
+                     If xValue == Nil
                         xValue := item[2]
                      EndIf
                      __mvPut(cName, item[2])

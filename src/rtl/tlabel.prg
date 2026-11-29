@@ -124,7 +124,7 @@ METHOD HBLabelForm:Init(cLBLName, lPrinter, cAltFile, lNoConsole, bFor, bWhile, 
    ::nCurrentCol := 1
 
    // Resolve parameters
-   If cLBLName == NIL
+   If cLBLName == Nil
       err := ErrorNew()
       err:severity := ES_ERROR
       err:genCode := EG_ARG
@@ -226,7 +226,7 @@ METHOD HBLabelForm:ExecuteLabel()
 
    For Each aField In ::aLabelData[LBL_FIELDS]
 
-      If aField != NIL
+      If aField != Nil
 
          cBuffer := PadR(Eval(aField[LF_EXP]), ::aLabelData[LBL_WIDTH]) + Space(::aLabelData[LBL_SPACES])
 
@@ -238,7 +238,7 @@ METHOD HBLabelForm:ExecuteLabel()
             AAdd(aBuffer, cBuffer)
          EndIf
       Else
-         AAdd(aBuffer, NIL)
+         AAdd(aBuffer, Nil)
       EndIf
    Next
 
@@ -246,7 +246,7 @@ METHOD HBLabelForm:ExecuteLabel()
 
    // Add aBuffer to ::aBandToPrint
    For nField := 1 To Len(::aLabelData[LBL_FIELDS])
-      ::aBandToPrint[nField] += IIf(aBuffer[nField] == NIL, ::cBlank, aBuffer[nField])
+      ::aBandToPrint[nField] += IIf(aBuffer[nField] == Nil, ::cBlank, aBuffer[nField])
    Next
 
    If ::nCurrentCol == ::aLabelData[LBL_ACROSS]
@@ -382,7 +382,7 @@ METHOD HBLabelForm:LoadLabel(cLblFile)
             nOffset += FIELDSIZE
 
             If Empty(cFieldText)
-               AAdd(aLabel[LBL_FIELDS], NIL)
+               AAdd(aLabel[LBL_FIELDS], Nil)
             Else
                AAdd(aLabel[LBL_FIELDS], { ;
                   /* LF_EXP */ hb_macroBlock(cFieldText), ;

@@ -145,7 +145,7 @@ METHOD PopupMenu:close(lCloseChild)
 
       RestScreen(::aSaveScr[1], ::aSaveScr[2], ::aSaveScr[3], ::aSaveScr[4], ::aSaveScr[5])
 
-      ::aSaveScr := NIL
+      ::aSaveScr := Nil
       ::nCurrent := 0
    EndIf
 
@@ -227,8 +227,8 @@ METHOD PopupMenu:display()
                oPopup := item:data
                oPopup:top    := nTop
                oPopup:left   := ::nRight + 1
-               oPopup:bottom := NIL
-               oPopup:right  := NIL
+               oPopup:bottom := Nil
+               oPopup:right  := Nil
 
                cCaption += SubStr(item:style, 2, 1)
             Else
@@ -303,7 +303,7 @@ METHOD PopupMenu:getFirst()
    Return 0
 
 METHOD PopupMenu:getItem(nPos)
-   Return IIf(nPos >= 1 .AND. nPos <= ::nItemCount, ::aItems[nPos], NIL)
+   Return IIf(nPos >= 1 .AND. nPos <= ::nItemCount, ::aItems[nPos], Nil)
 
 METHOD PopupMenu:getLast()
 
@@ -420,7 +420,7 @@ METHOD PopupMenu:insItem(nPos, oItem)
    Return Self
 
 METHOD PopupMenu:isOpen()
-   Return ::aSaveScr != NIL
+   Return ::aSaveScr != Nil
 
 METHOD PopupMenu:open()
 
@@ -484,19 +484,19 @@ METHOD PopupMenu:setItem(nPos, oItem)
       ::nWidth := Max(__CapMetrics(oItem), ::nWidth)
    EndIf
 
-   Return Self // NOTE: CA-Cl*pper returns NIL, which is wrong.
+   Return Self // NOTE: CA-Cl*pper returns Nil, which is wrong.
 
 METHOD PopupMenu:setMetrics()
 
-   If ::nTop != NIL
-   ElseIf ::nBottom == NIL
+   If ::nTop != Nil
+   ElseIf ::nBottom == Nil
       ::nTop := Int((MaxRow() - (::nItemCount + 2)) / 2)
    Else
       ::nTop := ::nBottom - ::nItemCount - 1
    EndIf
 
-   If ::nLeft != NIL
-   ElseIf ::nRight == NIL
+   If ::nLeft != Nil
+   ElseIf ::nRight == Nil
       ::nLeft := Int((MaxCol() - (::nWidth + 2)) / 2)
    Else
       ::nLeft := ::nRight - ::nWidth - 1
@@ -509,7 +509,7 @@ METHOD PopupMenu:setMetrics()
 
 METHOD PopupMenu:border(cBorder)
 
-   If cBorder != NIL
+   If cBorder != Nil
       ::cBorder := __eInstVar53(Self, "BORDER", cBorder, "C", 1001, {||Len(cBorder) == 0 .OR. Len(cBorder) == 11})
    EndIf
 
@@ -518,12 +518,12 @@ METHOD PopupMenu:border(cBorder)
 METHOD PopupMenu:bottom(nBottom)
 
 #ifdef HB_CLP_STRICT
-   If nBottom != NIL
+   If nBottom != Nil
       ::nBottom := __eInstVar53(Self, "BOTTOM", nBottom, "N", 1001)
    EndIf
 #else
    If PCount() > 0
-      ::nBottom := IIf(nBottom == NIL, NIL, __eInstVar53(Self, "BOTTOM", nBottom, "N", 1001))
+      ::nBottom := IIf(nBottom == Nil, Nil, __eInstVar53(Self, "BOTTOM", nBottom, "N", 1001))
    EndIf
 #endif
 
@@ -531,7 +531,7 @@ METHOD PopupMenu:bottom(nBottom)
 
 METHOD PopupMenu:colorSpec(cColorSpec)
 
-   If cColorSpec != NIL
+   If cColorSpec != Nil
       ::cColorSpec := __eInstVar53(Self, "COLORSPEC", cColorSpec, "C", 1001, ;
          {||!Empty(hb_ColorIndex(cColorSpec, 5)) .AND. Empty(hb_ColorIndex(cColorSpec, 6))})
    EndIf
@@ -547,12 +547,12 @@ METHOD PopupMenu:itemCount()
 METHOD PopupMenu:left(nLeft)
 
 #ifdef HB_CLP_STRICT
-   If nLeft != NIL
+   If nLeft != Nil
       ::nLeft := __eInstVar53(Self, "LEFT", nLeft, "N", 1001)
    EndIf
 #else
    If PCount() > 0
-      ::nLeft := IIf(nLeft == NIL, NIL, __eInstVar53(Self, "LEFT", nLeft, "N", 1001))
+      ::nLeft := IIf(nLeft == Nil, Nil, __eInstVar53(Self, "LEFT", nLeft, "N", 1001))
    EndIf
 #endif
 
@@ -561,12 +561,12 @@ METHOD PopupMenu:left(nLeft)
 METHOD PopupMenu:right(nRight)
 
 #ifdef HB_CLP_STRICT
-   If nRight != NIL
+   If nRight != Nil
       ::nRight := __eInstVar53(Self, "RIGHT", nRight, "N", 1001)
    EndIf
 #else
    If PCount() > 0
-      ::nRight := IIf(nRight == NIL, NIL, __eInstVar53(Self, "RIGHT", nRight, "N", 1001))
+      ::nRight := IIf(nRight == Nil, Nil, __eInstVar53(Self, "RIGHT", nRight, "N", 1001))
    EndIf
 #endif
 
@@ -575,12 +575,12 @@ METHOD PopupMenu:right(nRight)
 METHOD PopupMenu:top(nTop)
 
 #ifdef HB_CLP_STRICT
-   If nTop != NIL
+   If nTop != Nil
       ::nTop := __eInstVar53(Self, "TOP", nTop, "N", 1001)
    EndIf
 #else
    If PCount() > 0
-      ::nTop := IIf(nTop == NIL, NIL, __eInstVar53(Self, "TOP", nTop, "N", 1001))
+      ::nTop := IIf(nTop == Nil, Nil, __eInstVar53(Self, "TOP", nTop, "N", 1001))
    EndIf
 #endif
 

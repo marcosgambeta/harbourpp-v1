@@ -118,14 +118,14 @@ METHOD HBDbWindow:New(nTop, nLeft, nBottom, nRight, cCaption, cColor)
 
 METHOD PROCEDURE HBDbWindow:Clear()
 
-   hb_Scroll(::nTop + 1, ::nLeft + 1, ::nBottom - 1, ::nRight - 1, NIL, NIL, ::cColor)
+   hb_Scroll(::nTop + 1, ::nLeft + 1, ::nBottom - 1, ::nRight - 1, Nil, Nil, ::cColor)
 
    Return
 
 METHOD PROCEDURE HBDbWindow:Hide()
 
    __dbgRestScreen(::nTop, ::nLeft, ::nBottom + IIf(::lShadow, 1, 0), ::nRight + IIf(::lShadow, 2, 0), ::cBackImage)
-   ::cBackImage := NIL
+   ::cBackImage := Nil
    ::lVisible := False
 
    Return
@@ -136,7 +136,7 @@ METHOD HBDbWindow:IsOver(nRow, nCol)
 
 METHOD PROCEDURE HBDbWindow:ScrollUp(nLines)
 
-   hb_Scroll(::nTop + 1, ::nLeft + 1, ::nBottom - 1, ::nRight - 1, hb_defaultValue(nLines, 1), NIL, ::cColor)
+   hb_Scroll(::nTop + 1, ::nLeft + 1, ::nBottom - 1, ::nRight - 1, hb_defaultValue(nLines, 1), Nil, ::cColor)
 
    Return
 
@@ -188,7 +188,7 @@ METHOD PROCEDURE HBDbWindow:Refresh()
 METHOD PROCEDURE HBDbWindow:Show(lFocused)
 
    ::cBackImage := __dbgSaveScreen(::nTop, ::nLeft, ::nBottom + IIf(::lShadow, 1, 0), ::nRight + IIf(::lShadow, 2, 0))
-   hb_Scroll(::nTop, ::nLeft, ::nBottom, ::nRight, NIL, NIL, ::cColor)
+   hb_Scroll(::nTop, ::nLeft, ::nBottom, ::nRight, Nil, Nil, ::cColor)
    ::SetFocus(hb_defaultValue(lFocused, ::lFocused))
 
    If ::lShadow
@@ -259,7 +259,7 @@ METHOD PROCEDURE HBDbWindow:Move()
    Local nKey
 
    Do While True
-      __dbgRestScreen(NIL, NIL, NIL, NIL, ::cBackImage)
+      __dbgRestScreen(Nil, Nil, Nil, Nil, ::cBackImage)
       hb_DispBox(::nTop, ::nLeft, ::nRight, ::nBottom, Replicate(hb_UTF8ToStrBox("░"), 8) + " ", ::cColor)
 
       Switch nKey := __dbgInkey()
@@ -330,7 +330,7 @@ METHOD PROCEDURE HBDbWindow:LoadColors()
 
    ::cColor := aClr[1]
 
-   If ::Browser != NIL
+   If ::Browser != Nil
       ::Browser:ColorSpec := aClr[2] + "," + aClr[5] + "," + aClr[3] + "," + aClr[6]
    EndIf
 
@@ -364,7 +364,7 @@ METHOD HBDbWindow:Resize(nTop, nLeft, nBottom, nRight)
       ::nRight := nRight
    EndIf
 
-   If ::Browser != NIL
+   If ::Browser != Nil
       ::Browser:Resize(::nTop + 1, ::nLeft + 1, ::nBottom - 1, ::nRight - 1)
    EndIf
 

@@ -58,7 +58,7 @@ Function __Get(bSetGet, cVarName, cPicture, bValid, bWhen)
    If !hb_IsEvalItem(bSetGet)
       If FieldPos(cVarName) > 0
          bSetGet := FieldWBlock(cVarName, Select())
-      ElseIf (bSetGet := MemVarBlock(cVarName)) == NIL
+      ElseIf (bSetGet := MemVarBlock(cVarName)) == Nil
          // If cVarName is not a field name in current workarea then
          // CA-Cl*pper always tries to create SET/GET block for memvar.
          // If it cannot (i.e. cVarName is complex expression) then it
@@ -72,7 +72,7 @@ Function __Get(bSetGet, cVarName, cPicture, bValid, bWhen)
    // custom error handler. [druzus]
    Eval(bSetGet)
 
-   oGet := GetNew(NIL, NIL, bSetGet, cVarName, cPicture)
+   oGet := GetNew(Nil, Nil, bSetGet, cVarName, cPicture)
 
    oGet:PreBlock := bWhen
    oGet:PostBlock := bValid
@@ -92,7 +92,7 @@ Function __GetA(bGetArray, cVarName, cPicture, bValid, bWhen, aIndex)
       If FieldPos(cVarName) > 0
          bGetArray := FieldWBlock(cVarName, Select())
       Else
-         Do While (bGetArray := MemVarBlock(cVarName)) == NIL
+         Do While (bGetArray := MemVarBlock(cVarName)) == Nil
             __mvGet(cVarName)
          EndDo
       EndIf
@@ -102,7 +102,7 @@ Function __GetA(bGetArray, cVarName, cPicture, bValid, bWhen, aIndex)
       Return Nil
    EndIf
 
-   oGet := GetNew(NIL, NIL, bGetArray, cVarName, cPicture)
+   oGet := GetNew(Nil, Nil, bGetArray, cVarName, cPicture)
    oGet:SubScript := aIndex
 
    oGet:PreBlock := bWhen

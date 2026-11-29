@@ -174,8 +174,8 @@ METHOD TopBarMenu:display()
          oPopUp := item:data
          oPopUp:top := nRow + 1
          oPopUp:left := nLeft
-         oPopUp:bottom := NIL
-         oPopUp:right := NIL
+         oPopUp:bottom := Nil
+         oPopUp:right := Nil
       EndIf
 
       If (nPos := At("&", cCaption)) > 0
@@ -218,7 +218,7 @@ METHOD TopBarMenu:getFirst()
    Return 0
 
 METHOD TopBarMenu:getItem(nPos)
-   Return IIf(nPos >= 1 .AND. nPos <= ::nItemCount, ::aItems[nPos], NIL)
+   Return IIf(nPos >= 1 .AND. nPos <= ::nItemCount, ::aItems[nPos], Nil)
 
 METHOD TopBarMenu:getLast()
 
@@ -363,7 +363,7 @@ METHOD TopBarMenu:setItem(nPos, oItem)
 
 METHOD TopBarMenu:colorSpec(cColorSpec)
 
-   If cColorSpec != NIL
+   If cColorSpec != Nil
       ::cColorSpec := __eInstVar53(Self, "COLORSPEC", cColorSpec, "C", 1001, {||!Empty(hb_ColorIndex(cColorSpec, 5)) .AND. Empty(hb_ColorIndex(cColorSpec, 6))})
 
    EndIf
@@ -378,7 +378,7 @@ METHOD TopBarMenu:itemCount()
 
 METHOD TopBarMenu:left(nLeft)
 
-   If nLeft != NIL
+   If nLeft != Nil
       ::nLeft := __eInstVar53(Self, "LEFT", nLeft, "N", 1001)
    EndIf
 
@@ -386,7 +386,7 @@ METHOD TopBarMenu:left(nLeft)
 
 METHOD TopBarMenu:right(nRight)
 
-   If nRight != NIL
+   If nRight != Nil
       ::nRight := __eInstVar53(Self, "RIGHT", nRight, "N", 1001)
    EndIf
 
@@ -394,7 +394,7 @@ METHOD TopBarMenu:right(nRight)
 
 METHOD TopBarMenu:row(nRow)
 
-   If nRow != NIL
+   If nRow != Nil
       // NOTE: CA-Cl*pper 5.3 has a bug, where it would show "TOP" in case of an error.
       ::nRow := __eInstVar53(Self, "ROW", nRow, "N", 1001)
    EndIf

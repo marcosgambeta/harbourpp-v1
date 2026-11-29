@@ -114,7 +114,7 @@ METHOD HBDbMenu:aMenus(xNewVal)
 
 METHOD HBDbMenu:New()
 
-   If ::aMenus == NIL
+   If ::aMenus == Nil
       ::aMenus := {}
       ::lPopup := False
    Else
@@ -198,7 +198,7 @@ METHOD PROCEDURE HBDbMenu:ClosePopup(nPopup)
       oPopup := ::aItems[nPopup]:bAction
       If hb_IsObject(oPopup)
          __dbgRestScreen(oPopup:nTop, oPopup:nLeft, oPopup:nBottom + 1, oPopup:nRight + 2, oPopup:cBackImage)
-         oPopup:cBackImage := NIL
+         oPopup:cBackImage := Nil
       EndIf
       ::aItems[nPopup]:Display(::cClrPopup, ::cClrHotKey)
    EndIf
@@ -222,7 +222,7 @@ METHOD PROCEDURE HBDbMenu:Display()
       hb_DispBox(::nTop, ::nLeft, ::nBottom, ::nRight, HB_B_SINGLE_UNI, ::cClrPopup)
       hb_Shadow(::nTop, ::nLeft, ::nBottom, ::nRight)
    Else
-      hb_Scroll(0, 0, 0, MaxCol(), NIL, NIL, ::cClrPopup)
+      hb_Scroll(0, 0, 0, MaxCol(), Nil, Nil, ::cClrPopup)
    EndIf
 
    For Each oMenuItem In ::aItems
@@ -240,7 +240,7 @@ METHOD PROCEDURE HBDbMenu:EvalAction()
    Local oPopup := ::aItems[::nOpenPopup]:bAction
    Local oMenuItem := oPopup:aItems[oPopup:nOpenPopup]
 
-   If oMenuItem:bAction != NIL
+   If oMenuItem:bAction != Nil
       ::Close()
       Eval(oMenuItem:bAction, oMenuItem)
    EndIf
@@ -279,7 +279,7 @@ METHOD HBDbMenu:GetItemByIdent(uIdent)
 
    For Each oMenuItem In ::aItems
       If hb_IsObject(oMenuItem:bAction)
-         If (oItem := oMenuItem:bAction:GetItemByIdent(uIdent)) != NIL
+         If (oItem := oMenuItem:bAction:GetItemByIdent(uIdent)) != Nil
             Return oItem
          EndIf
       ElseIf ValType(oMenuItem:Ident) == ValType(uIdent) .AND. ;
@@ -387,7 +387,7 @@ METHOD PROCEDURE HBDbMenu:Refresh()
    DispBegin()
 
    If !::lPopup
-      hb_Scroll(0, 0, 0, MaxCol(), NIL, NIL, ::cClrPopup)
+      hb_Scroll(0, 0, 0, MaxCol(), Nil, Nil, ::cClrPopup)
    EndIf
 
    For Each oMenuItem In ::aItems

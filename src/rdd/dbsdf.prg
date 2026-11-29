@@ -53,5 +53,5 @@ REQUEST SDF
 
 Function __dbSDF(lExport, cFile, aFields, bFor, bWhile, nNext, nRecord, lRest, cCodePage)
    Return IIf(lExport, ;
-      __dbCopy(cFile, aFields, bFor, bWhile, nNext, nRecord, lRest, "SDF", NIL, cCodePage), ;
-      __dbApp(cFile, aFields, bFor, bWhile, nNext, nRecord, lRest, "SDF", NIL, cCodePage))
+      __dbCopy(cFile, aFields, bFor, bWhile, nNext, nRecord, lRest, "SDF", Nil, cCodePage), ;
+      __dbApp(cFile, aFields, bFor, bWhile, nNext, nRecord, lRest, "SDF", Nil, cCodePage))

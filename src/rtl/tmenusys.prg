@@ -181,7 +181,7 @@ METHOD HBMenuSys:Modal(nSelection, nMsgRow, nMsgLeft, nMsgRight, cMsgColor, GetL
 
       nKey := Inkey(0)
 
-      If (bKeyBlock := SetKey(nKey)) != NIL
+      If (bKeyBlock := SetKey(nKey)) != Nil
          Eval(bKeyBlock, ProcName(1), ProcLine(1), "")
          Loop
       EndIf
@@ -313,7 +313,7 @@ METHOD HBMenuSys:Modal(nSelection, nMsgRow, nMsgLeft, nMsgRight, cMsgColor, GetL
 
          If !::MHitTest(@oNewMenu, @nNewLevel, @nNewItem)
 
-            If GetList != NIL .AND. HitTest(GetList, MRow(), MCol(), ::GetMsgArray()) != 0
+            If GetList != Nil .AND. HitTest(GetList, MRow(), MCol(), ::GetMsgArray()) != 0
                GetActive():ExitState := GE_MOUSEHIT
                ReadStats(SNLASTEXIT, GE_MOUSEHIT) // Reset Get System values
                If IS_IN(::oMenu:ClassName(), "POPUPMENU|HB_POPUPMENU")
@@ -390,7 +390,7 @@ METHOD HBMenuSys:Modal(nSelection, nMsgRow, nMsgLeft, nMsgRight, cMsgColor, GetL
             Exit
          EndIf
 
-      Case GetList != NIL .AND. (nNewItem := Accelerator(GetList, nKey, ::GetMsgArray())) != 0
+      Case GetList != Nil .AND. (nNewItem := Accelerator(GetList, nKey, ::GetMsgArray())) != 0
 
          GetActive():ExitState := GE_SHORTCUT
          ReadStats(SNNEXTGET, nNewItem)  // reset get system values
@@ -486,7 +486,7 @@ METHOD HBMenuSys:PopChild(nNewLevel)
 /* Close all Menus below Top Menu and Return to upper MenuItem level. */
 METHOD HBMenuSys:PopAll()
 
-   If ::aMenuList[2] != NIL
+   If ::aMenuList[2] != Nil
       ::aMenuList[2]:close()
    EndIf
    // Set the menu level and position relative to the top menu item:
@@ -587,7 +587,7 @@ METHOD HBMenuSys:ShowMsg(lMode)
          This format contradicts the one in the official docs. */
 
 METHOD HBMenuSys:GetMsgArray()
-   Return {NIL, ::nMsgRow, ::nMsgLeft, ::nMsgRight, ::cMsgColor, NIL, NIL, NIL, NIL, NIL}
+   Return {Nil, ::nMsgRow, ::nMsgLeft, ::nMsgRight, ::cMsgColor, Nil, Nil, Nil, Nil, Nil}
 
 /* --- */
 

@@ -61,7 +61,7 @@ Function __hbdoc_FromSource(cFile, aErrMsg)
    Local aEntry := {}
 
    If hb_IsString(cFile)
-      __hbdoc__read_stream(aEntry, cFile, "(stream)", NIL, aErrMsg)
+      __hbdoc__read_stream(aEntry, cFile, "(stream)", Nil, aErrMsg)
    EndIf
 
    Return aEntry
@@ -182,7 +182,7 @@ Static Procedure __hbdoc__read_file(aEntry, cFileName, hMeta, aErrMsg)
 
 Static Procedure __hbdoc__read_stream(aEntry, cFile, cFileName, hMeta, aErrMsg)
 
-   Local hEntry := NIL
+   Local hEntry := Nil
    Local cLine
    Local cSection
    Local tmp
@@ -200,7 +200,7 @@ Static Procedure __hbdoc__read_stream(aEntry, cFile, cFileName, hMeta, aErrMsg)
 
       Switch AllTrim(cLine)
       Case "$DOC$"
-         If hEntry != NIL
+         If hEntry != Nil
             _HBDOC_ADD_MSG(aErrMsg, hb_StrFormat("Warning: %1$s: %2$d: $DOC$ without $END$", cFileName, nLine))
          ElseIf !Empty(hEntry)
             AAdd(aEntry, hEntry)
@@ -213,15 +213,15 @@ Static Procedure __hbdoc__read_stream(aEntry, cFile, cFileName, hMeta, aErrMsg)
          EndIf
          Exit
       Case "$END$"
-         If hEntry == NIL
+         If hEntry == Nil
             _HBDOC_ADD_MSG(aErrMsg, hb_StrFormat("Warning: %1$s: %2$d: $END$ without $DOC$", cFileName, nLine))
          ElseIf !Empty(hEntry)
             AAdd(aEntry, hEntry)
          EndIf
-         hEntry := NIL
+         hEntry := Nil
          Exit
       Otherwise
-         If hEntry == NIL
+         If hEntry == Nil
             // Ignore line outside entry. Don't warn, this is normal.
          ElseIf Left(LTrim(cLine), 1) == "$" .AND. Right(RTrim(cLine), 1) == "$"
             cLine := AllTrim(cLine)
@@ -247,7 +247,7 @@ Static Procedure __hbdoc__read_stream(aEntry, cFile, cFileName, hMeta, aErrMsg)
       EndSwitch
    Next
 
-   If hEntry != NIL
+   If hEntry != Nil
       _HBDOC_ADD_MSG(aErrMsg, hb_StrFormat("Warning: %1$s: %2$d: $DOC$ without $END$", cFileName, nLine))
    EndIf
 
@@ -350,7 +350,7 @@ Function __hbdoc_SaveHBD(cFileName, aEntry)
          cFileName := hb_FNameExtSetDef(cFileName, _HBDOC_EXT)
       EndIf
 
-      If (fhnd := hb_FCreate(cFileName, NIL, FO_CREAT + FO_TRUNC + FO_READWRITE + FO_EXCLUSIVE)) != F_ERROR
+      If (fhnd := hb_FCreate(cFileName, Nil, FO_CREAT + FO_TRUNC + FO_READWRITE + FO_EXCLUSIVE)) != F_ERROR
          FWrite(fhnd, _HBDOC_SIGNATURE)
          FWrite(fhnd, hb_Serialize(aEntry, HB_SERIALIZE_COMPRESS))
          FClose(fhnd)
@@ -363,7 +363,7 @@ Function __hbdoc_SaveHBD(cFileName, aEntry)
 Function __hbdoc_LoadHBD(cFileName)
 
    Local fhnd
-   Local aEntry := NIL
+   Local aEntry := Nil
    Local cBuffer
 
    If hb_IsString(cFileName)
@@ -382,10 +382,10 @@ Function __hbdoc_LoadHBD(cFileName)
             FClose(fhnd)
 
             aEntry := hb_Deserialize(cBuffer)
-            cBuffer := NIL
+            cBuffer := Nil
 
             If !hb_IsArray(aEntry)
-               aEntry := NIL
+               aEntry := Nil
             EndIf
          Else
             FClose(fhnd)

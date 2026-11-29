@@ -50,7 +50,7 @@
 #define LLG_VIDEO_TXT   3
 
 Function _IsGraphic()
-   Return Set(_SET_VIDEOMODE) != NIL .AND. Set(_SET_VIDEOMODE) != 0 .AND. Set(_SET_VIDEOMODE) != LLG_VIDEO_TXT
+   Return Set(_SET_VIDEOMODE) != Nil .AND. Set(_SET_VIDEOMODE) != 0 .AND. Set(_SET_VIDEOMODE) != LLG_VIDEO_TXT
 
 Function _SetVideoMode(nMode)
 
@@ -73,7 +73,7 @@ Function _GetNumCol(cColor)
       cColor := Left(cColor, nPos - 1)
    EndIf
 
-   Return hb_AScan({"B", "G", "BG", "R", "RB", "GR", "W", "N+", "B+", "G+", "BG+", "R+", "RB+", "GR+", "W+"}, cColor, NIL, NIL, True)
+   Return hb_AScan({"B", "G", "BG", "R", "RB", "GR", "W", "N+", "B+", "G+", "BG+", "R+", "RB+", "GR+", "W+"}, cColor, Nil, Nil, True)
 
 Function __GUIColor(cColor, nPos)
    Return hb_ColorIndex(cColor, nPos - 1)

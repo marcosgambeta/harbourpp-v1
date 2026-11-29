@@ -94,7 +94,7 @@ CREATE CLASS Get
 
    EXPORTED:
 
-   VAR decPos         INIT 0   READONLY /* CA-Cl*pper NG says that it contains NIL, but in fact it contains zero. [vszakats] */
+   VAR decPos         INIT 0   READONLY /* CA-Cl*pper NG says that it contains Nil, but in fact it contains zero. [vszakats] */
    VAR hasFocus       INIT False READONLY
    VAR original                READONLY
    VAR rejected       INIT False READONLY
@@ -263,7 +263,7 @@ METHOD Get:display()
    EndIf
 
    ::nMaxLen := Len(cBuffer)
-   ::nDispLen := IIf(::nPicLen == NIL, ::nMaxLen, ::nPicLen)
+   ::nDispLen := IIf(::nPicLen == Nil, ::nMaxLen, ::nPicLen)
 
    If ::cType == "N" .AND. ::hasFocus .AND. !::lMinusPrinted .AND. ;
       ::decPos != 0 .AND. ::lMinus2 .AND. ;
@@ -343,7 +343,7 @@ METHOD Get:display()
 
    If ::nPos != 0
       SetPos(::nRow, ::nCol + ::nPos - nDispPos)
-   ElseIf nRowPos != NIL
+   ElseIf nRowPos != Nil
       SetPos(nRowPos, nColPos)
    EndIf
 
@@ -435,7 +435,7 @@ METHOD Get:reset()
 METHOD Get:undo()
 
    If ::hasFocus
-      If ::original != NIL
+      If ::original != Nil
          ::varPut(::original)
       EndIf
       ::reset()
@@ -475,7 +475,7 @@ METHOD Get:setFocus()
          EndIf
          ::lMinus2 := (::xVarGet < 0)
       Else
-         ::decPos := 0 /* CA-Cl*pper NG says that it contains NIL, but in fact it contains zero. [vszakats] */
+         ::decPos := 0 /* CA-Cl*pper NG says that it contains Nil, but in fact it contains zero. [vszakats] */
       EndIf
 
       ::display()
@@ -492,16 +492,16 @@ METHOD Get:killFocus()
    ::lClear   := False
    ::lMinus   := False
    ::lChanged := False
-   ::decPos   := 0 /* CA-Cl*pper NG says that it contains NIL, but in fact it contains zero. [vszakats] */
+   ::decPos   := 0 /* CA-Cl*pper NG says that it contains Nil, but in fact it contains zero. [vszakats] */
    ::typeOut  := False
 
    If lHadFocus
       ::display()
    EndIf
 
-   ::xVarGet  := NIL
-   ::original := NIL
-   ::cBuffer  := NIL
+   ::xVarGet  := Nil
+   ::original := Nil
+   ::cBuffer  := Nil
 
    Return Self
 
@@ -531,7 +531,7 @@ METHOD Get:varPut(xValue)
          Eval(::bBlock, xValue)
       EndIf
    Else
-      xValue := NIL
+      xValue := Nil
    EndIf
 
    Return xValue
@@ -1013,10 +1013,10 @@ METHOD Get:picture(cPicture)
 
    If PCount() > 0
 
-      If cPicture != NIL
+      If cPicture != Nil
 
          ::cPicture      := cPicture
-         ::nPicLen       := NIL
+         ::nPicLen       := Nil
          ::cPicFunc      := ""
          ::cPicMask      := ""
          ::lPicBlankZero := False
@@ -1087,7 +1087,7 @@ METHOD Get:picture(cPicture)
 
       /* Generate default picture mask if not specified. */
 
-      If ::cType != NIL .AND. (Empty(::cPicMask) .OR. ::cPicture == NIL .OR. ::cType == "D")
+      If ::cType != Nil .AND. (Empty(::cPicMask) .OR. ::cPicture == Nil .OR. ::cType == "D")
 
          Switch ::cType
          Case "D"
@@ -1108,7 +1108,7 @@ METHOD Get:picture(cPicture)
 
          Case "N"
 
-            If ::xVarGet != NIL
+            If ::xVarGet != Nil
                cNum := Str(::xVarGet)
                If (nAt := At(".", cNum)) > 0
                   ::cPicMask := Replicate("9", nAt - 1) + "."
@@ -1121,7 +1121,7 @@ METHOD Get:picture(cPicture)
 
          Case "C"
 
-            If ::xVarGet != NIL
+            If ::xVarGet != Nil
                If ::cPicFunc == "@9"
                   ::cPicMask := Replicate("9", Len(::xVarGet))
                   ::cPicFunc := ""
@@ -1239,7 +1239,7 @@ METHOD Get:unTransform()
 
       cBuffer := ::cBuffer
 
-      If hb_IsString(cBuffer) .AND. ::cType != NIL
+      If hb_IsString(cBuffer) .AND. ::cType != Nil
 
          Switch ::cType
          Case "C"
@@ -1382,7 +1382,7 @@ METHOD Get:type()
 
 METHOD Get:block(bBlock)
 
-   If PCount() == 0 .OR. bBlock == NIL
+   If PCount() == 0 .OR. bBlock == Nil
       Return ::bBlock
    EndIf
 
@@ -1396,7 +1396,7 @@ METHOD Get:firstEditable()
 
    Local nFor
 
-   If ::nMaxLen != NIL
+   If ::nMaxLen != Nil
 
       If ::IsEditable(1)
          Return 1
@@ -1415,7 +1415,7 @@ METHOD Get:lastEditable()
 
    Local nFor
 
-   If ::nMaxLen != NIL
+   If ::nMaxLen != Nil
 
       For nFor := ::nMaxLen To 1 Step -1
          If ::IsEditable(nFor)
@@ -1447,7 +1447,7 @@ METHOD Get:reform()
 
    If ::hasFocus
       ::cBuffer := ::PutMask(::unTransform(), False)
-      ::nDispLen := IIf(::nPicLen == NIL, ::nMaxLen, ::nPicLen) // ?
+      ::nDispLen := IIf(::nPicLen == Nil, ::nMaxLen, ::nPicLen) // ?
    EndIf
 
    Return Self
@@ -1462,7 +1462,7 @@ METHOD Get:hitTest(nMRow, nMCol)
       Return ::oControl:hitTest(nMRow, nMCol)
    Else
       Do Case
-      Case nMRow == ::nRow .AND. nMCol >= ::nCol .AND. nMCol < ::nCol + IIf(::nDispLen == NIL, 0, ::nDispLen)
+      Case nMRow == ::nRow .AND. nMCol >= ::nCol .AND. nMCol < ::nCol + IIf(::nDispLen == Nil, 0, ::nDispLen)
          Return HTCLIENT
       Case nMRow == ::nCapRow .AND. nMCol >= ::nCapCol .AND. nMCol < ::nCapCol + Len(::cCaption) /* NOTE: C5.3 doesn't care about the shortcut key. */
          Return HTCAPTION
@@ -1473,7 +1473,7 @@ METHOD Get:hitTest(nMRow, nMCol)
 
 METHOD Get:control(oControl)
 
-   If PCount() == 1 .AND. (oControl == NIL .OR. hb_IsObject(oControl))
+   If PCount() == 1 .AND. (oControl == Nil .OR. hb_IsObject(oControl))
       ::oControl := oControl
    EndIf
 
@@ -1673,7 +1673,7 @@ METHOD Get:IsEditable(nPos)
       Return True
    EndIf
 
-   If ::cType != NIL
+   If ::cType != Nil
       cChar := SubStr(::cPicMask, nPos, 1)
       Switch ::cType
       Case "C" ; Return hb_asciiUpper(cChar) $ "!ANX9#LY"
@@ -1690,7 +1690,7 @@ METHOD Get:Input(cChar)
 
    Local cPic
 
-   If ::cType != NIL
+   If ::cType != Nil
 
       Switch ::cType
       Case "N"
@@ -1854,7 +1854,7 @@ METHOD Get:setCol(nCol)
 
 METHOD Get:name(cName)
 
-   If PCount() > 0 .AND. cName != NIL
+   If PCount() > 0 .AND. cName != Nil
       ::cName := cName
    EndIf
 
@@ -1862,7 +1862,7 @@ METHOD Get:name(cName)
 
 METHOD Get:SubScript(xValue)
 
-   If xValue != NIL
+   If xValue != Nil
       ::xSubScript := xValue
    EndIf
 
@@ -1870,7 +1870,7 @@ METHOD Get:SubScript(xValue)
 
 METHOD Get:PostBlock(xValue)
 
-   If xValue != NIL
+   If xValue != Nil
       ::bPostBlock := xValue
    EndIf
 
@@ -1878,7 +1878,7 @@ METHOD Get:PostBlock(xValue)
 
 METHOD Get:PreBlock(xValue)
 
-   If xValue != NIL
+   If xValue != Nil
       ::bPreBlock := xValue
    EndIf
 
@@ -1886,7 +1886,7 @@ METHOD Get:PreBlock(xValue)
 
 METHOD Get:Cargo(xValue)
 
-   If xValue != NIL
+   If xValue != Nil
       ::xCargo := xValue
    EndIf
 
@@ -1894,7 +1894,7 @@ METHOD Get:Cargo(xValue)
 
 METHOD Get:ExitState(xValue)
 
-   If xValue != NIL
+   If xValue != Nil
       ::xExitState := xValue
    EndIf
 
@@ -1902,7 +1902,7 @@ METHOD Get:ExitState(xValue)
 
 METHOD Get:Reader(xValue)
 
-   If xValue != NIL
+   If xValue != Nil
       ::bReader := xValue
    EndIf
 
@@ -1912,17 +1912,17 @@ METHOD Get:Reader(xValue)
 
 METHOD Get:Init(nRow, nCol, bVarBlock, cVarName, cPicture, cColorSpec)
 
-   If nRow == NIL
+   If nRow == Nil
       nRow := Row()
    EndIf
-   If nCol == NIL
+   If nCol == Nil
       nCol := Col() + IIf(Set(_SET_DELIMITERS), 1, 0)
    EndIf
    __defaultNIL(@cVarName, "")
-   If bVarBlock == NIL
-      bVarBlock := IIf(hb_IsString(cVarName), MemVarBlock(cVarName), NIL)
+   If bVarBlock == Nil
+      bVarBlock := IIf(hb_IsString(cVarName), MemVarBlock(cVarName), Nil)
    EndIf
-   If cColorSpec == NIL
+   If cColorSpec == Nil
       cColorSpec := SetColor()
 #ifdef HB_COMPAT_C53
       cColorSpec := ;

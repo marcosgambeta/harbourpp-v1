@@ -61,10 +61,10 @@ Function hb_cdpTerm()
    cCP := __UnixParseLangCP(IIf(Empty(tmp := GetEnv("LANG")), GetEnv("LC_CTYPE"), tmp), @cLang)
 #elif defined(__PLATFORM__DOS)
    // TODO
-   cCP := cLang := NIL
+   cCP := cLang := Nil
 #elif defined(__PLATFORM__OS2)
    // TODO
-   cCP := cLang := NIL
+   cCP := cLang := Nil
 #endif
 
    Return __CPStdToHb(cCP, cLang)
@@ -82,10 +82,10 @@ Function hb_cdpOS()
    cCP := __UnixParseLangCP(IIf(Empty(tmp := GetEnv("LANG")), GetEnv("LC_CTYPE"), tmp), @cLang)
 #elif defined(__PLATFORM__DOS)
    // TODO
-   cCP := cLang := NIL
+   cCP := cLang := Nil
 #elif defined(__PLATFORM__OS2)
    // TODO
-   cCP := cLang := NIL
+   cCP := cLang := Nil
 #endif
 
    Return __CPStdToHb(cCP, cLang)
@@ -226,7 +226,7 @@ Static Function __CPStdToHb(cCPStd, cCtryStd)
    Local cdp
    Local aCP
 
-   If cCPStd != NIL
+   If cCPStd != Nil
       Switch cCPStd := Lower(cCPStd)
       Case "utf8"
          Return "UTF8"

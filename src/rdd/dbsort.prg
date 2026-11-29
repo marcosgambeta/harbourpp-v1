@@ -64,7 +64,7 @@ Function __dbSort(cToFileName, aFields, bFor, bWhile, nNext, nRecord, lRest, cRD
 
    BEGIN SEQUENCE
 
-      dbCreate(cToFileName, aStruct, cRDD, True, "", NIL, cCodePage, nConnection)
+      dbCreate(cToFileName, aStruct, cRDD, True, "", Nil, cCodePage, nConnection)
       nToArea := Select()
       dbSelectArea(nOldArea)
       __dbArrange(nToArea, aStruct, bFor, bWhile, nNext, nRecord, lRest, aFields)
@@ -73,7 +73,7 @@ Function __dbSort(cToFileName, aFields, bFor, bWhile, nNext, nRecord, lRest, cRD
       lError := True
    END SEQUENCE
 
-   If nToArea != NIL
+   If nToArea != Nil
       dbSelectArea(nToArea)
       dbCloseArea()
    EndIf

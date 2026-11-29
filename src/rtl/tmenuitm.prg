@@ -94,13 +94,13 @@ ENDCLASS
 
 METHOD MenuItem:caption(cCaption)
 
-   If cCaption != NIL
+   If cCaption != Nil
 
       ::cCaption := __eInstVar53(Self, "CAPTION", cCaption, "C", 1001)
 
       If ::cCaption == HB_MENU_SEPARATOR_UNI
          ::__issep  := True
-         ::boData   := NIL
+         ::boData   := Nil
          ::lChecked := ::lEnabled := False
       Else
          ::__issep  := False
@@ -111,7 +111,7 @@ METHOD MenuItem:caption(cCaption)
 
 METHOD MenuItem:checked(lChecked)
 
-   If lChecked != NIL .AND. !::__issep
+   If lChecked != Nil .AND. !::__issep
       ::lChecked := __eInstVar53(Self, "CHECKED", lChecked, "L", 1001)
    EndIf
 
@@ -119,7 +119,7 @@ METHOD MenuItem:checked(lChecked)
 
 METHOD MenuItem:data(boData)
 
-   If boData != NIL
+   If boData != Nil
       If hb_IsEvalItem(boData)
          ::boData := boData
       Else
@@ -131,7 +131,7 @@ METHOD MenuItem:data(boData)
 
 METHOD MenuItem:enabled(lEnabled)
 
-   If lEnabled != NIL .AND. !::__issep
+   If lEnabled != Nil .AND. !::__issep
       ::lEnabled := __eInstVar53(Self, "ENABLED", lEnabled, "L", 1001)
    EndIf
 
@@ -139,7 +139,7 @@ METHOD MenuItem:enabled(lEnabled)
 
 METHOD MenuItem:id(nID)
 
-   If nID != NIL
+   If nID != Nil
       ::nID := __eInstVar53(Self, "ID", nID, "N", 1001)
    EndIf
 
@@ -147,7 +147,7 @@ METHOD MenuItem:id(nID)
 
 METHOD MenuItem:message(cMessage)
 
-   If cMessage != NIL
+   If cMessage != Nil
       ::cMessage := __eInstVar53(Self, "MESSAGE", cMessage, "C", 1001)
    EndIf
 
@@ -155,7 +155,7 @@ METHOD MenuItem:message(cMessage)
 
 METHOD MenuItem:shortcut(nShortcut)
 
-   If nShortcut != NIL
+   If nShortcut != Nil
       ::nShortcut := __eInstVar53(Self, "SHORTCUT", nShortcut, "N", 1001)
    EndIf
 
@@ -163,7 +163,7 @@ METHOD MenuItem:shortcut(nShortcut)
 
 METHOD MenuItem:style(cStyle)
 
-   If cStyle != NIL
+   If cStyle != Nil
       ::cStyle := __eInstVar53(Self, "STYLE", cStyle, "C", 1001, {||Len(cStyle) == 2})
    EndIf
 

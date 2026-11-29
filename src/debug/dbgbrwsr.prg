@@ -105,7 +105,7 @@ CREATE CLASS HBDbBrowser
    METHOD PageUp()             INLINE ::MoveCursor(-::rowCount)
    METHOD GetColumn(nColumn) INLINE ::aColumns[nColumn]
    METHOD RefreshAll()         INLINE AFill(::aRowState, False), Self
-   METHOD RefreshCurrent()     INLINE IIf(::rowCount >= 1 .AND. ::rowPos <= Len(::aRowState), ::aRowState[::rowPos] := False, NIL), Self
+   METHOD RefreshCurrent()     INLINE IIf(::rowCount >= 1 .AND. ::rowPos <= Len(::aRowState), ::aRowState[::rowPos] := False, Nil), Self
    METHOD Invalidate()         INLINE ::RefreshAll()
    METHOD Stabilize()          INLINE ::ForceStable()
    METHOD ForceStable()
@@ -172,7 +172,7 @@ METHOD HBDbBrowser:DispRow(nRow, lHiLite)
 
    ::GoTo(::nFirstVisible + nRow - 1)
    If ::hitBottom
-      hb_Scroll(::nTop + nRow - 1, ::nLeft, ::nTop + nRow - 1, ::nRight, NIL, NIL, ::aColorSpec[1])
+      hb_Scroll(::nTop + nRow - 1, ::nLeft, ::nTop + nRow - 1, ::nRight, Nil, Nil, ::aColorSpec[1])
    Else
       DispBegin()
       nColX := ::nLeft
@@ -187,7 +187,7 @@ METHOD HBDbBrowser:DispRow(nRow, lHiLite)
                nClr := oCol:defColor[nClr]
             EndIf
             nWid := oCol:width
-            If nWid == NIL
+            If nWid == Nil
                nWid := Len(xData)
             EndIf
             hb_DispOutAt(::nTop + nRow - 1, nColX, Left(PadR(xData, nWid) + IIf(oCol:__enumIsLast(), "", " "), ::nRight - nColX + 1), ::aColorSpec[nClr])
@@ -281,7 +281,7 @@ CREATE CLASS HBDbColumn
    EXPORTED:
 
    VAR block      AS CODEBLOCK                  // Code block to retrieve data for the column
-   VAR colorBlock AS CODEBLOCK INIT {|| NIL }   // column color block
+   VAR colorBlock AS CODEBLOCK INIT {|| Nil }   // column color block
    VAR defColor   AS ARRAY     INIT {1, 2}      // Array of numeric indexes into the color table
    VAR width      AS USUAL                      // Column display width
 

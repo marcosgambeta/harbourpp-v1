@@ -54,7 +54,7 @@ Procedure GUIReader(oGet, oGetlist, oMenu, aMsg)
       oGetList := __GetListActive()
    EndIf
 
-   If oGetList != NIL
+   If oGetList != Nil
       oGetlist:GUIReader(oGet, oMenu, aMsg)
    EndIf
 
@@ -66,7 +66,7 @@ Procedure GUIApplyKey(oGet, oGUI, oGetList, nKey, oMenu, aMsg)
       oGetList := __GetListActive()
    EndIf
 
-   If oGetList != NIL
+   If oGetList != Nil
       oGetList:GUIApplyKey(oGet, oGUI, nKey, oMenu, aMsg)
    EndIf
 
@@ -76,13 +76,13 @@ Function GUIPreValidate(oGet, oGUI, aMsg)
 
    Local oGetList := __GetListActive()
 
-   Return IIf(oGetList != NIL, oGetList:GUIPreValidate(oGet, oGUI, aMsg), False)
+   Return IIf(oGetList != Nil, oGetList:GUIPreValidate(oGet, oGUI, aMsg), False)
 
 Function GUIPostValidate(oGet, oGUI, aMsg)
 
    Local oGetList := __GetListActive()
 
-   Return IIf(oGetList != NIL, oGetList:GUIPostValidate(oGet, oGUI, aMsg), False)
+   Return IIf(oGetList != Nil, oGetList:GUIPostValidate(oGet, oGUI, aMsg), False)
 
 Procedure TBReader(oGet, oGetList, oMenu, aMsg)
 
@@ -90,7 +90,7 @@ Procedure TBReader(oGet, oGetList, oMenu, aMsg)
       oGetList := __GetListActive()
    EndIf
 
-   If oGetList != NIL
+   If oGetList != Nil
       oGetlist:TBReader(oGet, oMenu, aMsg)
    EndIf
 
@@ -102,7 +102,7 @@ Procedure TBApplyKey(oGet, oTB, oGetList, nKey, aMsg)
       oGetList := __GetListActive()
    EndIf
 
-   If oGetList != NIL
+   If oGetList != Nil
       oGetList:TBApplyKey(oGet, oTB, nKey, aMsg)
    EndIf
 
@@ -114,7 +114,7 @@ Function Accelerator(oGetList, nKey, aMsg)
       oGetList := __GetListActive()
    EndIf
 
-   Return IIf(oGetList != NIL, oGetlist:Accelerator(nKey, aMsg), 0)
+   Return IIf(oGetList != Nil, oGetlist:Accelerator(nKey, aMsg), 0)
 
 Function HitTest(oGetList, nMRow, nMCol, aMsg)
 
@@ -122,13 +122,13 @@ Function HitTest(oGetList, nMRow, nMCol, aMsg)
       oGetList := __GetListActive()
    EndIf
 
-   Return IIf(oGetList != NIL, oGetlist:hitTest(nMRow, nMCol, aMsg), 0)
+   Return IIf(oGetList != Nil, oGetlist:hitTest(nMRow, nMCol, aMsg), 0)
 
 Procedure ShowGetMsg(oGet, aMsg)
 
    Local oGetList := __GetListActive()
 
-   If oGetList != NIL
+   If oGetList != Nil
       oGetList:ShowGetMsg(oGet, aMsg)
    EndIf
 
@@ -140,7 +140,7 @@ Procedure EraseGetMsg(oGet, aMsg)
 
    HB_SYMBOL_UNUSED(oGet)
 
-   If oGetList != NIL
+   If oGetList != Nil
       oGetList:EraseGetMsg(aMsg)
    EndIf
 
@@ -150,7 +150,7 @@ Function ReadStats(nElement, xNewValue)
 
    Local oGetList := __GetListActive()
 
-   If oGetList != NIL
+   If oGetList != Nil
       If PCount() > 1
          Return oGetList:ReadStats(nElement, xNewValue)
       Else

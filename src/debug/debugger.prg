@@ -92,7 +92,7 @@ Procedure __dbgEntry(nMode, uParam1, uParam2, uParam3, uParam4)
    Switch nMode
    Case HB_DBG_ACTIVATE
 
-      If (lStartup := (t_oDebugger == NIL))
+      If (lStartup := (t_oDebugger == Nil))
          t_oDebugger := HBDebugger():New()
          t_oDebugger:pInfo := uParam1
       EndIf
@@ -201,7 +201,7 @@ CREATE CLASS HBDebugger
 
    METHOD All()
 
-   METHOD Animate() INLINE IIf(::lAnimate, ::Step(), NIL)
+   METHOD Animate() INLINE IIf(::lAnimate, ::Step(), Nil)
 
    METHOD BarDisplay()
    METHOD BuildCommandWindow()
@@ -281,10 +281,10 @@ CREATE CLASS HBDebugger
    METHOD ShowHelp(cTopic)
    METHOD ShowVars()
    METHOD LocatePrgPath(cPrgName)
-   METHOD Sort() INLINE ASort(::aVars, NIL, NIL, {|x, y|x[HB_DBG_VAR_NAME] < y[HB_DBG_VAR_NAME]}), ;
+   METHOD Sort() INLINE ASort(::aVars, Nil, Nil, {|x, y|x[HB_DBG_VAR_NAME] < y[HB_DBG_VAR_NAME]}), ;
       ::lSortVars := True, ;
-      IIf(::oBrwVars != NIL, ::oBrwVars:RefreshAll(), NIL), ;
-      IIf(::oWndVars != NIL .AND. ::oWndVars:lVisible, IIf(!::lGo .AND. ::oBrwVars != NIL, ::oBrwVars:ForceStable(), NIL), NIL)
+      IIf(::oBrwVars != Nil, ::oBrwVars:RefreshAll(), Nil), ;
+      IIf(::oWndVars != Nil .AND. ::oWndVars:lVisible, IIf(!::lGo .AND. ::oBrwVars != Nil, ::oBrwVars:ForceStable(), Nil), Nil)
 
    METHOD Speed() INLINE ::nSpeed := ::InputBox("Step delay (in tenths of a second)", ::nSpeed)
 
@@ -375,7 +375,7 @@ METHOD PROCEDURE HBDebugger:OpenDebuggerWindow()
 
    If !::lDebuggerWindowIsOpen
       ::hUserWindow := hb_gtInfo(HB_GTI_GETWIN)
-      If ::hDebuggerWindow == NIL
+      If ::hDebuggerWindow == Nil
          ::hDebuggerWindow := hb_gtInfo(HB_GTI_GETWIN, {"Debugger", DEBUGGER_MINROW, DEBUGGER_MINCOL, DEBUGGER_MAXROW, DEBUGGER_MAXCOL})
       Else
          hb_gtInfo(HB_GTI_SETWIN, ::hDebuggerWindow)
@@ -419,7 +419,7 @@ METHOD PROCEDURE HBDebugger:Activate()
    ::LoadVars()
    ::ShowVars()
 
-   If ::oWndPnt != NIL
+   If ::oWndPnt != Nil
       ::WatchpointsShow()
    EndIf
 
@@ -451,7 +451,7 @@ METHOD PROCEDURE HBDebugger:BarDisplay()
 
    DispBegin()
 
-   hb_Scroll(::nMaxRow, 0, ::nMaxRow, ::nMaxCol, NIL, NIL, cClrItem)
+   hb_Scroll(::nMaxRow, 0, ::nMaxRow, ::nMaxCol, Nil, Nil, cClrItem)
    hb_DispOutAt(::nMaxRow,  0, "F1-Help F2-Zoom F3-Repeat F4-User F5-Go F6-WA F7-Here F8-Step F9-BkPt F10-Trace", cClrItem)
    hb_DispOutAt(::nMaxRow,  0, "F1", cClrHotKey)
    hb_DispOutAt(::nMaxRow,  8, "F2", cClrHotKey)
@@ -472,7 +472,7 @@ METHOD PROCEDURE HBDebugger:BuildBrowseStack()
 
    Local aColors
 
-   If ::oBrwStack == NIL
+   If ::oBrwStack == Nil
       aColors := __dbgColors()
       ::oBrwStack := HBDbBrowser():New(2, ::nMaxCol - 14, ::nMaxRow - ::nCmdWndHight - 4, ::nMaxCol - 1)
       ::oBrwStack:ColorSpec := aColors[3] + "," + aColors[4] + "," + aColors[5] + "," + aColors[6]
@@ -596,7 +596,7 @@ METHOD PROCEDURE HBDebugger:CallStackProcessKey(nKey)
    EndSwitch
 
    If lUpdate
-      If ::oWndVars != NIL .AND. ::oWndVars:lVisible
+      If ::oWndVars != Nil .AND. ::oWndVars:lVisible
          ::LoadVars()
          ::ShowVars()
       EndIf
@@ -604,7 +604,7 @@ METHOD PROCEDURE HBDebugger:CallStackProcessKey(nKey)
       // jump to source line for a function
 
 #if 0
-      If ::aCallStack[::oBrwStack:Cargo][HB_DBG_CS_LINE] != NIL
+      If ::aCallStack[::oBrwStack:Cargo][HB_DBG_CS_LINE] != Nil
          ::ShowCodeLine(::aCallStack[::oBrwStack:Cargo][HB_DBG_CS_LINE], ::aCallStack[::oBrwStack:Cargo][HB_DBG_CS_MODULE])
       Else
          ::GotoLine(1)
@@ -625,7 +625,7 @@ METHOD PROCEDURE HBDebugger:CodeblockTrace()
 
 METHOD PROCEDURE HBDebugger:CodeWindowProcessKey(nKey)
 
-   If ::oBrwText != NIL
+   If ::oBrwText != Nil
 
       Switch nKey
       Case K_CTRL_PGUP
@@ -729,7 +729,7 @@ METHOD PROCEDURE HBDebugger:CommandWindowDisplay(cLine, lCmd)
    Local nRow
    Local nSize
 
-   If cLine != NIL
+   If cLine != Nil
       cLine := IIf(lCmd, "> ", "      ") + cLine
       If Len(::aHistCommands) >= DEBUGGER_CMDHIST_SIZE
          ADel(::aHistCommands, 1)
@@ -771,7 +771,7 @@ METHOD PROCEDURE HBDebugger:CommandWindowProcessKey(nKey)
    Case K_ENTER
       cCommand := RTrim(::oGetCommand:getValue())
       If !Empty(cCommand)
-         If (n := hb_AScan(::aLastCommands, cCommand, NIL, NIL, True)) > 0 .AND. n < Len(::aLastCommands)
+         If (n := hb_AScan(::aLastCommands, cCommand, Nil, Nil, True)) > 0 .AND. n < Len(::aLastCommands)
             hb_ADel(::aLastCommands, n, True)
          EndIf
          ::nCommand := Len(::aLastCommands)
@@ -927,7 +927,7 @@ METHOD HBDebugger:DoCommand(cCommand)
 
    Case hb_LeftEqN("INPUT", cCommand, 4)
       If Empty(cParams)
-         cParams := AllTrim(::InputBox("File name", NIL, {|cFile|hb_FileExists(cFile) .OR. (__dbgAlert("File unavailable"), False)}))
+         cParams := AllTrim(::InputBox("File name", Nil, {|cFile|hb_FileExists(cFile) .OR. (__dbgAlert("File unavailable"), False)}))
          If LastKey() == K_ESC
             cParams := ""
          EndIf
@@ -1263,7 +1263,7 @@ METHOD PROCEDURE HBDebugger:EditVar(nVar)
    Local uVarValue := ::VarGetValue(::aVars[nVar])
 
    If ValType(uVarValue) $ "AHOPB"
-      ::InputBox(cVarName, uVarValue, NIL, False)
+      ::InputBox(cVarName, uVarValue, Nil, False)
    Else
       cVarStr := ::InputBox(cVarName, __dbgValToExp(uVarValue), __dbgExprValidBlock())
 
@@ -1327,7 +1327,7 @@ METHOD PROCEDURE HBDebugger:Go()
 
    // we are starting to run again so reset to the deepest call if
    // displaying stack
-   If ::oBrwStack != NIL
+   If ::oBrwStack != Nil
       ::oBrwStack:GoTop()
    EndIf
    ::RestoreAppScreen()
@@ -1369,7 +1369,7 @@ METHOD PROCEDURE HBDebugger:HandleEvent()
 
       If ::oWndCommand:lFocused
          ::oGetCommand:showCursor()
-      ElseIf ::oWndCode:lFocused .AND. ::oBrwText != NIL
+      ElseIf ::oWndCode:lFocused .AND. ::oBrwText != Nil
          ::oBrwText:ForceStable()
          SetCursor(SC_SPECIAL1)
       Else
@@ -1438,7 +1438,7 @@ METHOD PROCEDURE HBDebugger:HandleEvent()
 #if 0
          Case K_ESC
             ::RestoreAppStatus()
-            t_oDebugger := NIL
+            t_oDebugger := Nil
             s_lExit := True
             DispEnd()
             ::Exit()
@@ -1548,21 +1548,21 @@ METHOD PROCEDURE HBDebugger:HideCallStack()
 
    ::lShowCallStack := False
 
-   If ::oWndStack != NIL
+   If ::oWndStack != Nil
       DispBegin()
       ::oWndStack:Hide()
       If ::aWindows[::nCurrentWindow] == ::oWndStack
          ::NextWindow()
       EndIf
       ::RemoveWindow(::oWndStack)
-      ::oWndStack := NIL
+      ::oWndStack := Nil
 
-      ::oWndCode:Resize(NIL, NIL, NIL, ::oWndCode:nRight + 16)
-      If ::oWndVars != NIL
-         ::oWndVars:Resize(NIL, NIL, NIL, ::oWndVars:nRight + 16)
+      ::oWndCode:Resize(Nil, Nil, Nil, ::oWndCode:nRight + 16)
+      If ::oWndVars != Nil
+         ::oWndVars:Resize(Nil, Nil, Nil, ::oWndVars:nRight + 16)
       EndIf
-      If ::oWndPnt != NIL
-         ::oWndPnt:Resize(NIL, NIL, NIL, ::oWndPnt:nRight + 16)
+      If ::oWndPnt != Nil
+         ::oWndPnt:Resize(Nil, Nil, Nil, ::oWndPnt:nRight + 16)
       EndIf
       DispEnd()
    EndIf
@@ -1573,20 +1573,20 @@ METHOD PROCEDURE HBDebugger:HideVars()
 
    Local nTop
 
-   If ::oWndVars == NIL
+   If ::oWndVars == Nil
       Return
    EndIf
 
    ::oWndVars:Hide()
-   If ::oWndPnt == NIL
+   If ::oWndPnt == Nil
       nTop := 1
    Else
-      ::oWndPnt:Resize(1, NIL, ::oWndPnt:nBottom - (::oWndPnt:nTop - 1))
-      ::oBrwPnt:Resize(2, NIL, ::oWndPnt:nBottom - 1)
+      ::oWndPnt:Resize(1, Nil, ::oWndPnt:nBottom - (::oWndPnt:nTop - 1))
+      ::oBrwPnt:Resize(2, Nil, ::oWndPnt:nBottom - 1)
       nTop := ::oWndPnt:nBottom + 1
    EndIf
    ::oWndCode:Resize(nTop)
-   If ::oBrwText != NIL
+   If ::oBrwText != Nil
       ::oBrwText:Resize(::oWndCode:nTop + 1)
    EndIf
 
@@ -1618,7 +1618,7 @@ METHOD HBDebugger:InputBox(cMsg, uValue, bValid, lEditable)
       If !cType == "C" .OR. Len(uValue) < nWidth
          uTemp := PadR(IIf(cType == "N", hb_ntos(uValue), uValue), nWidth)
       EndIf
-      If bValid == NIL .AND. cType $ "N"
+      If bValid == Nil .AND. cType $ "N"
          bValid := __dbgExprValidBlock(cType)
       EndIf
       __dbgInput(nTop + 1, nLeft + 1, nWidth, @uTemp, bValid, __dbgColors()[5], Max(Max(nWidth, Len(uTemp)), 256))
@@ -1676,7 +1676,7 @@ METHOD HBDebugger:InputBox(cMsg, uValue, bValid, lEditable)
 
 METHOD PROCEDURE HBDebugger:Inspect(uValue, cValueName)
 
-   ::InputBox(uValue, cValueName, NIL, False)
+   ::InputBox(uValue, cValueName, Nil, False)
 
    Return
 
@@ -1694,7 +1694,7 @@ METHOD HBDebugger:LineNumbers(lLineNumbers)
 
    ::lLineNumbers := hb_defaultValue(lLineNumbers, !::lLineNumbers)
    ::oPulldown:GetItemByIdent("LINE"):checked := ::lLineNumbers
-   If ::oBrwText != NIL
+   If ::oBrwText != Nil
       ::oBrwText:lLineNumbers := ::lLineNumbers
       ::oBrwText:RefreshAll()
    EndIf
@@ -1753,7 +1753,7 @@ METHOD PROCEDURE HBDebugger:LoadCallStack()
       Else
          ::aProcStack[i - nDebugLevel + 1] := IIf(ProcLine(i) != 0, ;
             {ProcFile(i), ProcName(i), ProcLine(i), nLevel, {}, {}}, ;
-            {, ProcName(i) + "(" + hb_ntos(ProcLine(i)) + ")", NIL, nLevel, NIL, })
+            {, ProcName(i) + "(" + hb_ntos(ProcLine(i)) + ")", Nil, nLevel, Nil, })
       EndIf
    Next
 
@@ -1814,14 +1814,14 @@ METHOD PROCEDURE HBDebugger:LoadVars() // updates monitored variables
             xValue := __mvDbgInfo(HB_MV_PRIVATE, n, @cName)
             If !cName $ hSkip
                AAdd(aBVars, {cName, xValue, IIf(m > 0, "Private", "Private^")})
-               hSkip[cName] := NIL
+               hSkip[cName] := Nil
             EndIf
             --m
          Next
       EndIf
    EndIf
 
-   If ::aProcStack[::oBrwStack:Cargo][HB_DBG_CS_LINE] != NIL
+   If ::aProcStack[::oBrwStack:Cargo][HB_DBG_CS_LINE] != Nil
       If ::lShowGlobals
          cName := ::aProcStack[::oBrwStack:Cargo][HB_DBG_CS_MODULE]
          For Each n In ::aModules
@@ -1866,7 +1866,7 @@ METHOD PROCEDURE HBDebugger:LoadVars() // updates monitored variables
       EndIf
    EndIf
 
-   If ::oBrwVars != NIL .AND. ::oBrwVars:cargo[1] > Len(aBVars)
+   If ::oBrwVars != Nil .AND. ::oBrwVars:cargo[1] > Len(aBVars)
       ::oBrwVars:GoTop()
    EndIf
    ::aVars := aBVars
@@ -2078,7 +2078,7 @@ METHOD PROCEDURE HBDebugger:OSShell()
    END SEQUENCE
 
    SetCursor(SC_NONE)
-   __dbgRestScreen(NIL, NIL, NIL, NIL, cImage)
+   __dbgRestScreen(Nil, Nil, Nil, Nil, cImage)
    SetColor(cColors)
 
    Return
@@ -2088,7 +2088,7 @@ METHOD PROCEDURE HBDebugger:Quit()
    ::Exit()
    ::Hide()
    __dbgSetQuit(::pInfo)
-   t_oDebugger := NIL
+   t_oDebugger := Nil
 
    __Quit()
 
@@ -2096,7 +2096,7 @@ METHOD PROCEDURE HBDebugger:Quit()
 
 METHOD HBDebugger:PathForFiles(cPathForFiles)
 
-   If cPathForFiles == NIL
+   If cPathForFiles == Nil
       cPathForFiles := ::InputBox("Search path for source files:", ::cPathForFiles)
    EndIf
    ::cPathForFiles := cPathForFiles
@@ -2168,7 +2168,7 @@ METHOD PROCEDURE HBDebugger:RemoveWindow(oWnd)
 
    Local n
 
-   If (n := hb_AScan(::aWindows, oWnd, NIL, NIL, True)) > 0
+   If (n := hb_AScan(::aWindows, oWnd, Nil, Nil, True)) > 0
       ::aWindows := hb_ADel(::aWindows, n, True)
    EndIf
 
@@ -2190,36 +2190,36 @@ METHOD HBDebugger:ResizeWindows(oWindow)
    EndCase
 
    DispBegin()
-   If oWindow2 == NIL
+   If oWindow2 == Nil
       nTop := oWindow:nBottom + 1
    Else
       lVisible2 := oWindow2:lVisible
       If oWindow2:lVisible
          If oWindow:nTop < oWindow2:nTop
             nTop := oWindow2:nBottom - oWindow2:nTop + 1
-            oWindow2:Resize(oWindow:nBottom + 1, NIL, oWindow:nBottom + nTop)
+            oWindow2:Resize(oWindow:nBottom + 1, Nil, oWindow:nBottom + nTop)
          Else
             nTop := oWindow:nBottom - oWindow:nTop + 1
-            oWindow:Resize(oWindow2:nBottom + 1, NIL, oWindow2:nBottom + nTop)
+            oWindow:Resize(oWindow2:nBottom + 1, Nil, oWindow2:nBottom + nTop)
          EndIf
          nTop := Max(oWindow:nBottom, oWindow2:nBottom) + 1
       Else
          If oWindow:nTop > 1
             nTop := oWindow:nBottom - oWindow:nTop + 1
-            oWindow:Resize(1, NIL, nTop)
+            oWindow:Resize(1, Nil, nTop)
          EndIf
          nTop := oWindow:nBottom + 1
       EndIf
    EndIf
 
    oWindow:hide()
-   If oWindow2 != NIL
+   If oWindow2 != Nil
       oWindow2:hide()
    EndIf
 
    ::oWndCode:Resize(nTop)
 
-   If oWindow2 != NIL .AND. lVisible2
+   If oWindow2 != Nil .AND. lVisible2
       oWindow2:Show()
    EndIf
    oWindow:Show()
@@ -2289,16 +2289,16 @@ METHOD PROCEDURE HBDebugger:SaveAppScreen()
       ::oBrwStack:nLeft := ::nMaxCol - 14
       ::oBrwStack:nRight := ::nMaxCol - 1
       ::oBrwStack:nBottom := ::nMaxRow - ::nCmdWndHight - 4
-      If ::oWndStack != NIL
+      If ::oWndStack != Nil
          nRight -= 16
-         ::oWndStack:Resize(NIL, nRight + 1, ::nMaxRow - ::nCmdWndHight - 3, ::nMaxCol)
+         ::oWndStack:Resize(Nil, nRight + 1, ::nMaxRow - ::nCmdWndHight - 3, ::nMaxCol)
       EndIf
-      If ::oWndVars != NIL
-         ::oWndVars:Resize(NIL, NIL, NIL, nRight)
+      If ::oWndVars != Nil
+         ::oWndVars:Resize(Nil, Nil, Nil, nRight)
          nTop := Max(nTop, ::oWndVars:nBottom + 1)
       EndIf
-      If ::oWndPnt != NIL
-         ::oWndPnt:Resize(NIL, NIL, NIL, nRight)
+      If ::oWndPnt != Nil
+         ::oWndPnt:Resize(Nil, Nil, Nil, nRight)
          nTop := Max(nTop, ::oWndPnt:nBottom + 1)
       EndIf
       ::oWndCode:Resize(nTop, 0, ::nMaxRow - ::nCmdWndHight - 3, nRight)
@@ -2429,13 +2429,13 @@ METHOD HBDebugger:ResizeCmdWnd(nLines)
 
    nTop := 1
    nRight := ::nMaxCol
-   If ::oWndVars != NIL
+   If ::oWndVars != Nil
       nTop := Max(nTop, ::oWndVars:nBottom + 1)
    EndIf
-   If ::oWndPnt != NIL
+   If ::oWndPnt != Nil
       nTop := Max(nTop, ::oWndPnt:nBottom + 1)
    EndIf
-   If ::oWndStack != NIL
+   If ::oWndStack != Nil
       nRight -= 16
    EndIf
 
@@ -2448,15 +2448,15 @@ METHOD HBDebugger:ResizeCmdWnd(nLines)
          ::oWndCode:Hide()
          AAdd(aShow, ::oWndCode)
       EndIf
-      If ::oWndPnt != NIL .AND. ::oWndPnt:lVisible
+      If ::oWndPnt != Nil .AND. ::oWndPnt:lVisible
          ::oWndPnt:Hide()
          AAdd(aShow, ::oWndPnt)
       EndIf
-      If ::oWndVars != NIL .AND. ::oWndVars:lVisible
+      If ::oWndVars != Nil .AND. ::oWndVars:lVisible
          ::oWndVars:Hide()
          AAdd(aShow, ::oWndVars)
       EndIf
-      If ::oWndStack != NIL .AND. ::oWndStack:lVisible
+      If ::oWndStack != Nil .AND. ::oWndStack:lVisible
          ::oWndStack:Hide()
          AAdd(aShow, ::oWndStack)
       EndIf
@@ -2473,14 +2473,14 @@ METHOD HBDebugger:ResizeCmdWnd(nLines)
       ::oBrwStack:nRight := ::nMaxCol - 1
       ::oBrwStack:nBottom := ::nMaxRow - ::nCmdWndHight - 4
       ::oBrwStack:Configure()
-      If ::oWndStack != NIL
-         ::oWndStack:Resize(NIL, nRight + 1, ::nMaxRow - ::nCmdWndHight - 3, ::nMaxCol)
+      If ::oWndStack != Nil
+         ::oWndStack:Resize(Nil, nRight + 1, ::nMaxRow - ::nCmdWndHight - 3, ::nMaxCol)
       EndIf
-      If ::oWndVars != NIL
-         ::oWndVars:Resize(NIL, NIL, NIL, nRight)
+      If ::oWndVars != Nil
+         ::oWndVars:Resize(Nil, Nil, Nil, nRight)
       EndIf
-      If ::oWndPnt != NIL
-         ::oWndPnt:Resize(NIL, NIL, NIL, nRight)
+      If ::oWndPnt != Nil
+         ::oWndPnt:Resize(Nil, Nil, Nil, nRight)
       EndIf
       ::oWndCode:Resize(nTop, 0, ::nMaxRow - ::nCmdWndHight - 3, nRight)
       For Each oWnd In aShow DESCEND
@@ -2534,18 +2534,18 @@ METHOD PROCEDURE HBDebugger:ShowCallStack()
 
    ::lShowCallStack := True
 
-   If ::oWndStack == NIL
+   If ::oWndStack == Nil
 
       DispBegin()
       // Resize code window
-      ::oWndCode:Resize(NIL, NIL, NIL, ::oWndCode:nRight - 16)
+      ::oWndCode:Resize(Nil, Nil, Nil, ::oWndCode:nRight - 16)
       // Resize vars window
-      If ::oWndVars != NIL
-         ::oWndVars:Resize(NIL, NIL, NIL, ::oWndVars:nRight - 16)
+      If ::oWndVars != Nil
+         ::oWndVars:Resize(Nil, Nil, Nil, ::oWndVars:nRight - 16)
       EndIf
       // Resize watchpoints window
-      If ::oWndPnt != NIL
-         ::oWndPnt:Resize(NIL, NIL, NIL, ::oWndPnt:nRight - 16)
+      If ::oWndPnt != Nil
+         ::oWndPnt:Resize(Nil, Nil, Nil, ::oWndPnt:nRight - 16)
       EndIf
       DispEnd()
 
@@ -2563,7 +2563,7 @@ METHOD PROCEDURE HBDebugger:ShowCallStack()
       EndIf
       hb_AIns(::aWindows, Len(::aWindows), ::oWndStack, True)
 
-      If ::oBrwStack == NIL
+      If ::oBrwStack == Nil
          ::BuildBrowseStack()
       EndIf
 
@@ -2584,15 +2584,15 @@ METHOD PROCEDURE HBDebugger:ShowCodeLine(nProc)
    // we only update the stack window and up a new browse
    // to view the code if we have just broken execution
    If !::lGo
-      If ::oWndStack != NIL
+      If ::oWndStack != Nil
          ::oBrwStack:RefreshAll()
       EndIf
 
       nLine := ::aProcStack[nProc][HB_DBG_CS_LINE]
       cPrgName := ::aProcStack[nProc][HB_DBG_CS_MODULE]
-      If nLine == NIL
-         ::oBrwText := NIL
-         ::oWndCode:Browser := NIL
+      If nLine == Nil
+         ::oBrwText := Nil
+         ::oWndCode:Browser := Nil
          ::oWndCode:SetCaption(::aProcStack[nProc][HB_DBG_CS_FUNCTION] + ": Code not available")
          ::oWndCode:Refresh() // to force the window caption to update
          Return
@@ -2605,7 +2605,7 @@ METHOD PROCEDURE HBDebugger:ShowCodeLine(nProc)
       If !Empty(cPrgName)
 
          If !::ModuleMatch(cPrgName, ::cPrgName) .OR. ;
-            ::oBrwText == NIL
+            ::oBrwText == Nil
 
             If !hb_FileExists(cPrgName) .AND. !Empty(::cPathForFiles)
                cPrgName := ::LocatePrgPath(cPrgName)
@@ -2614,14 +2614,14 @@ METHOD PROCEDURE HBDebugger:ShowCodeLine(nProc)
             ::cPrgName := cPrgName
 
             If !hb_FileExists(cPrgName)
-               ::oBrwText := NIL
-               ::oWndCode:Browser := NIL
+               ::oBrwText := Nil
+               ::oWndCode:Browser := Nil
                ::oWndCode:SetCaption(::aProcStack[nProc][HB_DBG_CS_MODULE] + "  File not found")
                ::oWndCode:Refresh()
                Return
             EndIf
 
-            If ::oBrwText == NIL
+            If ::oBrwText == Nil
                ::oBrwText := HBBrwText():New(::oWndCode:nTop + 1, ::oWndCode:nLeft + 1, ;
                   ::oWndCode:nBottom - 1, ::oWndCode:nRight - 1, cPrgName, ;
                   __dbgColors()[2] + "," + __dbgColors()[5] + "," + ;
@@ -2633,7 +2633,7 @@ METHOD PROCEDURE HBDebugger:ShowCodeLine(nProc)
                ::oBrwText:LoadFile(cPrgName)
             EndIf
 
-            ::oWndCode:bPainted := {||IIf(::oBrwText != NIL, ::oBrwText:RefreshAll():ForceStable(), ::oWndCode:Clear())}
+            ::oWndCode:bPainted := {||IIf(::oBrwText != Nil, ::oBrwText:RefreshAll():ForceStable(), ::oWndCode:Clear())}
             ::oWndCode:SetCaption(::cPrgName)
             ::oWndCode:Refresh()       // to force the window caption to update
          EndIf
@@ -2671,13 +2671,13 @@ METHOD PROCEDURE HBDebugger:ShowVars()
 
    DispBegin()
 
-   If ::oWndVars == NIL
+   If ::oWndVars == Nil
 
-      nTop := IIf(::oWndPnt != NIL .AND. ::oWndPnt:lVisible, ::oWndPnt:nBottom + 1, 1)
+      nTop := IIf(::oWndPnt != Nil .AND. ::oWndPnt:lVisible, ::oWndPnt:nBottom + 1, 1)
       nBottom := nTop + Min(MAX_VARS_HEIGHT, Len(::aVars) + 1)
 
       ::oWndVars := HBDbWindow():New(nTop, 0, nBottom, ;
-         ::nMaxCol - IIf(::oWndStack != NIL, ::oWndStack:nWidth(), 0), ;
+         ::nMaxCol - IIf(::oWndStack != Nil, ::oWndStack:nWidth(), 0), ;
          "Monitor:" + ;
          IIf(::lShowGlobals, " Global", "") + IIf(::lShowLocals, " Local", "") + ;
          IIf(::lShowStatics, " Static", "") + IIf(::lShowPrivates, " Private", "") + ;
@@ -2685,17 +2685,17 @@ METHOD PROCEDURE HBDebugger:ShowVars()
 
       ::oWndVars:bLButtonDown := {|nMRow, nMCol|::WndVarsLButtonDown(nMRow, nMCol)}
       ::oWndVars:bLDblClick   := {||::EditVar(::oBrwVars:Cargo[1])}
-      ::oWndVars:bPainted     := {||IIf(Len(::aVars) > 0, (::oBrwVars:RefreshAll():ForceStable(), RefreshVarsS(::oBrwVars)), NIL)}
+      ::oWndVars:bPainted     := {||IIf(Len(::aVars) > 0, (::oBrwVars:RefreshAll():ForceStable(), RefreshVarsS(::oBrwVars)), Nil)}
 
-      ::oWndVars:bKeyPressed := {|nKey|IIf(Len(::aVars) == 0, NIL, ( ;
-         IIf(nKey == K_DOWN, ::oBrwVars:Down(), NIL), ;
-         IIf(nKey == K_UP, ::oBrwVars:Up(), NIL), ;
-         IIf(nKey == K_PGDN, ::oBrwVars:PageDown(), NIL), ;
-         IIf(nKey == K_PGUP, ::oBrwVars:PageUp(), NIL), ;
-         IIf(nKey == K_HOME, ::oBrwVars:GoTop(), NIL), ;
-         IIf(nKey == K_END, ::oBrwVars:GoBottom(), NIL), ;
-         IIf(nKey == K_ENTER, ::EditVar(::oBrwVars:Cargo[1]), NIL), ;
-         IIf(Len(::aVars) > 0, ::oBrwVars:ForceStable(), NIL)))}
+      ::oWndVars:bKeyPressed := {|nKey|IIf(Len(::aVars) == 0, Nil, ( ;
+         IIf(nKey == K_DOWN, ::oBrwVars:Down(), Nil), ;
+         IIf(nKey == K_UP, ::oBrwVars:Up(), Nil), ;
+         IIf(nKey == K_PGDN, ::oBrwVars:PageDown(), Nil), ;
+         IIf(nKey == K_PGUP, ::oBrwVars:PageUp(), Nil), ;
+         IIf(nKey == K_HOME, ::oBrwVars:GoTop(), Nil), ;
+         IIf(nKey == K_END, ::oBrwVars:GoBottom(), Nil), ;
+         IIf(nKey == K_ENTER, ::EditVar(::oBrwVars:Cargo[1]), Nil), ;
+         IIf(Len(::aVars) > 0, ::oBrwVars:ForceStable(), Nil)))}
 
       // Maintain fixed window array order: code, monitor, watch, callstack, command
       hb_AIns(::aWindows, 2, ::oWndVars, True)
@@ -2729,8 +2729,8 @@ METHOD PROCEDURE HBDebugger:ShowVars()
       EndCase
    EndIf
 
-   If Len(::aVars) > 0 .AND. ::oBrwVars == NIL
-      ::oBrwVars := HBDbBrowser():New(nTop + 1, 1, nBottom - 1, ::nMaxCol - IIf(::oWndStack != NIL, ::oWndStack:nWidth(), 0) - 1)
+   If Len(::aVars) > 0 .AND. ::oBrwVars == Nil
+      ::oBrwVars := HBDbBrowser():New(nTop + 1, 1, nBottom - 1, ::nMaxCol - IIf(::oWndStack != Nil, ::oWndStack:nWidth(), 0) - 1)
       aColors := __dbgColors()
       ::oBrwVars:Cargo := {1, {}} // Actual highlighted row
       ::oBrwVars:ColorSpec := aColors[2] + "," + aColors[5] + "," + aColors[3] + "," + aColors[6]
@@ -2751,8 +2751,8 @@ METHOD PROCEDURE HBDebugger:ShowVars()
       oCol:DefColor := {1, 2}
       ::oBrwVars:ForceStable()
    ElseIf Len(::aVars) == 0
-      ::oBrwVars := NIL
-      ::oWndVars:Browser := NIL
+      ::oBrwVars := Nil
+      ::oWndVars:Browser := Nil
    EndIf
 
    ::oWndVars:Browser := ::oBrwVars
@@ -2763,7 +2763,7 @@ METHOD PROCEDURE HBDebugger:ShowVars()
 
    Else
 
-      If ::oBrwVars != NIL
+      If ::oBrwVars != Nil
          If ::oBrwVars:cargo[1] <= 0
             ::oBrwVars:cargo[1] := 1
          EndIf
@@ -2776,10 +2776,10 @@ METHOD PROCEDURE HBDebugger:ShowVars()
          EndIf
       EndIf
       If nBottom != ::oWndVars:nBottom
-         ::oWndVars:Resize(NIL, NIL, nBottom)
+         ::oWndVars:Resize(Nil, Nil, nBottom)
          lRepaint := True
       Else
-         If ::oBrwVars != NIL
+         If ::oBrwVars != Nil
             ::oBrwVars:RefreshAll():ForceStable()
          EndIf
          ::oWndVars:Refresh()
@@ -2828,7 +2828,7 @@ METHOD PROCEDURE HBDebugger:Static()
 METHOD PROCEDURE HBDebugger:Step()
 
    // we are starting to run again so reset to the deepest call if displaying stack
-   If ::oBrwStack != NIL
+   If ::oBrwStack != Nil
       ::oBrwStack:GoTop()
    EndIf
 
@@ -2861,7 +2861,7 @@ METHOD PROCEDURE HBDebugger:BreakPointToggle(nLine, cFileName)
       Return
    EndIf
 
-   If nLine == NIL
+   If nLine == Nil
       cFileName := ::cPrgName
       nLine := ::oBrwText:RowPos
    EndIf
@@ -2901,7 +2901,7 @@ METHOD HBDebugger:BreakPointDelete(cPos)
 
 METHOD HBDebugger:BreakPointFunc(cFuncName)
 
-   __dbgAddBreak(::pInfo, NIL, NIL, cFuncName)
+   __dbgAddBreak(::pInfo, Nil, Nil, cFuncName)
 
    Return Self
 
@@ -2911,7 +2911,7 @@ METHOD HBDebugger:BreakPointList()
    Local cType
 
    For Each aBreak In __dbgGetBreakPoints(::pInfo)
-      cType := IIf(aBreak[HB_DBG_BP_FUNC] != NIL, ;
+      cType := IIf(aBreak[HB_DBG_BP_FUNC] != Nil, ;
                    aBreak[HB_DBG_BP_FUNC], ;
                    hb_ntos(aBreak[HB_DBG_BP_LINE]) + " " + ;
                    aBreak[HB_DBG_BP_MODULE])
@@ -2931,8 +2931,8 @@ METHOD HBDebugger:TracepointAdd(cExpr)
 
    Local aWatch
 
-   If cExpr == NIL
-      cExpr := AllTrim(::InputBox("Enter Tracepoint", NIL, __dbgExprValidBlock()))
+   If cExpr == Nil
+      cExpr := AllTrim(::InputBox("Enter Tracepoint", Nil, __dbgExprValidBlock()))
       If LastKey() == K_ESC
          Return Self
       EndIf
@@ -2944,7 +2944,7 @@ METHOD HBDebugger:TracepointAdd(cExpr)
       Return Self
    EndIf
 
-   aWatch := {"tp", cExpr, NIL}
+   aWatch := {"tp", cExpr, Nil}
    ::RestoreAppState()
    __dbgAddWatch(::pInfo, cExpr, True)
    ::SaveAppState()
@@ -3056,8 +3056,8 @@ METHOD HBDebugger:WatchpointAdd(cExpr)
 
    Local aWatch
 
-   If cExpr == NIL
-      cExpr := ::InputBox("Enter Watchpoint", NIL, __dbgExprValidBlock())
+   If cExpr == Nil
+      cExpr := ::InputBox("Enter Watchpoint", Nil, __dbgExprValidBlock())
       If LastKey() == K_ESC
          Return Self
       EndIf
@@ -3081,7 +3081,7 @@ METHOD HBDebugger:WatchpointDel(xPos)
    Local nPos := -1
    Local lAll := False
 
-   If ::oWndPnt != NIL .AND. ::oWndPnt:lVisible
+   If ::oWndPnt != Nil .AND. ::oWndPnt:lVisible
       Do Case
       Case hb_IsString(xPos)
          If Upper(xPos) == "ALL"
@@ -3151,7 +3151,7 @@ METHOD HBDebugger:WatchpointInspect(nPos)
    xValue := ::GetExprValue(::aWatch[nPos][WP_EXPR], @lValid)
    ::SaveAppState()
 
-   ::InputBox(::aWatch[nPos][WP_EXPR], xValue, NIL, False)
+   ::InputBox(::aWatch[nPos][WP_EXPR], xValue, Nil, False)
    ::RefreshVars()
 
    Return Self
@@ -3159,7 +3159,7 @@ METHOD HBDebugger:WatchpointInspect(nPos)
 METHOD PROCEDURE HBDebugger:WatchpointsHide()
 
    ::oWndPnt:Hide()
-   ::oWndCode:nTop := IIf(::oWndVars != NIL .AND. ::oWndVars:lVisible, ::oWndVars:nBottom + 1, 1)
+   ::oWndCode:nTop := IIf(::oWndVars != Nil .AND. ::oWndVars:lVisible, ::oWndVars:nBottom + 1, 1)
    ::oBrwText:Resize(::oWndCode:nTop + 1)
    If ::aWindows[::nCurrentWindow] == ::oWndPnt
       ::NextWindow()
@@ -3183,14 +3183,14 @@ METHOD PROCEDURE HBDebugger:WatchpointsShow()
       Return
    EndIf
 
-   If ::oWndPnt == NIL
+   If ::oWndPnt == Nil
 
-      nTop := IIf(::oWndVars != NIL .AND. ::oWndVars:lVisible, ::oWndVars:nBottom, 0) + 1
+      nTop := IIf(::oWndVars != Nil .AND. ::oWndVars:lVisible, ::oWndVars:nBottom, 0) + 1
 
       ::oWndPnt := HBDbWindow():New(nTop, ;
          0, ;
          nTop + Min(4, Len(::aWatch)) + 1, ;
-         ::nMaxCol - IIf(::oWndStack != NIL, ::oWndStack:nWidth(), 0), ;
+         ::nMaxCol - IIf(::oWndStack != Nil, ::oWndStack:nWidth(), 0), ;
          "Watch")
 
 #if 0
@@ -3204,7 +3204,7 @@ METHOD PROCEDURE HBDebugger:WatchpointsShow()
       ::oWndPnt:bLDblClick   := {|nMRow, nMCol| ::EditVar(::oBrwPnt:Cargo[1])}
 #endif
 
-      ::oBrwPnt := HBDbBrowser():New(nTop + 1, 1, ::oWndPnt:nBottom - 1, ::nMaxCol - IIf(::oWndStack != NIL, ::oWndStack:nWidth(), 0) - 1)
+      ::oBrwPnt := HBDbBrowser():New(nTop + 1, 1, ::oWndPnt:nBottom - 1, ::nMaxCol - IIf(::oWndStack != Nil, ::oWndStack:nWidth(), 0) - 1)
 
       ::oWndPnt:Browser := ::oBrwPnt
 
@@ -3228,18 +3228,18 @@ METHOD PROCEDURE HBDebugger:WatchpointsShow()
       AAdd(::oBrwPnt:Cargo[2], ::aWatch)
       oCol:DefColor := {1, 2}
 
-      ::oWndPnt:bPainted := {||IIf(Len(::aWatch) > 0, (::oBrwPnt:RefreshAll():ForceStable(), RefreshVarsS(::oBrwPnt) /*, ::RefreshVars()*/) , NIL)}
+      ::oWndPnt:bPainted := {||IIf(Len(::aWatch) > 0, (::oBrwPnt:RefreshAll():ForceStable(), RefreshVarsS(::oBrwPnt) /*, ::RefreshVars()*/) , Nil)}
 
       ::oWndPnt:bKeyPressed := {|nKey|( ;
-         IIf(nKey == K_DOWN, ::oBrwPnt:Down(), NIL), ;
-         IIf(nKey == K_UP, ::oBrwPnt:Up(), NIL), ;
-         IIf(nKey == K_PGDN, ::oBrwPnt:PageDown(), NIL), ;
-         IIf(nKey == K_PGUP, ::oBrwPnt:PageUp(), NIL), ;
-         IIf(nKey == K_HOME, ::oBrwPnt:GoTop(), NIL), ;
-         IIf(nKey == K_END, ::oBrwPnt:GoBottom(), NIL), ;
-         IIf(nKey == K_DEL, ::WatchpointDel(::oBrwPnt:Cargo[1] - 1), NIL), ;
-         IIf(nKey == K_ENTER, ::WatchpointEdit(::oBrwPnt:Cargo[1]), NIL), ;
-         IIf(nKey == K_CTRL_ENTER, ::WatchpointInspect(::oBrwPnt:Cargo[1]), NIL), ;
+         IIf(nKey == K_DOWN, ::oBrwPnt:Down(), Nil), ;
+         IIf(nKey == K_UP, ::oBrwPnt:Up(), Nil), ;
+         IIf(nKey == K_PGDN, ::oBrwPnt:PageDown(), Nil), ;
+         IIf(nKey == K_PGUP, ::oBrwPnt:PageUp(), Nil), ;
+         IIf(nKey == K_HOME, ::oBrwPnt:GoTop(), Nil), ;
+         IIf(nKey == K_END, ::oBrwPnt:GoBottom(), Nil), ;
+         IIf(nKey == K_DEL, ::WatchpointDel(::oBrwPnt:Cargo[1] - 1), Nil), ;
+         IIf(nKey == K_ENTER, ::WatchpointEdit(::oBrwPnt:Cargo[1]), Nil), ;
+         IIf(nKey == K_CTRL_ENTER, ::WatchpointInspect(::oBrwPnt:Cargo[1]), Nil), ;
          ::oBrwPnt:ForceStable())}
 
       // Maintain fixed window array order: code, monitor, watch, callstack, command
@@ -3259,10 +3259,10 @@ METHOD PROCEDURE HBDebugger:WatchpointsShow()
       Do Case
       Case Len(::aWatch) > ::oWndPnt:nBottom - ::oWndPnt:nTop - 1
          // Resize(top, left, bottom, right)
-         ::oWndPnt:Resize(NIL, NIL, ::oWndPnt:nTop + Min(Len(::aWatch) + 1, 4))
+         ::oWndPnt:Resize(Nil, Nil, ::oWndPnt:nTop + Min(Len(::aWatch) + 1, 4))
          lRepaint := True
       Case Len(::aWatch) < ::oWndPnt:nBottom - ::oWndPnt:nTop - 1
-         ::oWndPnt:Resize(NIL, NIL, ::oWndPnt:nTop + Len(::aWatch) + 1)
+         ::oWndPnt:Resize(Nil, Nil, ::oWndPnt:nTop + Len(::aWatch) + 1)
          lRepaint := True
       Otherwise
          ::oBrwPnt:RefreshAll():ForceStable()
@@ -3356,7 +3356,7 @@ Static Procedure SetsKeyPressed(nKey, oBrwSets, nSets, oWnd, cCaption, bEdit)
 
    Case K_ENTER
 
-      If bEdit != NIL
+      If bEdit != Nil
          Eval(bEdit)
       EndIf
 
@@ -3407,7 +3407,7 @@ Static Function PathToArray(cList)
    Local cDirSep := hb_osPathDelimiters()
    Local nPos
 
-   If cList != NIL
+   If cList != Nil
 
       Do While (nPos := At(cSep, cList)) > 0
          AAdd(aList, Left(cList, nPos - 1))        // Add a new element
@@ -3417,7 +3417,7 @@ Static Function PathToArray(cList)
       AAdd(aList, cList)              // Add final element
 
       // Strip ending delimiters
-      AEval(aList, {|x, i|IIf(Right(x, 1) $ cDirSep, aList[i] := hb_StrShrink(x), NIL)})
+      AEval(aList, {|x, i|IIf(Right(x, 1) $ cDirSep, aList[i] := hb_StrShrink(x), Nil)})
    EndIf
 
    Return aList
@@ -3444,7 +3444,7 @@ Function __dbgExprValidBlock(cType)
       EndSwitch
    EndIf
 
-   If cTypeName != NIL
+   If cTypeName != Nil
       Return {|u|IIf(Type(u) == "UE", (__dbgAlert("Expression error"), False), Type(u) == cType .OR. (__dbgAlert("Must be " + cTypeName), False))}
    EndIf
 
@@ -3470,7 +3470,7 @@ Function __dbgInput(nRow, nCol, nWidth, cValue, bValid, cColor, nSize)
       Case nKey == K_ESC
          Exit
       Case nKey == K_ENTER
-         If bValid == NIL .OR. Eval(bValid, oGet:getValue())
+         If bValid == Nil .OR. Eval(bValid, oGet:getValue())
             cValue := oGet:getValue()
             lOK := True
             Exit
@@ -3578,7 +3578,7 @@ Function __dbgValToStr(uVal)
    Case "H" ; Return "{ => }"
    Case "P" ; Return "<pointer>"
    Otherwise
-      If uVal == NIL
+      If uVal == Nil
          Return "NIL"
       EndIf
    EndSwitch
@@ -3609,7 +3609,7 @@ Function __dbgValToExp(uVal)
    Case "H" ; Return "{ => }"
    Case "P" ; Return "<pointer>"
    Otherwise
-      If uVal == NIL
+      If uVal == Nil
          Return "NIL"
       EndIf
    EndSwitch

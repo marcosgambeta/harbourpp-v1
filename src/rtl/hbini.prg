@@ -56,7 +56,7 @@
 // You can pass a list of "potential" .ini files in a ';' separated path;
 // the first readable file will be loaded.
 //
-// On error, the function returns NIL. On success, you will have an hash
+// On error, the function returns Nil. On success, you will have an hash
 // array of this form:
 //
 //    {"MAIN" => {"Key1" => "Val1", ... , "KeyN" => "ValN"},
@@ -210,7 +210,7 @@ Static Function hb_iniStringLow(hIni, cData, lKeyCaseSens, cSplitters, lAutoMain
             hIni[cLine] := hCurrentSection
          EndIf
       // Is it a valid key
-      ElseIf Len(aKeyVal := hb_regexSplit(reSplitters, cLine, NIL, NIL, 1)) == 1
+      ElseIf Len(aKeyVal := hb_regexSplit(reSplitters, cLine, Nil, Nil, 1)) == 1
          // TODO: Signal error
       Else
          // If not case sensitive, use upper keys
@@ -318,4 +318,4 @@ Function hb_iniWriteStr(hIni, cCommentBegin, cCommentEnd, lAutoMain)
       cBuffer += cCommentEnd + cNewLine
    EndIf
 
-   Return IIf(Empty(cBuffer), NIL, cBuffer)
+   Return IIf(Empty(cBuffer), Nil, cBuffer)

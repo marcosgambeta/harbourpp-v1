@@ -309,7 +309,7 @@ METHOD HBProfile:sort(b)
 
    Local lProfile := __SetProfiler(False)
 
-   ASort(::aProfile, NIL, NIL, b)
+   ASort(::aProfile, Nil, Nil, b)
 
    __SetProfiler(lProfile)
 
@@ -495,7 +495,7 @@ METHOD HBProfileReport:generate(bFilter)
 
    hb_default(@bFilter, {||True})
 
-   ::emitHeader():oProfile:forEach({|o|IIf(Eval(bFilter, o), ::emitLine(o), NIL)})
+   ::emitHeader():oProfile:forEach({|o|IIf(Eval(bFilter, o), ::emitLine(o), Nil)})
 
    __SetProfiler(lProfile)
 

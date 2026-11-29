@@ -58,7 +58,7 @@ ENDCLASS
 
 METHOD hb_Get:hideInput(lHideInput)
 
-   If lHideInput != NIL
+   If lHideInput != Nil
       ::lHideInput := __eInstVar53(Self, "HIDEINPUT", lHideInput, "L", 1001)
    EndIf
 
@@ -66,7 +66,7 @@ METHOD hb_Get:hideInput(lHideInput)
 
 METHOD hb_Get:style(cStyle)
 
-   If cStyle != NIL
+   If cStyle != Nil
       ::cStyle := __eInstVar53(Self, "STYLE", cStyle, "C", 1001, {||Len(cStyle) == 1})
    EndIf
 

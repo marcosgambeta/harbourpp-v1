@@ -49,7 +49,7 @@ THREAD STATIC t_aObjects
 
 Function hb_SetObject(oSelf, bConstructor)
 
-   If t_aObjects == NIL
+   If t_aObjects == Nil
       t_aObjects := {}
       AAdd(t_aObjects, oSelf)
    Else
@@ -67,7 +67,7 @@ Function hb_EndObject()
       oSelf := ATail(t_aObjects)
    Else
       oSelf := t_aObjects[1]
-      t_aObjects := NIL
+      t_aObjects := Nil
    EndIf
 
    Return oSelf

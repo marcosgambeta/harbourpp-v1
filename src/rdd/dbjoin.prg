@@ -69,7 +69,7 @@ Function __dbJoin(cAlias, cFile, aFields, bFor, cRDD, nConnection, cCodePage)
 
    BEGIN SEQUENCE
 
-      dbCreate(cFile, aStruct, cRDD, True, "", NIL, cCodePage, nConnection)
+      dbCreate(cFile, aStruct, cRDD, True, "", Nil, cCodePage, nConnection)
       nResult := Select()
       aJoinList := __JoinList(nMaster, nDetail, nResult, aStruct)
 
@@ -98,7 +98,7 @@ Function __dbJoin(cAlias, cFile, aFields, bFor, cRDD, nConnection, cCodePage)
       lError := True
    END SEQUENCE
 
-   If nResult != NIL
+   If nResult != Nil
       dbSelectArea(nResult)
       dbCloseArea()
    EndIf
@@ -129,11 +129,11 @@ Static Function __FieldTwo(cAlias, aFields)
 
    aStruct := {}
    bFind := {| cFld | cFld == cField }
-   AEval(dbStruct(), {|aFld|cField := aFld[DBS_NAME], IIf(AScan(aFields, bFind) == 0, NIL, AAdd(aStruct, aFld))})
+   AEval(dbStruct(), {|aFld|cField := aFld[DBS_NAME], IIf(AScan(aFields, bFind) == 0, Nil, AAdd(aStruct, aFld))})
 
    dbSelectArea(cAlias)
    bFind := {| cFld | "->" $ cFld .AND. SubStr(cFld, At("->", cFld) + 2) == cField }
-   AEval(dbStruct(), {|aFld|cField := aFld[DBS_NAME], IIf(AScan(aFields, bFind) == 0, NIL, AAdd(aStruct, aFld))})
+   AEval(dbStruct(), {|aFld|cField := aFld[DBS_NAME], IIf(AScan(aFields, bFind) == 0, Nil, AAdd(aStruct, aFld))})
 
    Return aStruct
 

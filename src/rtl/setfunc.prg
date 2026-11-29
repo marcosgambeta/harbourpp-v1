@@ -64,7 +64,7 @@ Procedure __SetFunction(nFunctionKey, xKeySeq)
    If hb_IsString(xKeySeq)
       SetKey(nFunctionKey, {||__Keyboard(), hb_keyPut(xKeySeq)})
    Else
-      SetKey(nFunctionKey, NIL)
+      SetKey(nFunctionKey, Nil)
    EndIf
 
    Return

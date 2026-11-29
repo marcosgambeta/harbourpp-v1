@@ -57,12 +57,12 @@ Function __eInstVar52(oVar, cMethod, xValue, cType, nSubCode, xMin, xMax)
 
    If ValType(xValue) == cType
       lError := False
-      If xMin != NIL
+      If xMin != Nil
          lError := !xValue >= xMin
       EndIf
       // NOTE: In CA-Cl*pper 5.2, xMin validation result is
-      //       ignored when xMax != NIL. Harbour is doing the same.
-      If xMax != NIL
+      //       ignored when xMax != Nil. Harbour is doing the same.
+      If xMax != Nil
          lError := !xValue <= xMax
       EndIf
    Else

@@ -112,7 +112,7 @@ Function __MenuTo(bBlock, cVariable)
       nHiLited := 0
 #endif
 
-      nSaveCursor := SetCursor(IIf(Set(_SET_INTENSITY), SC_NONE, NIL))
+      nSaveCursor := SetCursor(IIf(Set(_SET_INTENSITY), SC_NONE, Nil))
       cSaveReadVar := ReadVar(hb_asciiUpper(cVariable))
       xMsg := ""
       nMsgCol := 0
@@ -178,7 +178,7 @@ Function __MenuTo(bBlock, cVariable)
             // wait for a keystroke
             nKey := Inkey(0)
 
-            If (bAction := SetKey(nKey)) != NIL
+            If (bAction := SetKey(nKey)) != Nil
 
                Eval(bBlock, n)
                Eval(bAction, ProcName(1), ProcLine(1), hb_asciiUpper(cVariable))

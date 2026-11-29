@@ -62,7 +62,7 @@
 #define RPT_HEADER      1       // Array of header strings
 #define RPT_WIDTH       2       // Numeric, report page width
 #define RPT_LMARGIN     3       // Numeric, report page offset
-#define RPT_RMARGIN     4       // NIL, Not used
+#define RPT_RMARGIN     4       // Nil, Not used
 #define RPT_LINES       5       // Numeric, number of lines per page
 #define RPT_SPACING     6       // Numeric, single=1, double=2
 #define RPT_BEJECT      7       // Logical, eject before 1st page, True=Yes False=No
@@ -212,7 +212,7 @@ METHOD Init(cFrmName AS STRING, ;
 
    // Resolve parameters
 
-   If cFRMName == NIL
+   If cFRMName == Nil
       err := ErrorNew()
       err:severity := ES_ERROR
       err:genCode := EG_ARG
@@ -249,7 +249,7 @@ METHOD Init(cFrmName AS STRING, ;
       If lSummary                    // Set the summary only flag
          ::aReportData[RPT_SUMMARY] := lSummary
       EndIf
-      If lBEject != NIL .AND. lBEject
+      If lBEject != Nil .AND. lBEject
          ::aReportData[RPT_BEJECT]  := False
       EndIf
       If lPlain                      // Set plain report flag
@@ -283,7 +283,7 @@ METHOD Init(cFrmName AS STRING, ;
 
       // Initialize ::aReportTotals to track both group and report totals, then
       // set the column total elements to 0 if they are to be totaled, otherwise
-      // leave them NIL
+      // leave them Nil
       ::aReportTotals := Array(Len(::aReportData[RPT_GROUPS]) + 1, Len(::aReportData[RPT_COLUMNS]))
 
       // Column total elements
@@ -401,14 +401,14 @@ METHOD Init(cFrmName AS STRING, ;
    END SEQUENCE
 
    // Clean up and leave
-   ::aReportData    := NIL          // Recover the space
-   ::aReportTotals  := NIL
-   ::aGroupTotals   := NIL
-   ::nPageNumber    := NIL
-   ::lFirstPass     := NIL
-   ::nLinesLeft     := NIL
-   ::lFormFeeds     := NIL
-   ::nMaxLinesAvail := NIL
+   ::aReportData    := Nil          // Recover the space
+   ::aReportTotals  := Nil
+   ::aGroupTotals   := Nil
+   ::nPageNumber    := Nil
+   ::lFirstPass     := Nil
+   ::nLinesLeft     := Nil
+   ::lFormFeeds     := Nil
+   ::nMaxLinesAvail := Nil
 
    // clean up
    Set(_SET_PRINTER, lPrintOn)    // Set the printer back to prior state
@@ -483,7 +483,7 @@ METHOD ReportHeader() CLASS HBReportForm
 
       For nHeadLine := 1 To nLinesInHeader
 
-         cHeader := RTrim(XMEMOLINE(LTrim(cLine), NIL, nHeadLine))
+         cHeader := RTrim(XMEMOLINE(LTrim(cLine), Nil, nHeadLine))
          AAdd(aPageHeader, Space((nRPageSize - ::aReportData[RPT_LMARGIN] - ;
             Len(cHeader)) / 2) + cHeader)
       Next
@@ -508,7 +508,7 @@ METHOD ReportHeader() CLASS HBReportForm
          If !aCol:__enumIsFirst()
             aPageHeader[nLinesInHeader + nLine] += " "
          EndIf
-         If aCol[RCT_HEADER][nLine] == NIL
+         If aCol[RCT_HEADER][nLine] == Nil
             aPageHeader[nLinesInHeader + nLine] += Space(aCol[RCT_WIDTH])
          ElseIf aCol[RCT_TYPE] == "N"
             aPageHeader[nLinesInHeader + nLine] += ;
