@@ -145,9 +145,9 @@ METHOD HBBrwText:New(nTop, nLeft, nBottom, nRight, cFileName, cColors, lLineNumb
    ::oBrw:goBottomBlock := {||::nRow := ::nRows}
    ::oBrw:skipBlock := {|n|::Skip(n)}
 
-   IF !Empty(cFileName)
+   If !Empty(cFileName)
       ::LoadFile(cFileName)
-   ENDIF
+   EndIf
 
    Return Self
 
@@ -176,11 +176,11 @@ METHOD HBBrwText:GetLineColor()
 
    Local aColor
 
-   IF __dbgIsBreak(__dbg():pInfo, ::cFileName, ::nRow) >= 0
+   If __dbgIsBreak(__dbg():pInfo, ::cFileName, ::nRow) >= 0
       aColor := IIf(::nRow == ::nActiveLine, {4, 4}, {3, 3})
-   ELSE
+   Else
       aColor := IIf(::nRow == ::nActiveLine, {2, 2}, {1, 1})
-   ENDIF
+   EndIf
 
    Return aColor
 
@@ -206,26 +206,26 @@ METHOD HBBrwText:Resize(nTop, nLeft, nBottom, nRight)
 
    Local lResize := False
 
-   IF hb_IsNumeric(nTop) .AND. nTop != ::nTop
+   If hb_IsNumeric(nTop) .AND. nTop != ::nTop
       ::nTop := nTop
       lResize := True
-   ENDIF
-   IF hb_IsNumeric(nLeft) .AND. nLeft != ::nLeft
+   EndIf
+   If hb_IsNumeric(nLeft) .AND. nLeft != ::nLeft
       ::nLeft := nLeft
       lResize := True
-   ENDIF
-   IF hb_IsNumeric(nBottom) .AND. nBottom != ::nBottom
+   EndIf
+   If hb_IsNumeric(nBottom) .AND. nBottom != ::nBottom
       ::nBottom := nBottom
       lResize := True
-   ENDIF
-   IF hb_IsNumeric(nRight) .AND. nRight != ::nRight
+   EndIf
+   If hb_IsNumeric(nRight) .AND. nRight != ::nRight
       ::nRight := nRight
       lResize := True
-   ENDIF
-   IF lResize
+   EndIf
+   If lResize
       ::oBrw:Resize(nTop, nLeft, nBottom, nRight)
       ::nWidth := ::nRight - ::nLeft + 1
-   ENDIF
+   EndIf
 
    Return Self
 
@@ -235,9 +235,9 @@ METHOD HBBrwText:Search(cString, lCaseSensitive, nMode)
    Local lFound := False
    Local n
 
-   IF !lCaseSensitive
+   If !lCaseSensitive
       cString := Upper(cString)
-   ENDIF
+   EndIf
 
    Switch hb_defaultValue(nMode, 0)
    Case 0 // From Top
@@ -255,12 +255,12 @@ METHOD HBBrwText:Search(cString, lCaseSensitive, nMode)
    n := ::nRow
 
    Do While Eval(bMove) != 0
-      IF cString $ IIf(lCaseSensitive, ::aRows[::nRow], Upper(::aRows[::nRow]))
+      If cString $ IIf(lCaseSensitive, ::aRows[::nRow], Upper(::aRows[::nRow]))
          lFound := True
          ::oBrw:MoveCursor(::nRow - n)
          ::RefreshAll()
          Exit
-      ENDIF
+      EndIf
    EndDo
 
    Return lFound
@@ -281,17 +281,17 @@ METHOD HBBrwText:Skip(n)
 
    Local nSkipped := 0
 
-   IF n > 0
-      IF ::nRow < ::nRows
+   If n > 0
+      If ::nRow < ::nRows
          nSkipped := Min(::nRows - ::nRow, n)
          ::nRow += nSkipped
-      ENDIF
-   ELSEIF n < 0
-      IF ::nRow > 1
+      EndIf
+   ElseIf n < 0
+      If ::nRow > 1
          nSkipped := Max(1 - ::nRow, n)
          ::nRow += nSkipped
-      ENDIF
-   ENDIF
+      EndIf
+   EndIf
 
    Return nSkipped
 
@@ -299,10 +299,10 @@ METHOD HBBrwText:GoPrev()
 
    Local lMoved := False
 
-   IF ::nRow > 1
+   If ::nRow > 1
       ::nRow--
       lMoved := True
-   ENDIF
+   EndIf
 
    Return lMoved
 
@@ -310,9 +310,9 @@ METHOD HBBrwText:GoNext()
 
    Local lMoved := False
 
-   IF ::nRow < ::nRows
+   If ::nRow < ::nRows
       ::nRow++
       lMoved := True
-   ENDIF
+   EndIf
 
    Return lMoved

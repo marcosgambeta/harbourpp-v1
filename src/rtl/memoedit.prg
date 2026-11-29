@@ -90,7 +90,7 @@ METHOD HBMemoEditor:MemoInit(xUserFunction)
    // Save/Init object internal representation of user function
    ::xUserFunction := xUserFunction
 
-   IF ::UserFunctionIsValid()
+   If ::UserFunctionIsValid()
 
       Do While True
          Switch nUdfReturn := ::xDo(ME_INIT)
@@ -106,7 +106,7 @@ METHOD HBMemoEditor:MemoInit(xUserFunction)
          EndSwitch
          Exit
       EndDo
-   ENDIF
+   EndIf
 
    Return Self
 
@@ -121,35 +121,35 @@ METHOD HBMemoEditor:Edit()
 
    // If I have an user function I need to trap configurable keys and ask to
    // user function if handle them the standard way or not
-   IF ::lEditAllow .AND. ::UserFunctionIsValid()
+   If ::lEditAllow .AND. ::UserFunctionIsValid()
 
       Do While !::lExitEdit
 
          // I need to test this condition here since I never block inside HBEditor:Edit()
          // if there is an user function
-         IF (nKey := Inkey(NIL, hb_bitOr(Set(_SET_EVENTMASK), HB_INKEY_EXT))) == 0
+         If (nKey := Inkey(NIL, hb_bitOr(Set(_SET_EVENTMASK), HB_INKEY_EXT))) == 0
             ::IdleHook()
             nKey := Inkey(0, hb_bitOr(Set(_SET_EVENTMASK), HB_INKEY_EXT))
-         ENDIF
+         EndIf
          nKeyStd := hb_keyStd(nKey)
 
-         IF (bKeyBlock := SetKey(nKeyStd)) != NIL
+         If (bKeyBlock := SetKey(nKeyStd)) != NIL
             Eval(bKeyBlock)
             Loop
-         ENDIF
+         EndIf
 
          // Is it a configurable key?
-         IF nKeyStd $ hConfigurableKeys
+         If nKeyStd $ hConfigurableKeys
             ::HandleUserKey(nKey, ::xDo(IIf(::lDirty, ME_UNKEYX, ME_UNKEY)))
-         ELSE
+         Else
             ::super:Edit(nKey)
-         ENDIF
+         EndIf
       EndDo
-   ELSE
+   Else
       // If I can't edit text buffer or there is not a user function enter standard HBEditor
       // ::Edit() method which is able to handle everything
       ::super:Edit()
-   ENDIF
+   EndIf
 
    Return Self
 
@@ -162,15 +162,15 @@ METHOD HBMemoEditor:KeyboardHook(nKey)
    Local nRow
    Local nCol
 
-   IF ::UserFunctionIsValid() .AND. !::lCallKeyboardHook  // To avoid recursive calls in endless loop. [jarabal]
+   If ::UserFunctionIsValid() .AND. !::lCallKeyboardHook  // To avoid recursive calls in endless loop. [jarabal]
 
       ::lCallKeyboardHook := True
       ::HandleUserKey(nKey, ::xDo(IIf(::lDirty, ME_UNKEYX, ME_UNKEY)))
       ::lCallKeyboardHook := False
 
-   ELSEIF hb_keyStd(nKey) == K_ESC
+   ElseIf hb_keyStd(nKey) == K_ESC
 
-      IF ::lDirty .AND. Set(_SET_SCOREBOARD)
+      If ::lDirty .AND. Set(_SET_SCOREBOARD)
          cBackScr := SaveScreen(0, MaxCol() - 19, 0, MaxCol())
 
          nRow := Row()
@@ -183,24 +183,24 @@ METHOD HBMemoEditor:KeyboardHook(nKey)
          RestScreen(0, MaxCol() - 19, 0, MaxCol(), cBackScr)
          SetPos(nRow, nCol)
 
-         IF Upper(hb_keyChar(nYesNoKey)) == "Y"
+         If Upper(hb_keyChar(nYesNoKey)) == "Y"
             hb_keySetLast(K_ESC)  // Cl*pper compatibility
             ::lSaved := False
             ::lExitEdit := True
-         ENDIF
-      ELSE
+         EndIf
+      Else
          ::lSaved := False
          ::lExitEdit := True
-      ENDIF
-   ENDIF
+      EndIf
+   EndIf
 
    Return Self
 
 METHOD HBMemoEditor:IdleHook()
 
-   IF ::UserFunctionIsValid()
+   If ::UserFunctionIsValid()
       ::xDo(ME_IDLE)
-   ENDIF
+   EndIf
 
    Return Self
 
@@ -211,29 +211,29 @@ METHOD HBMemoEditor:HandleUserKey(nKey, nUdfReturn)
 
       // I won't reach this point during ME_INIT since ME_DEFAULT ends initialization phase of MemoEdit()
 
-      IF hb_IsNumeric(nKey)
+      If hb_IsNumeric(nKey)
          // HBEditor is not able to handle keys with a value higher than 256, but I have to tell him
          // that user wants to save text
-         IF hb_keyStd(nKey) == K_ESC
+         If hb_keyStd(nKey) == K_ESC
             ::lSaved := False
             ::lExitEdit := True
-         ELSE
+         Else
             ::super:Edit(nKey)
-         ENDIF
-      ELSE
+         EndIf
+      Else
          Return False
-      ENDIF
+      EndIf
       Exit
 
    Case ME_DATA
-      IF hb_IsNumeric(nKey)
+      If hb_IsNumeric(nKey)
          // TODO: convert nKey >=1 .and. nKey <= 31 to key value with unicode character
-         IF HB_ULen(hb_keyChar(nKey)) > 0
+         If HB_ULen(hb_keyChar(nKey)) > 0
             ::super:Edit(nKey)
-         ENDIF
-      ELSE
+         EndIf
+      Else
          Return False
-      ENDIF
+      EndIf
       Exit
 
    Case ME_TOGGLEWRAP
@@ -265,11 +265,11 @@ METHOD HBMemoEditor:HandleUserKey(nKey, nUdfReturn)
    Otherwise
 
       // FIXME: Not CA-Cl*pper compatible, see teditor.prg
-      IF (nUdfReturn >= 1 .AND. nUdfReturn <= 31) .OR. nUdfReturn == K_ALT_W
+      If (nUdfReturn >= 1 .AND. nUdfReturn <= 31) .OR. nUdfReturn == K_ALT_W
          ::super:Edit(nUdfReturn)
-      ELSE
+      Else
          Return False
-      ENDIF
+      EndIf
 
    EndSwitch
 
@@ -289,23 +289,23 @@ METHOD HBMemoEditor:xDo(nStatus)
 
 METHOD HBMemoEditor:MoveCursor(nKey)
 
-   IF nKey == K_CTRL_W
+   If nKey == K_CTRL_W
       ::lSaved := True
       ::lExitEdit := True
       Return False
-   ENDIF
+   EndIf
 
    Return ::super:MoveCursor(nKey)
 
 METHOD HBMemoEditor:InsertState(lInsState)
 
-   IF hb_IsLogical(lInsState) .AND. ::lEditAllow
+   If hb_IsLogical(lInsState) .AND. ::lEditAllow
       Set(_SET_INSERT, lInsState)
       SetCursor(IIf(lInsState, SC_INSERT, SC_NORMAL))
-      IF Set(_SET_SCOREBOARD)
+      If Set(_SET_SCOREBOARD)
          hb_DispOutAt(0, MaxCol() - 19, IIf(lInsState, "<insert>", "        "))
-      ENDIF
-   ENDIF
+      EndIf
+   EndIf
 
    Return Self
 
@@ -340,14 +340,14 @@ Function MemoEdit(cString, nTop, nLeft, nBottom, nRight, lEditMode, xUserFunctio
 
    // Contrary to what the NG says, any logical value will make it pass
    // through without any editing.
-   IF !hb_IsLogical(xUserFunction)
+   If !hb_IsLogical(xUserFunction)
       nOldCursor := SetCursor()
       oEd:InsertState(Set(_SET_INSERT))
       oEd:Edit()
-      IF oEd:Saved()
+      If oEd:Saved()
          cString := oEd:GetText(True)
-      ENDIF
+      EndIf
       SetCursor(nOldCursor)
-   ENDIF
+   EndIf
 
    Return cString

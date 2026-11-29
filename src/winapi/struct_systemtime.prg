@@ -96,9 +96,9 @@ CLASS WAS_SYSTEMTIME
 END CLASS
 
 PROCEDURE destroyObject() CLASS WAS_SYSTEMTIME
-   IF ::self_destruction
+   If ::self_destruction
       ::delete()
-   ENDIF
+   EndIf
 Return
 
 // clang-format on

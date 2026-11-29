@@ -64,9 +64,9 @@ CLASS WAS_MONITORINFO
 END CLASS
 
 PROCEDURE destroyObject() CLASS WAS_MONITORINFO
-   IF ::self_destruction
+   If ::self_destruction
       ::delete()
-   ENDIF
+   EndIf
 Return
 
 // clang-format on

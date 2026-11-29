@@ -66,9 +66,9 @@ CLASS WAS_NMHDR
 END CLASS
 
 PROCEDURE destroyObject() CLASS WAS_NMHDR
-   IF ::self_destruction
+   If ::self_destruction
       ::delete()
-   ENDIF
+   EndIf
 Return
 
 // clang-format on

@@ -62,13 +62,13 @@ Function ReadKey()
    Case K_CTRL_W    ; nKey := 14 ; Exit
    Case K_ENTER     ; nKey := 15 ; Exit
    Otherwise
-      IF nKey >= K_SPACE ; nKey := 15
-      ELSE               ; Return 0
-      ENDIF
+      If nKey >= K_SPACE ; nKey := 15
+      Else               ; Return 0
+      EndIf
    EndSwitch
 
-   IF Updated()
+   If Updated()
       nKey += 256
-   ENDIF
+   EndIf
 
    Return nKey

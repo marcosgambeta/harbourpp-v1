@@ -57,9 +57,9 @@ CLASS WAGPPOINT
 END CLASS
 
 PROCEDURE destroyObject() CLASS WAGPPOINT
-   IF ::self_destruction
+   If ::self_destruction
       ::delete()
-   ENDIF
+   EndIf
 Return
 
 // clang-format on

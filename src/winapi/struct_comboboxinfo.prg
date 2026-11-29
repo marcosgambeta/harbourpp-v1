@@ -84,9 +84,9 @@ CLASS WAS_COMBOBOXINFO
 END CLASS
 
 PROCEDURE destroyObject() CLASS WAS_COMBOBOXINFO
-   IF ::self_destruction
+   If ::self_destruction
       ::delete()
-   ENDIF
+   EndIf
 Return
 
 // clang-format on

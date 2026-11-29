@@ -61,11 +61,11 @@ Function __dbJoin(cAlias, cFile, aFields, bFor, cRDD, nConnection, cCodePage)
    Local lError := False
 
    dbSelectArea(nMaster)
-   IF Empty(aStruct := __FieldTwo(cAlias, aFields))
+   If Empty(aStruct := __FieldTwo(cAlias, aFields))
       // NOTE: CA-Cl*pper will leave the wrong workarea (cAlias) selected here.
       //       Harbour is bug compatible. [vszakats]
       Return False
-   ENDIF
+   EndIf
 
    BEGIN SEQUENCE
 
@@ -82,9 +82,9 @@ Function __dbJoin(cAlias, cFile, aFields, bFor, cRDD, nConnection, cCodePage)
          Do While !Eof()
 
             dbSelectArea(nMaster)
-            IF Eval(bFor)
+            If Eval(bFor)
                __doJoinList(aJoinList)
-            ENDIF
+            EndIf
 
             dbSelectArea(nDetail)
             dbSkip()
@@ -98,16 +98,16 @@ Function __dbJoin(cAlias, cFile, aFields, bFor, cRDD, nConnection, cCodePage)
       lError := True
    END SEQUENCE
 
-   IF nResult != NIL
+   If nResult != NIL
       dbSelectArea(nResult)
       dbCloseArea()
-   ENDIF
+   EndIf
 
    dbSelectArea(nMaster)
 
-   IF lError
+   If lError
       Break(oError)
-   ENDIF
+   EndIf
 
    Return True
 
@@ -118,9 +118,9 @@ Static Function __FieldTwo(cAlias, aFields)
    Local aStruct
    Local cField
 
-   IF Empty(aFields)
+   If Empty(aFields)
       Return dbStruct()
-   ENDIF
+   EndIf
 
    aFldTemp := {}
    AEval(aFields, {| cFld | AAdd(aFldTemp, RTrim(Upper(cFld))) })
@@ -158,13 +158,13 @@ Static Procedure __doJoinList(aList)
 
    Local aJoin
 
-   IF Len(aList) > 0
+   If Len(aList) > 0
 
       (aList[1][1])->(dbAppend())
 
       For Each aJoin In aList
          (aJoin[1])->(FieldPut(aJoin[4], (aJoin[2])->(FieldGet(aJoin[3]))))
       Next
-   ENDIF
+   EndIf
 
    Return

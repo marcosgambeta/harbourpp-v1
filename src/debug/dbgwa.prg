@@ -71,15 +71,15 @@ Procedure __dbgShowWorkAreas()
 
    hb_WAEval({|| AAdd(aAlias, {Select(), Alias()}) })
 
-   IF Len(aAlias) == 0
+   If Len(aAlias) == 0
       __dbgAlert("No workareas in use")
       Return
-   ENDIF
+   EndIf
 
-   IF (cur_id := AScan(aAlias, {| x | x[1] == nOldArea })) == 0
+   If (cur_id := AScan(aAlias, {| x | x[1] == nOldArea })) == 0
       cur_id := 1
       dbSelectArea(aAlias[1][1])
-   ENDIF
+   EndIf
 
    // Window creation
 
@@ -105,9 +105,9 @@ Procedure __dbgShowWorkAreas()
 
    oCol:ColorBlock := {|| IIf(aAlias[n1][1] == Select(), {3, 4}, {1, 2}) }
 
-   IF cur_id > 1
+   If cur_id > 1
       aBrw[1]:Configure():MoveCursor(cur_id - 1)
-   ENDIF
+   EndIf
 
    // Info Browse
 
@@ -203,24 +203,24 @@ Static Procedure DlgWorkAreaKey(nKey, oDlg, aBrw, aAlias, /* @ */ aStruc, /* @ *
    Local oDebug := __dbg()
    Local nAlias
 
-   IF nKey == K_TAB .OR. nKey == K_SH_TAB
+   If nKey == K_TAB .OR. nKey == K_SH_TAB
       aBrw[oDebug:nWaFocus]:Dehilite()
       oDebug:nWaFocus += IIf(nKey == K_TAB, 1, -1)
-      IF oDebug:nWaFocus < 1
+      If oDebug:nWaFocus < 1
          oDebug:nWaFocus := 3
-      ENDIF
-      IF oDebug:nWaFocus > 3
+      EndIf
+      If oDebug:nWaFocus > 3
          oDebug:nWaFocus := 1
-      ENDIF
+      EndIf
       aBrw[oDebug:nWaFocus]:Hilite()
       Return
-   ENDIF
+   EndIf
 
    Switch oDebug:nWaFocus
    Case 1
       nAlias := aBrw[1]:Cargo
       WorkAreasKeyPressed(nKey, aBrw[1], Len(aAlias))
-      IF nAlias != aBrw[1]:Cargo
+      If nAlias != aBrw[1]:Cargo
          aBrw[2]:GoTop()
          aBrw[2]:Invalidate()
          aBrw[2]:ForceStable()
@@ -240,7 +240,7 @@ Static Procedure DlgWorkAreaKey(nKey, oDlg, aBrw, aAlias, /* @ */ aStruc, /* @ *
          aBrw[3]:ForceStable()
          aBrw[3]:Dehilite()
          UpdateInfo(oDlg, aAlias[aBrw[1]:Cargo][2])
-      ENDIF
+      EndIf
       Exit
    Case 2
       WorkAreasKeyPressed(nKey, aBrw[2], Len(aInfo))
@@ -257,44 +257,44 @@ Static Procedure WorkAreasKeyPressed(nKey, oBrw, nTotal)
    Switch nKey
    Case K_UP
 
-      IF oBrw:Cargo > 1
+      If oBrw:Cargo > 1
          oBrw:Cargo--
          oBrw:RefreshCurrent()
          oBrw:Up()
          oBrw:ForceStable()
-      ENDIF
+      EndIf
       Exit
 
    Case K_DOWN
 
-      IF oBrw:Cargo < nTotal
+      If oBrw:Cargo < nTotal
          oBrw:Cargo++
          oBrw:RefreshCurrent()
          oBrw:Down()
          oBrw:ForceStable()
-      ENDIF
+      EndIf
       Exit
 
    Case K_HOME
    Case K_CTRL_PGUP
    Case K_CTRL_HOME
 
-      IF oBrw:Cargo > 1
+      If oBrw:Cargo > 1
          oBrw:Cargo := 1
          oBrw:GoTop()
          oBrw:ForceStable()
-      ENDIF
+      EndIf
       Exit
 
    Case K_END
    Case K_CTRL_PGDN
    Case K_CTRL_END
 
-      IF oBrw:Cargo < nTotal
+      If oBrw:Cargo < nTotal
          oBrw:Cargo := nTotal
          oBrw:GoBottom()
          oBrw:ForceStable()
-      ENDIF
+      EndIf
       Exit
 
    EndSwitch
@@ -346,9 +346,9 @@ Static Procedure UpdateInfo(oDlg, cAlias)
 
    Local nOldArea
 
-   IF Empty(cAlias)
+   If Empty(cAlias)
       Return
-   ENDIF
+   EndIf
 
    nOldArea := Select()
 

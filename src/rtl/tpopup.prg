@@ -119,14 +119,14 @@ ENDCLASS
 
 METHOD PopupMenu:addItem(oItem)
 
-   IF hb_IsObject(oItem) .AND. oItem:ClassName() == "MENUITEM"
+   If hb_IsObject(oItem) .AND. oItem:ClassName() == "MENUITEM"
 
       AAdd(::aItems, oItem)
       ::nItemCount++
 
       ::nWidth := Max(__CapMetrics(oItem), ::nWidth)
 
-   ENDIF
+   EndIf
 
    Return Self
 
@@ -134,20 +134,20 @@ METHOD PopupMenu:close(lCloseChild)
 
    __defaultNIL(@lCloseChild, True)
 
-   IF ::isOpen()
+   If ::isOpen()
 
       ::setMetrics()
 
-      IF ::nCurrent > 0 .AND. ::aItems[::nCurrent]:isPopUp() .AND. ::aItems[::nCurrent]:data:isOpen()
+      If ::nCurrent > 0 .AND. ::aItems[::nCurrent]:isPopUp() .AND. ::aItems[::nCurrent]:data:isOpen()
 
          ::aItems[::nCurrent]:data:Close()
-      ENDIF
+      EndIf
 
       RestScreen(::aSaveScr[1], ::aSaveScr[2], ::aSaveScr[3], ::aSaveScr[4], ::aSaveScr[5])
 
       ::aSaveScr := NIL
       ::nCurrent := 0
-   ENDIF
+   EndIf
 
    Return Self
 
@@ -157,21 +157,21 @@ METHOD PopupMenu:delItem(nPos)
    Local nWidth
    Local item
 
-   IF nPos >= 1 .AND. nPos <= ::nItemCount
+   If nPos >= 1 .AND. nPos <= ::nItemCount
 
       nLen := Len(::aItems[nPos]:caption)
 
       hb_ADel(::aItems, nPos, True)
       ::nItemCount--
 
-      IF ::nWidth == nLen + 2
+      If ::nWidth == nLen + 2
          nWidth := 0
          For Each item In ::aItems
             nWidth := Max(__CapMetrics(item), nWidth)
          Next
          ::nWidth := nWidth
-      ENDIF
-   ENDIF
+      EndIf
+   EndIf
 
    Return Self
 
@@ -187,7 +187,7 @@ METHOD PopupMenu:display()
    Local cCaption
    Local nCharPos
 
-   IF ::isOpen()
+   If ::isOpen()
 
       ::setMetrics()
 
@@ -200,29 +200,29 @@ METHOD PopupMenu:display()
 
       hb_DispBox(nTop, nLeft, ::nBottom, ::nRight, SubStr(::cBorder, 1, 8) + " ", hb_ColorIndex(::cColorSpec, 5))
 
-      IF ::lShadowed
+      If ::lShadowed
          hb_Shadow(nTop, nLeft, ::nBottom, ::nRight)
-      ENDIF
+      EndIf
 
       nLeft++
       For Each item In ::aItems
 
          nTop++
 
-         IF item:__issep
+         If item:__issep
 
             hb_DispOutAtBox(nTop, nLeft - 1, SubStr(::cBorder, 9, 1) + Replicate(SubStr(::cBorder, 10, 1), nWidth) + SubStr(::cBorder, 11, 1), hb_ColorIndex(::cColorSpec, 5))
 
-         ELSE
+         Else
             cCaption := PadR(item:caption, nWidth - 1)
 
-            IF item:checked
+            If item:checked
                cCaption := SubStr(item:style, 1, 1) + cCaption
-            ELSE
+            Else
                cCaption := " " + cCaption
-            ENDIF
+            EndIf
 
-            IF item:isPopup()
+            If item:isPopup()
 
                oPopup := item:data
                oPopup:top    := nTop
@@ -231,37 +231,37 @@ METHOD PopupMenu:display()
                oPopup:right  := NIL
 
                cCaption += SubStr(item:style, 2, 1)
-            ELSE
+            Else
                cCaption += " "
-            ENDIF
+            EndIf
 
             item:__row := nTop
             item:__col := nLeft
 
-            IF (nHotKeyPos := At("&", cCaption)) == 0
-               IF (nCharPos := RAt(SubStr(item:style, 2, 1), cCaption)) > 0
+            If (nHotKeyPos := At("&", cCaption)) == 0
+               If (nCharPos := RAt(SubStr(item:style, 2, 1), cCaption)) > 0
                   cCaption := Stuff(cCaption, nCharPos - 1, 1, "")
-               ELSE
+               Else
                   cCaption := hb_StrShrink(cCaption)
-               ENDIF
-            ELSEIF nHotKeyPos == Len(RTrim(cCaption))
+               EndIf
+            ElseIf nHotKeyPos == Len(RTrim(cCaption))
                cCaption := hb_StrShrink(cCaption)
                nHotKeyPos := 0
-            ELSE
+            Else
                cCaption := Stuff(cCaption, nHotKeyPos, 1, "")
-            ENDIF
+            EndIf
 
             hb_DispOutAt(nTop, nLeft, cCaption, hb_ColorIndex(::cColorSpec, IIf(item:__enumIndex() == nCurrent, 1, IIf(item:enabled, 0, 4))))
 
-            IF item:enabled .AND. nHotKeyPos != 0
+            If item:enabled .AND. nHotKeyPos != 0
                hb_DispOutAt(nTop, nLeft + nHotKeyPos - 1, SubStr(cCaption, nHotKeyPos, 1), hb_ColorIndex(::cColorSpec, IIf(item:__enumIndex() == nCurrent, 3, 2)))
-            ENDIF
-         ENDIF
+            EndIf
+         EndIf
       Next
 
       DispEnd()
 
-   ENDIF
+   EndIf
 
    Return Self
 
@@ -279,14 +279,14 @@ METHOD PopupMenu:getAccel(xKey)
       Return 0
    EndCase
 
-   IF Len(cKey) > 0
+   If Len(cKey) > 0
       cKey := "&" + cKey
       For Each item In ::aItems
-         IF hb_AtI(cKey, item:caption) > 0
+         If hb_AtI(cKey, item:caption) > 0
             Return item:__enumIndex()
-         ENDIF
+         EndIf
       Next
-   ENDIF
+   EndIf
 
    Return 0
 
@@ -295,9 +295,9 @@ METHOD PopupMenu:getFirst()
    Local item
 
    For Each item In ::aItems
-      IF item:enabled
+      If item:enabled
          Return item:__enumIndex()
-      ENDIF
+      EndIf
    Next
 
    Return 0
@@ -310,9 +310,9 @@ METHOD PopupMenu:getLast()
    Local item
 
    For Each item In ::aItems DESCEND
-      IF item:enabled
+      If item:enabled
          Return item:__enumIndex()
-      ENDIF
+      EndIf
    Next
 
    Return 0
@@ -322,9 +322,9 @@ METHOD PopupMenu:getNext()
    Local nPos
 
    For nPos := ::nCurrent + 1 To ::nItemCount
-      IF ::aItems[nPos]:enabled
+      If ::aItems[nPos]:enabled
          Return nPos
-      ENDIF
+      EndIf
    Next
 
    Return 0
@@ -334,9 +334,9 @@ METHOD PopupMenu:getPrev()
    Local nPos
 
    For nPos := ::nCurrent - 1 To 1 Step -1
-      IF ::aItems[nPos]:enabled
+      If ::aItems[nPos]:enabled
          Return nPos
-      ENDIF
+      EndIf
    Next
 
    Return 0
@@ -349,9 +349,9 @@ METHOD PopupMenu:getShortCt(nKey)
    Local item
 
    For Each item In ::aItems
-      IF item:shortcut == nKey
+      If item:shortcut == nKey
          Return item:__enumIndex()
-      ENDIF
+      EndIf
    Next
 
    Return 0
@@ -367,33 +367,33 @@ METHOD PopupMenu:hitTest(nMRow, nMCol)
 
    Do Case
    Case nMRow == ::nTop
-      IF nMCol == ::nLeft
+      If nMCol == ::nLeft
          Return HTTOPLEFT
-      ELSEIF nMCol == ::nRight
+      ElseIf nMCol == ::nRight
          Return HTTOPRIGHT
-      ELSEIF nMCol >= ::nLeft .AND. nMCol <= ::nRight
+      ElseIf nMCol >= ::nLeft .AND. nMCol <= ::nRight
          Return HTTOP
-      ENDIF
+      EndIf
    Case nMRow == ::nBottom
-      IF nMCol == ::nLeft
+      If nMCol == ::nLeft
          Return HTBOTTOMLEFT
-      ELSEIF nMCol == ::nRight
+      ElseIf nMCol == ::nRight
          Return HTBOTTOMRIGHT
-      ELSEIF nMCol >= ::nLeft .AND. nMCol <= ::nRight
+      ElseIf nMCol >= ::nLeft .AND. nMCol <= ::nRight
          Return HTBOTTOM
-      ENDIF
+      EndIf
    Case nMCol == ::nLeft
-      IF nMRow >= ::nTop .AND. nMRow <= ::nBottom
+      If nMRow >= ::nTop .AND. nMRow <= ::nBottom
          Return HTLEFT
-      ELSE
+      Else
          Return HTNOWHERE
-      ENDIF
+      EndIf
    Case nMCol == ::nRight
-      IF nMRow >= ::nTop .AND. nMRow <= ::nBottom
+      If nMRow >= ::nTop .AND. nMRow <= ::nBottom
          Return HTRIGHT
-      ELSE
+      Else
          Return HTNOWHERE
-      ENDIF
+      EndIf
    Case nMRow > ::nTop .AND. nMRow < ::nBottom .AND. nMCol > ::nLeft .AND. nMCol < ::nRight
 
       nPos := nMRow - ::nTop
@@ -409,13 +409,13 @@ METHOD PopupMenu:hitTest(nMRow, nMCol)
 
 METHOD PopupMenu:insItem(nPos, oItem)
 
-   IF nPos >= 1 .AND. nPos <= ::nItemCount .AND. hb_IsObject(oItem) .AND. oItem:ClassName() == "MENUITEM"
+   If nPos >= 1 .AND. nPos <= ::nItemCount .AND. hb_IsObject(oItem) .AND. oItem:ClassName() == "MENUITEM"
 
       hb_AIns(::aItems, nPos, oItem, True)
       ::nItemCount++
 
       ::nWidth := Max(__CapMetrics(oItem), ::nWidth)
-   ENDIF
+   EndIf
 
    Return Self
 
@@ -434,25 +434,25 @@ METHOD PopupMenu:open()
    nTop := ::nTop
    nLeft := ::nLeft
 
-   IF (nBottom := ::nBottom) < 0
+   If (nBottom := ::nBottom) < 0
       nBottom := nTop + ::nItemCount + 1
-   ENDIF
-   IF (nRight := ::nRight) < 0
+   EndIf
+   If (nRight := ::nRight) < 0
       nRight := nLeft + ::nWidth + 1
-   ENDIF
+   EndIf
 
-   IF nRight < 0 .OR. nRight > IIf(::lShadowed, MaxCol() - 2, MaxCol())
+   If nRight < 0 .OR. nRight > IIf(::lShadowed, MaxCol() - 2, MaxCol())
       ::nLeft := MaxCol() - ::nWidth - IIf(::lShadowed, 3, 1)
       ::nRight := IIf(::lShadowed, MaxCol() - 2, MaxCol())
       nLeft := ::nLeft
       nRight := ::nRight
       nTop := ::nTop
       nBottom := ::nBottom
-   ENDIF
-   IF ::lShadowed
+   EndIf
+   If ::lShadowed
       nBottom += 1
       nRight  += 2
-   ENDIF
+   EndIf
 
    ::aSaveScr := {nTop, nLeft, nBottom, nRight, SaveScreen(nTop, nLeft, nBottom, nRight)}
 
@@ -462,45 +462,45 @@ METHOD PopupMenu:open()
 
 METHOD PopupMenu:select(nPos)
 
-   IF (nPos >= 1 .AND. nPos <= ::nItemCount .AND. ::nCurrent != nPos .AND. ::aItems[nPos]:enabled) .OR. nPos == 0
+   If (nPos >= 1 .AND. nPos <= ::nItemCount .AND. ::nCurrent != nPos .AND. ::aItems[nPos]:enabled) .OR. nPos == 0
 
 #if 0
-      IF ::isOpen() .AND. ::nCurrent > 0 .AND. ::aItems[::nCurrent]:isPopUp()
+      If ::isOpen() .AND. ::nCurrent > 0 .AND. ::aItems[::nCurrent]:isPopUp()
 
          ::aItems[::nCurrent]:data:close()
-      ENDIF
+      EndIf
 #endif
 
       ::nCurrent := nPos
-   ENDIF
+   EndIf
 
    Return Self
 
 METHOD PopupMenu:setItem(nPos, oItem)
 
-   IF nPos >= 1 .AND. nPos <= ::nItemCount .AND. hb_IsObject(oItem) .AND. oItem:ClassName() == "MENUITEM"
+   If nPos >= 1 .AND. nPos <= ::nItemCount .AND. hb_IsObject(oItem) .AND. oItem:ClassName() == "MENUITEM"
 
       ::aItems[nPos] := oItem
       ::nWidth := Max(__CapMetrics(oItem), ::nWidth)
-   ENDIF
+   EndIf
 
    Return Self // NOTE: CA-Cl*pper returns NIL, which is wrong.
 
 METHOD PopupMenu:setMetrics()
 
-   IF ::nTop != NIL
-   ELSEIF ::nBottom == NIL
+   If ::nTop != NIL
+   ElseIf ::nBottom == NIL
       ::nTop := Int((MaxRow() - (::nItemCount + 2)) / 2)
-   ELSE
+   Else
       ::nTop := ::nBottom - ::nItemCount - 1
-   ENDIF
+   EndIf
 
-   IF ::nLeft != NIL
-   ELSEIF ::nRight == NIL
+   If ::nLeft != NIL
+   ElseIf ::nRight == NIL
       ::nLeft := Int((MaxCol() - (::nWidth + 2)) / 2)
-   ELSE
+   Else
       ::nLeft := ::nRight - ::nWidth - 1
-   ENDIF
+   EndIf
 
    ::nBottom := ::nTop + ::nItemCount + 1
    ::nRight := ::nLeft + ::nWidth + 1
@@ -509,32 +509,32 @@ METHOD PopupMenu:setMetrics()
 
 METHOD PopupMenu:border(cBorder)
 
-   IF cBorder != NIL
+   If cBorder != NIL
       ::cBorder := __eInstVar53(Self, "BORDER", cBorder, "C", 1001, {||Len(cBorder) == 0 .OR. Len(cBorder) == 11})
-   ENDIF
+   EndIf
 
    Return ::cBorder
 
 METHOD PopupMenu:bottom(nBottom)
 
 #ifdef HB_CLP_STRICT
-   IF nBottom != NIL
+   If nBottom != NIL
       ::nBottom := __eInstVar53(Self, "BOTTOM", nBottom, "N", 1001)
-   ENDIF
+   EndIf
 #else
-   IF PCount() > 0
+   If PCount() > 0
       ::nBottom := IIf(nBottom == NIL, NIL, __eInstVar53(Self, "BOTTOM", nBottom, "N", 1001))
-   ENDIF
+   EndIf
 #endif
 
    Return ::nBottom
 
 METHOD PopupMenu:colorSpec(cColorSpec)
 
-   IF cColorSpec != NIL
+   If cColorSpec != NIL
       ::cColorSpec := __eInstVar53(Self, "COLORSPEC", cColorSpec, "C", 1001, ;
          {||!Empty(hb_ColorIndex(cColorSpec, 5)) .AND. Empty(hb_ColorIndex(cColorSpec, 6))})
-   ENDIF
+   EndIf
 
    Return ::cColorSpec
 
@@ -547,13 +547,13 @@ METHOD PopupMenu:itemCount()
 METHOD PopupMenu:left(nLeft)
 
 #ifdef HB_CLP_STRICT
-   IF nLeft != NIL
+   If nLeft != NIL
       ::nLeft := __eInstVar53(Self, "LEFT", nLeft, "N", 1001)
-   ENDIF
+   EndIf
 #else
-   IF PCount() > 0
+   If PCount() > 0
       ::nLeft := IIf(nLeft == NIL, NIL, __eInstVar53(Self, "LEFT", nLeft, "N", 1001))
-   ENDIF
+   EndIf
 #endif
 
    Return ::nLeft
@@ -561,13 +561,13 @@ METHOD PopupMenu:left(nLeft)
 METHOD PopupMenu:right(nRight)
 
 #ifdef HB_CLP_STRICT
-   IF nRight != NIL
+   If nRight != NIL
       ::nRight := __eInstVar53(Self, "RIGHT", nRight, "N", 1001)
-   ENDIF
+   EndIf
 #else
-   IF PCount() > 0
+   If PCount() > 0
       ::nRight := IIf(nRight == NIL, NIL, __eInstVar53(Self, "RIGHT", nRight, "N", 1001))
-   ENDIF
+   EndIf
 #endif
 
    Return ::nRight
@@ -575,13 +575,13 @@ METHOD PopupMenu:right(nRight)
 METHOD PopupMenu:top(nTop)
 
 #ifdef HB_CLP_STRICT
-   IF nTop != NIL
+   If nTop != NIL
       ::nTop := __eInstVar53(Self, "TOP", nTop, "N", 1001)
-   ENDIF
+   EndIf
 #else
-   IF PCount() > 0
+   If PCount() > 0
       ::nTop := IIf(nTop == NIL, NIL, __eInstVar53(Self, "TOP", nTop, "N", 1001))
-   ENDIF
+   EndIf
 #endif
 
    Return ::nTop
@@ -593,22 +593,22 @@ METHOD PopupMenu:Init(nTop, nLeft, nBottom, nRight)
 
    Local cColor
 
-   IF hb_IsNumeric(nTop)
+   If hb_IsNumeric(nTop)
       ::nTop := nTop
-   ENDIF
-   IF hb_IsNumeric(nLeft)
+   EndIf
+   If hb_IsNumeric(nLeft)
       ::nLeft := nLeft
-   ENDIF
-   IF hb_IsNumeric(nBottom)
+   EndIf
+   If hb_IsNumeric(nBottom)
       ::nBottom := nBottom
-   ENDIF
-   IF hb_IsNumeric(nRight)
+   EndIf
+   If hb_IsNumeric(nRight)
       ::nRight := nRight
-   ENDIF
+   EndIf
 
-   IF IsDefColor()
+   If IsDefColor()
       ::cColorSpec := "N/W,W/N,W+/W,W+/N,N+/W,W/N"
-   ELSE
+   Else
       cColor := SetColor()
       ::cColorSpec := ;
          hb_ColorIndex(cColor, CLR_UNSELECTED) + "," + ;
@@ -617,7 +617,7 @@ METHOD PopupMenu:Init(nTop, nLeft, nBottom, nRight)
          hb_ColorIndex(cColor, CLR_ENHANCED) + "," + ;
          hb_ColorIndex(cColor, CLR_STANDARD) + "," + ;
          hb_ColorIndex(cColor, CLR_BORDER)
-   ENDIF
+   EndIf
 
    Return Self
 

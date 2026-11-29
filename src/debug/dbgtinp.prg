@@ -96,9 +96,9 @@ METHOD HBDbInput:new(nRow, nCol, nWidth, cValue, cColor, nSize)
 METHOD HBDbInput:SetColor(cColor)
 
    ::acColor := {hb_ColorIndex(cColor, CLR_STANDARD), hb_ColorIndex(cColor, CLR_ENHANCED)}
-   IF hb_ColorToN(::acColor[2]) == -1
+   If hb_ColorToN(::acColor[2]) == -1
       ::acColor[2] := ::acColor[1]
-   ENDIF
+   EndIf
 
    Return Self
 
@@ -121,11 +121,11 @@ METHOD HBDbInput:setValue(cValue)
 
 METHOD HBDbInput:display()
 
-   IF ::nPos < ::nFirst
+   If ::nPos < ::nFirst
       ::nFirst := ::nPos
-   ELSEIF ::nPos - ::nFirst >= ::nWidth
+   ElseIf ::nPos - ::nFirst >= ::nWidth
       ::nFirst := ::nPos - ::nWidth + 1
-   ENDIF
+   EndIf
    hb_DispOutAt(::nRow, ::nCol, SubStr(::cValue, ::nFirst, ::nWidth), ::acColor[2])
 
    Return Self
@@ -147,27 +147,27 @@ METHOD HBDbInput:applyKey(nKey)
       Exit
    Case K_END
       ::nPos := Len(RTrim(::cValue)) + 1
-      IF ::nPos > ::nSize
+      If ::nPos > ::nSize
          ::nPos := ::nSize
-      ENDIF
+      EndIf
       Exit
    Case K_LEFT
-      IF ::nPos > 1
+      If ::nPos > 1
          ::nPos--
-      ENDIF
+      EndIf
       Exit
    Case K_RIGHT
-      IF ::nPos < ::nSize
+      If ::nPos < ::nSize
          ::nPos++
-      ENDIF
+      EndIf
       Exit
    Case K_DEL
       ::cValue := Stuff(::cValue, ::nPos, 1, "") + " "
       Exit
    Case K_BS
-      IF ::nPos > 1
+      If ::nPos > 1
          ::cValue := Stuff(::cValue, --::nPos, 1, "") + " "
-      ENDIF
+      EndIf
       Exit
    Case K_CTRL_Y
    Case K_CTRL_DEL
@@ -178,22 +178,22 @@ METHOD HBDbInput:applyKey(nKey)
       Set(_SET_INSERT, !Set(_SET_INSERT))
       Exit
    Otherwise
-      IF hb_keyChar(nKey) == ""
+      If hb_keyChar(nKey) == ""
          lUpdate := False
-      ELSE
-         IF Set(_SET_INSERT)
+      Else
+         If Set(_SET_INSERT)
             ::cValue := Left(Stuff(::cValue, ::nPos, 0, hb_keyChar(nKey)), ::nSize)
-         ELSE
+         Else
             ::cValue := Stuff(::cValue, ::nPos, 1, hb_keyChar(nKey))
-         ENDIF
-         IF ::nPos < ::nSize
+         EndIf
+         If ::nPos < ::nSize
             ::nPos++
-         ENDIF
-      ENDIF
+         EndIf
+      EndIf
    EndSwitch
 
-   IF lUpdate
+   If lUpdate
       ::display()
-   ENDIF
+   EndIf
 
    Return Self

@@ -64,9 +64,9 @@ ENDCLASS
 
 METHOD hb_PopupMenu:shadowed(lShadowed)
 
-   IF lShadowed != NIL
+   If lShadowed != NIL
       ::lShadowed := __eInstVar53(Self, "SHADOWED", lShadowed, "L", 1001)
-   ENDIF
+   EndIf
 
    Return ::lShadowed
 
@@ -77,46 +77,46 @@ METHOD hb_PopupMenu:setCoors(nRow, nCol, lTop)
 
    ::setMetrics()
 
-   IF ::nTop == -1 .OR. ::nLeft == -1
+   If ::nTop == -1 .OR. ::nLeft == -1
       ::nTop    := nRow
       ::nLeft   := nCol
       ::nBottom := ::nTop + ::nItemCount + 1
       ::nRight  := ::nLeft + ::nWidth - 1
 
-      IF ::nRight > MaxCol()
+      If ::nRight > MaxCol()
          nDif     := ::nRight - MaxCol()
          ::nRight -= nDif
          ::nLeft  -= nDif
-         IF !lTop
+         If !lTop
             ::nTop++
             ::nBottom++
-         ENDIF
-      ENDIF
+         EndIf
+      EndIf
 
-      IF ::nLeft < 0
+      If ::nLeft < 0
          nDif     := ::nLeft
          ::nRight -= nDif
          ::nLeft  -= nDif
-      ENDIF
+      EndIf
 
-      IF ::nBottom > MaxRow()
+      If ::nBottom > MaxRow()
          nDif      := ::nBottom - MaxRow()
          ::nBottom -= nDif
          ::nTop    -= nDif
-      ENDIF
+      EndIf
 
-      IF ::nTop < 0
+      If ::nTop < 0
          nDif      := ::nTop
          ::nBottom -= nDif
          ::nTop    -= nDif
-      ENDIF
+      EndIf
 
       For Each oItem In ::aItems
-         IF oItem:isPopup()
+         If oItem:isPopup()
             oItem:data:setCoors(nRow + oItem:__enumIndex(), ::nRight + 1, False)
-         ENDIF
+         EndIf
       Next
-   ENDIF
+   EndIf
 
    Return Self
 
@@ -143,18 +143,18 @@ METHOD hb_PopupMenu:isShortCut(nKey, /* @ */ nID)
    Case nShortCut == 0
       nTotal := ::nItemCount
       nItem  := ::nCurrent
-      IF nItem == 0
+      If nItem == 0
          nItem := 1
-      ENDIF
+      EndIf
 
       // Loop to wrap around through TopMenu from Current Item:
       For i := 1 To nTotal
-         IF (oItem := ::getItem(nItem)):enabled .AND. oItem:isPopUp() .AND. oItem:data:isQuick(nKey, @nID)
+         If (oItem := ::getItem(nItem)):enabled .AND. oItem:isPopUp() .AND. oItem:data:isQuick(nKey, @nID)
             Return True
-         ENDIF
-         IF ++nItem > nTotal
+         EndIf
+         If ++nItem > nTotal
             nItem := 1
-         ENDIF
+         EndIf
       Next
 
    EndCase
@@ -166,24 +166,24 @@ METHOD hb_PopupMenu:isQuick(nKey, /* @ */ nID)
    Local nShortCut
    Local oItem
 
-   IF (nShortCut := ::getShortCt(nKey)) == 0
+   If (nShortCut := ::getShortCt(nKey)) == 0
 
       For Each oItem In ::aItems
-         IF oItem:Enabled .AND. oItem:isPopUp() .AND. oItem:data:isQuick(nKey, @nID)
+         If oItem:Enabled .AND. oItem:isPopUp() .AND. oItem:data:isQuick(nKey, @nID)
             Return True
-         ENDIF
+         EndIf
       Next
 
-   ELSEIF !(oItem := ::getItem(nShortCut)):IsPopUp()
+   ElseIf !(oItem := ::getItem(nShortCut)):IsPopUp()
 
-      IF oItem:enabled
+      If oItem:enabled
          ::select(nShortCut)
          Eval(oItem:data, oItem)
          nID := oItem:id
          Return True
-      ENDIF
+      EndIf
 
-   ENDIF
+   EndIf
 
    Return False
 

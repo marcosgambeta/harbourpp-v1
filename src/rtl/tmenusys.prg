@@ -124,50 +124,50 @@ METHOD HBMenuSys:Modal(nSelection, nMsgRow, nMsgLeft, nMsgRight, cMsgColor, GetL
    ::nMsgRight  := nMsgRight
    ::cMsgColor  := cMsgColor
 
-   IF (::lMsgFlag := hb_IsNumeric(::nMsgRow) .AND. hb_IsNumeric(::nMsgLeft) .AND. hb_IsNumeric(::nMsgRight))
+   If (::lMsgFlag := hb_IsNumeric(::nMsgRow) .AND. hb_IsNumeric(::nMsgLeft) .AND. hb_IsNumeric(::nMsgRight))
 
-      IF !hb_IsString(::cMsgColor)
+      If !hb_IsString(::cMsgColor)
          ::cMsgColor := GetClrPair(SetColor(), 1)
-      ENDIF
+      EndIf
 
       Scroll(::nMsgRow, ::nMsgLeft, ::nMsgRow, ::nMsgRight)
 
       ::cMsgSaveS := SaveScreen(::nMsgRow, ::nMsgLeft, ::nMsgRow, ::nMsgRight)
-   ENDIF
+   EndIf
 
    oTopMenu:select(nSelection)
 
-   IF oTopMenu:ClassName() == "TOPBARMENU" .OR. oTopMenu:isOpen
+   If oTopMenu:ClassName() == "TOPBARMENU" .OR. oTopMenu:isOpen
       oTopMenu:display()
-   ELSE
+   Else
       oTopMenu:open()
-   ENDIF
+   EndIf
 
-   IF nSelection <= 0
+   If nSelection <= 0
 
       Do While nSelection <= 0
 
          nKey := Inkey(0, hb_bitOr(INKEY_KEYBOARD, INKEY_LDOWN))
 
-         IF nKey == K_LBUTTONDOWN .OR. nKey == K_LDBLCLK
+         If nKey == K_LBUTTONDOWN .OR. nKey == K_LDBLCLK
             nSelection := oTopMenu:hitTest(MRow(), MCol())
 
-         ELSEIF (nSelection := oTopMenu:getAccel(nKey)) != 0
+         ElseIf (nSelection := oTopMenu:getAccel(nKey)) != 0
 
-         ELSEIF IsShortcut(oTopMenu, nKey, @nReturn)
+         ElseIf IsShortcut(oTopMenu, nKey, @nReturn)
             Return nReturn
-         ELSE
+         Else
             nSelection := 1
-         ENDIF
+         EndIf
       EndDo
 
       oTopMenu:select(nSelection)
       oTopMenu:display()
-   ENDIF
+   EndIf
 
-   IF !oTopMenu:getItem(nSelection):enabled
+   If !oTopMenu:getItem(nSelection):enabled
       Return 0
-   ENDIF
+   EndIf
 
    ::aMenuList      := Array(16)
    ::nMenuLevel     := 1
@@ -181,175 +181,175 @@ METHOD HBMenuSys:Modal(nSelection, nMsgRow, nMsgLeft, nMsgRight, cMsgColor, GetL
 
       nKey := Inkey(0)
 
-      IF (bKeyBlock := SetKey(nKey)) != NIL
+      If (bKeyBlock := SetKey(nKey)) != NIL
          Eval(bKeyBlock, ProcName(1), ProcLine(1), "")
          Loop
-      ENDIF
+      EndIf
 
       Do Case
       Case nKey == K_MOUSEMOVE
 
-         IF lLeftDown
+         If lLeftDown
 
-            IF !::MHitTest(@oNewMenu, @nNewLevel, @nNewItem)  // hit nowhere.
+            If !::MHitTest(@oNewMenu, @nNewLevel, @nNewItem)  // hit nowhere.
 
-            ELSEIF nNewLevel != ::nMenuLevel  // menu level change.
+            ElseIf nNewLevel != ::nMenuLevel  // menu level change.
 
-               IF nNewItem != oNewMenu:current .AND. oNewMenu:GetItem(nNewItem):enabled
+               If nNewItem != oNewMenu:current .AND. oNewMenu:GetItem(nNewItem):enabled
                   ::oMenu := oNewMenu
                   ::PopChild(nNewLevel)
                   ::oMenu:select(nNewItem)
                   ::oMenu:display()
                   ::PushMenu()
                   ::ShowMsg(True)
-               ENDIF
+               EndIf
 
-            ELSEIF nNewItem != oNewMenu:Current()  // menu item change.
+            ElseIf nNewItem != oNewMenu:Current()  // menu item change.
 
                ::PopChild(::nMenuLevel)
 
-               IF ::oMenu:getItem(nNewItem):enabled
+               If ::oMenu:getItem(nNewItem):enabled
                   ::oMenu:select(nNewItem)
                   ::oMenu:display()
                   ::PushMenu()
                   ::ShowMsg(True)
-               ENDIF
-            ENDIF
-         ENDIF
+               EndIf
+            EndIf
+         EndIf
 
       Case nKey == K_DOWN
 
-         IF ::oMenu:ClassName() == "TOPBARMENU"
-            IF ::PushMenu()
+         If ::oMenu:ClassName() == "TOPBARMENU"
+            If ::PushMenu()
                ::ShowMsg(True)
-            ENDIF
-         ELSE
+            EndIf
+         Else
             nTemp := ::oMenu:getNext()
-            IF nTemp == 0
+            If nTemp == 0
                nTemp := ::oMenu:getFirst()
-            ENDIF
+            EndIf
             ::oMenu:select(nTemp)
             ::oMenu:display()
             ::ShowMsg(True)
-         ENDIF
+         EndIf
 
       Case nKey == K_UP
 
-         IF !::oMenu:ClassName() == "TOPBARMENU"
+         If !::oMenu:ClassName() == "TOPBARMENU"
             nTemp := ::oMenu:getPrev()
-            IF nTemp == 0
+            If nTemp == 0
                nTemp := ::oMenu:getLast()
-            ENDIF
+            EndIf
             ::oMenu:select(nTemp)
             ::oMenu:display()
             ::ShowMsg(True)
-         ENDIF
+         EndIf
 
       Case nKey == K_LEFT
 
-         IF (lSubMenu := (::nMenuLevel > 1))
+         If (lSubMenu := (::nMenuLevel > 1))
             ::PopMenu()
-         ENDIF
+         EndIf
 
-         IF ::oMenu:ClassName() == "TOPBARMENU"
+         If ::oMenu:ClassName() == "TOPBARMENU"
             nTemp := ::oMenu:getPrev()
-            IF nTemp == 0
+            If nTemp == 0
                nTemp := ::oMenu:getLast()
-            ENDIF
+            EndIf
             ::oMenu:select(nTemp)
             ::oMenu:display()
-            IF lSubMenu
+            If lSubMenu
                ::PushMenu()
-            ENDIF
-         ENDIF
+            EndIf
+         EndIf
          ::ShowMsg(True)
 
       Case nKey == K_RIGHT
 
-         IF (lSubMenu := (::nMenuLevel > 1))
+         If (lSubMenu := (::nMenuLevel > 1))
             ::PopMenu()
-         ENDIF
+         EndIf
 
-         IF ::oMenu:ClassName() == "TOPBARMENU"
+         If ::oMenu:ClassName() == "TOPBARMENU"
             nTemp := ::oMenu:getNext()
-            IF nTemp == 0
+            If nTemp == 0
                nTemp := ::oMenu:getFirst()
-            ENDIF
+            EndIf
             ::oMenu:select(nTemp)
             ::oMenu:display()
-            IF lSubMenu
+            If lSubMenu
                ::PushMenu()
-            ENDIF
-         ENDIF
+            EndIf
+         EndIf
          ::ShowMsg(True)
 
       Case nKey == K_ENTER
 
-         IF ::PushMenu()
+         If ::PushMenu()
             ::ShowMsg(True)
-         ELSE
+         Else
             ::ShowMsg(False)
             nReturn := ::execute()
-            IF nReturn != 0
+            If nReturn != 0
                Exit
-            ENDIF
-         ENDIF
+            EndIf
+         EndIf
 
       Case nKey == K_ESC // go to previous menu
 
-         IF ::PopMenu()
+         If ::PopMenu()
             ::oMenu:display()
             ::ShowMsg(True)
-         ELSE
-            IF IS_IN(::oMenu:ClassName(), "POPUPMENU|HB_POPUPMENU")
+         Else
+            If IS_IN(::oMenu:ClassName(), "POPUPMENU|HB_POPUPMENU")
                ::oMenu:close()
-            ENDIF
+            EndIf
 
             nReturn := -1  // Bail out if at the top menu item
             Exit
-         ENDIF
+         EndIf
 
       Case nKey == K_LBUTTONDOWN
 
-         IF !::MHitTest(@oNewMenu, @nNewLevel, @nNewItem)
+         If !::MHitTest(@oNewMenu, @nNewLevel, @nNewItem)
 
-            IF GetList != NIL .AND. HitTest(GetList, MRow(), MCol(), ::GetMsgArray()) != 0
+            If GetList != NIL .AND. HitTest(GetList, MRow(), MCol(), ::GetMsgArray()) != 0
                GetActive():ExitState := GE_MOUSEHIT
                ReadStats(SNLASTEXIT, GE_MOUSEHIT) // Reset Get System values
-               IF IS_IN(::oMenu:ClassName(), "POPUPMENU|HB_POPUPMENU")
+               If IS_IN(::oMenu:ClassName(), "POPUPMENU|HB_POPUPMENU")
                   ::PopMenu()
-               ENDIF
+               EndIf
                nReturn := -1
                Exit
-            ENDIF
+            EndIf
 
-            IF IS_IN(::oMenu:ClassName(), "POPUPMENU|HB_POPUPMENU")
+            If IS_IN(::oMenu:ClassName(), "POPUPMENU|HB_POPUPMENU")
                ::PopMenu()
-            ENDIF
+            EndIf
 
-         ELSEIF nNewLevel == ::nMenuLevel
+         ElseIf nNewLevel == ::nMenuLevel
             ::oMenu:select(nNewItem)
             ::oMenu:display()
             ::PushMenu()
             ::ShowMsg(True)
 
-         ELSE
+         Else
             ::nMenuLevel := nNewLevel
             ::oMenu      := ::aMenuList[::nMenuLevel]
 
             nMenuItem := ::oMenu:current
-            IF (oMenuItem := ::oMenu:getItem(::oMenu:Current)):isPopUp()
+            If (oMenuItem := ::oMenu:getItem(::oMenu:Current)):isPopUp()
                oMenuItem:data:close()
-            ENDIF
+            EndIf
 
-            IF nMenuItem != nNewItem
+            If nMenuItem != nNewItem
                ::oMenu:select(nNewItem)
                ::oMenu:display()
                ::PushMenu()
-            ENDIF
+            EndIf
 
             ::ShowMsg(True)
-         ENDIF
+         EndIf
 
          lLeftDown := True
 
@@ -357,74 +357,74 @@ METHOD HBMenuSys:Modal(nSelection, nMsgRow, nMsgLeft, nMsgRight, cMsgColor, GetL
 
          lLeftDown := False
 
-         IF ::MHitTest(@oNewMenu, @nNewLevel, @nNewItem) .AND. nNewLevel == ::nMenuLevel
+         If ::MHitTest(@oNewMenu, @nNewLevel, @nNewItem) .AND. nNewLevel == ::nMenuLevel
 
-            IF nNewItem == ::oMenu:current
+            If nNewItem == ::oMenu:current
                ::ShowMsg(False)
                nReturn := ::execute()
-               IF nReturn != 0
+               If nReturn != 0
                   Exit
-               ENDIF
-            ENDIF
-         ENDIF
+               EndIf
+            EndIf
+         EndIf
 
       Case (nNewItem := ::oMenu:getAccel(nKey)) != 0
 
-         IF ::oMenu:getItem(nNewItem):enabled
+         If ::oMenu:getItem(nNewItem):enabled
             ::oMenu:select(nNewItem)
             ::oMenu:display()
 
-            IF !::PushMenu()
+            If !::PushMenu()
                ::ShowMsg(False)
                nReturn := ::execute()
-               IF nReturn != 0
+               If nReturn != 0
                   Exit
-               ENDIF
-            ENDIF
+               EndIf
+            EndIf
             ::ShowMsg(True)
-         ENDIF
+         EndIf
 
       Case IsShortcut(oTopMenu, nKey, @nReturn)
 
-         IF nReturn != 0
+         If nReturn != 0
             Exit
-         ENDIF
+         EndIf
 
       Case GetList != NIL .AND. (nNewItem := Accelerator(GetList, nKey, ::GetMsgArray())) != 0
 
          GetActive():ExitState := GE_SHORTCUT
          ReadStats(SNNEXTGET, nNewItem)  // reset get system values
-         IF IS_IN(::oMenu:ClassName(), "POPUPMENU|HB_POPUPMENU")
+         If IS_IN(::oMenu:ClassName(), "POPUPMENU|HB_POPUPMENU")
             ::PopMenu()
-         ENDIF
+         EndIf
 
          nReturn := -1
          Exit
 
       Case (nNewItem := oTopMenu:getAccel(nKey)) != 0  // check for the top menu item accelerator key
 
-         IF oTopMenu:getItem(nNewItem):enabled
+         If oTopMenu:getItem(nNewItem):enabled
             ::PopAll()
             ::oMenu:select(nNewItem)
             ::oMenu:display()
-            IF oTopMenu:getItem(nNewItem):isPopUp()
+            If oTopMenu:getItem(nNewItem):isPopUp()
                ::PushMenu()
-            ELSE
+            Else
                ::ShowMsg(False)
                nReturn := ::execute()
-               IF nReturn != 0
+               If nReturn != 0
                   Exit
-               ENDIF
-            ENDIF
+               EndIf
+            EndIf
             ::ShowMsg(True)
-         ENDIF
+         EndIf
 
       EndCase
    EndDo
 
-   IF ::lMsgFlag
+   If ::lMsgFlag
       RestScreen(::nMsgRow, ::nMsgLeft, ::nMsgRow, ::nMsgRight, ::cMsgSaveS)
-   ENDIF
+   EndIf
 
    ::PopAll()
 
@@ -439,30 +439,30 @@ METHOD HBMenuSys:PushMenu()
 
    Local oNewMenu := ::oMenu:getItem(::oMenu:current)
 
-   IF hb_IsObject(oNewMenu) .AND. oNewMenu:IsPopUp
+   If hb_IsObject(oNewMenu) .AND. oNewMenu:IsPopUp
 
       ::oMenu := oNewMenu:data
       ::aMenuList[++::nMenuLevel] := ::oMenu
       ::oMenu:select(::oMenu:getFirst())
 
-      IF !::oMenu:isOpen
+      If !::oMenu:isOpen
          ::oMenu:open()
-      ENDIF
+      EndIf
 
       Return True
-   ENDIF
+   EndIf
 
    Return False
 
 /* Close SubMenuItem and Return to the upper MenuItem level. */
 METHOD HBMenuSys:PopMenu()
 
-   IF ::nMenuLevel > 1
+   If ::nMenuLevel > 1
       ::oMenu:select(0)
       ::oMenu:close(True)
       ::oMenu := ::aMenuList[--::nMenuLevel] // Decrement MenuItem level and assign
       Return True
-   ENDIF
+   EndIf
 
    Return False
 
@@ -472,23 +472,23 @@ METHOD HBMenuSys:PopChild(nNewLevel)
    Local oOldMenuItem
    Local nCurrent
 
-   IF (nCurrent := ::oMenu:current) != 0
+   If (nCurrent := ::oMenu:current) != 0
       oOldMenuItem := ::oMenu:getItem(nCurrent)
-      IF oOldMenuItem:isPopUp
+      If oOldMenuItem:isPopUp
          oOldMenuItem:data:close()
          ::nMenuLevel := nNewLevel
          Return True
-      ENDIF
-   ENDIF
+      EndIf
+   EndIf
 
    Return False
 
 /* Close all Menus below Top Menu and Return to upper MenuItem level. */
 METHOD HBMenuSys:PopAll()
 
-   IF ::aMenuList[2] != NIL
+   If ::aMenuList[2] != NIL
       ::aMenuList[2]:close()
-   ENDIF
+   EndIf
    // Set the menu level and position relative to the top menu item:
    ::nMenuLevel := 1
    ::oMenu      := ::aMenuList[1]
@@ -502,35 +502,35 @@ METHOD HBMenuSys:Execute()
    Local lPas := True
 
    // Execute the Data block if selected MenuItem is !IsPopUp:
-   IF hb_IsObject(oNewMenu) .AND. !oNewMenu:IsPopUp
+   If hb_IsObject(oNewMenu) .AND. !oNewMenu:IsPopUp
 
-      IF IS_IN(::oMenu:ClassName(), "TOPBARMENU|POPUPMENU|HB_POPUPMENU")
+      If IS_IN(::oMenu:ClassName(), "TOPBARMENU|POPUPMENU|HB_POPUPMENU")
          SetPos(::nOldRow, ::nOldCol)
          SetCursor(::nOldCursor)
          Eval(oNewMenu:data, oNewMenu)
          SetCursor(SC_NONE)
          lPas := False
-      ENDIF
+      EndIf
 
       // Pop the Menu:
       // ::oMenu:select(IIf(::PopMenu(), ::oMenu:current, 0))
 
       // Display newly selected current menu item:
-      IF IS_IN(::oMenu:ClassName(), "POPUPMENU|HB_POPUPMENU") .AND. ::nMenuLevel == 1 .AND. !::oMenu:isOpen
+      If IS_IN(::oMenu:ClassName(), "POPUPMENU|HB_POPUPMENU") .AND. ::nMenuLevel == 1 .AND. !::oMenu:isOpen
 
          ::oMenu:open()
-      ENDIF
+      EndIf
 
-      IF lPas
+      If lPas
          ::oMenu:close()
          SetPos(::nOldRow, ::nOldCol)
          SetCursor(::nOldCursor)
          Eval(oNewMenu:data, oNewMenu)
          SetCursor(SC_NONE)
-      ENDIF
+      EndIf
 
       Return oNewMenu:Id
-   ENDIF
+   EndIf
 
    Return 0
 
@@ -563,23 +563,23 @@ METHOD HBMenuSys:ShowMsg(lMode)
    Local nCurrent
    Local cMsg
 
-   IF hb_defaultValue(::lOldMsgFlag, False)
+   If hb_defaultValue(::lOldMsgFlag, False)
       RestScreen(::nMsgRow, ::nMsgLeft, ::nMsgRow, ::nMsgRight, ::cMsgSaveS)
-   ENDIF
+   EndIf
 
-   IF lMode
-      IF !hb_IsString(::cMsgColor)
+   If lMode
+      If !hb_IsString(::cMsgColor)
          ::cMsgColor := GetClrPair(SetColor(), 1)
-      ENDIF
+      EndIf
 
-      IF ::lMsgFlag .AND. (nCurrent := ::oMenu:current) != 0 .AND. !Empty(cMsg := ::oMenu:getItem(nCurrent):message)
+      If ::lMsgFlag .AND. (nCurrent := ::oMenu:current) != 0 .AND. !Empty(cMsg := ::oMenu:getItem(nCurrent):message)
 
          hb_DispOutAt(::nMsgRow, ::nMsgLeft, PadC(cMsg, ::nMsgRight - ::nMsgLeft + 1), ::cMsgColor)
-      ENDIF
+      EndIf
 
       ::cOldMessage := cMsg
       ::lOldMsgFlag := ::lMsgFlag
-   ENDIF
+   EndIf
 
    Return True
 

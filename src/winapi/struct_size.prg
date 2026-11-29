@@ -60,9 +60,9 @@ CLASS WAS_SIZE
 END CLASS
 
 PROCEDURE destroyObject() CLASS WAS_SIZE
-   IF ::self_destruction
+   If ::self_destruction
       ::delete()
-   ENDIF
+   EndIf
 Return
 
 // clang-format on

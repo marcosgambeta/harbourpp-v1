@@ -114,7 +114,7 @@ METHOD ScrollBar:display()
    Local nEnd
    Local nPos
 
-   IF ::CalcThumbPos()
+   If ::CalcThumbPos()
 
       cStyle  := ::cStyle
       nOffset := ::nOffset
@@ -125,7 +125,7 @@ METHOD ScrollBar:display()
 
       cColor := hb_ColorIndex(::cColorSpec, 0)
 
-      IF ::nOrient == SCROLL_VERTICAL
+      If ::nOrient == SCROLL_VERTICAL
 
          For nPos := nStart + 1 To nEnd
             hb_DispOutAt(nPos, nOffset, SubStr(cStyle, 2, 1), cColor)
@@ -135,7 +135,7 @@ METHOD ScrollBar:display()
          hb_DispOutAt(nStart, nOffset, SubStr(cStyle, 1, 1), cColor)
          hb_DispOutAt(nStart + ::nThumbPos, nOffset, SubStr(cStyle, 3, 1), cColor)
          hb_DispOutAt(nEnd + 1, nOffset, SubStr(cStyle, 4, 1), cColor)
-      ELSE
+      Else
 
          hb_DispOutAt(nOffset, nStart + 1, Replicate(SubStr(cStyle, 2, 1), nEnd - nStart), cColor)
 
@@ -144,12 +144,12 @@ METHOD ScrollBar:display()
          hb_DispOutAt(nOffset, nStart + ::nThumbPos, SubStr(cStyle, 3, 1), cColor)
          hb_DispOutAt(nOffset, nEnd + 1, SubStr(cStyle, 4, 1), cColor)
 
-      ENDIF
+      EndIf
 
       DispEnd()
 
       Return True
-   ENDIF
+   EndIf
 
    Return False
 
@@ -157,32 +157,32 @@ METHOD ScrollBar:update()
 
    Local nOldThumbPos := ::nThumbPos
 
-   IF hb_IsEvalItem(::bSBlock)
+   If hb_IsEvalItem(::bSBlock)
       Eval(::bSBlock)
-   ENDIF
+   EndIf
 
-   IF ::CalcThumbPos() .AND. nOldThumbPos != ::nThumbPos
+   If ::CalcThumbPos() .AND. nOldThumbPos != ::nThumbPos
 
       DispBegin()
 
-      IF ::nOrient == SCROLL_VERTICAL
+      If ::nOrient == SCROLL_VERTICAL
          hb_DispOutAt(::nStart + nOldThumbPos, ::nOffSet, SubStr(::cStyle, 2, 1), hb_ColorIndex(::cColorSpec, 0))
          hb_DispOutAt(::nStart + ::nThumbPos, ::nOffset, SubStr(::cStyle, 3, 1), hb_ColorIndex(::cColorSpec, 1))
-      ELSE
+      Else
          hb_DispOutAt(::nOffset, ::nStart + nOldThumbPos, SubStr(::cStyle, 2, 1), hb_ColorIndex(::cColorSpec, 0))
          hb_DispOutAt(::nOffset, ::nStart + ::nThumbPos, SubStr(::cStyle, 3, 1), hb_ColorIndex(::cColorSpec, 1))
-      ENDIF
+      EndIf
 
       DispEnd()
 
       Return True
-   ENDIF
+   EndIf
 
    Return False
 
 METHOD ScrollBar:hitTest(nMRow, nMCol)
 
-   IF ::nOrient == SCROLL_VERTICAL
+   If ::nOrient == SCROLL_VERTICAL
 
       Do Case
       Case nMCol != ::nOffset
@@ -200,7 +200,7 @@ METHOD ScrollBar:hitTest(nMRow, nMCol)
          Return HTSCROLLTHUMBDRAG
       EndCase
 
-      IF nMCol == ::nOffset + 1 .OR. nMCol == ::nOffset
+      If nMCol == ::nOffset + 1 .OR. nMCol == ::nOffset
 
          Do Case
          Case nMCol != ::nOffset .AND. nMCol != ::nOffset + 1
@@ -217,8 +217,8 @@ METHOD ScrollBar:hitTest(nMRow, nMCol)
          Case nMRow == ::nThumbPos + ::nStart
             Return HTSCROLLTHUMBDRAG
          EndCase
-      ENDIF
-   ELSE
+      EndIf
+   Else
 
       Do Case
       Case nMRow != ::nOffset
@@ -235,7 +235,7 @@ METHOD ScrollBar:hitTest(nMRow, nMCol)
       Case nMCol == ::nThumbPos + ::nStart
          Return HTSCROLLTHUMBDRAG
       EndCase
-   ENDIF
+   EndIf
 
    Return HTNOWHERE
 
@@ -244,89 +244,89 @@ METHOD ScrollBar:barLength()
 
 METHOD ScrollBar:bitmaps(aBitmaps)
 
-   IF hb_IsArray(aBitmaps) .AND. Len(aBitmaps) == 3
+   If hb_IsArray(aBitmaps) .AND. Len(aBitmaps) == 3
 
       ::aBitmaps := aBitmaps
-   ENDIF
+   EndIf
 
    Return ::aBitmaps
 
 METHOD ScrollBar:colorSpec(cColorSpec)
 
-   IF hb_IsString(cColorSpec) .AND. !Empty(hb_ColorIndex(cColorSpec, 1)) .AND. Empty(hb_ColorIndex(cColorSpec, 2))
+   If hb_IsString(cColorSpec) .AND. !Empty(hb_ColorIndex(cColorSpec, 1)) .AND. Empty(hb_ColorIndex(cColorSpec, 2))
 
       ::cColorSpec := cColorSpec
-   ENDIF
+   EndIf
 
    Return ::cColorSpec
 
 METHOD ScrollBar:current(nCurrent)
 
-   IF hb_IsNumeric(nCurrent) .AND. nCurrent <= ::nTotal .AND. nCurrent != ::nCurrent
+   If hb_IsNumeric(nCurrent) .AND. nCurrent <= ::nTotal .AND. nCurrent != ::nCurrent
 
       ::nCurrent := nCurrent
-   ENDIF
+   EndIf
 
    Return ::nCurrent
 
 METHOD ScrollBar:end(nEnd)
 
-   IF hb_IsNumeric(nEnd) .AND. nEnd >= ::nStart .AND. nEnd != ::nEnd
+   If hb_IsNumeric(nEnd) .AND. nEnd >= ::nStart .AND. nEnd != ::nEnd
 
       ::nEnd := nEnd
       ::nBarLength := nEnd - ::nStart - 1
-   ENDIF
+   EndIf
 
    Return ::nEnd
 
 METHOD ScrollBar:offset(nOffset)
 
-   IF hb_IsNumeric(nOffset) .AND. nOffset != ::nOffset
+   If hb_IsNumeric(nOffset) .AND. nOffset != ::nOffset
 
       ::nOffset := nOffset
-   ENDIF
+   EndIf
 
    Return ::nOffset
 
 METHOD ScrollBar:orient(nOrient)
 
-   IF hb_IsNumeric(nOrient) .AND. (nOrient == SCROLL_VERTICAL .OR. nOrient == SCROLL_HORIZONTAL)
+   If hb_IsNumeric(nOrient) .AND. (nOrient == SCROLL_VERTICAL .OR. nOrient == SCROLL_HORIZONTAL)
 
       ::nOrient := nOrient
-   ENDIF
+   EndIf
 
    Return ::nOrient
 
 METHOD ScrollBar:sBlock(bSBlock)
 
-   IF hb_IsEvalItem(bSBlock)
+   If hb_IsEvalItem(bSBlock)
       ::bSBlock := bSBlock
-   ENDIF
+   EndIf
 
    Return ::bSBlock
 
 METHOD ScrollBar:start(nStart)
 
-   IF hb_IsNumeric(nStart) .AND. nStart <= ::nEnd .AND. nStart != ::nStart
+   If hb_IsNumeric(nStart) .AND. nStart <= ::nEnd .AND. nStart != ::nStart
 
       ::nStart := nStart
       ::nBarLength := ::nEnd - nStart - 1
-   ENDIF
+   EndIf
 
    Return ::nStart
 
 METHOD ScrollBar:style(cStyle)
 
-   IF hb_IsString(cStyle) .AND. Len(cStyle) == 4
+   If hb_IsString(cStyle) .AND. Len(cStyle) == 4
 
       ::cStyle := cStyle
-   ENDIF
+   EndIf
 
    Return ::cStyle
 
 METHOD ScrollBar:thumbPos(nThumbPos)
 
-   IF hb_IsNumeric(nThumbPos)
+   If hb_IsNumeric(nThumbPos)
 
       Do Case
       Case nThumbPos < 1
@@ -340,16 +340,16 @@ METHOD ScrollBar:thumbPos(nThumbPos)
       EndCase
 
       ::lOverride := (nThumbPos != 0)
-   ENDIF
+   EndIf
 
    Return ::nThumbPos
 
 METHOD ScrollBar:total(nTotal)
 
-   IF hb_IsNumeric(nTotal) .AND. nTotal >= 2 .AND. nTotal != ::nTotal
+   If hb_IsNumeric(nTotal) .AND. nTotal >= 2 .AND. nTotal != ::nTotal
 
       ::nTotal := nTotal
-   ENDIF
+   EndIf
 
    Return ::nTotal
 
@@ -358,13 +358,13 @@ METHOD ScrollBar:CalcThumbPos()
    Local nBarLength := ::nBarLength
    Local nTotal := ::nTotal
 
-   IF nBarLength < 2 .OR. nTotal < 2
+   If nBarLength < 2 .OR. nTotal < 2
       Return False
-   ENDIF
+   EndIf
 
-   IF !::lOverride
+   If !::lOverride
       ::nThumbPos := Min(Max(Round(::nCurrent * ((nBarLength - 1) / nTotal) + 1, 0), 1), nBarLength)
-   ENDIF
+   EndIf
 
    Return True
 
@@ -384,14 +384,14 @@ METHOD ScrollBar:Init(nStart, nEnd, nOffset, bSBlock, nOrient)
 
    __defaultNIL(@nOrient, SCROLL_VERTICAL)
 
-   IF !hb_IsNumeric(nStart) .OR. ;
+   If !hb_IsNumeric(nStart) .OR. ;
       !hb_IsNumeric(nEnd) .OR. ;
       !hb_IsNumeric(nOffset) .OR. ;
       !ValType(bSBlock) $ "BU" .OR. ;
       !hb_IsNumeric(nOrient) .OR. ;
       (nOrient != SCROLL_VERTICAL .AND. nOrient != SCROLL_HORIZONTAL)
       Return Nil
-   ENDIF
+   EndIf
 
    ::end        := nEnd
    ::offSet     := nOffset

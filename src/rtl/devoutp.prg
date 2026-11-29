@@ -47,8 +47,8 @@
 
 Procedure DevOutPict(xValue, cPicture, cColor)
 
-   IF ValType(xValue) $ "CMNDTL"
+   If ValType(xValue) $ "CMNDTL"
       DevOut(Transform(xValue, cPicture), cColor)
-   ENDIF
+   EndIf
 
    Return

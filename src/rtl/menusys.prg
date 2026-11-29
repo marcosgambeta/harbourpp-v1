@@ -99,21 +99,21 @@ Function IsShortcut(oMenu, nKey, /* @ */ nID)
       nTotal := oMenu:itemCount
       nItem  := oMenu:current
 
-      IF nItem == 0
+      If nItem == 0
          nItem := 1
-      ENDIF
+      EndIf
 
       // Loop to wrap around through TopMenu from Current Item:
       For i := 1 To nTotal
 
-         IF (oItem := oMenu:getItem(nItem)):enabled .AND. oItem:isPopUp() .AND. IsQuick(oItem:data, nKey, @nID)
+         If (oItem := oMenu:getItem(nItem)):enabled .AND. oItem:isPopUp() .AND. IsQuick(oItem:data, nKey, @nID)
 
             Return True
-         ENDIF
+         EndIf
 
-         IF ++nItem > nTotal
+         If ++nItem > nTotal
             nItem := 1
-         ENDIF
+         EndIf
       Next
 
    EndCase
@@ -129,19 +129,19 @@ Function IsQuick(oMenu, nKey, /* @ */ nID)
    Local nShortCut
    Local oItem
 
-   IF (nShortCut := oMenu:getShortCt(nKey)) == 0
+   If (nShortCut := oMenu:getShortCt(nKey)) == 0
 
       nTotal := oMenu:itemCount
 
       For nItem := 1 To nTotal
 
-         IF (oItem := oMenu:getItem(nItem)):enabled .AND. oItem:isPopUp() .AND. IsQuick(oItem:data, nKey, @nID)
+         If (oItem := oMenu:getItem(nItem)):enabled .AND. oItem:isPopUp() .AND. IsQuick(oItem:data, nKey, @nID)
 
             Return True
-         ENDIF
+         EndIf
       Next
 
-   ELSEIF !(oItem := oMenu:getItem(nShortCut)):isPopUp() .AND. oItem:enabled
+   ElseIf !(oItem := oMenu:getItem(nShortCut)):isPopUp() .AND. oItem:enabled
 
       oMenu:select(nShortCut)
       Eval(oItem:data, oItem)
@@ -149,7 +149,7 @@ Function IsQuick(oMenu, nKey, /* @ */ nID)
 
       Return True
 
-   ENDIF
+   EndIf
 
    Return False
 

@@ -106,20 +106,20 @@ METHOD HBDbMenu:aMenus(xNewVal)
 
    THREAD STATIC t_aMenus
 
-   IF PCount() > 0
+   If PCount() > 0
       t_aMenus := xNewVal
-   ENDIF
+   EndIf
 
    Return t_aMenus
 
 METHOD HBDbMenu:New()
 
-   IF ::aMenus == NIL
+   If ::aMenus == NIL
       ::aMenus := {}
       ::lPopup := False
-   ELSE
+   Else
       ::lPopup := True
-   ENDIF
+   EndIf
 
    ::nTop         := 0
    ::nLeft        := 0
@@ -138,19 +138,19 @@ METHOD HBDbMenu:AddItem(oMenuItem)
    Local oLastMenu := ATail(::aMenus)
    Local oLastMenuItem
 
-   IF oLastMenu:lPopup
+   If oLastMenu:lPopup
       oMenuItem:nRow := Len(oLastMenu:aItems)
       oMenuItem:nCol := oLastMenu:nLeft + 1
-   ELSE
+   Else
       oMenuItem:nRow := 0
-      IF Len(oLastMenu:aItems) > 0
+      If Len(oLastMenu:aItems) > 0
          oLastMenuItem := ATail(oLastMenu:aItems)
          oMenuItem:nCol := oLastMenuItem:nCol + ;
             Len(StrTran(oLastMenuItem:cPrompt, "~"))
-      ELSE
+      Else
          oMenuItem:nCol := 0
-      ENDIF
-   ENDIF
+      EndIf
+   EndIf
 
    AAdd(ATail(::aMenus):aItems, oMenuItem)
 
@@ -161,13 +161,13 @@ METHOD PROCEDURE HBDbMenu:Build()
    Local nPos := 0
    Local oMenuItem
 
-   IF Len(::aMenus) == 1           // pulldown menu
+   If Len(::aMenus) == 1           // pulldown menu
       For Each oMenuItem In ::aItems
          oMenuItem:nRow := 0
          oMenuItem:nCol := nPos
          nPos += Len(StrTran(oMenuItem:cPrompt, "~"))
       Next
-   ELSE
+   Else
       oMenuItem := ATail(::aMenus[Len(::aMenus) - 1]:aItems)
       ::nTop    := oMenuItem:nRow + 1
       ::nLeft   := oMenuItem:nCol
@@ -180,13 +180,13 @@ METHOD PROCEDURE HBDbMenu:Build()
       ::nRight  := nPos + 1
       ::nBottom := ::nTop + Len(::aItems) + 1
       For Each oMenuItem In ::aItems
-         IF !hb_LeftEq(oMenuItem:cPrompt, "-")
+         If !hb_LeftEq(oMenuItem:cPrompt, "-")
             oMenuItem:cPrompt := " " + PadR(oMenuItem:cPrompt, ::nRight - ::nLeft - 1)
-         ENDIF
+         EndIf
       Next
       ATail(::aMenus[Len(::aMenus) - 1]:aItems):bAction := ATail(::aMenus)
       ::aMenus := ASize(::aMenus, Len(::aMenus) - 1)
-   ENDIF
+   EndIf
 
    Return
 
@@ -194,14 +194,14 @@ METHOD PROCEDURE HBDbMenu:ClosePopup(nPopup)
 
    Local oPopup
 
-   IF nPopup != 0
+   If nPopup != 0
       oPopup := ::aItems[nPopup]:bAction
-      IF hb_IsObject(oPopup)
+      If hb_IsObject(oPopup)
          __dbgRestScreen(oPopup:nTop, oPopup:nLeft, oPopup:nBottom + 1, oPopup:nRight + 2, oPopup:cBackImage)
          oPopup:cBackImage := NIL
-      ENDIF
+      EndIf
       ::aItems[nPopup]:Display(::cClrPopup, ::cClrHotKey)
-   ENDIF
+   EndIf
 
    Return
 
@@ -217,20 +217,20 @@ METHOD PROCEDURE HBDbMenu:Display()
 
    Local oMenuItem
 
-   IF ::lPopup
+   If ::lPopup
       ::cBackImage := __dbgSaveScreen(::nTop, ::nLeft, ::nBottom + 1, ::nRight + 2)
       hb_DispBox(::nTop, ::nLeft, ::nBottom, ::nRight, HB_B_SINGLE_UNI, ::cClrPopup)
       hb_Shadow(::nTop, ::nLeft, ::nBottom, ::nRight)
-   ELSE
+   Else
       hb_Scroll(0, 0, 0, MaxCol(), NIL, NIL, ::cClrPopup)
-   ENDIF
+   EndIf
 
    For Each oMenuItem In ::aItems
-      IF oMenuItem:cPrompt == "-"  // Separator
+      If oMenuItem:cPrompt == "-"  // Separator
          hb_DispOutAtBox(oMenuItem:nRow, ::nLeft, hb_UTF8ToStrBox("├" + Replicate("─", ::nRight - ::nLeft - 1) + "┤"), ::cClrPopup)
-      ELSE
+      Else
          oMenuItem:Display(::cClrPopup, ::cClrHotKey)
-      ENDIF
+      EndIf
    Next
 
    Return
@@ -240,10 +240,10 @@ METHOD PROCEDURE HBDbMenu:EvalAction()
    Local oPopup := ::aItems[::nOpenPopup]:bAction
    Local oMenuItem := oPopup:aItems[oPopup:nOpenPopup]
 
-   IF oMenuItem:bAction != NIL
+   If oMenuItem:bAction != NIL
       ::Close()
       Eval(oMenuItem:bAction, oMenuItem)
-   ENDIF
+   EndIf
 
    Return
 
@@ -252,9 +252,9 @@ METHOD HBDbMenu:GetHotKeyPos(cKey)
    Local oMenuItem
 
    For Each oMenuItem In ::aItems
-      IF Upper(SubStr(oMenuItem:cPrompt, At("~", oMenuItem:cPrompt) + 1, 1)) == cKey
+      If Upper(SubStr(oMenuItem:cPrompt, At("~", oMenuItem:cPrompt) + 1, 1)) == cKey
          Return oMenuItem:__enumIndex()
-      ENDIF
+      EndIf
    Next
 
    Return 0
@@ -264,10 +264,10 @@ METHOD HBDbMenu:GetItemOrdByCoors(nRow, nCol)
    Local oMenuItem
 
    For Each oMenuItem In ::aItems
-      IF oMenuItem:nRow == nRow .AND. nCol >= oMenuItem:nCol .AND. ;
+      If oMenuItem:nRow == nRow .AND. nCol >= oMenuItem:nCol .AND. ;
          nCol <= oMenuItem:nCol + Len(oMenuItem:cPrompt) - 2
          Return oMenuItem:__enumIndex()
-      ENDIF
+      EndIf
    Next
 
    Return 0
@@ -278,14 +278,14 @@ METHOD HBDbMenu:GetItemByIdent(uIdent)
    Local oItem
 
    For Each oMenuItem In ::aItems
-      IF hb_IsObject(oMenuItem:bAction)
-         IF (oItem := oMenuItem:bAction:GetItemByIdent(uIdent)) != NIL
+      If hb_IsObject(oMenuItem:bAction)
+         If (oItem := oMenuItem:bAction:GetItemByIdent(uIdent)) != NIL
             Return oItem
-         ENDIF
-      ELSEIF ValType(oMenuItem:Ident) == ValType(uIdent) .AND. ;
+         EndIf
+      ElseIf ValType(oMenuItem:Ident) == ValType(uIdent) .AND. ;
          oMenuItem:Ident == uIdent
          Return oMenuItem
-      ENDIF
+      EndIf
    Next
 
    Return Nil
@@ -294,11 +294,11 @@ METHOD PROCEDURE HBDbMenu:GoBottom()
 
    Local oPopup
 
-   IF ::IsOpen()
+   If ::IsOpen()
       oPopup := ::aItems[::nOpenPopup]:bAction
       oPopup:DeHilite()
       oPopup:ShowPopup(Len(oPopup:aItems))
-   ENDIF
+   EndIf
 
    Return
 
@@ -306,23 +306,23 @@ METHOD PROCEDURE HBDbMenu:GoLeft()
 
    Local oMenuItem := ::aItems[::nOpenPopup]
 
-   IF ::nOpenPopup != 0
-      IF ::lPopup
+   If ::nOpenPopup != 0
+      If ::lPopup
          oMenuItem:Display(::cClrPopup, ::CClrHotKey)
-      ELSE
+      Else
          ::ClosePopup(::nOpenPopup)
-      ENDIF
-      IF ::nOpenPopup > 1
+      EndIf
+      If ::nOpenPopup > 1
          --::nOpenPopup
          Do While ::nOpenPopup > 1 .AND. ;
             hb_LeftEq(::aItems[::nOpenPopup]:cPrompt, "-")
             --::nOpenPopup
          EndDo
          ::ShowPopup(::nOpenPopup)
-      ELSE
+      Else
          ::ShowPopup(::nOpenPopup := Len(::aItems))
-      ENDIF
-   ENDIF
+      EndIf
+   EndIf
 
    Return
 
@@ -330,23 +330,23 @@ METHOD PROCEDURE HBDbMenu:GoRight()
 
    Local oMenuItem := ::aItems[::nOpenPopup]
 
-   IF ::nOpenPopup != 0
-      IF ::lPopup
+   If ::nOpenPopup != 0
+      If ::lPopup
          oMenuItem:Display(::cClrPopup, ::cClrHotKey)
-      ELSE
+      Else
          ::ClosePopup(::nOpenPopup)
-      ENDIF
-      IF ::nOpenPopup < Len(::aItems)
+      EndIf
+      If ::nOpenPopup < Len(::aItems)
          ++::nOpenPopup
          Do While ::nOpenPopup < Len(::aItems) .AND. ;
             hb_LeftEq(::aItems[::nOpenPopup]:cPrompt, "-")
             ++::nOpenPopup
          EndDo
          ::ShowPopup(::nOpenPopup)
-      ELSE
+      Else
          ::ShowPopup(::nOpenPopup := 1)
-      ENDIF
-   ENDIF
+      EndIf
+   EndIf
 
    Return
 
@@ -354,11 +354,11 @@ METHOD PROCEDURE HBDbMenu:GoTop()
 
    Local oPopup
 
-   IF ::IsOpen()
+   If ::IsOpen()
       oPopup := ::aItems[::nOpenPopup]:bAction
       oPopup:DeHilite()
       oPopup:ShowPopup(1)
-   ENDIF
+   EndIf
 
    Return
 
@@ -373,9 +373,9 @@ METHOD PROCEDURE HBDbMenu:LoadColors()
    ::cClrHotFocus := aColors[11]
 
    For Each oMenuItem In ::aItems
-      IF hb_IsObject(oMenuItem:bAction)
+      If hb_IsObject(oMenuItem:bAction)
          oMenuItem:bAction:LoadColors()
-      ENDIF
+      EndIf
    Next
 
    Return
@@ -386,9 +386,9 @@ METHOD PROCEDURE HBDbMenu:Refresh()
 
    DispBegin()
 
-   IF !::lPopup
+   If !::lPopup
       hb_Scroll(0, 0, 0, MaxCol(), NIL, NIL, ::cClrPopup)
-   ENDIF
+   EndIf
 
    For Each oMenuItem In ::aItems
       oMenuItem:Display(::cClrPopup, ::cClrHotKey)
@@ -403,10 +403,10 @@ METHOD PROCEDURE HBDbMenu:ShowPopup(nPopup)
    ::aItems[nPopup]:Display(::cClrHilite, ::cClrHotFocus)
    ::nOpenPopup := nPopup
 
-   IF hb_IsObject(::aItems[nPopup]:bAction)
+   If hb_IsObject(::aItems[nPopup]:bAction)
       ::aItems[nPopup]:bAction:Display()
       ::aItems[nPopup]:bAction:ShowPopup(1)
-   ENDIF
+   EndIf
 
    Return
 
@@ -417,24 +417,24 @@ METHOD PROCEDURE HBDbMenu:ProcessKey(nKey)
 
    Switch nKey
    Case K_LBUTTONDOWN
-      IF MRow() == 0
-         IF (nPopup := ::GetItemOrdByCoors(0, MCol())) != 0
-            IF nPopup != ::nOpenPopup
+      If MRow() == 0
+         If (nPopup := ::GetItemOrdByCoors(0, MCol())) != 0
+            If nPopup != ::nOpenPopup
                ::ClosePopup(::nOpenPopup)
                ::ShowPopup(nPopup)
-            ENDIF
-         ENDIF
-      ELSE
+            EndIf
+         EndIf
+      Else
          oPopup := ::aItems[::nOpenPopup]:bAction
-         IF (nPopup := oPopup:GetItemOrdByCoors(MRow(), MCol())) == 0
+         If (nPopup := oPopup:GetItemOrdByCoors(MRow(), MCol())) == 0
             ::Close()
-         ELSE
+         Else
             oPopup:DeHilite()
             oPopup:nOpenPopup := nPopup
             oPopup:aItems[nPopup]:Display(::cClrHilite, ::cClrHotFocus)
             ::EvalAction()
-         ENDIF
-      ENDIF
+         EndIf
+      EndIf
       Exit
 
    Case K_ESC
@@ -471,21 +471,21 @@ METHOD PROCEDURE HBDbMenu:ProcessKey(nKey)
 
    Otherwise
 
-      IF ::nOpenPopup > 0
-         IF IsAlpha(hb_keyChar(nKey))
+      If ::nOpenPopup > 0
+         If IsAlpha(hb_keyChar(nKey))
             oPopup := ::aItems[::nOpenPopup]:bAction
-            IF (nPopup := oPopup:GetHotKeyPos(Upper(hb_keyChar(nKey)))) > 0
-               IF oPopup:nOpenPopup != nPopup
+            If (nPopup := oPopup:GetHotKeyPos(Upper(hb_keyChar(nKey)))) > 0
+               If oPopup:nOpenPopup != nPopup
                   oPopup:DeHilite()
                   oPopup:ShowPopup(nPopup)
-               ENDIF
+               EndIf
                ::EvalAction()
-            ENDIF
-         ENDIF
-      ELSEIF (nPopup := ::GetHotKeyPos(__dbgAltToKey(nKey))) != ::nOpenPopup
+            EndIf
+         EndIf
+      ElseIf (nPopup := ::GetHotKeyPos(__dbgAltToKey(nKey))) != ::nOpenPopup
          ::Close()
          ::ShowPopup(nPopup)
-      ENDIF
+      EndIf
 
    EndSwitch
 

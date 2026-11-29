@@ -51,48 +51,48 @@ Function hb_vfDirBuild(cDir)
    Local cDirItem
    Local tmp
 
-   IF !hb_IsString(cDir)
+   If !hb_IsString(cDir)
       Return False
-   ENDIF
+   EndIf
 
    cDir := hb_PathNormalize(cDir)
 
-   IF !hb_vfDirExists(cDir)
+   If !hb_vfDirExists(cDir)
 
       cDir := hb_DirSepAdd(cDir)
 
-      IF !hb_osDriveSeparator() == "" .AND. ;
+      If !hb_osDriveSeparator() == "" .AND. ;
          (tmp := At(hb_osDriveSeparator(), cDir)) > 0
          cDirTemp := Left(cDir, tmp)
          cDir := SubStr(cDir, tmp + 1)
 #ifdef __PLATFORM__WINDOWS
-      ELSEIF hb_LeftEq(cDir, "\\") // UNC Path, network share
+      ElseIf hb_LeftEq(cDir, "\\") // UNC Path, network share
          cDirTemp := Left(cDir, hb_At("\", cDir, 3))
          cDir := SubStr(cDir, Len(cDirTemp) + 1)
 #endif
-      ELSEIF hb_LeftEq(cDir, hb_ps())
+      ElseIf hb_LeftEq(cDir, hb_ps())
          cDirTemp := Left(cDir, 1)
          cDir := SubStr(cDir, 2)
-      ELSE
+      Else
          cDirTemp := ""
-      ENDIF
+      EndIf
 
       For Each cDirItem In hb_ATokens(cDir, hb_ps())
-         IF !Right(cDirTemp, 1) == hb_ps() .AND. !cDirTemp == ""
+         If !Right(cDirTemp, 1) == hb_ps() .AND. !cDirTemp == ""
             cDirTemp += hb_ps()
-         ENDIF
-         IF !cDirItem == ""  // Skip root path, if any
+         EndIf
+         If !cDirItem == ""  // Skip root path, if any
             cDirTemp += cDirItem
-            IF hb_vfExists(cDirTemp)
+            If hb_vfExists(cDirTemp)
                Return False
-            ELSEIF !hb_vfDirExists(cDirTemp)
-               IF hb_vfDirMake(cDirTemp) != 0
+            ElseIf !hb_vfDirExists(cDirTemp)
+               If hb_vfDirMake(cDirTemp) != 0
                   Return False
-               ENDIF
-            ENDIF
-         ENDIF
+               EndIf
+            EndIf
+         EndIf
       Next
-   ENDIF
+   EndIf
 
    Return True
 
@@ -100,29 +100,29 @@ Function hb_vfDirUnbuild(cDir)
 
    Local tmp
 
-   IF !hb_IsString(cDir)
+   If !hb_IsString(cDir)
       Return False
-   ENDIF
+   EndIf
 
-   IF hb_vfDirExists(cDir)
+   If hb_vfDirExists(cDir)
 
       cDir := hb_DirSepDel(cDir)
 
       Do While !cDir == ""
-         IF hb_vfDirExists(cDir) .AND. ;
+         If hb_vfDirExists(cDir) .AND. ;
             hb_vfDirRemove(cDir) != 0
             Return False
-         ENDIF
-         IF (tmp := RAt(hb_ps(), cDir)) == 0  // FIXME: use hb_URAt() function
+         EndIf
+         If (tmp := RAt(hb_ps(), cDir)) == 0  // FIXME: use hb_URAt() function
             Exit
-         ENDIF
+         EndIf
          cDir := Left(cDir, tmp - 1)
-         IF !hb_osDriveSeparator() == "" .AND. ;
+         If !hb_osDriveSeparator() == "" .AND. ;
             Right(cDir, Len(hb_osDriveSeparator())) == hb_osDriveSeparator()
             Exit
-         ENDIF
+         EndIf
       EndDo
-   ENDIF
+   EndIf
 
    Return True
 

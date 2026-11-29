@@ -148,23 +148,23 @@ METHOD PROCEDURE HBDbWindow:SetCaption(cCaption)
 
 METHOD PROCEDURE HBDbWindow:ShowCaption()
 
-   IF !Empty(::cCaption)
+   If !Empty(::cCaption)
       hb_DispOutAt(::nTop, ::nLeft + ((::nRight - ::nLeft) / 2) - ((Len(::cCaption) + 2) / 2), " " + ::cCaption + " ", ::cColor)
-   ENDIF
+   EndIf
 
    Return
 
 METHOD PROCEDURE HBDbWindow:SetFocus(lOnOff)
 
-   IF !lOnOff .AND. hb_IsEvalItem(::bLostFocus)
+   If !lOnOff .AND. hb_IsEvalItem(::bLostFocus)
       Eval(::bLostFocus, Self)
-   ENDIF
+   EndIf
 
    ::lFocused := lOnOff
 
-   IF lOnOff .AND. hb_IsEvalItem(::bGotFocus)
+   If lOnOff .AND. hb_IsEvalItem(::bGotFocus)
       Eval(::bGotFocus, Self)
-   ENDIF
+   EndIf
 
    Return
 
@@ -177,9 +177,9 @@ METHOD PROCEDURE HBDbWindow:Refresh()
 
    ::ShowCaption(::cCaption)
 
-   IF hb_IsEvalItem(::bPainted)
+   If hb_IsEvalItem(::bPainted)
       Eval(::bPainted, Self)
-   ENDIF
+   EndIf
 
    DispEnd()
 
@@ -191,9 +191,9 @@ METHOD PROCEDURE HBDbWindow:Show(lFocused)
    hb_Scroll(::nTop, ::nLeft, ::nBottom, ::nRight, NIL, NIL, ::cColor)
    ::SetFocus(hb_defaultValue(lFocused, ::lFocused))
 
-   IF ::lShadow
+   If ::lShadow
       hb_Shadow(::nTop, ::nLeft, ::nBottom, ::nRight)
-   ENDIF
+   EndIf
 
    ::Refresh()
    ::lVisible := True
@@ -211,9 +211,9 @@ METHOD PROCEDURE HBDbWindow:ShowModal()
    Do While !lExit
       nKey := __dbgInkey()
 
-      IF hb_IsEvalItem(::bKeyPressed)
+      If hb_IsEvalItem(::bKeyPressed)
          Eval(::bKeyPressed, nKey)
-      ENDIF
+      EndIf
 
       Switch nKey
       Case K_ESC
@@ -221,10 +221,10 @@ METHOD PROCEDURE HBDbWindow:ShowModal()
          Exit
 
       Case K_LBUTTONDOWN
-         IF MRow() == ::nTop .AND. MCol() >= ::nLeft + 1 .AND. ;
+         If MRow() == ::nTop .AND. MCol() >= ::nLeft + 1 .AND. ;
             MCol() <= ::nLeft + 3
             lExit := True
-         ENDIF
+         EndIf
          Exit
 
       EndSwitch
@@ -236,17 +236,17 @@ METHOD PROCEDURE HBDbWindow:ShowModal()
 
 METHOD PROCEDURE HBDbWindow:LButtonDown(nMRow, nMCol)
 
-   IF hb_IsEvalItem(::bLButtonDown)
+   If hb_IsEvalItem(::bLButtonDown)
       Eval(::bLButtonDown, nMRow, nMCol)
-   ENDIF
+   EndIf
 
    Return
 
 METHOD PROCEDURE HBDbWindow:LDblClick(nMRow, nMCol)
 
-   IF hb_IsEvalItem(::bLDblClick)
+   If hb_IsEvalItem(::bLDblClick)
       Eval(::bLDblClick, nMRow, nMCol)
-   ENDIF
+   EndIf
 
    Return
 
@@ -265,34 +265,34 @@ METHOD PROCEDURE HBDbWindow:Move()
       Switch nKey := __dbgInkey()
       Case K_UP
 
-         IF ::nTop != 0
+         If ::nTop != 0
             ::nTop--
             ::nBottom--
-         ENDIF
+         EndIf
          Exit
 
       Case K_DOWN
 
-         IF ::nBottom != MaxRow()
+         If ::nBottom != MaxRow()
             ::nTop++
             ::nBottom++
-         ENDIF
+         EndIf
          Exit
 
       Case K_LEFT
 
-         IF ::nLeft != 0
+         If ::nLeft != 0
             ::nLeft--
             ::nRight--
-         ENDIF
+         EndIf
          Exit
 
       Case K_RIGHT
 
-         IF ::nBottom != MaxRow()
+         If ::nBottom != MaxRow()
             ::nLeft++
             ::nRight++
-         ENDIF
+         EndIf
          Exit
 
       Case K_ESC
@@ -305,9 +305,9 @@ METHOD PROCEDURE HBDbWindow:Move()
 
       EndSwitch
 
-      IF nKey == K_ESC .OR. nKey == K_ENTER
+      If nKey == K_ESC .OR. nKey == K_ENTER
          Exit
-      ENDIF
+      EndIf
    EndDo
 
 #if 0
@@ -318,9 +318,9 @@ METHOD PROCEDURE HBDbWindow:Move()
 
 METHOD PROCEDURE HBDbWindow:KeyPressed(nKey)
 
-   IF hb_IsEvalItem(::bKeyPressed)
+   If hb_IsEvalItem(::bKeyPressed)
       Eval(::bKeyPressed, nKey, Self)
-   ENDIF
+   EndIf
 
    Return
 
@@ -330,9 +330,9 @@ METHOD PROCEDURE HBDbWindow:LoadColors()
 
    ::cColor := aClr[1]
 
-   IF ::Browser != NIL
+   If ::Browser != NIL
       ::Browser:ColorSpec := aClr[2] + "," + aClr[5] + "," + aClr[3] + "," + aClr[6]
-   ENDIF
+   EndIf
 
    Return
 
@@ -340,36 +340,36 @@ METHOD HBDbWindow:Resize(nTop, nLeft, nBottom, nRight)
 
    Local lShow
 
-   IF (!hb_IsNumeric(nTop) .OR. nTop == ::nTop) .AND. ;
+   If (!hb_IsNumeric(nTop) .OR. nTop == ::nTop) .AND. ;
       (!hb_IsNumeric(nLeft) .OR. nLeft == ::nLeft) .AND. ;
       (!hb_IsNumeric(nBottom) .OR. nBottom == ::nBottom) .AND. ;
       (!hb_IsNumeric(nRight) .OR. nRight == ::nRight)
       Return Self
-   ENDIF
+   EndIf
 
-   IF (lShow := ::lVisible)
+   If (lShow := ::lVisible)
       ::Hide()
-   ENDIF
+   EndIf
 
-   IF hb_IsNumeric(nTop)
+   If hb_IsNumeric(nTop)
       ::nTop := nTop
-   ENDIF
-   IF hb_IsNumeric(nBottom)
+   EndIf
+   If hb_IsNumeric(nBottom)
       ::nBottom := nBottom
-   ENDIF
-   IF hb_IsNumeric(nLeft)
+   EndIf
+   If hb_IsNumeric(nLeft)
       ::nLeft := nLeft
-   ENDIF
-   IF hb_IsNumeric(nRight)
+   EndIf
+   If hb_IsNumeric(nRight)
       ::nRight := nRight
-   ENDIF
+   EndIf
 
-   IF ::Browser != NIL
+   If ::Browser != NIL
       ::Browser:Resize(::nTop + 1, ::nLeft + 1, ::nBottom - 1, ::nRight - 1)
-   ENDIF
+   EndIf
 
-   IF lShow
+   If lShow
       ::Show(::lFocused)
-   ENDIF
+   EndIf
 
    Return Self

@@ -56,9 +56,9 @@ Function __dbSort(cToFileName, aFields, bFor, bWhile, nNext, nRecord, lRest, cRD
    Local oError
    Local lError := False
 
-   IF Empty(aStruct := dbStruct())
+   If Empty(aStruct := dbStruct())
       Return False
-   ENDIF
+   EndIf
 
    nOldArea := Select()
 
@@ -73,15 +73,15 @@ Function __dbSort(cToFileName, aFields, bFor, bWhile, nNext, nRecord, lRest, cRD
       lError := True
    END SEQUENCE
 
-   IF nToArea != NIL
+   If nToArea != NIL
       dbSelectArea(nToArea)
       dbCloseArea()
-   ENDIF
+   EndIf
 
    dbSelectArea(nOldArea)
 
-   IF lError
+   If lError
       Break(oError)
-   ENDIF
+   EndIf
 
    Return True

@@ -52,14 +52,14 @@ Function ReadVar(cVarName)
    Local cOldVarName
    Local oGetList
 
-   IF (oGetList := __GetListActive()) != NIL
+   If (oGetList := __GetListActive()) != NIL
       Return oGetList:ReadVar(cVarName)
-   ENDIF
+   EndIf
 
    cOldVarName := t_cVarName
 
-   IF hb_IsString(cVarName)
+   If hb_IsString(cVarName)
       t_cVarName := cVarName
-   ENDIF
+   EndIf
 
    Return cOldVarName

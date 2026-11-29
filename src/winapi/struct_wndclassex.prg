@@ -123,9 +123,9 @@ CLASS WAS_WNDCLASSEX
 END CLASS
 
 PROCEDURE destroyObject() CLASS WAS_WNDCLASSEX
-   IF ::self_destruction
+   If ::self_destruction
       ::delete()
-   ENDIF
+   EndIf
 Return
 
 // clang-format on

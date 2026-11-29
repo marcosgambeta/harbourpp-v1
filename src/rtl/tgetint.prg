@@ -51,21 +51,21 @@ Function __Get(bSetGet, cVarName, cPicture, bValid, bWhen)
 
    Local oGet
 
-   IF !hb_IsString(cVarName)
+   If !hb_IsString(cVarName)
       Return Nil
-   ENDIF
+   EndIf
 
-   IF !hb_IsEvalItem(bSetGet)
-      IF FieldPos(cVarName) > 0
+   If !hb_IsEvalItem(bSetGet)
+      If FieldPos(cVarName) > 0
          bSetGet := FieldWBlock(cVarName, Select())
-      ELSEIF (bSetGet := MemVarBlock(cVarName)) == NIL
+      ElseIf (bSetGet := MemVarBlock(cVarName)) == NIL
          // If cVarName is not a field name in current workarea then
          // CA-Cl*pper always tries to create SET/GET block for memvar.
          // If it cannot (i.e. cVarName is complex expression) then it
          // macrocompile simple SET/GET block for it. [druzus]
          bSetGet := hb_macroBlock("iif(HB_PValue(1)==NIL," + cVarName + "," + cVarName + ":=hb_PValue(1))")
-      ENDIF
-   ENDIF
+      EndIf
+   EndIf
 
    // The Eval() below is executed to force the same RTE as in
    // CA-Cl*pper so user can create memvar dynamically in his
@@ -83,24 +83,24 @@ Function __GetA(bGetArray, cVarName, cPicture, bValid, bWhen, aIndex)
 
    Local oGet
 
-   IF !hb_IsString(cVarName) .OR. !hb_IsArray(aIndex)
+   If !hb_IsString(cVarName) .OR. !hb_IsArray(aIndex)
       Return Nil
-   ENDIF
+   EndIf
 
-   IF !hb_IsEvalItem(bGetArray)
+   If !hb_IsEvalItem(bGetArray)
       // CA-Cl*pper creates standard SET/GET block here
-      IF FieldPos(cVarName) > 0
+      If FieldPos(cVarName) > 0
          bGetArray := FieldWBlock(cVarName, Select())
-      ELSE
+      Else
          Do While (bGetArray := MemVarBlock(cVarName)) == NIL
             __mvGet(cVarName)
          EndDo
-      ENDIF
-   ENDIF
+      EndIf
+   EndIf
 
-   IF !ValType(Eval(bGetArray)) $ "AH"
+   If !ValType(Eval(bGetArray)) $ "AH"
       Return Nil
-   ENDIF
+   EndIf
 
    oGet := GetNew(NIL, NIL, bGetArray, cVarName, cPicture)
    oGet:SubScript := aIndex

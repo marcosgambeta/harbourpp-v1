@@ -90,20 +90,20 @@ Function _sx_IniInit(nArea)
     * by workarea number. In Harbour we are using hash arrays.
     */
 
-   IF hb_LeftEq(Type("SxIniInfo"), "U")
+   If hb_LeftEq(Type("SxIniInfo"), "U")
       PUBLIC SxIniInfo := { => }
       hb_HCaseMatch(SxIniInfo, False)
       hb_HAutoAdd(SxIniInfo, HB_HAUTOADD_ASSIGN)
-   ENDIF
+   EndIf
 
-   IF nArea == NIL
+   If nArea == NIL
       Return False
-   ENDIF
+   EndIf
 
    hIni := hb_iniRead(hb_FNameExtSet((nArea)->(dbInfo(DBI_FULLPATH)), ".ini"), False, NIL, False)
 
-   IF !Empty(hIni)
-      IF HB_SIX_SECTION $ hIni
+   If !Empty(hIni)
+      If HB_SIX_SECTION $ hIni
          For Each item In hIni[HB_SIX_SECTION]
             Switch item:__enumKey()
             Case "SHARED"
@@ -120,38 +120,38 @@ Function _sx_IniInit(nArea)
                Exit
             EndSwitch
          Next
-         IF xTrigger != NIL
+         If xTrigger != NIL
             (nArea)->(sx_SetTrigger(TRIGGER_INSTALL, xTrigger))
-         ENDIF
+         EndIf
          _sxOpenInit(nArea, xShared, xReadOnly, xAlias)
-      ENDIF
+      EndIf
 
       /* convert hash array into normal array */
       For Each item In hIni
-         IF hb_IsHash(item)
+         If hb_IsHash(item)
             sect := Array(Len(item))
             For Each h, a In item, sect
                a := { h:__enumKey(), h }
             Next
             item := sect
-         ENDIF
+         EndIf
       Next
 
       SxIniInfo[nArea] := hIni
 
-   ENDIF
+   EndIf
 
    Return False
 
 Function sx_IniHeader(cHeaderName, nArea)
 
-   IF nArea == NIL
+   If nArea == NIL
       nArea := Select()
-   ENDIF
+   EndIf
 
-   IF nArea $ SxIniInfo .AND. ;
+   If nArea $ SxIniInfo .AND. ;
       cHeaderName $ SxIniInfo[nArea]
       Return SxIniInfo[nArea][cHeaderName]
-   ENDIF
+   EndIf
 
    Return {}

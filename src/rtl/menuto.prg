@@ -24,9 +24,9 @@ THREAD STATIC t_nPointer := 1
 
 Function __AtPrompt(nRow, nCol, cPrompt, cMsg, cColor)
 
-   IF t_nPointer < 1
+   If t_nPointer < 1
       t_nPointer := 1
-   ENDIF
+   EndIf
 
    // add the current level empty array.
    Do While Len(t_aLevel) < t_nPointer
@@ -77,19 +77,19 @@ Function __MenuTo(bBlock, cVariable)
    // Detect if a memvar was passed
    lDeclared := !__mvExist(cVariable)
 
-   IF lDeclared
+   If lDeclared
       __mvPublic(cVariable)
-   ENDIF
+   EndIf
 
    n := Eval(bBlock)
 
    // if no prompts were defined, exit with 0
 
-   IF t_nPointer < 1 .OR. t_nPointer > Len(t_aLevel)
+   If t_nPointer < 1 .OR. t_nPointer > Len(t_aLevel)
 
       n := 0
 
-   ELSE
+   Else
 
       t_nPointer++
       nPointer := t_nPointer
@@ -98,13 +98,13 @@ Function __MenuTo(bBlock, cVariable)
 
       // put choice in a valid range
 
-      IF !hb_IsNumeric(n) .OR. n < 1
+      If !hb_IsNumeric(n) .OR. n < 1
          n := 1
-      ENDIF
+      EndIf
 
-      IF n > nArrLen
+      If n > nArrLen
          n := nArrLen
-      ENDIF
+      EndIf
 
       //
 
@@ -123,54 +123,54 @@ Function __MenuTo(bBlock, cVariable)
       Do While n != 0
 
          // should we display messages?
-         IF nMsgRow > 0
+         If nMsgRow > 0
 
-            IF !Empty(xMsg)
+            If !Empty(xMsg)
                DispOutAt(nMsgRow, nMsgCol, Space(Len(xMsg)))
-            ENDIF
+            EndIf
 
             xMsg := t_aLevel[nPointer - 1][n][_ITM_MSG]
 
             // Codeblock messages (yes, they are documented!)
-            IF hb_IsEvalItem(xMsg)
+            If hb_IsEvalItem(xMsg)
                xMsg := Eval(xMsg)
-            ENDIF
+            EndIf
 
             hb_default(@xMsg, "")
 
-            IF lMsgCenter
+            If lMsgCenter
                nMsgCol := Int((MaxCol() - Len(xMsg)) / 2)
-            ENDIF
+            EndIf
 
             DispOutAt(nMsgRow, nMsgCol, xMsg)
 
-         ENDIF
+         EndIf
 
          // save the current row
          q := n
 
          cColor := t_aLevel[t_nPointer - 1][n][_ITM_COLOR]
          cColorNormal := hb_ColorIndex(IIf(Empty(hb_ColorIndex(cColor, CLR_STANDARD)), SetColor(), cColor), CLR_STANDARD)
-         IF Set(_SET_INTENSITY)
+         If Set(_SET_INTENSITY)
             cColorSelect := hb_ColorIndex(IIf(Empty(hb_ColorIndex(cColor, CLR_ENHANCED)), SetColor(), cColor), CLR_ENHANCED)
-         ELSE
+         Else
             cColorSelect := cColorNormal
-         ENDIF
+         EndIf
 
 #ifndef HB_CLP_STRICT
          // avoid flicker
-         IF nHiLited != n
+         If nHiLited != n
             nHiLited := n
 #endif
             // highlight the prompt
             DispOutAt(t_aLevel[nPointer - 1][n][_ITM_ROW], t_aLevel[nPointer - 1][n][_ITM_COL], t_aLevel[nPointer - 1][n][_ITM_PROMPT], cColorSelect)
 #ifndef HB_CLP_STRICT
-         ENDIF
+         EndIf
 #endif
 
-         IF lExit
+         If lExit
             Exit
-         ENDIF
+         EndIf
 
          nKey := 0
          Do While nKey == 0
@@ -178,21 +178,21 @@ Function __MenuTo(bBlock, cVariable)
             // wait for a keystroke
             nKey := Inkey(0)
 
-            IF (bAction := SetKey(nKey)) != NIL
+            If (bAction := SetKey(nKey)) != NIL
 
                Eval(bBlock, n)
                Eval(bAction, ProcName(1), ProcLine(1), hb_asciiUpper(cVariable))
                n := Eval(bBlock)
 
-               IF n < 1
+               If n < 1
                   n := 1
-               ELSEIF n > nArrLen
+               ElseIf n > nArrLen
                   n := nArrLen
-               ENDIF
+               EndIf
 
                nKey := 0
 
-            ENDIF
+            EndIf
          EndDo
 
          // check for keystrokes
@@ -202,27 +202,27 @@ Function __MenuTo(bBlock, cVariable)
             Exit
          Case K_LBUTTONDOWN
          Case K_LDBLCLK
-            IF (nMouseClik := HitTest(t_aLevel[nPointer - 1], MRow(), MCol())) > 0
+            If (nMouseClik := HitTest(t_aLevel[nPointer - 1], MRow(), MCol())) > 0
                n := nMouseClik
-            ENDIF
+            EndIf
             // QUESTION: Clipper does this, but shouldn't we only
             //           exit when HitTest() was successful?
-            IF nKey == K_LDBLCLK
+            If nKey == K_LDBLCLK
                lExit := True
-            ENDIF
+            EndIf
             Exit
 #endif
          Case K_DOWN
          Case K_RIGHT
-            IF ++n > nArrLen
+            If ++n > nArrLen
                n := IIf(Set(_SET_WRAP), 1, nArrLen)
-            ENDIF
+            EndIf
             Exit
          Case K_UP
          Case K_LEFT
-            IF --n < 1
+            If --n < 1
                n := IIf(Set(_SET_WRAP), nArrLen, 1)
-            ENDIF
+            EndIf
             Exit
          Case K_HOME
             n := 1
@@ -240,28 +240,28 @@ Function __MenuTo(bBlock, cVariable)
             Exit
          Otherwise
             // did user hit a hot key?
-            IF Len(cKey := Upper(hb_keyChar(nKey))) > 0
+            If Len(cKey := Upper(hb_keyChar(nKey))) > 0
                For y := 1 To nArrLen
-                  IF hb_LeftEqI(LTrim(t_aLevel[nPointer - 1][y][_ITM_PROMPT]), cKey)
+                  If hb_LeftEqI(LTrim(t_aLevel[nPointer - 1][y][_ITM_PROMPT]), cKey)
                      n := y
                      lExit := True
                      Exit
-                  ENDIF
+                  EndIf
                Next
-            ENDIF
+            EndIf
          EndSwitch
 
-         IF n != 0
+         If n != 0
 #ifndef HB_CLP_STRICT
             // avoid flicker
-            IF nHiLited != n
+            If nHiLited != n
                nHiLited := 0
 #endif
                DispOutAt(t_aLevel[nPointer - 1][q][_ITM_ROW], t_aLevel[nPointer - 1][q][_ITM_COL], t_aLevel[nPointer - 1][q][_ITM_PROMPT], cColorNormal)
 #ifndef HB_CLP_STRICT
-            ENDIF
+            EndIf
 #endif
-         ENDIF
+         EndIf
 
       EndDo
 
@@ -272,13 +272,13 @@ Function __MenuTo(bBlock, cVariable)
       t_nPointer--
       ASize(t_aLevel, t_nPointer - 1)
 
-   ENDIF
+   EndIf
 
    Eval(bBlock, n)
 
-   IF lDeclared
+   If lDeclared
       __mvXRelease(cVariable)
-   ENDIF
+   EndIf
 
    SetPos(MaxRow() - 1, 0)
 
@@ -291,10 +291,10 @@ Static Function HitTest(aMenu, nMRow, nMCol)
    Local aMenuItem
 
    For Each aMenuItem In aMenu
-      IF nMRow == aMenuItem[_ITM_ROW] .AND. nMCol >= aMenuItem[_ITM_COL] .AND. nMCol < aMenuItem[_ITM_COL] + Len(aMenuItem[_ITM_PROMPT])
+      If nMRow == aMenuItem[_ITM_ROW] .AND. nMCol >= aMenuItem[_ITM_COL] .AND. nMCol < aMenuItem[_ITM_COL] + Len(aMenuItem[_ITM_PROMPT])
 
          Return aMenuItem:__enumIndex()
-      ENDIF
+      EndIf
    Next
 
    Return 0

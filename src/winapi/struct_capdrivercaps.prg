@@ -114,9 +114,9 @@ CLASS WAS_CAPDRIVERCAPS
 END CLASS
 
 PROCEDURE destroyObject() CLASS WAS_CAPDRIVERCAPS
-   IF ::self_destruction
+   If ::self_destruction
       ::delete()
-   ENDIF
+   EndIf
 Return
 
 // clang-format on

@@ -204,9 +204,9 @@ CLASS WAS_PIXELFORMATDESCRIPTOR
 END CLASS
 
 PROCEDURE destroyObject() CLASS WAS_PIXELFORMATDESCRIPTOR
-   IF ::self_destruction
+   If ::self_destruction
       ::delete()
-   ENDIF
+   EndIf
 Return
 
 // clang-format on

@@ -57,9 +57,9 @@ CLASS WAGPSIZE
 END CLASS
 
 PROCEDURE destroyObject() CLASS WAGPSIZE
-   IF ::self_destruction
+   If ::self_destruction
       ::delete()
-   ENDIF
+   EndIf
 Return
 
 // clang-format on

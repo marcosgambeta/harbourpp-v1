@@ -78,9 +78,9 @@ CLASS WAS_ICONINFO
 END CLASS
 
 PROCEDURE destroyObject() CLASS WAS_ICONINFO
-   IF ::self_destruction
+   If ::self_destruction
       ::delete()
-   ENDIF
+   EndIf
 Return
 
 // clang-format on

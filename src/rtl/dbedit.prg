@@ -77,24 +77,24 @@ Function dbEdit(nTop, nLeft, nBottom, nRight, acColumns, xUserFunc, xColumnSayPi
    Local oColumn
    Local aCol
 
-   IF !Used()
+   If !Used()
       Return False
-   ELSEIF Eof()
+   ElseIf Eof()
       dbGoBottom()
-   ENDIF
+   EndIf
 
-   IF !hb_IsNumeric(nTop) .OR. nTop < 0
+   If !hb_IsNumeric(nTop) .OR. nTop < 0
       nTop := 0
-   ENDIF
-   IF !hb_IsNumeric(nLeft) .OR. nLeft < 0
+   EndIf
+   If !hb_IsNumeric(nLeft) .OR. nLeft < 0
       nLeft := 0
-   ENDIF
-   IF !hb_IsNumeric(nBottom) .OR. nBottom > MaxRow() .OR. nBottom < nTop
+   EndIf
+   If !hb_IsNumeric(nBottom) .OR. nBottom > MaxRow() .OR. nBottom < nTop
       nBottom := MaxRow()
-   ENDIF
-   IF !hb_IsNumeric(nRight) .OR. nRight > MaxCol() .OR. nRight < nLeft
+   EndIf
+   If !hb_IsNumeric(nRight) .OR. nRight > MaxCol() .OR. nRight < nLeft
       nRight := MaxCol()
-   ENDIF
+   EndIf
 
    oBrowse := TBrowseDB(nTop, nLeft, nBottom, nRight)
    oBrowse:headSep   := IIf(hb_IsString(xHeadingSeparators), xHeadingSeparators, hb_UTF8ToStrBox("═╤═"))
@@ -103,38 +103,38 @@ Function dbEdit(nTop, nLeft, nBottom, nRight, acColumns, xUserFunc, xColumnSayPi
    oBrowse:skipBlock := {|nRecs|Skipped(nRecs, lAppend)}
    oBrowse:autoLite  := False  // Set to False just like in CA-Cl*pper. [vszakats]
 
-   IF hb_IsArray(acColumns)
+   If hb_IsArray(acColumns)
       nColCount := 0
       For Each aCol In acColumns
-         IF hb_IsString(aCol) .AND. !Empty(aCol)
+         If hb_IsString(aCol) .AND. !Empty(aCol)
             nColCount++
-         ELSE
+         Else
             Exit
-         ENDIF
+         EndIf
       Next
-   ELSE
+   Else
       nColCount := FCount()
-   ENDIF
+   EndIf
 
-   IF nColCount == 0
+   If nColCount == 0
       Return False
-   ENDIF
+   EndIf
 
    // Generate the TBrowse columns
 
    For nPos := 1 To nColCount
 
-      IF hb_IsArray(acColumns)
+      If hb_IsArray(acColumns)
          cBlock := acColumns[nPos]
-         IF (nAliasPos := At("->", cBlock)) > 0
+         If (nAliasPos := At("->", cBlock)) > 0
             cHeading := Left(cBlock, nAliasPos - 1) + "->;" + SubStr(cBlock, nAliasPos + 2)
-         ELSE
+         Else
             cHeading := cBlock
-         ENDIF
-      ELSE
+         EndIf
+      Else
          cBlock := FieldName(nPos)
          cHeading := cBlock
-      ENDIF
+      EndIf
 
       // Simplified logic compared to CA-Cl*pper. In the latter there
       // is logic to detect several typical cBlock types (memvar,
@@ -170,17 +170,17 @@ Function dbEdit(nTop, nLeft, nBottom, nRight, acColumns, xUserFunc, xColumnSayPi
          oColumn:footing := xColumnFootings
       EndCase
 
-      IF hb_IsArray(xHeadingSeparators) .AND. nPos <= Len(xHeadingSeparators) .AND. hb_IsString(xHeadingSeparators[nPos])
+      If hb_IsArray(xHeadingSeparators) .AND. nPos <= Len(xHeadingSeparators) .AND. hb_IsString(xHeadingSeparators[nPos])
          oColumn:headSep := xHeadingSeparators[nPos]
-      ENDIF
+      EndIf
 
-      IF hb_IsArray(xColumnSeparators) .AND. nPos <= Len(xColumnSeparators) .AND. hb_IsString(xColumnSeparators[nPos])
+      If hb_IsArray(xColumnSeparators) .AND. nPos <= Len(xColumnSeparators) .AND. hb_IsString(xColumnSeparators[nPos])
          oColumn:colSep := xColumnSeparators[nPos]
-      ENDIF
+      EndIf
 
-      IF hb_IsArray(xFootingSeparators) .AND. nPos <= Len(xFootingSeparators) .AND. hb_IsString(xFootingSeparators[nPos])
+      If hb_IsArray(xFootingSeparators) .AND. nPos <= Len(xFootingSeparators) .AND. hb_IsString(xFootingSeparators[nPos])
          oColumn:footSep := xFootingSeparators[nPos]
-      ENDIF
+      EndIf
 
       oBrowse:addColumn(oColumn)
    Next
@@ -198,26 +198,26 @@ Function dbEdit(nTop, nLeft, nBottom, nRight, acColumns, xUserFunc, xColumnSayPi
 
       Do While True
          nKey := Inkey()
-         IF oBrowse:stabilize()
+         If oBrowse:stabilize()
             Exit
-         ENDIF
+         EndIf
 #ifdef HB_COMPAT_C53
-         IF nKey != 0 .AND. nKey != K_MOUSEMOVE
+         If nKey != 0 .AND. nKey != K_MOUSEMOVE
             Exit
-         ENDIF
+         EndIf
 #else
-         IF nKey != 0
+         If nKey != 0
             Exit
-         ENDIF
+         EndIf
 #endif
       EndDo
 
-      IF nKey == 0
-         IF lDoIdleCall
+      If nKey == 0
+         If lDoIdleCall
             lContinue := CallUser(oBrowse, xUserFunc, 0, @lAppend, @lFlag)
             oBrowse:forceStable()
-         ENDIF
-         IF lContinue .AND. lFlag
+         EndIf
+         If lContinue .AND. lFlag
             oBrowse:hiLite()
 #ifdef HB_COMPAT_C53
             Do While (nKey := Inkey(0)) == K_MOUSEMOVE
@@ -226,20 +226,20 @@ Function dbEdit(nTop, nLeft, nBottom, nRight, acColumns, xUserFunc, xColumnSayPi
             nKey := Inkey(0)
 #endif
             oBrowse:deHilite()
-            IF (bBlock := SetKey(nKey)) != NIL
+            If (bBlock := SetKey(nKey)) != NIL
                Eval(bBlock, ProcName(1), ProcLine(1), "")
                Loop
-            ENDIF
-         ELSE
+            EndIf
+         Else
             lFlag := True
-         ENDIF
-      ENDIF
+         EndIf
+      EndIf
 
       lDoIdleCall := True
 
-      IF nKey != 0
+      If nKey != 0
 #ifdef HB_CLP_UNDOC
-         IF lAppend
+         If lAppend
             Switch nKey
             Case K_DOWN
             Case K_PGDN
@@ -252,7 +252,7 @@ Function dbEdit(nTop, nLeft, nBottom, nRight, acColumns, xUserFunc, xColumnSayPi
                oBrowse:hitTop := True
                Loop
             EndSwitch
-         ENDIF
+         EndIf
 #endif
          Switch nKey
 #ifdef HB_COMPAT_C53
@@ -279,7 +279,7 @@ Function dbEdit(nTop, nLeft, nBottom, nRight, acColumns, xUserFunc, xColumnSayPi
             lContinue := CallUser(oBrowse, xUserFunc, nKey, @lAppend, @lFlag)
             lDoIdleCall := False
          EndSwitch
-      ENDIF
+      EndIf
    EndDo
 
    SetCursor(nOldCUrsor)
@@ -313,36 +313,36 @@ Static Function CallUser(oBrowse, xUserFunc, nKey, lAppend, lFlag)
                                  &xUserFunc(nMode, oBrowse:colPos), ;  // NOTE: Macro operator!
               IIf(nKey == K_ENTER .OR. nKey == K_ESC, DE_ABORT, DE_CONT)))
 
-   IF !lAppend .AND. Eof() .AND. !IsDbEmpty()
+   If !lAppend .AND. Eof() .AND. !IsDbEmpty()
       dbSkip(-1)
-   ENDIF
+   EndIf
 
 #ifdef HB_CLP_UNDOC
-   IF nAction == DE_APPEND
+   If nAction == DE_APPEND
 
-      IF (lAppend := !(lAppend .AND. Eof()))
+      If (lAppend := !(lAppend .AND. Eof()))
          dbGoBottom()
          oBrowse:down()
-      ELSE
+      Else
          oBrowse:refreshAll():forceStable()
-      ENDIF
+      EndIf
       lFlag := False
       Return True
-   ENDIF
+   EndIf
 #endif
 
-   IF nAction == DE_REFRESH .OR. nPrevRecNo != RecNo()
+   If nAction == DE_REFRESH .OR. nPrevRecNo != RecNo()
 
-      IF nAction != DE_ABORT
+      If nAction != DE_ABORT
 
          lAppend := False
 
-         IF (Set(_SET_DELETED) .AND. Deleted()) .OR. (!Empty(dbFilter()) .AND. !Eval(hb_macroBlock(dbFilter())))
+         If (Set(_SET_DELETED) .AND. Deleted()) .OR. (!Empty(dbFilter()) .AND. !Eval(hb_macroBlock(dbFilter())))
             dbSkip()
-         ENDIF
-         IF Eof()
+         EndIf
+         If Eof()
             dbGoBottom()
-         ENDIF
+         EndIf
 
          nPrevRecNo := RecNo()
          oBrowse:refreshAll():forceStable()
@@ -352,10 +352,10 @@ Static Function CallUser(oBrowse, xUserFunc, nKey, lAppend, lFlag)
 
          lFlag := False
 
-      ENDIF
-   ELSE
+      EndIf
+   Else
       oBrowse:refreshCurrent()
-   ENDIF
+   EndIf
 
    Return nAction != DE_ABORT
 
@@ -370,37 +370,37 @@ Static Function Skipped(nRecs, lAppend)
 
    Local nSkipped := 0
 
-   IF LastRec() != 0
+   If LastRec() != 0
       Do Case
       Case nRecs == 0
-         IF Eof() .AND. !lAppend
+         If Eof() .AND. !lAppend
             dbSkip(-1)
             nSkipped := -1
-         ELSE
+         Else
             dbSkip(0)
-         ENDIF
+         EndIf
       Case nRecs > 0 .AND. RecNo() != LastRec() + 1
          Do While nSkipped < nRecs
             dbSkip()
-            IF Eof()
-               IF lAppend
+            If Eof()
+               If lAppend
                   nSkipped++
-               ELSE
+               Else
                   dbSkip(-1)
-               ENDIF
+               EndIf
                Exit
-            ENDIF
+            EndIf
             nSkipped++
          EndDo
       Case nRecs < 0
          Do While nSkipped > nRecs
             dbSkip(-1)
-            IF Bof()
+            If Bof()
                Exit
-            ENDIF
+            EndIf
             nSkipped--
          EndDo
       EndCase
-   ENDIF
+   EndIf
 
    Return nSkipped

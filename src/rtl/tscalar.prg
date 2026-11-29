@@ -237,9 +237,9 @@ METHOD Array:Collect(b)
    Local result := {}
 
    For Each elem In Self
-      IF Eval(b, elem)
+      If Eval(b, elem)
          AAdd(result, elem)
-      ENDIF
+      EndIf
    Next
 
    Return result
@@ -249,9 +249,9 @@ METHOD Array:Copy()
 
 METHOD Array:DeleteAt(n)
 
-   IF n >= 1 .AND. n <= Len(Self)
+   If n >= 1 .AND. n <= Len(Self)
       hb_ADel(Self, n, True)
-   ENDIF
+   EndIf
 
    Return Self
 
@@ -285,9 +285,9 @@ METHOD Array:IndexOf(x)
    Local elem
 
    For Each elem In Self
-      IF elem == x
+      If elem == x
          Return elem:__enumIndex()
-      ENDIF
+      EndIf
    Next
 
    Return 0

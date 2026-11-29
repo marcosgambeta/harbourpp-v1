@@ -106,9 +106,9 @@ CLASS WAS_MEMORYSTATUSEX
 END CLASS
 
 PROCEDURE destroyObject() CLASS WAS_MEMORYSTATUSEX
-   IF ::self_destruction
+   If ::self_destruction
       ::delete()
-   ENDIF
+   EndIf
 Return
 
 // clang-format on

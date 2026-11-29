@@ -69,9 +69,9 @@ CLASS WAGPRECTF
 END CLASS
 
 PROCEDURE destroyObject() CLASS WAGPRECTF
-   IF ::self_destruction
+   If ::self_destruction
       ::delete()
-   ENDIF
+   EndIf
 Return
 
 // clang-format on

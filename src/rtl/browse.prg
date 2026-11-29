@@ -62,18 +62,18 @@ Function Browse(nTop, nLeft, nBottom, nRight)
    Local cOldScreen
    Local bAction
 
-   IF !Used()
+   If !Used()
       Return False
-   ENDIF
+   EndIf
 
    lAppend := lKeyPressed := lRefresh := False
 
-   IF PCount() < 4
+   If PCount() < 4
       nTop    := 1
       nLeft   := 0
       nBottom := MaxRow()
       nRight  := MaxCol()
-   ENDIF
+   EndIf
 
    DispBegin()
 
@@ -93,18 +93,18 @@ Function Browse(nTop, nLeft, nBottom, nRight)
       oBrw:AddColumn(TBColumnNew(FieldName(n), FieldBlock(FieldName(n))))
    Next
 
-   IF Eof()
+   If Eof()
       dbGoTop()
-   ENDIF
+   EndIf
 
    oBrw:ForceStable()
 
    DispEnd()
 
-   IF LastRec() == 0
+   If LastRec() == 0
       nKey := K_DOWN
       lKeyPressed := True
-   ENDIF
+   EndIf
 
    lContinue := True
 
@@ -114,33 +114,33 @@ Function Browse(nTop, nLeft, nBottom, nRight)
          lKeyPressed := (nKey := Inkey()) != 0
       EndDo
 
-      IF lKeyPressed
+      If lKeyPressed
          lKeyPressed := False
-      ELSE
-         IF oBrw:HitBottom .AND. (!lAppend .OR. RecNo() != LastRec() + 1)
-            IF lAppend
+      Else
+         If oBrw:HitBottom .AND. (!lAppend .OR. RecNo() != LastRec() + 1)
+            If lAppend
                oBrw:RefreshCurrent()
                oBrw:ForceStable()
                dbGoBottom()
-            ELSE
+            Else
                lAppend := True
                SetCursor(IIf(ReadInsert(), SC_INSERT, SC_NORMAL))
-            ENDIF
+            EndIf
             oBrw:Down()
             oBrw:ForceStable()
             oBrw:ColorRect({oBrw:RowPos, 1, oBrw:RowPos, oBrw:ColCount}, {2, 2})
-         ENDIF
+         EndIf
 
          StatLine(oBrw, lAppend)
 
          oBrw:ForceStable()
 
          nKey := Inkey(0)
-         IF (bAction := SetKey(nKey)) != NIL
+         If (bAction := SetKey(nKey)) != NIL
             Eval(bAction, ProcName(1), ProcLine(1), "")
             Loop
-         ENDIF
-      ENDIF
+         EndIf
+      EndIf
 
       Switch nKey
 
@@ -154,54 +154,54 @@ Function Browse(nTop, nLeft, nBottom, nRight)
       Case K_MWFORWARD
 #endif
       Case K_UP
-         IF lAppend
+         If lAppend
             lRefresh := True
-         ELSE
+         Else
             oBrw:Up()
-         ENDIF
+         EndIf
          Exit
 
 #ifndef HB_CLP_STRICT
       Case K_MWBACKWARD
 #endif
       Case K_DOWN
-         IF lAppend
+         If lAppend
             oBrw:HitBottom := True
-         ELSE
+         Else
             oBrw:Down()
-         ENDIF
+         EndIf
          Exit
 
       Case K_PGUP
-         IF lAppend
+         If lAppend
             lRefresh := True
-         ELSE
+         Else
             oBrw:PageUp()
-         ENDIF
+         EndIf
          Exit
 
       Case K_PGDN
-         IF lAppend
+         If lAppend
             oBrw:HitBottom := True
-         ELSE
+         Else
             oBrw:PageDown()
-         ENDIF
+         EndIf
          Exit
 
       Case K_CTRL_PGUP
-         IF lAppend
+         If lAppend
             lRefresh := True
-         ELSE
+         Else
             oBrw:GoTop()
-         ENDIF
+         EndIf
          Exit
 
       Case K_CTRL_PGDN
-         IF lAppend
+         If lAppend
             lRefresh := True
-         ELSE
+         Else
             oBrw:GoBottom()
-         ENDIF
+         EndIf
          Exit
 
       Case K_LEFT
@@ -237,28 +237,28 @@ Function Browse(nTop, nLeft, nBottom, nRight)
          Exit
 
       Case K_INS
-         IF lAppend
+         If lAppend
             SetCursor(IIf(ReadInsert(!ReadInsert()), SC_NORMAL, SC_INSERT))
-         ENDIF
+         EndIf
          Exit
 
       Case K_DEL
-         IF RecNo() != LastRec() + 1
-            IF Deleted()
+         If RecNo() != LastRec() + 1
+            If Deleted()
                dbRecall()
-            ELSE
+            Else
                dbDelete()
-            ENDIF
-         ENDIF
+            EndIf
+         EndIf
          Exit
 
       Case K_ENTER
-         IF lAppend .OR. RecNo() != LastRec() + 1
+         If lAppend .OR. RecNo() != LastRec() + 1
             lKeyPressed := (nKey := DoGet(oBrw, lAppend)) != 0
-         ELSE
+         Else
             nKey := K_DOWN
             lKeyPressed := True
-         ENDIF
+         EndIf
          Exit
 
       Case K_ESC
@@ -266,18 +266,18 @@ Function Browse(nTop, nLeft, nBottom, nRight)
          Exit
 
       Otherwise
-         IF !hb_keyChar(nKey) == ""
+         If !hb_keyChar(nKey) == ""
             hb_keyIns(nKey)
             nKey := K_ENTER
             lKeyPressed := True
-         ENDIF
+         EndIf
       EndSwitch
 
-      IF lRefresh
+      If lRefresh
          lRefresh := lAppend := False
          FreshOrder(oBrw)
          SetCursor(SC_NONE)
-      ENDIF
+      EndIf
 
    EndDo
 
@@ -295,15 +295,15 @@ Static Procedure StatLine(oBrw, lAppend)
 
    hb_DispOutAt(nTop, nRight - 27, "Record ")
 
-   IF nLastRec == 0 .AND. !lAppend
+   If nLastRec == 0 .AND. !lAppend
       hb_DispOutAt(nTop, nRight - 20, "<none>               ")
-   ELSEIF nRecNo == nLastRec + 1
+   ElseIf nRecNo == nLastRec + 1
       hb_DispOutAt(nTop, nRight - 40, "         ")
       hb_DispOutAt(nTop, nRight - 20, "                <new>")
-   ELSE
+   Else
       hb_DispOutAt(nTop, nRight - 40, IIf(Deleted(), "<Deleted>", "         "))
       hb_DispOutAt(nTop, nRight - 20, PadR(hb_ntos(nRecNo) + "/" + hb_ntos(nLastRec), 16) + IIf(oBrw:HitTop, "<bof>", "     "))
-   ENDIF
+   EndIf
 
    Return
 
@@ -331,39 +331,39 @@ Static Function DoGet(oBrw, lAppend)
    lExit := Set(_SET_EXIT, True)
    bIns := SetKey(K_INS, {||SetCursor(IIf(ReadInsert(!ReadInsert()), SC_NORMAL, SC_INSERT))})
    nCursor := SetCursor(IIf(ReadInsert(), SC_INSERT, SC_NORMAL))
-   IF !Empty(cIndexKey := IndexKey(0))
+   If !Empty(cIndexKey := IndexKey(0))
       xKeyValue := Eval(bIndexKey := hb_macroBlock(cIndexKey))
-   ENDIF
+   EndIf
 
    oCol := oBrw:GetColumn(oBrw:ColPos)
    xValue := Eval(oCol:Block)
    oGet := GetNew(Row(), Col(), {|xNewVal|IIf(PCount() == 0, xValue, xValue := xNewVal)}, "mGetVar", NIL, oBrw:ColorSpec)
    lSuccess := False
-   IF ReadModal({oGet})
-      IF lAppend .AND. RecNo() == LastRec() + 1
+   If ReadModal({oGet})
+      If lAppend .AND. RecNo() == LastRec() + 1
          dbAppend()
-      ENDIF
+      EndIf
       Eval(oCol:Block, xValue)
 
-      IF !lAppend .AND. !Empty(cForExp := ordFor(IndexOrd())) .AND. !Eval(hb_macroBlock(cForExp))
+      If !lAppend .AND. !Empty(cForExp := ordFor(IndexOrd())) .AND. !Eval(hb_macroBlock(cForExp))
          dbGoTop()
-      ENDIF
-      IF !lAppend .AND. !Empty(bIndexKey) .AND. !xKeyValue == Eval(bIndexKey)
+      EndIf
+      If !lAppend .AND. !Empty(bIndexKey) .AND. !xKeyValue == Eval(bIndexKey)
          lSuccess := True
-      ENDIF
-   ENDIF
+      EndIf
+   EndIf
 
-   IF lSuccess
+   If lSuccess
       FreshOrder(oBrw)
       nKey := 0
-   ELSE
+   Else
       oBrw:RefreshCurrent()
       nKey := ExitKey(lAppend)
-   ENDIF
+   EndIf
 
-   IF lAppend
+   If lAppend
       oBrw:ColorRect({oBrw:RowPos, 1, oBrw:RowPos, oBrw:ColCount}, {2, 2})
-   ENDIF
+   EndIf
 
    SetCursor(nCursor)
    SetKey(K_INS, bIns)
@@ -395,12 +395,12 @@ Static Procedure FreshOrder(oBrw)
    oBrw:RefreshAll()
    oBrw:ForceStable()
 
-   IF nRec != LastRec() + 1
+   If nRec != LastRec() + 1
       Do While RecNo() != nRec .AND. !Bof()
          oBrw:Up()
          oBrw:ForceStable()
       EndDo
-   ENDIF
+   EndIf
 
    Return
 
@@ -408,32 +408,32 @@ Static Function Skipped(nRecs, lAppend)
 
    Local nSkipped := 0
 
-   IF LastRec() != 0
+   If LastRec() != 0
       Do Case
       Case nRecs == 0
          dbSkip(0)
       Case nRecs > 0 .AND. RecNo() != LastRec() + 1
          Do While nSkipped < nRecs
             dbSkip()
-            IF Eof()
-               IF lAppend
+            If Eof()
+               If lAppend
                   ++nSkipped
-               ELSE
+               Else
                   dbSkip(-1)
-               ENDIF
+               EndIf
                Exit
-            ENDIF
+            EndIf
             ++nSkipped
          EndDo
       Case nRecs < 0
          Do While nSkipped > nRecs
             dbSkip(-1)
-            IF Bof()
+            If Bof()
                Exit
-            ENDIF
+            EndIf
             --nSkipped
          EndDo
       EndCase
-   ENDIF
+   EndIf
 
    Return nSkipped

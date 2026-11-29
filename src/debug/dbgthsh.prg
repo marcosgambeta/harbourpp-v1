@@ -88,15 +88,15 @@ METHOD HBDbHash:addWindows(hHash, nRow)
    Local oCol
    Local nKeyLen
 
-   IF nSize < MaxRow() - 2
-      IF hb_IsNumeric(nRow)
+   If nSize < MaxRow() - 2
+      If hb_IsNumeric(nRow)
          oWndSets := HBDbWindow():New(GetTopPos(nRow), 5, getBottomPos(nRow + nSize + 1), MaxCol() - 5, ::hashName + "[1.." + hb_ntos(nSize) + "]", "N/W")
-      ELSE
+      Else
          oWndSets := HBDbWindow():New(1, 5, 2 + nSize, MaxCol() - 5, ::hashName + "[1.." + hb_ntos(nSize) + "]", "N/W")
-      ENDIF
-   ELSE
+      EndIf
+   Else
       oWndSets := HBDbWindow():New(1, 5, MaxRow() - 2, MaxCol() - 5, ::hashName + "[1.." + hb_ntos(nSize) + "]", "N/W")
-   ENDIF
+   EndIf
    ::nCurWindow++
    oWndSets:lFocused := True
    AAdd(::aWindows, oWndSets)
@@ -144,13 +144,13 @@ METHOD PROCEDURE HBDbHash:doGet(oBrowse, pItem, nSet)
 
    cValue := __dbgValToExp(hb_HValueAt(pItem, nSet))
 
-   IF __dbgInput(Row(), oBrowse:nLeft + oBrowse:GetColumn(1):width + 1, oBrowse:getColumn(2):Width, @cValue, __dbgExprValidBlock(), __dbgColors()[2], 256)
+   If __dbgInput(Row(), oBrowse:nLeft + oBrowse:GetColumn(1):width + 1, oBrowse:getColumn(2):Width, @cValue, __dbgExprValidBlock(), __dbgColors()[2], 256)
       BEGIN SEQUENCE WITH __BreakBlock()
          hb_HValueAt(pItem, nSet, &cValue)
       RECOVER USING oErr
          __dbgAlert(oErr:description)
       END SEQUENCE
-   ENDIF
+   EndIf
 
    Return
 
@@ -192,10 +192,10 @@ METHOD HBDbHash:SetsKeyPressed(nKey, oBrwSets, oWnd, cName, hHash)
    Case K_ENTER
       uValue := hb_HValueAt(hHash, nSet)
 
-      IF hb_IsHash(uValue)
-         IF Len(uValue) == 0
+      If hb_IsHash(uValue)
+         If Len(uValue) == 0
             __dbgAlert("Hash is empty")
-         ELSE
+         Else
             SetPos(ownd:nBottom, ownd:nLeft)
             ::aWindows[::nCurwindow]:lFocused := False
 
@@ -204,31 +204,31 @@ METHOD HBDbHash:SetsKeyPressed(nKey, oBrwSets, oWnd, cName, hHash)
             ::hashName := cOldName
 
             hb_ADel(::aWindows, ::nCurWindow, True)
-            IF ::nCurwindow == 0
+            If ::nCurwindow == 0
                ::nCurwindow := 1
-            ELSE
+            Else
                ::nCurwindow--
-            ENDIF
-         ENDIF
-      ELSEIF hb_IsPointer(uValue) .OR. !::lEditable
+            EndIf
+         EndIf
+      ElseIf hb_IsPointer(uValue) .OR. !::lEditable
          __dbgAlert("Value cannot be edited")
-      ELSE
+      Else
          oBrwSets:RefreshCurrent()
          Do Case
          Case hb_IsObject(uValue)
             __dbgObject(uValue, cName + "[" + HashKeyString(hHash, nSet) + "]")
          Case hb_IsArray(uValue)
-            IF Len(uValue) == 0
+            If Len(uValue) == 0
                __dbgAlert("Array is empty")
-            ELSE
+            Else
                __dbgArrays(uValue, cName + "[" + HashKeyString(hHash, nSet) + "]")
-            ENDIF
+            EndIf
          Otherwise
             ::doGet(oBrwSets, hHash, nSet)
          EndCase
          oBrwSets:RefreshCurrent()
          oBrwSets:ForceStable()
-      ENDIF
+      EndIf
       Exit
 
    EndSwitch

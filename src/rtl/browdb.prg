@@ -61,29 +61,29 @@ Function __dbSkipper(nRecs)
 
    Local nSkipped := 0
 
-   IF LastRec() != 0
+   If LastRec() != 0
       Do Case
       Case nRecs == 0
          dbSkip(0)
       Case nRecs > 0 .AND. RecNo() != LastRec() + 1
          Do While nSkipped < nRecs
             dbSkip()
-            IF Eof()
+            If Eof()
                dbSkip(-1)
                Exit
-            ENDIF
+            EndIf
             ++nSkipped
          EndDo
       Case nRecs < 0
          Do While nSkipped > nRecs
             dbSkip(-1)
-            IF Bof()
+            If Bof()
                Exit
-            ENDIF
+            EndIf
             --nSkipped
          EndDo
       EndCase
-   ENDIF
+   EndIf
 
    Return nSkipped
 

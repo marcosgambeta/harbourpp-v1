@@ -54,7 +54,7 @@ Function __eInstVar53(oVar, cMethod, xValue, cType, nSubCode, bValid)
 
    Local oError
 
-   IF !ValType(xValue) == cType .OR. (bValid != NIL .AND. !Eval(bValid, oVar, xValue))
+   If !ValType(xValue) == cType .OR. (bValid != NIL .AND. !Eval(bValid, oVar, xValue))
       oError := ErrorNew()
       oError:description := hb_langErrMsg(EG_ARG)
       oError:gencode := EG_ARG
@@ -69,9 +69,9 @@ Function __eInstVar53(oVar, cMethod, xValue, cType, nSubCode, bValid)
       oError:subcode := nSubCode
       oError:args := {xValue}
       xValue := Eval(ErrorBlock(), oError)
-      IF !ValType(xValue) == cType
+      If !ValType(xValue) == cType
          __errInHandler()
-      ENDIF
-   ENDIF
+      EndIf
+   EndIf
 
    Return xValue

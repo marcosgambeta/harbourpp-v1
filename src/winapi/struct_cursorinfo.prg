@@ -69,9 +69,9 @@ CLASS WAS_CURSORINFO
 END CLASS
 
 PROCEDURE destroyObject() CLASS WAS_CURSORINFO
-   IF ::self_destruction
+   If ::self_destruction
       ::delete()
-   ENDIF
+   EndIf
 Return
 
 // clang-format on

@@ -49,12 +49,12 @@ THREAD STATIC t_aObjects
 
 Function hb_SetObject(oSelf, bConstructor)
 
-   IF t_aObjects == NIL
+   If t_aObjects == NIL
       t_aObjects := {}
       AAdd(t_aObjects, oSelf)
-   ELSE
+   Else
       AAdd(t_aObjects, oSelf := Eval(bConstructor))
-   ENDIF
+   EndIf
 
    Return oSelf
 
@@ -62,12 +62,12 @@ Function hb_EndObject()
 
    Local oSelf
 
-   IF Len(t_aObjects) > 1
+   If Len(t_aObjects) > 1
       ASize(t_aObjects, Len(t_aObjects) - 1)
       oSelf := ATail(t_aObjects)
-   ELSE
+   Else
       oSelf := t_aObjects[1]
       t_aObjects := NIL
-   ENDIF
+   EndIf
 
    Return oSelf

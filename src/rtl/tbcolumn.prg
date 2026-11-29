@@ -96,73 +96,73 @@ ENDCLASS
 
 METHOD TBColumn:block(bBlock)
 
-   IF bBlock != NIL
+   If bBlock != NIL
       ::bBlock := __eInstVar53(Self, "BLOCK", bBlock, "B", 1001)
-   ENDIF
+   EndIf
 
    Return ::bBlock
 
 METHOD TBColumn:colorBlock(bColorBlock)
 
-   IF bColorBlock != NIL
+   If bColorBlock != NIL
       ::bColorBlock := __eInstVar53(Self, "COLORBLOCK", bColorBlock, "B", 1001)
-   ENDIF
+   EndIf
 
    Return ::bColorBlock
 
 METHOD TBColumn:defColor(aDefColor)
 
-   IF aDefColor != NIL
+   If aDefColor != NIL
       ::aDefColor := __eInstVar53(Self, "DEFCOLOR", aDefColor, "A", 1001)
-   ENDIF
+   EndIf
 
    Return ::aDefColor
 
 METHOD TBColumn:colSep(cColSep)
 
-   IF cColSep != NIL
+   If cColSep != NIL
       ::cColSep := __eInstVar53(Self, "COLSEP", cColSep, "C", 1001)
-   ENDIF
+   EndIf
 
    Return ::cColSep
 
 METHOD TBColumn:heading(cHeading)
 
-   IF cHeading != NIL
+   If cHeading != NIL
       ::cHeading := __eInstVar53(Self, "HEADING", cHeading, "C", 1001)
-   ENDIF
+   EndIf
 
    Return ::cHeading
 
 METHOD TBColumn:footing(cFooting)
 
-   IF cFooting != NIL
+   If cFooting != NIL
       ::cFooting := __eInstVar53(Self, "FOOTING", cFooting, "C", 1001)
-   ENDIF
+   EndIf
 
    Return ::cFooting
 
 METHOD TBColumn:headSep(cHeadSep)
 
-   IF cHeadSep != NIL
+   If cHeadSep != NIL
       ::cHeadSep := __eInstVar53(Self, "HEADSEP", cHeadSep, "C", 1001)
-   ENDIF
+   EndIf
 
    Return ::cHeadSep
 
 METHOD TBColumn:footSep(cFootSep)
 
-   IF cFootSep != NIL
+   If cFootSep != NIL
       ::cFootSep := __eInstVar53(Self, "FOOTSEP", cFootSep, "C", 1001)
-   ENDIF
+   EndIf
 
    Return ::cFootSep
 
 METHOD TBColumn:width(nWidth)
 
-   IF nWidth != NIL
+   If nWidth != NIL
       ::nWidth := __eInstVar53(Self, "WIDTH", nWidth, "N", 1001)
-   ENDIF
+   EndIf
 
    Return ::nWidth
 
@@ -170,17 +170,17 @@ METHOD TBColumn:width(nWidth)
 
 METHOD TBColumn:preBlock(bPreBlock)
 
-   IF bPreBlock != NIL
+   If bPreBlock != NIL
       ::bPreBlock := __eInstVar53(Self, "PREBLOCK", bPreBlock, "B", 1001)
-   ENDIF
+   EndIf
 
    Return ::bPreBlock
 
 METHOD TBColumn:postBlock(bPostBlock)
 
-   IF bPostBlock != NIL
+   If bPostBlock != NIL
       ::bPostBlock := __eInstVar53(Self, "POSTBLOCK", bPostBlock, "B", 1001)
-   ENDIF
+   EndIf
 
    Return ::bPostBlock
 
@@ -189,13 +189,13 @@ METHOD TBColumn:setStyle(nStyle, lNewValue)
    /* NOTE: CA-Cl*pper 5.3 does no checks on the value of nStyle, so in case
             it is zero or non-numeric, a regular RTE will happen. [vszakats] */
 
-   IF nStyle > Len(::aSetStyle) .AND. nStyle <= 4096  /* Some reasonable limit for maximum number of styles */
+   If nStyle > Len(::aSetStyle) .AND. nStyle <= 4096  /* Some reasonable limit for maximum number of styles */
       ASize(::aSetStyle, nStyle)
-   ENDIF
+   EndIf
 
-   IF hb_IsLogical(lNewValue)
+   If hb_IsLogical(lNewValue)
       ::aSetStyle[nStyle] := lNewValue
-   ENDIF
+   EndIf
 
    Return ::aSetStyle[nStyle]
 

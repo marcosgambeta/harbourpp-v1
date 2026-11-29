@@ -79,15 +79,15 @@ Procedure hb_mvSave(cFileName, cMask, lIncludeMask)
    Local oError
    Local nRetries
 
-   IF hb_IsString(cFileName)
+   If hb_IsString(cFileName)
 
-      IF Set(_SET_DEFEXTENSIONS)
+      If Set(_SET_DEFEXTENSIONS)
          cFileName := hb_FNameExtSetDef(cFileName, _HBMEM_EXT)
-      ENDIF
+      EndIf
 
-      IF !hb_IsString(cMask) .OR. Empty(cMask) .OR. hb_LeftEq(cMask, "*")
+      If !hb_IsString(cMask) .OR. Empty(cMask) .OR. hb_LeftEq(cMask, "*")
          cMask := "*"
-      ENDIF
+      EndIf
 
       hb_default(@lIncludeMask, True)
 
@@ -97,18 +97,18 @@ Procedure hb_mvSave(cFileName, cMask, lIncludeMask)
          nCount := __mvDbgInfo(nScope)
          For tmp := 1 To nCount
             xValue := __mvDbgInfo(nScope, tmp, @cName)
-            IF ValType(xValue) $ "CNDTL"
+            If ValType(xValue) $ "CNDTL"
                lMatch := hb_WildMatchI(cMask, cName)
-               IF IIf(lIncludeMask, lMatch, !lMatch)
+               If IIf(lIncludeMask, lMatch, !lMatch)
                   AAdd(aVars, {cName, xValue})
-               ENDIF
-            ENDIF
+               EndIf
+            EndIf
          Next
       Next
 
       nRetries := 0
       Do While True
-         IF (fhnd := hb_FCreate(cFileName, FC_NORMAL, FO_CREAT + FO_TRUNC + FO_READWRITE + FO_EXCLUSIVE)) == F_ERROR
+         If (fhnd := hb_FCreate(cFileName, FC_NORMAL, FO_CREAT + FO_TRUNC + FO_READWRITE + FO_EXCLUSIVE)) == F_ERROR
             oError := ErrorNew()
 
             oError:severity    := ES_ERROR
@@ -121,19 +121,19 @@ Procedure hb_mvSave(cFileName, cMask, lIncludeMask)
             oError:osCode      := FError()
             oError:tries       := ++nRetries
 
-            IF hb_defaultValue(Eval(ErrorBlock(), oError), False)
+            If hb_defaultValue(Eval(ErrorBlock(), oError), False)
                Loop
-            ENDIF
-         ENDIF
+            EndIf
+         EndIf
          Exit
       EndDo
 
-      IF fhnd != F_ERROR
+      If fhnd != F_ERROR
          FWrite(fhnd, _HBMEM_SIGNATURE)
          FWrite(fhnd, hb_Serialize(aVars))
          FClose(fhnd)
-      ENDIF
-   ELSE
+      EndIf
+   Else
       oError := ErrorNew()
 
       oError:severity    := ES_ERROR
@@ -146,7 +146,7 @@ Procedure hb_mvSave(cFileName, cMask, lIncludeMask)
       oError:operation   := ProcName()
 
       Eval(ErrorBlock(), oError)
-   ENDIF
+   EndIf
 
    Return
 
@@ -162,26 +162,26 @@ Function hb_mvRestore(cFileName, lAdditive, cMask, lIncludeMask)
    Local oError
    Local nRetries
 
-   IF hb_IsString(cFileName)
+   If hb_IsString(cFileName)
 
-      IF !hb_defaultValue(lAdditive, True)
+      If !hb_defaultValue(lAdditive, True)
          __mvClear()
-      ENDIF
+      EndIf
 
-      IF Set(_SET_DEFEXTENSIONS)
+      If Set(_SET_DEFEXTENSIONS)
          cFileName := hb_FNameExtSetDef(cFileName, _HBMEM_EXT)
-      ENDIF
+      EndIf
 
-      IF !hb_IsString(cFileName) .OR. Empty(cMask) .OR. hb_LeftEq(cMask, "*")
+      If !hb_IsString(cFileName) .OR. Empty(cMask) .OR. hb_LeftEq(cMask, "*")
          cMask := "*"
-      ENDIF
+      EndIf
 
       hb_default(@lIncludeMask, True)
 
       nRetries := 0
       Do While True
 
-         IF (fhnd := FOpen(cFileName)) == F_ERROR
+         If (fhnd := FOpen(cFileName)) == F_ERROR
             oError := ErrorNew()
 
             oError:severity    := ES_ERROR
@@ -194,20 +194,20 @@ Function hb_mvRestore(cFileName, lAdditive, cMask, lIncludeMask)
             oError:osCode      := FError()
             oError:tries       := ++nRetries
 
-            IF hb_defaultValue(Eval(ErrorBlock(), oError), False)
+            If hb_defaultValue(Eval(ErrorBlock(), oError), False)
                Loop
-            ENDIF
-         ENDIF
+            EndIf
+         EndIf
          Exit
       EndDo
 
-      IF fhnd == F_ERROR
+      If fhnd == F_ERROR
          Return False
-      ENDIF
+      EndIf
 
       xValue := NIL
 
-      IF hb_FReadLen(fhnd, _HBMEM_SIG_LEN) == _HBMEM_SIGNATURE
+      If hb_FReadLen(fhnd, _HBMEM_SIG_LEN) == _HBMEM_SIGNATURE
 
          cBuffer := Space(FSeek(fhnd, 0, FS_END) - _HBMEM_SIG_LEN)
          FSeek(fhnd, _HBMEM_SIG_LEN, FS_SET)
@@ -217,28 +217,28 @@ Function hb_mvRestore(cFileName, lAdditive, cMask, lIncludeMask)
          aVars := hb_Deserialize(cBuffer)
          cBuffer := NIL
 
-         IF hb_IsArray(aVars)
+         If hb_IsArray(aVars)
             For Each item In aVars
-               IF hb_IsArray(item) .AND. Len(item) == 2 .AND. hb_IsString(item[1]) .AND. !Empty(item[1])
+               If hb_IsArray(item) .AND. Len(item) == 2 .AND. hb_IsString(item[1]) .AND. !Empty(item[1])
 
                   cName := item[1]
                   lMatch := hb_WildMatchI(cMask, cName)
-                  IF IIf(lIncludeMask, lMatch, !lMatch)
-                     IF xValue == NIL
+                  If IIf(lIncludeMask, lMatch, !lMatch)
+                     If xValue == NIL
                         xValue := item[2]
-                     ENDIF
+                     EndIf
                      __mvPut(cName, item[2])
-                  ENDIF
-               ENDIF
+                  EndIf
+               EndIf
             Next
             __mvSetBase()
-         ENDIF
-      ELSE
+         EndIf
+      Else
          FClose(fhnd)
-      ENDIF
+      EndIf
 
       Return xValue
-   ELSE
+   Else
       oError := ErrorNew()
 
       oError:severity    := ES_ERROR
@@ -251,6 +251,6 @@ Function hb_mvRestore(cFileName, lAdditive, cMask, lIncludeMask)
       oError:operation   := ProcName()
 
       Eval(ErrorBlock(), oError)
-   ENDIF
+   EndIf
 
    Return Nil

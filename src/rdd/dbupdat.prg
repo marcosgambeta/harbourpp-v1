@@ -65,19 +65,19 @@ Function __dbUpdate(cAlias, bKey, lRandom, bAssign)
          xKey := Eval(bKey)
 
          dbSelectArea(nOldArea)
-         IF lRandom
-            IF dbSeek(xKey)
+         If lRandom
+            If dbSeek(xKey)
                Eval(bAssign)
-            ENDIF
-         ELSE
+            EndIf
+         Else
             Do While Eval(bKey) < xKey .AND. !Eof()
                dbSkip()
             EndDo
 
-            IF Eval(bKey) == xKey .AND. !Eof()
+            If Eval(bKey) == xKey .AND. !Eof()
                Eval(bAssign)
-            ENDIF
-         ENDIF
+            EndIf
+         EndIf
 
          dbSelectArea(cAlias)
          dbSkip()
@@ -89,8 +89,8 @@ Function __dbUpdate(cAlias, bKey, lRandom, bAssign)
 
    dbSelectArea(nOldArea)
 
-   IF lError
+   If lError
       Break(oError)
-   ENDIF
+   EndIf
 
    Return True

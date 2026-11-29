@@ -57,27 +57,27 @@ Procedure __dbList(lOff, abEval, lAll, bFor, bWhile, nNext, nRecord, lRest, lToP
    Local bOutBlock
 
    // Choose the output style
-   IF lOff
+   If lOff
       bOutBlock := {||QOut(IIf(Deleted(), "*", " ")), AEval(abEval, {|bEval|QQOut(Eval(bEval), "")})}
-   ELSE
+   Else
       bOutBlock := {||QOut(Str(RecNo(), 7), IIf(Deleted(), "*", " ")), AEval(abEval, {|bEval|QQOut(Eval(bEval), "")})}
-   ENDIF
+   EndIf
 
    // Save SETs
 
-   IF !Empty(lToPrint)  // => hb_defaultValue(lToPrint, False)
+   If !Empty(lToPrint)  // => hb_defaultValue(lToPrint, False)
       lOldPrinter := Set(_SET_PRINTER, True)
-   ENDIF
-   IF !Empty(cToFileName)
+   EndIf
+   If !Empty(cToFileName)
       lOldExtra := Set(_SET_EXTRA, True)
       cOldExtraFile := Set(_SET_EXTRAFILE, IIf(Set(_SET_DEFEXTENSIONS), hb_FNameExtSetDef(cToFileName, ".txt"), cToFileName))
-   ENDIF
+   EndIf
 
    // Do the job
 
    BEGIN SEQUENCE
 
-      IF Empty(lAll) .AND. ;  // => hb_defaultValue(lAll, False)
+      If Empty(lAll) .AND. ;  // => hb_defaultValue(lAll, False)
          Empty(bFor) .AND. ;
          Empty(bWhile) .AND. ;
          Empty(nNext) .AND. ;  // => nNext == NIL .OR. nNext == 0
@@ -85,9 +85,9 @@ Procedure __dbList(lOff, abEval, lAll, bFor, bWhile, nNext, nRecord, lRest, lToP
          Empty(lRest)  // => hb_defaultValue(lRest, False)
 
          Eval(bOutBlock)
-      ELSE
+      Else
          dbEval(bOutBlock, bFor, bWhile, nNext, nRecord, lRest)
-      ENDIF
+      EndIf
 
    RECOVER USING oError
       lError := True
@@ -95,18 +95,18 @@ Procedure __dbList(lOff, abEval, lAll, bFor, bWhile, nNext, nRecord, lRest, lToP
 
    // Restore SETs
 
-   IF !Empty(lToPrint)
+   If !Empty(lToPrint)
       Set(_SET_PRINTER, lOldPrinter)
-   ENDIF
-   IF !Empty(cToFileName)
+   EndIf
+   If !Empty(cToFileName)
       Set(_SET_EXTRAFILE, cOldExtraFile)
       Set(_SET_EXTRA, lOldExtra)
-   ENDIF
+   EndIf
 
    // On error signal the error for the higher level error handler or quit
 
-   IF lError
+   If lError
       Break(oError)
-   ENDIF
+   EndIf
 
    Return

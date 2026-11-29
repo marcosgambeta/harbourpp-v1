@@ -54,22 +54,22 @@ Procedure __TextSave(cFile)
 
    t_cFile := cFile
 
-   IF t_cFile == "PRINTER"
+   If t_cFile == "PRINTER"
       t_lOldPrinter := Set(_SET_PRINTER, True)
-   ELSE
+   Else
       t_lOldExtra := Set(_SET_EXTRA, True)
       t_cOldExtraFile := Set(_SET_EXTRAFILE, cFile)
-   ENDIF
+   EndIf
 
    Return
 
 Procedure __TextRestore()
 
-   IF t_cFile == "PRINTER"
+   If t_cFile == "PRINTER"
       Set(_SET_PRINTER, t_lOldPrinter)
-   ELSE
+   Else
       Set(_SET_EXTRAFILE, t_cOldExtraFile)
       Set(_SET_EXTRA, t_lOldExtra)
-   ENDIF
+   EndIf
 
    Return

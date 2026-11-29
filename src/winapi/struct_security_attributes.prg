@@ -66,9 +66,9 @@ CLASS WAS_SECURITY_ATTRIBUTES
 END CLASS
 
 PROCEDURE destroyObject() CLASS WAS_SECURITY_ATTRIBUTES
-   IF ::self_destruction
+   If ::self_destruction
       ::delete()
-   ENDIF
+   EndIf
 Return
 
 // clang-format on

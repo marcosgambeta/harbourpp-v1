@@ -61,45 +61,45 @@ Function __dbDelim(lExport, cFile, cDelimArg, aFields, bFor, bWhile, nNext, nRec
    Local aStruct
    Local cRDD := "DELIM"
 
-   IF lExport
+   If lExport
       nSrcArea := Select()
-   ELSE
+   Else
       nDstArea := Select()
-   ENDIF
+   EndIf
 
-   IF Empty(aStruct := __dbStructFilter(dbStruct(), aFields))
+   If Empty(aStruct := __dbStructFilter(dbStruct(), aFields))
       Return False
-   ENDIF
+   EndIf
 
-   IF lExport
+   If lExport
       dbCreate(cFile, aStruct, cRDD, True, "", cDelimArg)
       nDstArea := Select()
-      IF nDstArea == nSrcArea
+      If nDstArea == nSrcArea
          nDstArea := NIL
-      ENDIF
+      EndIf
       dbSelectArea(nSrcArea)
-   ELSE
-      IF !__dbOpenSDF(cFile, aStruct, cRDD, True, "", cDelimArg)
+   Else
+      If !__dbOpenSDF(cFile, aStruct, cRDD, True, "", cDelimArg)
          Return False
-      ENDIF
+      EndIf
       nSrcArea := Select()
-   ENDIF
+   EndIf
 
-   IF nDstArea != NIL
+   If nDstArea != NIL
       __dbTrans(nDstArea, aStruct, bFor, bWhile, nNext, nRecord, lRest)
-   ENDIF
+   EndIf
 
-   IF lExport
-      IF nDstArea != NIL
+   If lExport
+      If nDstArea != NIL
          dbSelectArea(nDstArea)
          dbCloseArea()
-      ENDIF
+      EndIf
       dbSelectArea(nSrcArea)
-   ELSE
+   Else
       dbSelectArea(nSrcArea)
       dbCloseArea()
       dbSelectArea(nDstArea)
-   ENDIF
+   EndIf
 
    Return True
 

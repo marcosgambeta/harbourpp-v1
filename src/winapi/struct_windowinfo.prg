@@ -108,9 +108,9 @@ CLASS WAS_WINDOWINFO
 END CLASS
 
 PROCEDURE destroyObject() CLASS WAS_WINDOWINFO
-   IF ::self_destruction
+   If ::self_destruction
       ::delete()
-   ENDIF
+   EndIf
 Return
 
 // clang-format on

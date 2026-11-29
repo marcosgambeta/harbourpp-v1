@@ -62,10 +62,10 @@ Function ReadModal(GetList)
    Local oGetList
    Local oSaveGetList
 
-   IF Empty(GetList)
+   If Empty(GetList)
       SetPos(MaxRow() - 1, 0)
       Return False
-   ENDIF
+   EndIf
 
    oGetList := HBGetList():New(GetList)
 
@@ -119,25 +119,25 @@ Function GetActive(oGet)
 
    THREAD STATIC t_oGetActive
 
-   IF oGetList == NIL
+   If oGetList == NIL
       // NOTE: For complete compatibility we need to make sure this
       //       function works even if there is no active GetList.
       //       F.e. when 3rd party software manages GetLists on its
       //       own and still uses this function. [vszakats]
-      IF PCount() > 0
+      If PCount() > 0
          oGetActiveOld := t_oGetActive
          t_oGetActive := oGet
          Return oGetActiveOld
-      ELSE
+      Else
          Return t_oGetActive
-      ENDIF
-   ELSE
-      IF PCount() > 0
+      EndIf
+   Else
+      If PCount() > 0
          Return oGetList:GetActive(oGet)
-      ELSE
+      Else
          Return oGetList:GetActive()
-      ENDIF
-   ENDIF
+      EndIf
+   EndIf
 
    Return Nil
 
@@ -145,31 +145,31 @@ Procedure GetDoSetKey(bKeyBlock, oGet)
 
    Local oGetList := __GetListActive()
 
-   IF oGetList != NIL
+   If oGetList != NIL
       oGetList:GetDoSetKey(bKeyBlock, oGet)
-   ENDIF
+   EndIf
 
    Return
 
 #ifdef HB_COMPAT_C53
 Procedure GetApplyKey(oGet, nKey, oGetList, oMenu, aMsg)
 
-   IF !hb_IsObject(oGetList)
+   If !hb_IsObject(oGetList)
       oGetList := __GetListActive()
-   ENDIF
+   EndIf
 #else
 Procedure GetApplyKey(oGet, nKey)
 
    Local oGetList := __GetListActive()
 #endif
 
-   IF oGetList != NIL
+   If oGetList != NIL
 #ifdef HB_COMPAT_C53
       oGetList:GetApplyKey(nKey, oGet, oMenu, aMsg)
 #else
       oGetList:GetApplyKey(nKey, oGet)
 #endif
-   ENDIF
+   EndIf
 
    Return
 
@@ -180,13 +180,13 @@ Function GetPreValidate(oGet)
 #endif
    Local oGetList := __GetListActive()
 
-   IF oGetList != NIL
+   If oGetList != NIL
 #ifdef HB_COMPAT_C53
       Return oGetList:GetPreValidate(oGet, aMsg)
 #else
       Return oGetList:GetPreValidate(oGet)
 #endif
-   ENDIF
+   EndIf
 
    Return False
 
@@ -198,13 +198,13 @@ Function GetPostValidate(oGet)
 
    Local oGetList := __GetListActive()
 
-   IF oGetList != NIL
+   If oGetList != NIL
 #ifdef HB_COMPAT_C53
       Return oGetList:GetPostValidate(oGet, aMsg)
 #else
       Return oGetList:GetPostValidate(oGet)
 #endif
-   ENDIF
+   EndIf
 
    Return False
 
@@ -224,9 +224,9 @@ Procedure __KillRead()
 
    Local oGetList := __GetListActive()
 
-   IF oGetList != NIL
+   If oGetList != NIL
       oGetList:KillRead(True)
-   ENDIF
+   EndIf
 
    Return
 
@@ -234,13 +234,13 @@ Function ReadUpdated(lUpdated)
 
    Local oGetList := __GetListLast()
 
-   IF oGetList != NIL
-      IF PCount() > 0
+   If oGetList != NIL
+      If PCount() > 0
          Return oGetList:ReadUpdated(lUpdated)
-      ELSE
+      Else
          Return oGetList:ReadUpdated()
-      ENDIF
-   ENDIF
+      EndIf
+   EndIf
 
    Return False
 
@@ -248,13 +248,13 @@ Function ReadKill(lKill)
 
    Local oGetList := __GetListActive()
 
-   IF oGetList != NIL
-      IF PCount() > 0
+   If oGetList != NIL
+      If PCount() > 0
          Return oGetList:KillRead(lKill)
-      ELSE
+      Else
          Return oGetList:KillRead()
-      ENDIF
-   ENDIF
+      EndIf
+   EndIf
 
    Return False
 
@@ -262,13 +262,13 @@ Function ReadFormat(bFormat)
 
    Local oGetList := __GetListActive()
 
-   IF oGetList != NIL
-      IF PCount() > 0
+   If oGetList != NIL
+      If PCount() > 0
          Return oGetList:SetFormat(bFormat)
-      ELSE
+      Else
          Return oGetList:SetFormat()
-      ENDIF
-   ENDIF
+      EndIf
+   EndIf
 
    Return Nil
 
@@ -276,13 +276,13 @@ Procedure __SetFormat(bFormat)
 
    Local oGetList := __GetListActive()
 
-   IF oGetList != NIL
-      IF hb_IsEvalItem(bFormat)
+   If oGetList != NIL
+      If hb_IsEvalItem(bFormat)
          oGetList:SetFormat(bFormat)
-      ELSE
+      Else
          oGetList:SetFormat()
-      ENDIF
-   ENDIF
+      EndIf
+   EndIf
 
    Return
 
@@ -300,17 +300,17 @@ Function RangeCheck(oGet, xDummy, xLow, xHigh)
 
    HB_SYMBOL_UNUSED(xDummy)
 
-   IF !oGet:changed
+   If !oGet:changed
       Return True
-   ENDIF
+   EndIf
 
    xValue := oGet:varGet()
 
-   IF xValue >= xLow .AND. xValue <= xHigh
+   If xValue >= xLow .AND. xValue <= xHigh
       Return True
-   ENDIF
+   EndIf
 
-   IF Set(_SET_SCOREBOARD)
+   If Set(_SET_SCOREBOARD)
 
       cMessage := Left(__natMsg(_GET_RANGE_FROM) + LTrim(Transform(xLow, "")) + __natMsg(_GET_RANGE_TO) + LTrim(Transform(xHigh, "")), MaxCol())
 
@@ -322,6 +322,6 @@ Function RangeCheck(oGet, xDummy, xLow, xHigh)
 
       hb_DispOutAt(SCORE_ROW, Min(60, MaxCol() - Len(cMessage)), Space(Len(cMessage)))
 
-   ENDIF
+   EndIf
 
    Return False

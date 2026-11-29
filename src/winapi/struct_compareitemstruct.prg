@@ -96,9 +96,9 @@ CLASS WAS_COMPAREITEMSTRUCT
 END CLASS
 
 PROCEDURE destroyObject() CLASS WAS_COMPAREITEMSTRUCT
-   IF ::self_destruction
+   If ::self_destruction
       ::delete()
-   ENDIF
+   EndIf
 Return
 
 // clang-format on

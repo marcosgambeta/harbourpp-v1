@@ -50,14 +50,14 @@
 
 Procedure AltD(nAction)
 
-   IF PCount() == 0
+   If PCount() == 0
 
       // do not activate the debugger immediately because the module
       // where AltD() was called can have no debugger info - stop
       // on first LINE with debugged info
       __dbgInvokeDebug(Set(_SET_DEBUG))
 
-   ELSEIF hb_IsNumeric(nAction)
+   ElseIf hb_IsNumeric(nAction)
 
       Switch nAction
       Case ALTD_DISABLE
@@ -68,6 +68,6 @@ Procedure AltD(nAction)
          Exit
       EndSwitch
 
-   ENDIF
+   EndIf
 
    Return

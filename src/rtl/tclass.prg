@@ -72,7 +72,7 @@ Function HBClass()
 
    Local hClass
 
-   IF s_hClass == NIL .AND. __clsLockDef(@s_hClass)
+   If s_hClass == NIL .AND. __clsLockDef(@s_hClass)
 
       BEGIN SEQUENCE
 
@@ -144,7 +144,7 @@ Function HBClass()
 
       END SEQUENCE
 
-   ENDIF
+   EndIf
 
    Return __clsInst(s_hClass)
 
@@ -206,17 +206,17 @@ Static Procedure Create(/* MetaClass */)
 #endif
 
    For Each n In ::asSuper
-      IF (hClass := __clsInstSuper(n)) != 0  /* Super handle available */
+      If (hClass := __clsInstSuper(n)) != 0  /* Super handle available */
          AAdd(ahSuper, hClass)
-      ENDIF
+      EndIf
    Next
 
    ::hClass := hClass := __clsNew(::cName, Len(::aDatas), ahSuper, ::sClassFunc, ::lModFriendly)
 
-   IF !Empty(ahSuper) .AND. ahSuper[1] != 0
+   If !Empty(ahSuper) .AND. ahSuper[1] != 0
       __clsAddMsg(hClass, "SUPER", 0, HB_OO_MSG_SUPER, ahSuper[1], HB_OO_CLSTP_EXPORTED + HB_OO_CLSTP_NONVIRTUAL)
       __clsAddMsg(hClass, "__SUPER", 0, HB_OO_MSG_SUPER, ahSuper[1], HB_OO_CLSTP_EXPORTED + HB_OO_CLSTP_NONVIRTUAL)
-   ENDIF
+   EndIf
    __clsAddMsg(hClass, "REALCLASS", 0, HB_OO_MSG_REALCLASS, 0, HB_OO_CLSTP_EXPORTED)
 
 #if 0
@@ -256,13 +256,13 @@ Static Procedure Create(/* MetaClass */)
       __clsAddMsg(::hClass, n[HB_OO_DELEG_SYMBOL], n[HB_OO_DELEG_MESSAGE], HB_OO_MSG_DELEGATE, n[HB_OO_DELEG_OBJECT], n[HB_OO_DELEG_SCOPE])
    Next
 
-   IF ::sOnError != NIL
+   If ::sOnError != NIL
       __clsAddMsg(hClass, "__OnError", ::sOnError, HB_OO_MSG_ONERROR)
-   ENDIF
+   EndIf
 
-   IF ::sDestructor != NIL
+   If ::sDestructor != NIL
       __clsAddMsg(hClass, "__Destructor", ::sDestructor, HB_OO_MSG_DESTRUCTOR)
-   ENDIF
+   EndIf
 
    /* Friend Classes */
    For Each n In ::asFriendClass
@@ -282,7 +282,7 @@ Static Function Instance()
 Static Procedure AddData(cData, xInit, cType, nScope, lNoinit)
 
    /* Default Init for Logical and numeric */
-   IF !hb_defaultValue(lNoInit, False) .AND. cType != NIL .AND. xInit == NIL
+   If !hb_defaultValue(lNoInit, False) .AND. cType != NIL .AND. xInit == NIL
 
       Switch Asc(cType)
       Case Asc("L")   /* Logical */
@@ -304,7 +304,7 @@ Static Procedure AddData(cData, xInit, cType, nScope, lNoinit)
          xInit := hb_SToT()
          Exit
       EndSwitch
-   ENDIF
+   EndIf
 
    AAdd(QSelf():aDatas, {cData, xInit, cType, hb_defaultValue(nScope, HB_OO_CLSTP_EXPORTED)})
 
@@ -315,9 +315,9 @@ Static Procedure AddMultiData(cType, xInit, nScope, aData, lNoInit)
    Local cData
 
    For Each cData In aData
-      IF hb_IsString(cData)
+      If hb_IsString(cData)
          QSelf():AddData(cData, xInit, cType, nScope, lNoInit)
-      ENDIF
+      EndIf
    Next
 
    Return
@@ -325,7 +325,7 @@ Static Procedure AddMultiData(cType, xInit, nScope, aData, lNoInit)
 Static Procedure AddClassData(cData, xInit, cType, nScope, lNoInit)
 
    /* Default Init for Logical and numeric */
-   IF !hb_defaultValue(lNoInit, False) .AND. cType != NIL .AND. xInit == NIL
+   If !hb_defaultValue(lNoInit, False) .AND. cType != NIL .AND. xInit == NIL
 
       Switch Asc(cType)
       Case Asc("L")   /* Logical */
@@ -347,7 +347,7 @@ Static Procedure AddClassData(cData, xInit, cType, nScope, lNoInit)
          xInit := hb_SToT()
          Exit
       EndSwitch
-   ENDIF
+   EndIf
 
    AAdd(QSelf():aClsDatas, {cData, xInit, cType, hb_bitOr(hb_defaultValue(nScope, HB_OO_CLSTP_EXPORTED), HB_OO_CLSTP_CLASS)})
 
@@ -358,9 +358,9 @@ Static Procedure AddMultiClsData(cType, xInit, nScope, aData, lNoInit)
    Local cData
 
    For Each cData In aData
-      IF hb_IsString(cData)
+      If hb_IsString(cData)
          QSelf():AddClassData(cData, xInit, cType, nScope, lNoInit)
-      ENDIF
+      EndIf
    Next
 
    Return

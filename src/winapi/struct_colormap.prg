@@ -60,9 +60,9 @@ CLASS WAS_COLORMAP
 END CLASS
 
 PROCEDURE destroyObject() CLASS WAS_COLORMAP
-   IF ::self_destruction
+   If ::self_destruction
       ::delete()
-   ENDIF
+   EndIf
 Return
 
 // clang-format on

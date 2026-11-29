@@ -99,9 +99,9 @@ CLASS WAS_DRAWITEMSTRUCT
 END CLASS
 
 PROCEDURE destroyObject() CLASS WAS_DRAWITEMSTRUCT
-   IF ::self_destruction
+   If ::self_destruction
       ::delete()
-   ENDIF
+   EndIf
 Return
 
 // clang-format on

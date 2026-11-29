@@ -74,13 +74,13 @@ STATIC s_cHalfLineComment := "#"
 
 Procedure hb_iniSetComment(cLc, cHlc)
 
-   IF hb_IsString(cLc)
+   If hb_IsString(cLc)
       s_cLineComment := cLc
-   ENDIF
+   EndIf
 
-   IF hb_IsString(cHlc)
+   If hb_IsString(cHlc)
       s_cHalfLineComment := cHlc
-   ENDIF
+   EndIf
 
    Return
 
@@ -88,9 +88,9 @@ Function hb_iniNew(lAutoMain)
 
    Local hIni := {=>}
 
-   IF hb_defaultValue(lAutoMain, True)
+   If hb_defaultValue(lAutoMain, True)
       hIni["MAIN"] := {=>}
-   ENDIF
+   EndIf
 
    Return hIni
 
@@ -107,9 +107,9 @@ Function hb_iniReadStr(cData, lKeyCaseSens, cSplitters, lAutoMain)
 
    hb_HCaseMatch(hIni, lKeyCaseSens)
 
-   IF lAutoMain
+   If lAutoMain
       hIni["MAIN"] := {=>}
-   ENDIF
+   EndIf
 
    Return hb_iniStringLow(hIni, hb_defaultValue(cData, ""), lKeyCaseSens, hb_defaultValue(cSplitters, "="), lAutoMain)
 
@@ -121,22 +121,22 @@ Static Function hb_iniFileLow(cFileSpec)
    Local cData
    Local aFiles := hb_ATokens(cFileSpec, hb_osPathListSeparator())
 
-   IF Empty(aFiles)
+   If Empty(aFiles)
       aFiles := {cFileSpec}
-   ENDIF
+   EndIf
 
    hFile := F_ERROR
    For Each cFile In aFiles
-      IF !Empty(cFile) .AND. hb_FileExists(cFile)
-         IF (hFile := FOpen(cFile)) != F_ERROR
+      If !Empty(cFile) .AND. hb_FileExists(cFile)
+         If (hFile := FOpen(cFile)) != F_ERROR
             Exit
-         ENDIF
-      ENDIF
+         EndIf
+      EndIf
    Next
 
-   IF hFile == F_ERROR
+   If hFile == F_ERROR
       Return ""
-   ENDIF
+   EndIf
 
    // we'll read the whole file, then we'll break it in lines.
    cData := Space(FSeek(hFile, 0, FS_END))
@@ -170,55 +170,55 @@ Static Function hb_iniStringLow(hIni, cData, lKeyCaseSens, cSplitters, lAutoMain
       cLine += AllTrim(cData)
 
       // Sum up lines terminating with "<space>||" ...
-      IF Right(cLine, 3) == " ||"
+      If Right(cLine, 3) == " ||"
          cLine := hb_StrShrink(cLine, 2)
          // ... but proceed if stream over
-         IF !cData:__enumIsLast()
+         If !cData:__enumIsLast()
             Loop
-         ENDIF
-      ENDIF
+         EndIf
+      EndIf
 
       // Skip void lines
-      IF Empty(cLine)
+      If Empty(cLine)
          Loop
-      ENDIF
+      EndIf
 
       // remove eventual comments
-      IF !Empty(aKeyVal := hb_regexSplit(reComment, cLine))
-         IF Empty(cLine := AllTrim(aKeyVal[1]))
+      If !Empty(aKeyVal := hb_regexSplit(reComment, cLine))
+         If Empty(cLine := AllTrim(aKeyVal[1]))
             // Skip all comment lines
             Loop
-         ENDIF
-      ENDIF
+         EndIf
+      EndIf
 
       // Is it an "INCLUDE" statement ?
-      IF !Empty(aKeyVal := hb_regex(reInclude, cLine))
+      If !Empty(aKeyVal := hb_regex(reInclude, cLine))
          // ignore void includes
          aKeyVal[2] := AllTrim(aKeyVal[2])
-         IF Len(aKeyVal[2]) == 0
+         If Len(aKeyVal[2]) == 0
             Loop
-         ENDIF
+         EndIf
          hb_iniStringLow(hIni, hb_iniFileLow(aKeyVal[2]), lKeyCaseSens, cSplitters, lAutoMain)
       // Is it a NEW section?
-      ELSEIF !Empty(aKeyVal := hb_regex(reSection, cLine))
+      ElseIf !Empty(aKeyVal := hb_regex(reSection, cLine))
          cLine := AllTrim(aKeyVal[2])
-         IF Len(cLine) != 0
+         If Len(cLine) != 0
             hCurrentSection := {=>}
-            IF !lKeyCaseSens
+            If !lKeyCaseSens
                cLine := Upper(cLine)
-            ENDIF
+            EndIf
             hIni[cLine] := hCurrentSection
-         ENDIF
+         EndIf
       // Is it a valid key
-      ELSEIF Len(aKeyVal := hb_regexSplit(reSplitters, cLine, NIL, NIL, 1)) == 1
+      ElseIf Len(aKeyVal := hb_regexSplit(reSplitters, cLine, NIL, NIL, 1)) == 1
          // TODO: Signal error
-      ELSE
+      Else
          // If not case sensitive, use upper keys
-         IF !lKeyCaseSens
+         If !lKeyCaseSens
             aKeyVal[1] := Upper(aKeyVal[1])
-         ENDIF
+         EndIf
          hCurrentSection[AllTrim(aKeyVal[1])] := AllTrim(aKeyVal[2])
-      ENDIF
+      EndIf
 
       cLine := ""
    Next
@@ -233,34 +233,34 @@ Function hb_iniWrite(xFileName, hIni, cCommentBegin, cCommentEnd, lAutoMain)
 
    cBuffer := hb_iniWriteStr(hIni, cCommentBegin, cCommentEnd, lAutoMain)
 
-   IF !hb_IsString(cBuffer)
+   If !hb_IsString(cBuffer)
       Return False
-   ENDIF
+   EndIf
 
-   IF hb_IsString(xFileName)
+   If hb_IsString(xFileName)
       hFile := FCreate(xFileName)
       lClose := True
-   ELSEIF hb_IsNumeric(xFileName)
+   ElseIf hb_IsNumeric(xFileName)
       hFile := xFileName
       lClose := False
-   ELSE
+   Else
       Return False
-   ENDIF
+   EndIf
 
-   IF hFile == F_ERROR
+   If hFile == F_ERROR
       Return False
-   ENDIF
+   EndIf
 
-   IF FWrite(hFile, cBuffer) != hb_BLen(cBuffer)
-      IF lClose
+   If FWrite(hFile, cBuffer) != hb_BLen(cBuffer)
+      If lClose
          FClose(hFile)
-      ENDIF
+      EndIf
       Return False
-   ENDIF
+   EndIf
 
-   IF lClose
+   If lClose
       FClose(hFile)
-   ENDIF
+   EndIf
 
    Return True
 
@@ -270,52 +270,52 @@ Function hb_iniWriteStr(hIni, cCommentBegin, cCommentEnd, lAutoMain)
    Local cSection
    Local cBuffer := ""
 
-   IF !hb_IsHash(hIni)
+   If !hb_IsHash(hIni)
       Return Nil
-   ENDIF
+   EndIf
 
-   IF hb_IsString(cCommentBegin) .AND. !Empty(cCommentBegin)
+   If hb_IsString(cCommentBegin) .AND. !Empty(cCommentBegin)
       cBuffer += cCommentBegin + cNewLine
-   ENDIF
+   EndIf
 
    hb_default(@lAutoMain, True)
 
    // Fix if lAutoMain is True but I haven't a MAIN section
-   IF lAutoMain .AND. !("MAIN" $ hIni)
+   If lAutoMain .AND. !("MAIN" $ hIni)
       lAutoMain := False
-   ENDIF
+   EndIf
 
    // Write top-level section
-   IF lAutoMain
+   If lAutoMain
       // When lAutoMain is on, write the 'main' section
       hb_HEval(hIni["MAIN"], {|cKey, xVal|cBuffer += hb_CStr(cKey) + "=" + hb_CStr(xVal) + cNewLine})
-   ELSE
+   Else
       // When lAutoMain is off, just write all the top-level variables.
       hb_HEval(hIni, {|cKey, xVal|IIf(hb_IsHash(xVal), /* nothing */, cBuffer += hb_CStr(cKey) + "=" + hb_CStr(xVal) + cNewLine)})
-   ENDIF
+   EndIf
 
    For Each cSection In hIni
 
       // Avoid re-processing 'MAIN' section
-      IF lAutoMain
+      If lAutoMain
          // When lAutoMain is on, skip section named 'MAIN'
-         IF cSection:__enumKey == "MAIN"
+         If cSection:__enumKey == "MAIN"
             Loop
-         ENDIF
-      ELSE
+         EndIf
+      Else
          // When lAutoMain is off, skip all the top-level variables.
-         IF !hb_IsHash(cSection)
+         If !hb_IsHash(cSection)
             Loop
-         ENDIF
-      ENDIF
+         EndIf
+      EndIf
 
       cBuffer += cNewLine + "[" + hb_CStr(cSection:__enumKey) + "]" + cNewLine
 
       hb_HEval(cSection, {|cKey, xVal|cBuffer += hb_CStr(cKey) + "=" + hb_CStr(xVal) + cNewLine})
    Next
 
-   IF hb_IsString(cCommentEnd) .AND. !Empty(cCommentEnd)
+   If hb_IsString(cCommentEnd) .AND. !Empty(cCommentEnd)
       cBuffer += cCommentEnd + cNewLine
-   ENDIF
+   EndIf
 
    Return IIf(Empty(cBuffer), NIL, cBuffer)

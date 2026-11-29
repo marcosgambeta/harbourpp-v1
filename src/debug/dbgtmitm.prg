@@ -89,8 +89,8 @@ METHOD HBDbMenuItem:Display(cClrText, cClrHotKey)
 
    hb_DispOutAt(::nRow, ::nCol + (nAt := At("~", ::cPrompt)) - 1, SubStr(::cPrompt, nAt + 1, 1), cClrHotKey)
 
-   IF ::lChecked
+   If ::lChecked
       hb_DispOutAtBox(::nRow, ::nCol, hb_UTF8ToStrBox("√"), cClrText)
-   ENDIF
+   EndIf
 
    Return Self

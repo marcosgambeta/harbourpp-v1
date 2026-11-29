@@ -73,10 +73,10 @@ Procedure __dbgHelp(cTopic)
    oBrw:GoTopBlock := {|| oBrw:Cargo := 1 }
    oBrw:GoBottomBlock := {|| oBrw:Cargo := Len(aTopics) }
 
-   IF hb_IsString(cTopic) .AND. ;
+   If hb_IsString(cTopic) .AND. ;
       (nTopic := AScan(aTopics, {| x | hb_LeftEqI(x[1], cTopic) })) > 1
       oBrw:nFirstVisible := nTopic
-   ENDIF
+   EndIf
 
    oDlg:bPainted := {|| PaintWindow(oDlg, oBrw, aTopics) }
    oDlg:bKeyPressed := {| nKey | ProcessKey(nKey, oDlg, oBrw, aTopics, oDlg:cColor) }
@@ -104,38 +104,38 @@ Static Procedure ProcessKey(nKey, oDlg, oBrw, aTopics)
    Switch nKey
    Case K_UP
 
-      IF oBrw:Cargo > 1
+      If oBrw:Cargo > 1
          oBrw:Up()
          oBrw:ForceStable()
          ShowTopic(oDlg, aTopics, oBrw:Cargo, 0)  // Start on page 1
-      ENDIF
+      EndIf
       Exit
 
    Case K_DOWN
 
-      IF oBrw:Cargo < Len(aTopics)
+      If oBrw:Cargo < Len(aTopics)
          oBrw:Down()
          oBrw:ForceStable()
          ShowTopic(oDlg, aTopics, oBrw:Cargo, 0)  // Start on page 1
-      ENDIF
+      EndIf
       Exit
 
    Case K_HOME
 
-      IF oBrw:Cargo > 1
+      If oBrw:Cargo > 1
          oBrw:GoTop()
          oBrw:ForceStable()
          ShowTopic(oDlg, aTopics, oBrw:Cargo, 0)  // Start on page 1
-      ENDIF
+      EndIf
       Exit
 
    Case K_END
 
-      IF oBrw:Cargo < Len(aTopics)
+      If oBrw:Cargo < Len(aTopics)
          oBrw:GoBottom()
          oBrw:ForceStable()
          ShowTopic(oDlg, aTopics, oBrw:Cargo, 0)  // Start on page 1
-      ENDIF
+      EndIf
       Exit
 
    Case K_PGUP
@@ -155,21 +155,21 @@ Static Procedure ProcessKey(nKey, oDlg, oBrw, aTopics)
 
    Case K_LBUTTONDOWN
 
-      IF (nSkip := MRow() - oDlg:nTop - oBrw:RowPos) != 0
-         IF nSkip > 0
+      If (nSkip := MRow() - oDlg:nTop - oBrw:RowPos) != 0
+         If nSkip > 0
             For n := 1 To nSkip
                oBrw:Down()
                oBrw:Stabilize()
             Next
-         ELSE
+         Else
             For n := 1 To nSkip + 2 Step -1
                oBrw:Up()
                oBrw:Stabilize()
             Next
-         ENDIF
+         EndIf
          oBrw:ForceStable()
          ShowTopic(oDlg, aTopics, oBrw:Cargo, 0)  // Start on page 1
-      ENDIF
+      EndIf
       Exit
 
    EndSwitch
@@ -184,18 +184,18 @@ Static PROCEDURE ShowTopic(oDlg, aTopics, nTopic, nPageOp)
    Local nRowsToPaint
    Local n
 
-   IF nTopic > Len(aTopics)
+   If nTopic > Len(aTopics)
       nTopic := 1
-   ENDIF
+   EndIf
 
    nPages := Int((Len(aTopics[nTopic][2]) + nRows - 1) / nRows)
 
-   IF nPages <= 1
-      IF nPageOp == -1 .OR. nPageOp == 1
+   If nPages <= 1
+      If nPageOp == -1 .OR. nPageOp == 1
          Return
-      ENDIF
+      EndIf
       oDebug:nHelpPage := 1
-   ELSE
+   Else
       Switch nPageOp
       Case 0  // Show first page
 
@@ -204,24 +204,24 @@ Static PROCEDURE ShowTopic(oDlg, aTopics, nTopic, nPageOp)
 
       Case 1  // Show next page
 
-         IF oDebug:nHelpPage < nPages
+         If oDebug:nHelpPage < nPages
             oDebug:nHelpPage++
-         ELSE
+         Else
             Return
-         ENDIF
+         EndIf
          Exit
 
       Case -1  // Show previous page
 
-         IF oDebug:nHelpPage > 1
+         If oDebug:nHelpPage > 1
             oDebug:nHelpPage--
-         ELSE
+         Else
             Return
-         ENDIF
+         EndIf
          Exit
 
       EndSwitch
-   ENDIF
+   EndIf
 
    hb_Scroll(oDlg:nTop + 1, oDlg:nLeft + 14, oDlg:nBottom - 1, oDlg:nRight - 1, NIL, NIL, oDlg:cColor)
 
@@ -241,12 +241,12 @@ Static Function GetTopics()
    Local cLine
 
    For Each cLine In hb_ATokens(help_en(), True)
-      IF hb_LeftEq(cLine, "--")
+      If hb_LeftEq(cLine, "--")
          AAdd(aTopics, {PadR(SubStr(cLine, Len("--") + 1), 12), {}})
-      ELSEIF !Empty(aTopics) .AND. ;
+      ElseIf !Empty(aTopics) .AND. ;
          (!Empty(cLine) .OR. !cLine:__enumIsLast()) // skip last EOL
          AAdd(ATail(aTopics)[2], cLine)
-      ENDIF
+      EndIf
    Next
 
    Return aTopics

@@ -73,9 +73,9 @@ METHOD HBPersistent:LoadFromText(cObjectText, lIgnoreErrors)
    Local aObjects := {Self}
    Local bError
 
-   IF Empty(cObjectText)
+   If Empty(cObjectText)
       Return False
-   ENDIF
+   EndIf
 
    bError := IIf(hb_defaultValue(lIgnoreErrors, False), {|e|Break(e)}, ErrorBlock())
 
@@ -87,55 +87,55 @@ METHOD HBPersistent:LoadFromText(cObjectText, lIgnoreErrors)
 
          cProp := NIL
 
-         IF Empty(cLine) .OR. hb_LeftEq(cLine, "//")
+         If Empty(cLine) .OR. hb_LeftEq(cLine, "//")
             // ignore comments and empty lines
-         ELSEIF hb_LeftEq(cLine, "::")
+         ElseIf hb_LeftEq(cLine, "::")
 
-            IF (nPos := At(":=", cLine)) > 0
+            If (nPos := At(":=", cLine)) > 0
                cProp := RTrim(SubStr(cLine, 3, nPos - 3))
                uValue := &(LTrim(SubStr(cLine, nPos + 2)))
-            ELSEIF (nPos := At("=", cLine)) > 0 // fix for older versions
+            ElseIf (nPos := At("=", cLine)) > 0 // fix for older versions
                cProp := RTrim(SubStr(cLine, 3, nPos - 3))
                uValue := &(LTrim(SubStr(cLine, nPos + 1)))
-            ENDIF
-         ELSE
+            EndIf
+         Else
             aWords := hb_ATokens(hb_asciiUpper(cLine))
             Switch aWords[1]
             Case "OBJECT"
-               IF lStart
+               If lStart
                   lStart := False
-               ELSEIF aWords[Len(aWords) - 1] == "AS" .AND. hb_LeftEq(aWords[2], "::")
+               ElseIf aWords[Len(aWords) - 1] == "AS" .AND. hb_LeftEq(aWords[2], "::")
                   cProp := SubStr(AllTrim(SubStr(cLine, 7, RAt(" AS ", cLine) - 7)), 3)
                   uValue := &(aTail(aWords))():CreateNew()
-               ENDIF
+               EndIf
                Exit
             Case "ENDOBJECT"
                ASize(aObjects, Len(aObjects) - 1)
                Exit
             Case "ARRAY"
-               IF hb_LeftEq(aWords[2], "::")
+               If hb_LeftEq(aWords[2], "::")
                   cProp := SubStr(AllTrim(SubStr(cLine, 6, RAt(" LEN ", cLine) - 6)), 3)
                   uValue := Array(Val(ATail(aWords)))
-               ENDIF
+               EndIf
                Exit
             EndSwitch
-         ENDIF
+         EndIf
 
-         IF !Empty(cProp)
-            IF (nPos := At("[", cProp)) > 0
+         If !Empty(cProp)
+            If (nPos := At("[", cProp)) > 0
                cInd := hb_StrReplace(SubStr(cProp, nPos + 1, Len(cProp) - nPos - 1), {" " => "", "][" => ","})
                cProp := Left(cProp, nPos - 1)
                ATail(aObjects):&cProp[&cInd] := uValue
-            ELSE
+            Else
                ATail(aObjects):&cProp := uValue
-            ENDIF
-         ENDIF
+            EndIf
+         EndIf
 
       END SEQUENCE
 
-      IF Empty(aObjects)
+      If Empty(aObjects)
          Exit
-      ENDIF
+      EndIf
    Next
 
    Return True
@@ -150,15 +150,15 @@ METHOD HBPersistent:SaveToText(cObjectName, nIndent)
    Local cType
    Local lSpacer := True
 
-   IF !hb_IsString(cObjectName)
+   If !hb_IsString(cObjectName)
       cObjectName := "o" + ::ClassName()
-   ENDIF
+   EndIf
 
-   IF hb_IsNumeric(nIndent)
+   If hb_IsNumeric(nIndent)
       nIndent += _INDENT
-   ELSE
+   Else
       nIndent := 0
-   ENDIF
+   EndIf
 
    cObject := IIf(nIndent > 0, hb_eol(), "") + Space(nIndent) + ;
               "OBJECT " + IIf(nIndent != 0, "::", "") + cObjectName + " AS " + ;
@@ -169,7 +169,7 @@ METHOD HBPersistent:SaveToText(cObjectName, nIndent)
       uValue := Self:&cProp
       uNewValue := oNew:&cProp
 
-      IF !((cType := ValType(uValue)) == ValType(uNewValue)) .OR. !(uValue == uNewValue)
+      If !((cType := ValType(uValue)) == ValType(uNewValue)) .OR. !(uValue == uNewValue)
 
          Switch cType
          Case "A"
@@ -178,10 +178,10 @@ METHOD HBPersistent:SaveToText(cObjectName, nIndent)
             Exit
 
          Case "O"
-            IF __objDerivedFrom(uValue, "HBPersistent")
+            If __objDerivedFrom(uValue, "HBPersistent")
                cObject += uValue:SaveToText(cProp, nIndent)
                lSpacer := True
-            ENDIF
+            EndIf
             Exit
 
          Case "B"
@@ -190,14 +190,14 @@ METHOD HBPersistent:SaveToText(cObjectName, nIndent)
             Exit
 
          Otherwise
-            IF lSpacer
+            If lSpacer
                lSpacer := False
                cObject += hb_eol()
-            ENDIF
+            EndIf
             cObject += Space(nIndent + _INDENT) + "::" + cProp + " := " + hb_ValToExp(uValue) + hb_eol()
          EndSwitch
 
-      ENDIF
+      EndIf
 
    Next
 
@@ -218,9 +218,9 @@ Static Function ArrayToText(aArray, cName, nIndent)
          Exit
 
       Case "O"
-         IF __objDerivedFrom(uValue, "HBPersistent")
+         If __objDerivedFrom(uValue, "HBPersistent")
             cArray += uValue:SaveToText(cName + "[" + hb_ntos(uValue:__enumIndex()) + "]", nIndent)
-         ENDIF
+         EndIf
          Exit
 
       Case "B"
@@ -229,9 +229,9 @@ Static Function ArrayToText(aArray, cName, nIndent)
          Exit
 
       Otherwise
-         IF uValue:__enumIsFirst()
+         If uValue:__enumIsFirst()
             cArray += hb_eol()
-         ENDIF
+         EndIf
          cArray += Space(nIndent + _INDENT) + "::" + cName + "[" + hb_ntos(uValue:__enumIndex()) + "] := " + hb_ValToExp(uValue) + hb_eol()
       EndSwitch
    Next

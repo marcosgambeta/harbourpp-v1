@@ -66,9 +66,9 @@ CLASS WAS_ABCFLOAT
 END CLASS
 
 PROCEDURE destroyObject() CLASS WAS_ABCFLOAT
-   IF ::self_destruction
+   If ::self_destruction
       ::delete()
-   ENDIF
+   EndIf
 Return
 
 // clang-format on

@@ -60,9 +60,9 @@ CLASS WAS_INITCOMMONCONTROLSEX
 END CLASS
 
 PROCEDURE destroyObject() CLASS WAS_INITCOMMONCONTROLSEX
-   IF ::self_destruction
+   If ::self_destruction
       ::delete()
-   ENDIF
+   EndIf
 Return
 
 // clang-format on

@@ -51,9 +51,9 @@ Function GetClrPair(cColor, nColor)
 
    Local nPos
 
-   IF (nPos := GetPairPos(cColor, nColor)) == 0
+   If (nPos := GetPairPos(cColor, nColor)) == 0
       Return ""
-   ENDIF
+   EndIf
 
    Return SubStr(cColor, nPos, GetPairLen(cColor, nColor))
 
@@ -61,9 +61,9 @@ Function SetClrPair(cColor, nColor, cNewColor)
 
    Local nPos
 
-   IF (nPos := GetPairPos(cColor, nColor)) == 0
+   If (nPos := GetPairPos(cColor, nColor)) == 0
       Return ""
-   ENDIF
+   EndIf
 
    Return Stuff(cColor, nPos, GetPairLen(cColor, nColor), cNewColor)
 
@@ -74,9 +74,9 @@ Function GetPairPos(cColor, nColor)
    Local n
 
    For n := 2 To nColor
-      IF (nSep := At(",", SubStr(cColor, nPos))) == 0
+      If (nSep := At(",", SubStr(cColor, nPos))) == 0
          Return 0
-      ENDIF
+      EndIf
       nPos += nSep
    Next
 
@@ -87,9 +87,9 @@ Function GetPairLen(cColor, nColor)
    Local nPos
    Local nLen
 
-   IF (nPos := GetPairPos(cColor, nColor)) == 0
+   If (nPos := GetPairPos(cColor, nColor)) == 0
       Return 0
-   ENDIF
+   EndIf
 
    Return IIf((nLen := At(",", SubStr(cColor, nPos))) == 0, Len(cColor) - nPos + 1, nLen - 1)
 
@@ -97,9 +97,9 @@ Function GetClrFore(cColor)
 
    Local nPos
 
-   IF (nPos := At("/", cColor)) == 0
+   If (nPos := At("/", cColor)) == 0
       Return ""
-   ENDIF
+   EndIf
 
    Return Left(cColor, nPos - 1)
 
@@ -107,9 +107,9 @@ Function GetClrBack(cColor)
 
    Local nPos
 
-   IF (nPos := At("/", cColor)) == 0
+   If (nPos := At("/", cColor)) == 0
       Return ""
-   ENDIF
+   EndIf
 
    Return SubStr(cColor, nPos + 1)
 
@@ -168,19 +168,19 @@ Function ApplyDefau(cColor, xClr1, xClr2, xClr3, xClr4, xClr5, xClr6, xClr7, xCl
       xNewColor := aNewColor[n]
       cClrToSet := GetClrPair(cClrDefa, n)
 
-      IF "/" $ cClrToSet
+      If "/" $ cClrToSet
 
-         IF (cClrFore := GetClrFore(cClrToSet)) == ""
+         If (cClrFore := GetClrFore(cClrToSet)) == ""
             cClrFore := GetClrFore(IIf(hb_IsNumeric(xNewColor), aSetColor[xNewColor], xNewColor))
-         ENDIF
-         IF (cClrBack := GetClrBack(cClrToSet)) == ""
+         EndIf
+         If (cClrBack := GetClrBack(cClrToSet)) == ""
             cClrBack := GetClrBack(IIf(hb_IsNumeric(xNewColor), aSetColor[xNewColor], xNewColor))
-         ENDIF
+         EndIf
 
          cClrDefa := SetClrPair(cClrDefa, n, cClrFore + "/" + cClrBack)
-      ELSE
+      Else
          cClrDefa := SetClrPair(cClrDefa, n, IIf(hb_IsNumeric(xNewColor), aSetColor[xNewColor], xNewColor))
-      ENDIF
+      EndIf
    Next
 
    Return cClrDefa

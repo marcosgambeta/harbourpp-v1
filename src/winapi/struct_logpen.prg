@@ -66,9 +66,9 @@ CLASS WAS_LOGPEN
 END CLASS
 
 PROCEDURE destroyObject() CLASS WAS_LOGPEN
-   IF ::self_destruction
+   If ::self_destruction
       ::delete()
-   ENDIF
+   EndIf
 Return
 
 // clang-format on

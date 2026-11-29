@@ -105,9 +105,9 @@ Function sxChar(nLen, /* @ */ xKeyVal)
       Exit
    EndSwitch
 
-   IF hb_IsNumeric(nLen)
+   If hb_IsNumeric(nLen)
       xKeyVal := PadR(LTrim(xKeyVal), nLen)
-   ENDIF
+   EndIf
 
    Return xKeyVal
 
@@ -222,14 +222,14 @@ Function sx_TagInfo(cIndex)
    Local nFirst
    Local i
 
-   IF Used() .AND. (nOrds := ordCount(cIndex)) > 0
+   If Used() .AND. (nOrds := ordCount(cIndex)) > 0
       aInfo := Array(nOrds, 6)
-      IF hb_IsString(cIndex)
+      If hb_IsString(cIndex)
          nFirst := dbOrderInfo(DBOI_BAGORDER, cIndex)
          nOrds += nFirst - 1
-      ELSE
+      Else
          nFirst := 1
-      ENDIF
+      EndIf
       For i := nFirst To nOrds
          aInfo[i][1] := ordName(i)
          aInfo[i][2] := ordKey(i)
@@ -239,7 +239,7 @@ Function sx_TagInfo(cIndex)
          aInfo[i][6] := ordCustom(i)
       Next
       Return aInfo
-   ENDIF
+   EndIf
 
    Return {}
 
@@ -249,21 +249,21 @@ Function sx_TagCount(xIndex)
    Local cIndex
    Local nOrder
 
-   IF Used()
+   If Used()
       Do Case
       Case hb_IsNumeric(xIndex)
-         IF (nOrder := sx_TagOrder(1, xIndex)) != 0
+         If (nOrder := sx_TagOrder(1, xIndex)) != 0
             cIndex := dbOrderInfo(DBOI_FULLPATH, NIL, nOrder)
-         ENDIF
+         EndIf
       Case hb_IsString(xIndex) .AND. !Empty(xIndex)
          cIndex := xIndex
       Otherwise
          cIndex := dbOrderInfo(DBOI_FULLPATH)
       EndCase
-      IF !Empty(cIndex)
+      If !Empty(cIndex)
          nTags := ordCount(cIndex)
-      ENDIF
-   ENDIF
+      EndIf
+   EndIf
 
    Return nTags
 
@@ -273,7 +273,7 @@ Function sx_Tags(xIndex)
    Local nOrder
    Local nTags
 
-   IF Used()
+   If Used()
       Do Case
       Case hb_IsNumeric(xIndex)
          nOrder := sx_TagOrder(1, xIndex)
@@ -282,13 +282,13 @@ Function sx_Tags(xIndex)
       Otherwise
          nOrder := ordNumber()
       EndCase
-      IF nOrder != 0
+      If nOrder != 0
          nTags := ordCount(dbOrderInfo(DBOI_FULLPATH, NIL, nOrder))
          Do While --nTags >= 0
             AAdd(aTagNames, ordName(nOrder++))
          EndDo
-      ENDIF
-   ENDIF
+      EndIf
+   EndIf
 
    Return aTagNames
 
@@ -299,46 +299,46 @@ Function sx_SetTag(xTag, xIndex)
    Local nOldOrd
    Local cIndex
 
-   IF Used() .AND. ValType(xTag) $ "CN"
-      IF hb_IsNumeric(xTag)
-         IF Empty(xIndex) .OR. !ValType(xIndex) $ "CN"
+   If Used() .AND. ValType(xTag) $ "CN"
+      If hb_IsNumeric(xTag)
+         If Empty(xIndex) .OR. !ValType(xIndex) $ "CN"
             nOrder := xTag
-         ELSEIF hb_IsString(xIndex)
-            IF xTag >= 1 .AND. xTag <= ordCount(xIndex)
+         ElseIf hb_IsString(xIndex)
+            If xTag >= 1 .AND. xTag <= ordCount(xIndex)
                nOrder := dbOrderInfo(DBOI_BAGORDER, xIndex) + xTag - 1
-            ENDIF
-         ELSE
+            EndIf
+         Else
             nOrder := sx_TagOrder(xTag, xIndex)
-         ENDIF
-      ELSE
-         IF Empty(xIndex) .OR. !ValType(xIndex) $ "CN"
+         EndIf
+      Else
+         If Empty(xIndex) .OR. !ValType(xIndex) $ "CN"
             nOrder := ordNumber(xTag)
-         ELSEIF hb_IsString(xIndex)
+         ElseIf hb_IsString(xIndex)
             nOrder := sx_TagOrder(xTag, xIndex)
-         ELSE
+         Else
             nOrder := sx_TagOrder(1, xIndex)
-            IF nOrder != 0
+            If nOrder != 0
                cIndex := dbOrderInfo(DBOI_FULLPATH, NIL, nOrder)
-               IF Empty(cIndex)
+               If Empty(cIndex)
                   nOrder := 0
-               ELSE
+               Else
                   nOrder := sx_TagOrder(xTag, cIndex)
-               ENDIF
-            ENDIF
-         ENDIF
-      ENDIF
-      IF nOrder != 0
+               EndIf
+            EndIf
+         EndIf
+      EndIf
+      If nOrder != 0
          nOldOrd := ordNumber()
          ordSetFocus(nOrder)
          lRet := nOrder == ordNumber()
-         IF !lRet
+         If !lRet
             ordSetFocus(nOldOrd)
-         ENDIF
-      ELSEIF Empty(xTag)
+         EndIf
+      ElseIf Empty(xTag)
          ordSetFocus(0)
          lRet := True
-      ENDIF
-   ENDIF
+      EndIf
+   EndIf
 
    Return lRet
 
@@ -348,8 +348,8 @@ Function sx_KillTag(xTag, xIndex)
    Local nOrder
    Local cIndex
 
-   IF hb_IsLogical(xTag)
-      IF xTag
+   If hb_IsLogical(xTag)
+      If xTag
          Do Case
          Case Empty(xIndex)
             cIndex := sx_IndexName()
@@ -357,49 +357,49 @@ Function sx_KillTag(xTag, xIndex)
             cIndex := sx_IndexName(1, xIndex)
          Case hb_IsString(xIndex)
             nOrder := dbOrderInfo(DBOI_BAGORDER, xIndex)
-            IF nOrder != 0
+            If nOrder != 0
                cIndex := dbOrderInfo(DBOI_FULLPATH, NIL, nOrder)
-            ENDIF
+            EndIf
          EndCase
-         IF !Empty(cIndex)
-            IF ordBagClear(cIndex)
+         If !Empty(cIndex)
+            If ordBagClear(cIndex)
                lRet := FErase(cIndex) != F_ERROR
-            ENDIF
-         ENDIF
-      ENDIF
-   ELSE
-      IF hb_IsNumeric(xTag)
-         IF Empty(xIndex) .OR. !ValType(xIndex) $ "CN"
+            EndIf
+         EndIf
+      EndIf
+   Else
+      If hb_IsNumeric(xTag)
+         If Empty(xIndex) .OR. !ValType(xIndex) $ "CN"
             nOrder := xTag
-         ELSEIF hb_IsString(xIndex)
-            IF xTag >= 1 .AND. xTag <= ordCount(xIndex)
+         ElseIf hb_IsString(xIndex)
+            If xTag >= 1 .AND. xTag <= ordCount(xIndex)
                nOrder := dbOrderInfo(DBOI_BAGORDER, xIndex) + xTag - 1
-            ELSE
+            Else
                nOrder := 0
-            ENDIF
-         ELSE
+            EndIf
+         Else
             nOrder := sx_TagOrder(xTag, xIndex)
-         ENDIF
-      ELSE
-         IF Empty(xIndex) .OR. !ValType(xIndex) $ "CN"
+         EndIf
+      Else
+         If Empty(xIndex) .OR. !ValType(xIndex) $ "CN"
             nOrder := ordNumber(xTag)
-         ELSEIF hb_IsString(xIndex)
+         ElseIf hb_IsString(xIndex)
             nOrder := sx_TagOrder(xTag, xIndex)
-         ELSE
-            IF (nOrder := sx_TagOrder(1, xIndex)) != 0
+         Else
+            If (nOrder := sx_TagOrder(1, xIndex)) != 0
                cIndex := dbOrderInfo(DBOI_FULLPATH, NIL, nOrder)
-               IF Empty(cIndex)
+               If Empty(cIndex)
                   nOrder := 0
-               ELSE
+               Else
                   nOrder := sx_TagOrder(xTag, cIndex)
-               ENDIF
-            ENDIF
-         ENDIF
-      ENDIF
-      IF nOrder != 0
+               EndIf
+            EndIf
+         EndIf
+      EndIf
+      If nOrder != 0
          lRet := ordDestroy(nOrder)
-      ENDIF
-   ENDIF
+      EndIf
+   EndIf
 
    Return lRet
 
@@ -416,12 +416,12 @@ Function rdd_Name(nRDD)
 
    Local aRDD
 
-   IF hb_IsNumeric(nRDD) .AND. nRDD >= 1
+   If hb_IsNumeric(nRDD) .AND. nRDD >= 1
       aRDD := rddList()
-      IF nRDD <= Len(aRDD)
+      If nRDD <= Len(aRDD)
          Return aRDD[nRDD]
-      ENDIF
-   ENDIF
+      EndIf
+   EndIf
 
    Return ""
 
@@ -431,21 +431,21 @@ Function rdd_Info(xID)
 
    Do Case
    Case hb_IsNumeric(xID)
-      IF !Alias(xID) == ""
+      If !Alias(xID) == ""
          (xID)->(rddName())
-      ENDIF
+      EndIf
    Case hb_IsString(xID)
       cRDD := Upper(AllTrim(xID))
-      IF AScan(rddList(), {| x | Upper(x) == cRDD }) == 0
+      If AScan(rddList(), {| x | Upper(x) == cRDD }) == 0
          cRDD := NIL
-      ENDIF
+      EndIf
    Case xID == NIL
       cRDD := rddSetDefault()
    EndCase
 
-   IF Empty(cRDD)
+   If Empty(cRDD)
       Return {}
-   ENDIF
+   EndIf
 
    Return { ;
       cRDD, ;
@@ -486,12 +486,12 @@ Function sx_File2Blob(cFileName, cFldName, nActionCode)
 
    Local nAction := 0
 
-   IF hb_bitAnd(nActionCode, BLOB_FILECOMPRESS) != 0
+   If hb_bitAnd(nActionCode, BLOB_FILECOMPRESS) != 0
       nAction := hb_bitOr(nAction, FILEPUT_COMPRESS)
-   ENDIF
-   IF hb_bitAnd(nActionCode, BLOB_FILEENCRYPT) != 0
+   EndIf
+   If hb_bitAnd(nActionCode, BLOB_FILEENCRYPT) != 0
       nAction := hb_bitOr(nAction, FILEPUT_ENCRYPT)
-   ENDIF
+   EndIf
 
    Return dbFilePut(cFldName, cFileName, nAction)
 
@@ -507,14 +507,14 @@ Function sx_dbCreate(cFileName, aStruct, cRDD)
          aField[DBS_LEN] += 6
          Exit
       Case "D"
-         IF aField[DBS_LEN] == 3
+         If aField[DBS_LEN] == 3
             aField[DBS_TYPE] := "V"
-         ENDIF
+         EndIf
          Exit
       Case "I"
-         IF aField[DBS_LEN] == 4
+         If aField[DBS_LEN] == 4
             aField[DBS_TYPE] := "V"
-         ENDIF
+         EndIf
          Exit
       EndSwitch
    Next
@@ -526,20 +526,20 @@ Function sx_VSigLen(xField)
    Local nResult := 0
    Local nField := 0
 
-   IF Used()
+   If Used()
       Do Case
       Case hb_IsString(xField)
          nField := FieldPos(xField)
       Case hb_IsNumeric(xField)
          nField := xField
       EndCase
-      IF nField >= 1 .AND. nField <= FCount()
+      If nField >= 1 .AND. nField <= FCount()
          nResult := FieldLen(nField)
-         IF FieldType(nField) == "V" .AND. nResult >= 6
+         If FieldType(nField) == "V" .AND. nResult >= 6
             nResult -= 6
-         ENDIF
-      ENDIF
-   ENDIF
+         EndIf
+      EndIf
+   EndIf
 
    Return nResult
 
@@ -548,9 +548,9 @@ Function sx_VFGet(cExpr, nLen)
    /* Our RDDs does not use any internal flags to cut V-Fields so
       we can simply evaluate given expression */
 
-   IF Used() .AND. PCount() == 2
+   If Used() .AND. PCount() == 2
       Return PadR(&cExpr, nLen)  /* NOTE: Macro operator! */
-   ENDIF
+   EndIf
 
    Return Nil
 
@@ -558,17 +558,17 @@ Function sx_IsLocked(xRec)
 
    Local xRecord
 
-   IF Used()
+   If Used()
       xRecord := IIf(xRec == NIL, RecNo(), xRec)
       /* Don't be confused by function name.
          Even if it looks strange and results are not very usable due
          to possible race condition then this is what SIX3 exactly does. */
-      IF sx_Rlock(xRecord)
+      If sx_Rlock(xRecord)
          sx_Unlock(xRecord)
-      ELSE
+      Else
          Return True
-      ENDIF
-   ENDIF
+      EndIf
+   EndIf
 
    Return False
 
@@ -576,12 +576,12 @@ Function sx_SetTrigger(nAction, cTriggerName, cRDD /* Harbour extensions */)
 
    Local cPrevTrigger := ""
 
-   IF hb_IsNumeric(nAction)
-      IF nAction == TRIGGER_PENDING
-         IF hb_IsString(cTriggerName)
+   If hb_IsNumeric(nAction)
+      If nAction == TRIGGER_PENDING
+         If hb_IsString(cTriggerName)
             hb_rddInfo(RDDI_PENDINGTRIGGER, cTriggerName, cRDD)
-         ENDIF
-      ELSEIF Used()
+         EndIf
+      ElseIf Used()
          cPrevTrigger := dbInfo(DBI_TRIGGER)
          Switch nAction
          Case TRIGGER_ENABLE
@@ -594,12 +594,12 @@ Function sx_SetTrigger(nAction, cTriggerName, cRDD /* Harbour extensions */)
             dbInfo(DBI_TRIGGER, "")
             Exit
          Case TRIGGER_INSTALL
-            IF hb_IsString(cTriggerName)
+            If hb_IsString(cTriggerName)
                dbInfo(DBI_TRIGGER, cTriggerName)
-            ENDIF
+            EndIf
             Exit
          EndSwitch
-      ENDIF
-   ENDIF
+      EndIf
+   EndIf
 
    Return cPrevTrigger

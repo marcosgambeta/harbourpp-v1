@@ -60,9 +60,9 @@ CLASS WAS_FILETIME
 END CLASS
 
 PROCEDURE destroyObject() CLASS WAS_FILETIME
-   IF ::self_destruction
+   If ::self_destruction
       ::delete()
-   ENDIF
+   EndIf
 Return
 
 // clang-format on

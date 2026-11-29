@@ -124,35 +124,35 @@ METHOD HBLabelForm:Init(cLBLName, lPrinter, cAltFile, lNoConsole, bFor, bWhile, 
    ::nCurrentCol := 1
 
    // Resolve parameters
-   IF cLBLName == NIL
+   If cLBLName == NIL
       err := ErrorNew()
       err:severity := ES_ERROR
       err:genCode := EG_ARG
       err:subSystem := "FRMLBL"
       Eval(ErrorBlock(), err)
-   ELSE
+   Else
       // NOTE: CA-Cl*pper does an RTrim() on the filename here,
       //       but in Harbour we're using _SET_TRIMFILENAME. [vszakats]
-      IF Set(_SET_DEFEXTENSIONS)
+      If Set(_SET_DEFEXTENSIONS)
          cLBLName := hb_FNameExtSetDef(cLBLName, ".lbl")
-      ENDIF
-   ENDIF
+      EndIf
+   EndIf
 
    __defaultNIL(@lPrinter, False)
    __defaultNIL(@lSample, False)
 
    // Set output devices
-   IF lPrinter             // To the printer
+   If lPrinter             // To the printer
       lPrintOn := Set(_SET_PRINTER, lPrinter)
-   ENDIF
+   EndIf
 
    lConsoleOn := Set(_SET_CONSOLE)
    Set(_SET_CONSOLE, !lNoConsole .AND. lConsoleOn)
 
-   IF !Empty(cAltFile)         // To file
+   If !Empty(cAltFile)         // To file
       lExtraState := Set(_SET_EXTRA, True)
       cExtraFile  := Set(_SET_EXTRAFILE, cAltFile)
-   ENDIF
+   EndIf
 
    OldMargin := Set(_SET_MARGIN, 0)
 
@@ -170,18 +170,18 @@ METHOD HBLabelForm:Init(cLBLName, lPrinter, cAltFile, lNoConsole, bFor, bWhile, 
       ::cBlank := Space(::aLabelData[LBL_WIDTH] + ::aLabelData[LBL_SPACES])
 
       // Handle sample labels
-      IF lSample
+      If lSample
          ::SampleLabels()
-      ENDIF
+      EndIf
 
       // Execute the actual label run based on matching records
       dbEval({||::ExecuteLabel()}, bFor, bWhile, nNext, nRecord, lRest)
 
       // Print the last band if there is one
-      IF ::lOneMoreBand
+      If ::lOneMoreBand
          // Print the band
          AEval(::aBandToPrint, {|BandLine|PrintIt(BandLine)})
-      ENDIF
+      EndIf
 
    RECOVER USING xBreakVal
 
@@ -200,14 +200,14 @@ METHOD HBLabelForm:Init(cLBLName, lPrinter, cAltFile, lNoConsole, bFor, bWhile, 
    Set(_SET_PRINTER, lPrintOn) // Set the printer back to prior state
    Set(_SET_CONSOLE, lConsoleOn)  // Set the console back to prior state
 
-   IF !Empty(cAltFile)           // Set extrafile back
+   If !Empty(cAltFile)           // Set extrafile back
       Set(_SET_EXTRAFILE, cExtraFile)
       Set(_SET_EXTRA, lExtraState)
-   ENDIF
+   EndIf
 
-   IF lBroke
+   If lBroke
       BREAK xBreakVal               // continue breaking
-   ENDIF
+   EndIf
 
    Set(_SET_MARGIN, OldMargin)
 
@@ -226,20 +226,20 @@ METHOD HBLabelForm:ExecuteLabel()
 
    For Each aField In ::aLabelData[LBL_FIELDS]
 
-      IF aField != NIL
+      If aField != NIL
 
          cBuffer := PadR(Eval(aField[LF_EXP]), ::aLabelData[LBL_WIDTH]) + Space(::aLabelData[LBL_SPACES])
 
-         IF aField[LF_BLANK]
-            IF !Empty(cBuffer)
+         If aField[LF_BLANK]
+            If !Empty(cBuffer)
                AAdd(aBuffer, cBuffer)
-            ENDIF
-         ELSE
+            EndIf
+         Else
             AAdd(aBuffer, cBuffer)
-         ENDIF
-      ELSE
+         EndIf
+      Else
          AAdd(aBuffer, NIL)
-      ENDIF
+      EndIf
    Next
 
    ASize(aBuffer, Len(::aLabelData[LBL_FIELDS]))
@@ -249,7 +249,7 @@ METHOD HBLabelForm:ExecuteLabel()
       ::aBandToPrint[nField] += IIf(aBuffer[nField] == NIL, ::cBlank, aBuffer[nField])
    Next
 
-   IF ::nCurrentCol == ::aLabelData[LBL_ACROSS]
+   If ::nCurrentCol == ::aLabelData[LBL_ACROSS]
 
       // trim
       For Each item In ::aBandToPrint
@@ -274,10 +274,10 @@ METHOD HBLabelForm:ExecuteLabel()
 
       // Clear out the band
       AFill(::aBandToPrint, Space(::aLabelData[LBL_LMARGIN]))
-   ELSE
+   Else
       ::lOneMoreBand := True
       ::nCurrentCol++
-   ENDIF
+   EndIf
 
    Return Self
 
@@ -310,15 +310,15 @@ METHOD HBLabelForm:SampleLabels()
       DispOutAt(Row(), 0, __natMsg(_LF_SAMPLES) + " (" + __natMsg(_LF_YN) + ")")
       cKey := hb_keyChar(Inkey(0))
       DispOut(cKey)
-      IF Row() == MaxRow()
+      If Row() == MaxRow()
          Scroll(0, 0, MaxRow(), MaxCol(), 1)
          SetPos(MaxRow(), 0)
-      ELSE
+      Else
          SetPos(Row() + 1, 0)
-      ENDIF
-      IF __natIsNegative(cKey)    // Don't give sample labels
+      EndIf
+      If __natIsNegative(cKey)    // Don't give sample labels
          lMoreSamples := False
-      ENDIF
+      EndIf
    EndDo
 
    Return Self
@@ -345,18 +345,18 @@ METHOD HBLabelForm:LoadLabel(cLblFile)
    aLabel[LBL_FIELDS]  := {}           // Array of label fields
 
    // Open the label file
-   IF (nHandle := FOpen(cLblFile)) == F_ERROR .AND. Empty(hb_FNameDir(cLblFile))
+   If (nHandle := FOpen(cLblFile)) == F_ERROR .AND. Empty(hb_FNameDir(cLblFile))
 
       // Search through default path; attempt to open label file
       For Each cPath In hb_ATokens(StrTran(Set(_SET_DEFAULT), ",", ";"), ";")
-         IF (nHandle := FOpen(hb_DirSepAdd(cPath) + cLblFile)) != F_ERROR
+         If (nHandle := FOpen(hb_DirSepAdd(cPath) + cLblFile)) != F_ERROR
             Exit
-         ENDIF
+         EndIf
       Next
-   ENDIF
+   EndIf
 
    // File error
-   IF nHandle == F_ERROR
+   If nHandle == F_ERROR
       err := ErrorNew()
       err:severity := ES_ERROR
       err:genCode := EG_OPEN
@@ -364,8 +364,8 @@ METHOD HBLabelForm:LoadLabel(cLblFile)
       err:osCode := FError()
       err:filename := cLblFile
       Eval(ErrorBlock(), err)
-   ELSE
-      IF FRead(nHandle, @cBuff, BUFFSIZE) > 0 .AND. FError() == 0
+   Else
+      If FRead(nHandle, @cBuff, BUFFSIZE) > 0 .AND. FError() == 0
          // Load label dimension into aLabel
          aLabel[LBL_REMARK]  := hb_BSubStr(cBuff, REMARKOFFSET, REMARKSIZE)
          aLabel[LBL_HEIGHT]  := Bin2W(hb_BSubStr(cBuff, HEIGHTOFFSET, HEIGHTSIZE))
@@ -381,19 +381,19 @@ METHOD HBLabelForm:LoadLabel(cLblFile)
             cFieldText := RTrim(hb_BSubStr(cBuff, nOffset, FIELDSIZE))
             nOffset += FIELDSIZE
 
-            IF Empty(cFieldText)
+            If Empty(cFieldText)
                AAdd(aLabel[LBL_FIELDS], NIL)
-            ELSE
+            Else
                AAdd(aLabel[LBL_FIELDS], { ;
                   /* LF_EXP */ hb_macroBlock(cFieldText), ;
                   /* LF_TEXT */ cFieldText, ;
                   /* LF_BLANK */ True})
-            ENDIF
+            EndIf
          Next
-      ENDIF
+      EndIf
 
       FClose(nHandle) // Close file
-   ENDIF
+   EndIf
 
    Return aLabel
 

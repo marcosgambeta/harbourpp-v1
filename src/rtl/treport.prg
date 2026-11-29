@@ -212,19 +212,19 @@ METHOD Init(cFrmName AS STRING, ;
 
    // Resolve parameters
 
-   IF cFRMName == NIL
+   If cFRMName == NIL
       err := ErrorNew()
       err:severity := ES_ERROR
       err:genCode := EG_ARG
       err:subSystem := "FRMLBL"
       Eval(ErrorBlock(), err)
-   ELSE
+   Else
       // NOTE: CA-Cl*pper does an RTrim() on the filename here,
       //       but in Harbour we're using _SET_TRIMFILENAME.
-      IF Set(_SET_DEFEXTENSIONS)
+      If Set(_SET_DEFEXTENSIONS)
          cFRMName := hb_FNameExtSetDef(cFRMName, ".frm")
-      ENDIF
-   ENDIF
+      EndIf
+   EndIf
 
    __defaultNIL(@cHeading, "")
 
@@ -235,10 +235,10 @@ METHOD Init(cFrmName AS STRING, ;
 
    ::lFormFeeds := lPrinter
 
-   IF !Empty(cAltFile)        // To file
+   If !Empty(cAltFile)        // To file
       lExtraState := Set(_SET_EXTRA, True)
       cExtraFile := Set(_SET_EXTRAFILE, cAltFile)
-   ENDIF
+   EndIf
 
    BEGIN SEQUENCE
 
@@ -246,17 +246,17 @@ METHOD Init(cFrmName AS STRING, ;
       ::nMaxLinesAvail := ::aReportData[RPT_LINES]
 
       // Modify ::aReportData based on the report parameters
-      IF lSummary                    // Set the summary only flag
+      If lSummary                    // Set the summary only flag
          ::aReportData[RPT_SUMMARY] := lSummary
-      ENDIF
-      IF lBEject != NIL .AND. lBEject
+      EndIf
+      If lBEject != NIL .AND. lBEject
          ::aReportData[RPT_BEJECT]  := False
-      ENDIF
-      IF lPlain                      // Set plain report flag
+      EndIf
+      If lPlain                      // Set plain report flag
          ::aReportData[RPT_PLAIN]   := True
          cHeading                     := ""
          ::lFormFeeds                 := False
-      ENDIF
+      EndIf
       ::aReportData[RPT_HEADING]    := cHeading
 
       // Add to the left margin if a SET MARGIN has been defined
@@ -273,9 +273,9 @@ METHOD Init(cFrmName AS STRING, ;
       ::nLinesLeft--
 
       // Check to see if a "before report" eject, or TO FILE has been specified
-      IF ::aReportData[RPT_BEJECT]
+      If ::aReportData[RPT_BEJECT]
          ::EjectPage()
-      ENDIF
+      EndIf
 
       // Generate the initial report header manually (in case there are no
       // records that match the report scope)
@@ -288,11 +288,11 @@ METHOD Init(cFrmName AS STRING, ;
 
       // Column total elements
       For nCol := 1 To Len(::aReportData[RPT_COLUMNS])
-         IF ::aReportData[RPT_COLUMNS][nCol][RCT_TOTAL]
+         If ::aReportData[RPT_COLUMNS][nCol][RCT_TOTAL]
             For nGroup := 1 To Len(::aReportTotals)
                ::aReportTotals[nGroup][nCol] := 0
             Next
-         ENDIF
+         EndIf
       Next
 
       // Initialize ::aGroupTotals as an array
@@ -308,25 +308,25 @@ METHOD Init(cFrmName AS STRING, ;
          // make sure group has subtotals
          lAnySubTotals := False
          For Each aCol In ::aReportData[RPT_COLUMNS]
-            IF aCol[RCT_TOTAL]
+            If aCol[RCT_TOTAL]
                lAnySubTotals := True
                Exit              // NOTE
-            ENDIF
+            EndIf
          Next
 
-         IF !lAnySubTotals
+         If !lAnySubTotals
             Loop                 // NOTE
-         ENDIF
+         EndIf
 
          // Check to see if we need to eject the page
-         IF ::nLinesLeft < 2
+         If ::nLinesLeft < 2
             ::EjectPage()
-            IF ::aReportData[RPT_PLAIN]
+            If ::aReportData[RPT_PLAIN]
                ::nLinesLeft := 1000
-            ELSE
+            Else
                ::ReportHeader()
-            ENDIF
-         ENDIF
+            EndIf
+         EndIf
 
          // Print the first line
          ::PrintIt(Space(::aReportData[RPT_LMARGIN]) + __natMsg(IIf(nGroup == 1, _RFRM_SUBTOTAL, _RFRM_SUBSUBTOTAL)))
@@ -334,14 +334,14 @@ METHOD Init(cFrmName AS STRING, ;
          // Print the second line
          QQOut(Space(::aReportData[RPT_LMARGIN]))
          For nCol := 1 To Len(::aReportData[RPT_COLUMNS])
-            IF nCol > 1
+            If nCol > 1
                QQOut(" ")
-            ENDIF
-            IF ::aReportData[RPT_COLUMNS][nCol][RCT_TOTAL]
+            EndIf
+            If ::aReportData[RPT_COLUMNS][nCol][RCT_TOTAL]
                QQOut(Transform(::aReportTotals[nGroup + 1][nCol], ::aReportData[RPT_COLUMNS][nCol][RCT_PICT]))
-            ELSE
+            Else
                QQOut(Space(::aReportData[RPT_COLUMNS][nCol][RCT_WIDTH]))
-            ENDIF
+            EndIf
          Next
 
          // Send an EOL for the last line
@@ -351,23 +351,23 @@ METHOD Init(cFrmName AS STRING, ;
       // Any report totals?
       lAnyTotals := False
       For Each aCol In ::aReportData[RPT_COLUMNS]
-         IF aCol[RCT_TOTAL]
+         If aCol[RCT_TOTAL]
             lAnyTotals := True
             Exit
-         ENDIF
+         EndIf
       Next
 
-      IF lAnyTotals
+      If lAnyTotals
 
          // Check to see if we need to eject the page
-         IF ::nLinesLeft < 2
+         If ::nLinesLeft < 2
             ::EjectPage()
-            IF ::aReportData[RPT_PLAIN]
+            If ::aReportData[RPT_PLAIN]
                ::nLinesLeft := 1000
-            ELSE
+            Else
                ::ReportHeader()
-            ENDIF
-         ENDIF
+            EndIf
+         EndIf
 
          // Print the first line
          ::PrintIt(Space(::aReportData[RPT_LMARGIN]) + __natMsg(_RFRM_TOTAL))
@@ -375,24 +375,24 @@ METHOD Init(cFrmName AS STRING, ;
          // Print the second line
          QQOut(Space(::aReportData[RPT_LMARGIN]))
          For nCol := 1 To Len(::aReportData[RPT_COLUMNS])
-            IF nCol > 1
+            If nCol > 1
                QQOut(" ")
-            ENDIF
-            IF ::aReportData[RPT_COLUMNS][nCol][RCT_TOTAL]
+            EndIf
+            If ::aReportData[RPT_COLUMNS][nCol][RCT_TOTAL]
                QQOut(Transform(::aReportTotals[1][nCol], ::aReportData[RPT_COLUMNS][nCol][RCT_PICT]))
-            ELSE
+            Else
                QQOut(Space(::aReportData[RPT_COLUMNS][nCol][RCT_WIDTH]))
-            ENDIF
+            EndIf
          Next
 
          // Send an EOL for the last line
          QOut()
-      ENDIF
+      EndIf
 
       // Check to see if an "after report" eject, or TO FILE has been specified
-      IF ::aReportData[RPT_AEJECT]
+      If ::aReportData[RPT_AEJECT]
          ::EjectPage()
-      ENDIF
+      EndIf
 
    RECOVER USING xBreakVal
 
@@ -414,15 +414,15 @@ METHOD Init(cFrmName AS STRING, ;
    Set(_SET_PRINTER, lPrintOn)    // Set the printer back to prior state
    Set(_SET_CONSOLE, lConsoleOn)  // Set the console back to prior state
 
-   IF !Empty(cAltFile)           // Set extrafile back
+   If !Empty(cAltFile)           // Set extrafile back
       Set(_SET_EXTRAFILE, cExtraFile)
       Set(_SET_EXTRA, lExtraState)
-   ENDIF
+   EndIf
 
-   IF lBroke
+   If lBroke
       // keep the break value going
       BREAK xBreakVal
-   ENDIF
+   EndIf
 
    Return Self
 
@@ -435,9 +435,9 @@ METHOD PrintIt(cString AS STRING) CLASS HBReportForm
 
 METHOD EjectPage() CLASS HBReportForm
 
-   IF ::lFormFeeds
+   If ::lFormFeeds
       EJECT
-   ENDIF
+   EndIf
 
    Return Self
 
@@ -457,10 +457,10 @@ METHOD ReportHeader() CLASS HBReportForm
 
    nRPageSize := ::aReportData[RPT_WIDTH] - ::aReportData[RPT_RMARGIN]
 
-   IF !::aReportData[RPT_PLAIN]
-      IF ::aReportData[RPT_HEADING] == ""
+   If !::aReportData[RPT_PLAIN]
+      If ::aReportData[RPT_HEADING] == ""
          AAdd(aPageHeader, __natMsg(_RFRM_PAGENO) + Str(::nPageNumber, 6))
-      ELSE
+      Else
          aTempPgHeader := ParseHeader(::aReportData[RPT_HEADING], Occurs(";", ::aReportData[RPT_HEADING]) + 1)
 
          For Each cLine In aTempPgHeader
@@ -472,10 +472,10 @@ METHOD ReportHeader() CLASS HBReportForm
          Next
 
          aPageHeader[1] := Stuff(aPageHeader[1], 1, 14, __natMsg(_RFRM_PAGENO) + Str(::nPageNumber, 6))
-      ENDIF
+      EndIf
 
       AAdd(aPageHeader, DToC(Date()))
-   ENDIF
+   EndIf
 
    For Each cLine In ::aReportData[RPT_HEADER]
 
@@ -505,18 +505,18 @@ METHOD ReportHeader() CLASS HBReportForm
 
    For Each aCol In ::aReportData[RPT_COLUMNS]    // Cycle through the columns
       For nLine := 1 To nMaxColLength
-         IF !aCol:__enumIsFirst()
+         If !aCol:__enumIsFirst()
             aPageHeader[nLinesInHeader + nLine] += " "
-         ENDIF
-         IF aCol[RCT_HEADER][nLine] == NIL
+         EndIf
+         If aCol[RCT_HEADER][nLine] == NIL
             aPageHeader[nLinesInHeader + nLine] += Space(aCol[RCT_WIDTH])
-         ELSEIF aCol[RCT_TYPE] == "N"
+         ElseIf aCol[RCT_TYPE] == "N"
             aPageHeader[nLinesInHeader + nLine] += ;
                PadL(aCol[RCT_HEADER][nLine], aCol[RCT_WIDTH])
-         ELSE
+         Else
             aPageHeader[nLinesInHeader + nLine] += ;
                PadR(aCol[RCT_HEADER][nLine], aCol[RCT_WIDTH])
-         ENDIF
+         EndIf
       Next
    Next
 
@@ -551,15 +551,15 @@ METHOD ExecuteReport() CLASS HBReportForm
    // Add to the main column totals
 
    For nCol := 1 To Len(::aReportData[RPT_COLUMNS])
-      IF ::aReportData[RPT_COLUMNS][nCol][RCT_TOTAL]
+      If ::aReportData[RPT_COLUMNS][nCol][RCT_TOTAL]
          // If this column should be totaled, do it
          ::aReportTotals[1][nCol] += Eval(::aReportData[RPT_COLUMNS][nCol][RCT_EXP])
-      ENDIF
+      EndIf
    Next
 
    // Determine if any of the groups have changed.  If so, add the appropriate
    // line to aRecordHeader for totaling out the previous records
-   IF !::lFirstPass                       // Don't bother first time through
+   If !::lFirstPass                       // Don't bother first time through
 
       // Make a pass through all the groups
       For nGroup := Len(::aReportData[RPT_GROUPS]) To 1 Step -1
@@ -567,29 +567,29 @@ METHOD ExecuteReport() CLASS HBReportForm
          // make sure group has subtotals
          lAnySubTotals := False
          For Each aCol In ::aReportData[RPT_COLUMNS]
-            IF aCol[RCT_TOTAL]
+            If aCol[RCT_TOTAL]
                lAnySubTotals := True
                Exit              // NOTE
-            ENDIF
+            EndIf
          Next
 
          // retrieve group eject state from report form
-         IF nGroup == 1
+         If nGroup == 1
             lEjectGrp := ::aReportData[RPT_GROUPS][nGroup][RGT_AEJECT]
-         ENDIF
+         EndIf
 
-         IF !lAnySubTotals
+         If !lAnySubTotals
             Loop                 // NOTE
-         ENDIF
+         EndIf
 
          //  For subgroup processing: check if group has been changed
-         IF MakeAStr(Eval(::aReportData[RPT_GROUPS][1][RGT_EXP]), ;
+         If MakeAStr(Eval(::aReportData[RPT_GROUPS][1][RGT_EXP]), ;
             ::aReportData[RPT_GROUPS][1][RGT_TYPE]) != ::aGroupTotals[1]
             lGroupChanged := True
-         ENDIF
+         EndIf
 
          //  If this (sub)group has changed since the last record
-         IF lGroupChanged .OR. MakeAStr(Eval(::aReportData[RPT_GROUPS][nGroup][RGT_EXP]), ;
+         If lGroupChanged .OR. MakeAStr(Eval(::aReportData[RPT_GROUPS][nGroup][RGT_EXP]), ;
             ::aReportData[RPT_GROUPS][nGroup][RGT_TYPE]) != ::aGroupTotals[nGroup]
 
             AAdd(aRecordHeader, __natMsg(IIf(nGroup == 1, _RFRM_SUBTOTAL, _RFRM_SUBSUBTOTAL)))
@@ -599,32 +599,32 @@ METHOD ExecuteReport() CLASS HBReportForm
             // amount from ::aReportTotals or spaces wide enough for
             // the non-totaled columns
             For nCol := 1 To Len(::aReportData[RPT_COLUMNS])
-               IF ::aReportData[RPT_COLUMNS][nCol][RCT_TOTAL]
+               If ::aReportData[RPT_COLUMNS][nCol][RCT_TOTAL]
                   aRecordHeader[Len(aRecordHeader)] += Transform(::aReportTotals[nGroup + 1][nCol], ::aReportData[RPT_COLUMNS][nCol][RCT_PICT])
                   // Zero out the group totals column from aReportTotals
                   ::aReportTotals[nGroup + 1][nCol] := 0
-               ELSE
+               Else
                   aRecordHeader[Len(aRecordHeader)] += ;
                      Space(::aReportData[RPT_COLUMNS][nCol][RCT_WIDTH])
-               ENDIF
+               EndIf
                aRecordHeader[Len(aRecordHeader)] += " "
             Next
             // Get rid of the extra space from the last column
             aRecordHeader[Len(aRecordHeader)] := hb_StrShrink(ATail(aRecordHeader))
-         ENDIF
+         EndIf
       Next
-   ENDIF
+   EndIf
 
-   IF Len(aRecordHeader) > 0 .AND. lEjectGrp .AND. lGroupChanged
-      IF Len(aRecordHeader) > ::nLinesLeft
+   If Len(aRecordHeader) > 0 .AND. lEjectGrp .AND. lGroupChanged
+      If Len(aRecordHeader) > ::nLinesLeft
          ::EjectPage()
 
-         IF ::aReportData[RPT_PLAIN]
+         If ::aReportData[RPT_PLAIN]
             ::nLinesLeft := 1000
-         ELSE
+         Else
             ::ReportHeader()
-         ENDIF
-      ENDIF
+         EndIf
+      EndIf
 
       AEval(aRecordHeader, {|HeaderLine|::PrintIt(Space(::aReportData[RPT_LMARGIN]) + HeaderLine)})
 
@@ -632,12 +632,12 @@ METHOD ExecuteReport() CLASS HBReportForm
 
       ::EjectPage()
 
-      IF ::aReportData[RPT_PLAIN]
+      If ::aReportData[RPT_PLAIN]
          ::nLinesLeft := 1000
-      ELSE
+      Else
          ::ReportHeader()
-      ENDIF
-   ENDIF
+      EndIf
+   EndIf
 
    // Add to aRecordHeader in the event that the group has changed and
    // new group headers need to be generated
@@ -645,39 +645,39 @@ METHOD ExecuteReport() CLASS HBReportForm
    // Cycle through the groups
    For nGroup := 1 To Len(::aReportData[RPT_GROUPS])
       // If the group has changed
-      IF !(MakeAStr(Eval(::aReportData[RPT_GROUPS][nGroup][RGT_EXP]), ::aReportData[RPT_GROUPS][nGroup][RGT_TYPE]) == ::aGroupTotals[nGroup])
+      If !(MakeAStr(Eval(::aReportData[RPT_GROUPS][nGroup][RGT_EXP]), ::aReportData[RPT_GROUPS][nGroup][RGT_TYPE]) == ::aGroupTotals[nGroup])
 
          AAdd(aRecordHeader, "")   // The blank line
 
          // page eject after group
 
          // put CRFF after group
-         IF nGroup == 1 .AND. !::lFirstPass .AND. !lAnySubTotals
-            IF ::aReportData[RPT_GROUPS][nGroup][RGT_AEJECT]
+         If nGroup == 1 .AND. !::lFirstPass .AND. !lAnySubTotals
+            If ::aReportData[RPT_GROUPS][nGroup][RGT_AEJECT]
                ::nLinesLeft := 0
-            ENDIF
-         ENDIF
+            EndIf
+         EndIf
 
          AAdd(aRecordHeader, IIf(nGroup == 1, "** ", "* ") + ;
             ::aReportData[RPT_GROUPS][nGroup][RGT_HEADER] + " " + ;
             MakeAStr(Eval(::aReportData[RPT_GROUPS][nGroup][RGT_EXP]), ::aReportData[RPT_GROUPS][nGroup][RGT_TYPE]))
-      ENDIF
+      EndIf
    Next
 
    ::lFirstPass := False
 
    // Is there anything in the record header?
-   IF Len(aRecordHeader) > 0
+   If Len(aRecordHeader) > 0
       // Determine if aRecordHeader will fit on the current page.  If not,
       // start a new header
-      IF Len(aRecordHeader) > ::nLinesLeft
+      If Len(aRecordHeader) > ::nLinesLeft
          ::EjectPage()
-         IF ::aReportData[RPT_PLAIN]
+         If ::aReportData[RPT_PLAIN]
             ::nLinesLeft := 1000
-         ELSE
+         Else
             ::ReportHeader()
-         ENDIF
-      ENDIF
+         EndIf
+      EndIf
 
       // Send aRecordHeader to the output device, resetting nLinesLeft
       AEval(aRecordHeader, {|HeaderLine|::PrintIt(Space(::aReportData[RPT_LMARGIN]) + HeaderLine)})
@@ -685,25 +685,25 @@ METHOD ExecuteReport() CLASS HBReportForm
       ::nLinesLeft -= Len(aRecordHeader)
 
       // Make sure it didn't hit the bottom margin
-      IF ::nLinesLeft == 0
+      If ::nLinesLeft == 0
          ::EjectPage()
-         IF ::aReportData[RPT_PLAIN]
+         If ::aReportData[RPT_PLAIN]
             ::nLinesLeft := 1000
-         ELSE
+         Else
             ::ReportHeader()
-         ENDIF
-      ENDIF
-   ENDIF
+         EndIf
+      EndIf
+   EndIf
 
    // Add to the group totals
    For nCol := 1 To Len(::aReportData[RPT_COLUMNS])
       // If this column should be totaled, do it
-      IF ::aReportData[RPT_COLUMNS][nCol][RCT_TOTAL]
+      If ::aReportData[RPT_COLUMNS][nCol][RCT_TOTAL]
          // Cycle through the groups
          For nGroup := 1 To Len(::aReportTotals) - 1
             ::aReportTotals[nGroup + 1][nCol] += Eval(::aReportData[RPT_COLUMNS][nCol][RCT_EXP])
          Next
-      ENDIF
+      EndIf
    Next
 
    // Reset the group expressions in aGroupTotals
@@ -712,7 +712,7 @@ METHOD ExecuteReport() CLASS HBReportForm
    Next
 
    // Only run through the record detail if this is NOT a summary report
-   IF !::aReportData[RPT_SUMMARY]
+   If !::aReportData[RPT_SUMMARY]
       // Determine the max number of lines needed by each expression
       nMaxLines := 1
       For Each aCol In ::aReportData[RPT_COLUMNS]
@@ -733,80 +733,80 @@ METHOD ExecuteReport() CLASS HBReportForm
       For Each aCol In ::aReportData[RPT_COLUMNS]
          For nLine := 1 To nMaxLines
             // Check to see if it's a memo or character
-            IF aCol[RCT_TYPE] $ "CM"
+            If aCol[RCT_TYPE] $ "CM"
                //  Load the current line of the current column into cLine
                //  with multi-lines per record ";"- method
-               IF aCol[RCT_TYPE] $ "C"
+               If aCol[RCT_TYPE] $ "C"
                   cLine := XMEMOLINE(RTrim(StrTran(Eval(aCol[RCT_EXP]), ";", hb_eol())), aCol[RCT_WIDTH], nLine)
-               ELSE
+               Else
                   cLine := XMEMOLINE(RTrim(Eval(aCol[RCT_EXP])), aCol[RCT_WIDTH], nLine)
-               ENDIF
+               EndIf
                cLine := PadR(cLine, aCol[RCT_WIDTH])
-            ELSE
-               IF nLine == 1
+            Else
+               If nLine == 1
                   cLine := Transform(Eval(aCol[RCT_EXP]), aCol[RCT_PICT])
                   cLine := PadR(cLine, aCol[RCT_WIDTH])
-               ELSE
+               Else
                   cLine := Space(aCol[RCT_WIDTH])
-               ENDIF
-            ENDIF
+               EndIf
+            EndIf
             // Add it to the existing report line
-            IF !aCol:__enumIsFirst()
+            If !aCol:__enumIsFirst()
                aRecordToPrint[nLine] += " "
-            ENDIF
+            EndIf
             aRecordToPrint[nLine] += cLine
          Next
       Next
 
       // Determine if aRecordToPrint will fit on the current page
-      IF Len(aRecordToPrint) > ::nLinesLeft
+      If Len(aRecordToPrint) > ::nLinesLeft
          // The record will not fit on the current page - will it fit on
          // a full page?  If not, break it up and print it.
-         IF Len(aRecordToPrint) > ::nMaxLinesAvail
+         If Len(aRecordToPrint) > ::nMaxLinesAvail
             // This record is HUGE!  Break it up...
             nLine := 1
             Do While nLine < Len(aRecordToPrint)
                ::PrintIt(Space(::aReportData[RPT_LMARGIN]) + aRecordToPrint[nLine])
                nLine++
                ::nLinesLeft--
-               IF ::nLinesLeft == 0
+               If ::nLinesLeft == 0
                   ::EjectPage()
-                  IF ::aReportData[RPT_PLAIN]
+                  If ::aReportData[RPT_PLAIN]
                      ::nLinesLeft := 1000
-                  ELSE
+                  Else
                      ::ReportHeader()
-                  ENDIF
-               ENDIF
+                  EndIf
+               EndIf
             EndDo
-         ELSE
+         Else
             ::EjectPage()
-            IF ::aReportData[RPT_PLAIN]
+            If ::aReportData[RPT_PLAIN]
                ::nLinesLeft := 1000
-            ELSE
+            Else
                ::ReportHeader()
-            ENDIF
+            EndIf
             AEval(aRecordToPrint, {|RecordLine|::PrintIt(Space(::aReportData[RPT_LMARGIN]) + RecordLine)})
             ::nLinesLeft -= Len(aRecordToPrint)
-         ENDIF
-      ELSE
+         EndIf
+      Else
          // Send aRecordToPrint to the output device, resetting ::nLinesLeft
          AEval(aRecordToPrint, {|RecordLine|::PrintIt(Space(::aReportData[RPT_LMARGIN]) + RecordLine)})
          ::nLinesLeft -= Len(aRecordToPrint)
-      ENDIF
+      EndIf
 
       // Tack on the spacing for double/triple/etc.
-      IF ::aReportData[RPT_SPACING] > 1
+      If ::aReportData[RPT_SPACING] > 1
 
          // Double space problem in REPORT FORM at the bottom of the page
-         IF ::nLinesLeft >= ::aReportData[RPT_SPACING] - 1
+         If ::nLinesLeft >= ::aReportData[RPT_SPACING] - 1
 
             For nLine := 2 To ::aReportData[RPT_SPACING]
                ::PrintIt()
                ::nLinesLeft--
             Next
-         ENDIF
-      ENDIF
-   ENDIF    // Was this a summary report?
+         EndIf
+      EndIf
+   EndIf    // Was this a summary report?
 
    Return Self
 
@@ -850,18 +850,18 @@ METHOD LoadReportFile(cFrmFile AS STRING) CLASS HBReportForm
    aReport[RPT_HEADING]   := ""
 
    // Open the report file
-   IF (nFrmHandle := FOpen(cFrmFile)) == F_ERROR .AND. Empty(hb_FNameDir(cFrmFile))
+   If (nFrmHandle := FOpen(cFrmFile)) == F_ERROR .AND. Empty(hb_FNameDir(cFrmFile))
 
       // Search through default path; attempt to open report file
       For Each cPath In hb_ATokens(StrTran(Set(_SET_DEFAULT), ",", ";"), ";")
-         IF (nFrmHandle := FOpen(hb_DirSepAdd(cPath) + cFrmFile)) != F_ERROR
+         If (nFrmHandle := FOpen(hb_DirSepAdd(cPath) + cFrmFile)) != F_ERROR
             Exit
-         ENDIF
+         EndIf
       Next
-   ENDIF
+   EndIf
 
    // File error
-   IF nFrmHandle == F_ERROR
+   If nFrmHandle == F_ERROR
       err := ErrorNew()
       err:severity := ES_ERROR
       err:genCode := EG_OPEN
@@ -869,10 +869,10 @@ METHOD LoadReportFile(cFrmFile AS STRING) CLASS HBReportForm
       err:osCode := FError()
       err:filename := cFrmFile
       Eval(ErrorBlock(), err)
-   ELSE
-      IF FRead(nFrmHandle, @cFileBuff, SIZE_FILE_BUFF) > 0 .AND. FError() == 0
+   Else
+      If FRead(nFrmHandle, @cFileBuff, SIZE_FILE_BUFF) > 0 .AND. FError() == 0
          // Is this a .frm type file (2 at start and end of file)
-         IF Bin2W(hb_BSubStr(cFileBuff, 1, 2)) == 2 .AND. Bin2W(hb_BSubStr(cFileBuff, SIZE_FILE_BUFF - 1, 2)) == 2
+         If Bin2W(hb_BSubStr(cFileBuff, 1, 2)) == 2 .AND. Bin2W(hb_BSubStr(cFileBuff, SIZE_FILE_BUFF - 1, 2)) == 2
 
             // Fill processing buffers
             ::cLengthsBuff := hb_BSubStr(cFileBuff, LENGTHS_OFFSET, SIZE_LENGTHS_BUFF)
@@ -907,19 +907,19 @@ METHOD LoadReportFile(cFrmFile AS STRING) CLASS HBReportForm
             nOptionByte := hb_BPeek(cParamsBuff, OPTION_OFFSET)
 
 #ifdef HB_CLP_STRICT
-            IF nOptionByte <= 8  // Bug compatibility with CA-Cl*pper for corrupted input files
+            If nOptionByte <= 8  // Bug compatibility with CA-Cl*pper for corrupted input files
 #endif
-               IF hb_bitAnd(nOptionByte, 4) != 0
+               If hb_bitAnd(nOptionByte, 4) != 0
                   aReport[RPT_PLAIN] := True          // Plain page
-               ENDIF
-               IF hb_bitAnd(nOptionByte, 2) != 0
+               EndIf
+               If hb_bitAnd(nOptionByte, 2) != 0
                   aReport[RPT_AEJECT] := True         // Page eject after report
-               ENDIF
-               IF hb_bitAnd(nOptionByte, 1) != 0
+               EndIf
+               If hb_bitAnd(nOptionByte, 1) != 0
                   aReport[RPT_BEJECT] := False         // Page eject before report
-               ENDIF
+               EndIf
 #ifdef HB_CLP_STRICT
-            ENDIF
+            EndIf
 #endif
 
             // Page heading, report title
@@ -930,9 +930,9 @@ METHOD LoadReportFile(cFrmFile AS STRING) CLASS HBReportForm
             // certain that we have retrieved all heading entries from the .frm file, we
             // now retract the empty headings
             Do While nHeaderIndex > 0
-               IF !Empty(aHeader[nHeaderIndex])
+               If !Empty(aHeader[nHeaderIndex])
                   Exit
-               ENDIF
+               EndIf
                nHeaderIndex--
             EndDo
 
@@ -940,7 +940,7 @@ METHOD LoadReportFile(cFrmFile AS STRING) CLASS HBReportForm
 
             // Process Groups
             // Group
-            IF !Empty(cGroupExp := ::GetExpr(Bin2W(hb_BSubStr(cParamsBuff, GRP_EXPR_OFFSET, 2))))
+            If !Empty(cGroupExp := ::GetExpr(Bin2W(hb_BSubStr(cParamsBuff, GRP_EXPR_OFFSET, 2))))
 
                // Add a new group array
                AAdd(aReport[RPT_GROUPS], Array(RGT_COUNT))
@@ -948,19 +948,19 @@ METHOD LoadReportFile(cFrmFile AS STRING) CLASS HBReportForm
                // Group expression
                aReport[RPT_GROUPS][1][RGT_TEXT] := cGroupExp
                aReport[RPT_GROUPS][1][RGT_EXP] := hb_macroBlock(cGroupExp)
-               IF Used()
+               If Used()
                   aReport[RPT_GROUPS][1][RGT_TYPE] := ValType(Eval(aReport[RPT_GROUPS][1][RGT_EXP]))
-               ENDIF
+               EndIf
 
                // Group header
                aReport[RPT_GROUPS][1][RGT_HEADER] := ::GetExpr(Bin2W(hb_BSubStr(cParamsBuff, GRP_HDR_OFFSET, 2)))
 
                // Page eject after group
                aReport[RPT_GROUPS][1][RGT_AEJECT] := hb_BSubStr(cParamsBuff, PE_OFFSET, 1) $ "YyTt"
-            ENDIF
+            EndIf
 
             // Subgroup
-            IF !Empty(cSubGroupExp := ::GetExpr(Bin2W(hb_BSubStr(cParamsBuff, SUB_EXPR_OFFSET, 2))))
+            If !Empty(cSubGroupExp := ::GetExpr(Bin2W(hb_BSubStr(cParamsBuff, SUB_EXPR_OFFSET, 2))))
 
                // Add new group array
                AAdd(aReport[RPT_GROUPS], Array(RGT_COUNT))
@@ -968,26 +968,26 @@ METHOD LoadReportFile(cFrmFile AS STRING) CLASS HBReportForm
                // Subgroup expression
                aReport[RPT_GROUPS][2][RGT_TEXT] := cSubGroupExp
                aReport[RPT_GROUPS][2][RGT_EXP] := hb_macroBlock(cSubGroupExp)
-               IF Used()
+               If Used()
                   aReport[RPT_GROUPS][2][RGT_TYPE] := ValType(Eval(aReport[RPT_GROUPS][2][RGT_EXP]))
-               ENDIF
+               EndIf
 
                // Subgroup header
                aReport[RPT_GROUPS][2][RGT_HEADER] := ::GetExpr(Bin2W(hb_BSubStr(cParamsBuff, SUB_HDR_OFFSET, 2)))
 
                // Page eject after subgroup
                aReport[RPT_GROUPS][2][RGT_AEJECT] := False
-            ENDIF
+            EndIf
 
             // Process columns
             nFieldOffset := 12      // dBASE skips first 12 byte fields block.
             For nCount := 1 To nColCount
                AAdd(aReport[RPT_COLUMNS], ::GetColumn(cFieldsBuff, @nFieldOffset))
             Next
-         ENDIF
-      ENDIF
+         EndIf
+      EndIf
       FClose(nFrmHandle)
-   ENDIF
+   EndIf
 
    Return aReport
 
@@ -1007,15 +1007,15 @@ METHOD GetExpr(nPointer AS NUMERIC) CLASS HBReportForm
 
    // Stuff for dBase compatibility.
 
-   IF nPointer != 65535
+   If nPointer != 65535
 
       // Convert FILE offset to Cl*pper string offset
       nPointer++
 
       // Calculate offset into OFFSETS_BUFF
-      IF nPointer > 1
+      If nPointer > 1
          nOffsetOffset := (nPointer * 2) - 1
-      ENDIF
+      EndIf
 
       nExprOffset := Bin2W(hb_BSubStr(::cOffsetsBuff, nOffsetOffset, 2))
       nExprLength := Bin2W(hb_BSubStr(::cLengthsBuff, nOffsetOffset, 2))
@@ -1031,10 +1031,10 @@ METHOD GetExpr(nPointer AS NUMERIC) CLASS HBReportForm
 
       // dBase does this so we must do it too
       // Character following character pointed to by pointer is NULL
-      IF hb_BLeft(cString, 1) == hb_BChar(0)
+      If hb_BLeft(cString, 1) == hb_BChar(0)
          cString := ""
-      ENDIF
-   ENDIF
+      EndIf
+   EndIf
 
    Return cString
 
@@ -1044,13 +1044,13 @@ Static Function Occurs(cSearch, cTarget)
    Local nCount := 0
 
    Do While !Empty(cTarget)
-      IF (nPos := At(cSearch, cTarget)) > 0
+      If (nPos := At(cSearch, cTarget)) > 0
          nCount++
          cTarget := SubStr(cTarget, nPos + 1)
-      ELSE
+      Else
          // End of string
          cTarget := ""
-      ENDIF
+      EndIf
    EndDo
 
    Return nCount
@@ -1060,9 +1060,9 @@ Static Function XMLCOUNT(cString, nLineLength, nTabSize, lWrap)
    hb_default(@nLineLength, 79)
    hb_default(@nTabSize, 4)
 
-   IF nTabSize >= nLineLength
+   If nTabSize >= nLineLength
       nTabSize := nLineLength - 1
-   ENDIF
+   EndIf
 
    Return MLCount(RTrim(cString), nLineLength, nTabSize, lWrap)
 
@@ -1071,9 +1071,9 @@ Static Function XMEMOLINE(cString, nLineLength, nLineNumber, nTabSize, lWrap)
    hb_default(@nLineLength, 79)
    hb_default(@nTabSize, 4)
 
-   IF nTabSize >= nLineLength
+   If nTabSize >= nLineLength
       nTabSize := nLineLength - 1
-   ENDIF
+   EndIf
 
    Return MemoLine(cString, nLineLength, nLineNumber, nTabSize, lWrap)
 
@@ -1090,15 +1090,15 @@ Static Function ParseHeader(cHeaderString, nFields)
       cItem := Left(cHeaderString, nHeaderLen)
 
       // check for explicit delimiter
-      IF (nPos := At(";", cItem)) > 0
+      If (nPos := At(";", cItem)) > 0
          // delimiter present
          AAdd(aPageHeader, Left(cItem, nPos - 1))
-      ELSE
+      Else
          // empty string handling for S87 and 5.0 compatibility
          AAdd(aPageHeader, IIf(Empty(cItem), "", cItem))
          // empty or not, we jump past the field
          nPos := nHeaderLen
-      ENDIF
+      EndIf
 
       cHeaderString := SubStr(cHeaderString, nPos + 1)
 
@@ -1137,7 +1137,7 @@ METHOD GetColumn(cFieldsBuffer AS STRING, /* @ */ nOffset AS NUMERIC) CLASS HBRe
 
    // Column picture
    // Setup picture only if a database file is open
-   IF Used()
+   If Used()
       Switch aColumn[RCT_TYPE] := ValType(Eval(aColumn[RCT_EXP]))
       Case "C"
       Case "M"
@@ -1150,19 +1150,19 @@ METHOD GetColumn(cFieldsBuffer AS STRING, /* @ */ nOffset AS NUMERIC) CLASS HBRe
          aColumn[RCT_PICT] := "@T"
          Exit
       Case "N"
-         IF aColumn[RCT_DECIMALS] != 0
+         If aColumn[RCT_DECIMALS] != 0
             aColumn[RCT_PICT] := ;
                Replicate("9", aColumn[RCT_WIDTH] - aColumn[RCT_DECIMALS] - 1) + "." + ;
                Replicate("9", aColumn[RCT_DECIMALS])
-         ELSE
+         Else
             aColumn[RCT_PICT] := Replicate("9", aColumn[RCT_WIDTH])
-         ENDIF
+         EndIf
          Exit
       Case "L"
          aColumn[RCT_PICT] := "@L" + Replicate("X", aColumn[RCT_WIDTH] - 1)
          Exit
       EndSwitch
-   ENDIF
+   EndIf
 
    // Update offset into ?_buffer
    nOffset += 12

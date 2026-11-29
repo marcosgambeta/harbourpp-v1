@@ -52,7 +52,7 @@
 #define _HBDOC_SRC_SUBDIR       "doc"
 #define _HBDOC_SRC_EXT          ".txt"
 
-#define _HBDOC_ADD_MSG(a, m)  IF hb_IsArray(a); AAdd(a, m); ENDIF
+#define _HBDOC_ADD_MSG(a, m)  If hb_IsArray(a); AAdd(a, m); EndIf
 
 REQUEST hb_ZCompress
 
@@ -60,9 +60,9 @@ Function __hbdoc_FromSource(cFile, aErrMsg)
 
    Local aEntry := {}
 
-   IF hb_IsString(cFile)
+   If hb_IsString(cFile)
       __hbdoc__read_stream(aEntry, cFile, "(stream)", NIL, aErrMsg)
-   ENDIF
+   EndIf
 
    Return aEntry
 
@@ -74,26 +74,26 @@ Function __hbdoc_DirLastModified(cDir)
    Local tDoc
    Local tLast := 0d0
 
-   IF hb_IsString(cDir)
+   If hb_IsString(cDir)
 
       cDir := hb_DirSepAdd(cDir)
 
-      IF hb_DirExists(cDir + _HBDOC_SRC_SUBDIR)
+      If hb_DirExists(cDir + _HBDOC_SRC_SUBDIR)
 
          For Each aFile In Directory(cDir + _HBDOC_SRC_SUBDIR + hb_ps() + hb_osFileMask(), "D")
-            IF "D" $ aFile[F_ATTR] .AND. !(aFile[F_NAME] == ".") .AND. !(aFile[F_NAME] == "..")
+            If "D" $ aFile[F_ATTR] .AND. !(aFile[F_NAME] == ".") .AND. !(aFile[F_NAME] == "..")
 
                cDocDir := cDir + _HBDOC_SRC_SUBDIR + hb_ps() + aFile[F_NAME]
 
                For Each aDocFile In Directory(cDocDir + hb_ps() + "*" + _HBDOC_SRC_EXT)
-                  IF hb_FGetDateTime(cDocDir + hb_ps() + aDocFile[F_NAME], @tDoc) .AND. tLast < tDoc
+                  If hb_FGetDateTime(cDocDir + hb_ps() + aDocFile[F_NAME], @tDoc) .AND. tLast < tDoc
                      tLast := tDoc
-                  ENDIF
+                  EndIf
                Next
-            ENDIF
+            EndIf
          Next
-      ENDIF
-   ENDIF
+      EndIf
+   EndIf
 
    Return tLast
 
@@ -104,33 +104,33 @@ Function __hbdoc_LoadDir(cDir, cName, aErrMsg)
    Local aFile
    Local aEntry
 
-   IF hb_IsString(cDir)
+   If hb_IsString(cDir)
 
       cDir := hb_DirSepAdd(cDir)
 
-      IF hb_DirExists(cDir + _HBDOC_SRC_SUBDIR)
+      If hb_DirExists(cDir + _HBDOC_SRC_SUBDIR)
 
          aEntry := {}
          hMeta := {=>}
 
-         IF hb_IsString(cName)
+         If hb_IsString(cName)
             hMeta["_COMPONENT"] := cName
-         ENDIF
+         EndIf
 
          nCount := 0
          For Each aFile In Directory(cDir + _HBDOC_SRC_SUBDIR + hb_ps() + hb_osFileMask(), "D")
-            IF "D" $ aFile[F_ATTR] .AND. !(aFile[F_NAME] == ".") .AND. !(aFile[F_NAME] == "..")
+            If "D" $ aFile[F_ATTR] .AND. !(aFile[F_NAME] == ".") .AND. !(aFile[F_NAME] == "..")
 
                __hbdoc__read_langdir(aEntry, cDir + _HBDOC_SRC_SUBDIR + hb_ps() + aFile[F_NAME], hMeta, aErrMsg)
                ++nCount
-            ENDIF
+            EndIf
          Next
 
-         IF nCount == 0
+         If nCount == 0
             _HBDOC_ADD_MSG(aErrMsg, hb_StrFormat("Warning: Component (%1$s) has no language subdirs", cDir))
-         ENDIF
-      ENDIF
-   ENDIF
+         EndIf
+      EndIf
+   EndIf
 
    Return aEntry
 
@@ -147,9 +147,9 @@ Static Procedure __hbdoc__read_langdir(aEntry, cDir, hMeta, aErrMsg)
       ++nCount
    Next
 
-   IF nCount == 0
+   If nCount == 0
       _HBDOC_ADD_MSG(aErrMsg, hb_StrFormat("Warning: Component (%1$s) has no documentation files", cDir))
-   ENDIF
+   EndIf
 
    Return
 
@@ -163,15 +163,15 @@ Static Procedure __hbdoc__read_file(aEntry, cFileName, hMeta, aErrMsg)
       "PP"         => "pp_"    }
    Local tmp
 
-   IF "TEMPLATE" $ hMeta
+   If "TEMPLATE" $ hMeta
       hb_HDel(hMeta, "TEMPLATE")
-   ENDIF
+   EndIf
 
    // Preselect the default template based on source filename
    For Each tmp In aFilenameTemplateMap
-      IF hb_LeftEqI(cFileName, tmp)
+      If hb_LeftEqI(cFileName, tmp)
          hMeta["TEMPLATE"] := tmp:__enumKey()
-      ENDIF
+      EndIf
    Next
 
    hMeta["_DOCSOURCE"] := cFileName
@@ -200,56 +200,56 @@ Static Procedure __hbdoc__read_stream(aEntry, cFile, cFileName, hMeta, aErrMsg)
 
       Switch AllTrim(cLine)
       Case "$DOC$"
-         IF hEntry != NIL
+         If hEntry != NIL
             _HBDOC_ADD_MSG(aErrMsg, hb_StrFormat("Warning: %1$s: %2$d: $DOC$ without $END$", cFileName, nLine))
-         ELSEIF !Empty(hEntry)
+         ElseIf !Empty(hEntry)
             AAdd(aEntry, hEntry)
-         ENDIF
+         EndIf
          hEntry := {=>}
-         IF hb_IsHash(hMeta)
+         If hb_IsHash(hMeta)
             For Each tmp In hMeta
                hEntry[tmp:__enumKey()] := tmp
             Next
-         ENDIF
+         EndIf
          Exit
       Case "$END$"
-         IF hEntry == NIL
+         If hEntry == NIL
             _HBDOC_ADD_MSG(aErrMsg, hb_StrFormat("Warning: %1$s: %2$d: $END$ without $DOC$", cFileName, nLine))
-         ELSEIF !Empty(hEntry)
+         ElseIf !Empty(hEntry)
             AAdd(aEntry, hEntry)
-         ENDIF
+         EndIf
          hEntry := NIL
          Exit
       Otherwise
-         IF hEntry == NIL
+         If hEntry == NIL
             // Ignore line outside entry. Don't warn, this is normal.
-         ELSEIF Left(LTrim(cLine), 1) == "$" .AND. Right(RTrim(cLine), 1) == "$"
+         ElseIf Left(LTrim(cLine), 1) == "$" .AND. Right(RTrim(cLine), 1) == "$"
             cLine := AllTrim(cLine)
             cSection := SubStr(cLine, 2, Len(cLine) - 2)
-            IF cSection $ hEntry
+            If cSection $ hEntry
                _HBDOC_ADD_MSG(aErrMsg, hb_StrFormat("Warning: %1$s: %2$d: Duplicate sections inside the same entry", cFileName, nLine))
-            ELSE
+            Else
                hEntry[cSection] := ""
-            ENDIF
-         ELSEIF !Empty(cSection)
-            IF Empty(hEntry[cSection])
+            EndIf
+         ElseIf !Empty(cSection)
+            If Empty(hEntry[cSection])
                // some "heuristics" to detect in which column the real content starts,
                // we assume the first line of content is correct, and use this with all
                // consecutive lines. [vszakats]
                nStartCol := Len(cLine) - Len(LTrim(cLine)) + 1
-            ELSE
+            Else
                hEntry[cSection] += Chr(10)
-            ENDIF
+            EndIf
             hEntry[cSection] += SubStr(cLine, nStartCol)
-         ELSEIF !Empty(cLine)
+         ElseIf !Empty(cLine)
             _HBDOC_ADD_MSG(aErrMsg, hb_StrFormat("Warning: %1$s: %2$d: Content outside section", cFileName, nLine))
-         ENDIF
+         EndIf
       EndSwitch
    Next
 
-   IF hEntry != NIL
+   If hEntry != NIL
       _HBDOC_ADD_MSG(aErrMsg, hb_StrFormat("Warning: %1$s: %2$d: $DOC$ without $END$", cFileName, nLine))
-   ENDIF
+   EndIf
 
    Return
 
@@ -261,23 +261,23 @@ Function __hbdoc_ToSource(aEntry)
    Local cLine
    Local cLineOut
 
-   IF hb_IsArray(aEntry)
+   If hb_IsArray(aEntry)
       For Each hEntry In aEntry
          cSource += hb_eol()
          cSource += "/* $DOC$" + hb_eol()
          For Each item In hEntry
-            IF hb_IsString(item) .AND. !hb_LeftEq(item:__enumKey(), "_")
+            If hb_IsString(item) .AND. !hb_LeftEq(item:__enumKey(), "_")
                cSource += "   $" + item:__enumKey() + "$" + hb_eol()
                For Each cLine In hb_ATokens(StrTran(item, Chr(13)), Chr(10))
                   cLineOut := IIf(Len(cLine) == 0, "", Space(4) + cLine)
                   cSource += IIf(Empty(cLineOut), "", "  " + cLineOut) + hb_eol()
                Next
-            ENDIF
+            EndIf
          Next
          cSource += "   $END$" + hb_eol()
          cSource += " */" + hb_eol()
       Next
-   ENDIF
+   EndIf
 
    Return cSource
 
@@ -303,23 +303,23 @@ Function __hbdoc_FilterOut(cFile)
          nToSkip := 1
          Exit
       Otherwise
-         IF !lEntry
-            IF nToSkip > 0
+         If !lEntry
+            If nToSkip > 0
                nToSkip--
-            ELSE
-               IF Empty(cLine)
+            Else
+               If Empty(cLine)
                   nEmpty++
-               ELSE
+               Else
                   nEmpty := 0
-               ENDIF
-               IF nEmpty < 2
+               EndIf
+               If nEmpty < 2
                   cOK += cLine
-                  IF !cLine:__enumIsLast()
+                  If !cLine:__enumIsLast()
                      cOK += hb_eol()
-                  ENDIF
-               ENDIF
-            ENDIF
-         ENDIF
+                  EndIf
+               EndIf
+            EndIf
+         EndIf
       EndSwitch
    Next
 
@@ -344,19 +344,19 @@ Function __hbdoc_SaveHBD(cFileName, aEntry)
 
    Local fhnd
 
-   IF hb_IsString(cFileName) .AND. hb_IsArray(aEntry)
+   If hb_IsString(cFileName) .AND. hb_IsArray(aEntry)
 
-      IF Set(_SET_DEFEXTENSIONS)
+      If Set(_SET_DEFEXTENSIONS)
          cFileName := hb_FNameExtSetDef(cFileName, _HBDOC_EXT)
-      ENDIF
+      EndIf
 
-      IF (fhnd := hb_FCreate(cFileName, NIL, FO_CREAT + FO_TRUNC + FO_READWRITE + FO_EXCLUSIVE)) != F_ERROR
+      If (fhnd := hb_FCreate(cFileName, NIL, FO_CREAT + FO_TRUNC + FO_READWRITE + FO_EXCLUSIVE)) != F_ERROR
          FWrite(fhnd, _HBDOC_SIGNATURE)
          FWrite(fhnd, hb_Serialize(aEntry, HB_SERIALIZE_COMPRESS))
          FClose(fhnd)
          Return True
-      ENDIF
-   ENDIF
+      EndIf
+   EndIf
 
    Return False
 
@@ -366,15 +366,15 @@ Function __hbdoc_LoadHBD(cFileName)
    Local aEntry := NIL
    Local cBuffer
 
-   IF hb_IsString(cFileName)
+   If hb_IsString(cFileName)
 
-      IF Set(_SET_DEFEXTENSIONS)
+      If Set(_SET_DEFEXTENSIONS)
          cFileName := hb_FNameExtSetDef(cFileName, _HBDOC_EXT)
-      ENDIF
+      EndIf
 
-      IF (fhnd := FOpen(cFileName)) != F_ERROR
+      If (fhnd := FOpen(cFileName)) != F_ERROR
 
-         IF hb_FReadLen(fhnd, _HBDOC_SIG_LEN) == _HBDOC_SIGNATURE
+         If hb_FReadLen(fhnd, _HBDOC_SIG_LEN) == _HBDOC_SIGNATURE
 
             cBuffer := Space(FSeek(fhnd, 0, FS_END) - _HBDOC_SIG_LEN)
             FSeek(fhnd, _HBDOC_SIG_LEN, FS_SET)
@@ -384,13 +384,13 @@ Function __hbdoc_LoadHBD(cFileName)
             aEntry := hb_Deserialize(cBuffer)
             cBuffer := NIL
 
-            IF !hb_IsArray(aEntry)
+            If !hb_IsArray(aEntry)
                aEntry := NIL
-            ENDIF
-         ELSE
+            EndIf
+         Else
             FClose(fhnd)
-         ENDIF
-      ENDIF
-   ENDIF
+         EndIf
+      EndIf
+   EndIf
 
    Return aEntry

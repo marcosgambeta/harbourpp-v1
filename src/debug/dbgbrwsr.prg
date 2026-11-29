@@ -125,10 +125,10 @@ METHOD HBDbBrowser:New(nTop, nLeft, nBottom, nRight, oParentWindow)
 METHOD HBDbBrowser:Configure()
 
    ::rowCount := ::nBottom - ::nTop + 1
-   IF ::rowPos > ::rowCount
+   If ::rowPos > ::rowCount
       ::nFirstVisible += ::rowPos - ::rowCount
       ::rowPos := ::rowCount
-   ENDIF
+   EndIf
    AFill(ASize(::aRowState, ::rowCount), False)
    ::lConfigured := True
 
@@ -136,10 +136,10 @@ METHOD HBDbBrowser:Configure()
 
 METHOD HBDbBrowser:SetColorSpec(cColors)
 
-   IF hb_IsString(cColors)
+   If hb_IsString(cColors)
       ::cColorSpec := cColors
       ::aColorSpec := hb_ATokens(::cColorSpec, ",")
-   ENDIF
+   EndIf
 
    Return ::cColorSpec
 
@@ -148,16 +148,16 @@ METHOD HBDbBrowser:MoveCursor(nSkip)
    Local nSkipped
 
    nSkipped := ::GoTo(::rowPos + ::nFirstVisible - 1 + nSkip)
-   IF !::hitBottom .OR. nSkipped != 0
-      IF IIf(nSkipped > 0, ::rowPos + nSkipped <= ::rowCount, ::rowPos + nSkipped >= 1)
+   If !::hitBottom .OR. nSkipped != 0
+      If IIf(nSkipped > 0, ::rowPos + nSkipped <= ::rowCount, ::rowPos + nSkipped >= 1)
          ::RefreshCurrent()
          ::rowPos += nSkipped
          ::RefreshCurrent()
-      ELSE
+      Else
          ::nFirstVisible := Max(1, nSkipped + ::nFirstVisible)
          ::RefreshAll()
-      ENDIF
-   ENDIF
+      EndIf
+   EndIf
 
    Return Self
 
@@ -171,31 +171,31 @@ METHOD HBDbBrowser:DispRow(nRow, lHiLite)
    Local oCol
 
    ::GoTo(::nFirstVisible + nRow - 1)
-   IF ::hitBottom
+   If ::hitBottom
       hb_Scroll(::nTop + nRow - 1, ::nLeft, ::nTop + nRow - 1, ::nRight, NIL, NIL, ::aColorSpec[1])
-   ELSE
+   Else
       DispBegin()
       nColX := ::nLeft
       For Each oCol In ::aColumns
-         IF nColX <= ::nRight
+         If nColX <= ::nRight
             xData := Eval(oCol:block)
             nClr := IIf(lHiLite, 2, 1)
             aClr := Eval(oCol:colorBlock, xData)
-            IF hb_IsArray(aClr)
+            If hb_IsArray(aClr)
                nClr := aClr[nClr]
-            ELSE
+            Else
                nClr := oCol:defColor[nClr]
-            ENDIF
+            EndIf
             nWid := oCol:width
-            IF nWid == NIL
+            If nWid == NIL
                nWid := Len(xData)
-            ENDIF
+            EndIf
             hb_DispOutAt(::nTop + nRow - 1, nColX, Left(PadR(xData, nWid) + IIf(oCol:__enumIsLast(), "", " "), ::nRight - nColX + 1), ::aColorSpec[nClr])
             nColX += nWid + 1
-         ENDIF
+         EndIf
       Next
       DispEnd()
-   ENDIF
+   EndIf
 
    Return Self
 
@@ -203,15 +203,15 @@ METHOD HBDbBrowser:ForceStable()
 
    Local nRow
 
-   IF !::lConfigured
+   If !::lConfigured
       ::Configure()
-   ENDIF
+   EndIf
    DispBegin()
    For nRow := 1 To ::rowCount
-      IF !::aRowState[nRow]
+      If !::aRowState[nRow]
          ::DispRow(nRow, nRow == ::rowPos)
          ::aRowState[nRow] := True
-      ENDIF
+      EndIf
    Next
    ::GoTo(::nFirstVisible + ::rowPos - 1)
    SetPos(::nTop + ::rowPos - 1, ::nLeft)
@@ -225,12 +225,12 @@ METHOD HBDbBrowser:GoTo(nRow)
    Local nSkipped := 0
 
    Eval(::goTopBlock)
-   IF nRow == 1
+   If nRow == 1
       ::hitBottom := False
-   ELSE
+   Else
       nSkipped := Eval(::skipBlock, nRow - 1)
       ::hitBottom := (nSkipped != nRow - 1)
-   ENDIF
+   EndIf
 
    Return nSkipped - nOldRow + 1
 
@@ -241,11 +241,11 @@ METHOD HBDbBrowser:GoBottom()
    Do While !::hitBottom
       ::PageDown()
    EndDo
-   IF ::rowPos < ::rowCount .AND. ::nFirstVisible > 1
+   If ::rowPos < ::rowCount .AND. ::nFirstVisible > 1
       nScroll := Min(::nFirstVisible - 1, ::rowCount - ::rowPos)
       ::nFirstVisible -= nScroll
       ::rowPos += nScroll
-   ENDIF
+   EndIf
 
    Return Self
 
@@ -253,26 +253,26 @@ METHOD HBDbBrowser:Resize(nTop, nLeft, nBottom, nRight)
 
    Local lResize := False
 
-   IF hb_IsNumeric(nTop) .AND. nTop != ::nTop
+   If hb_IsNumeric(nTop) .AND. nTop != ::nTop
       ::nTop := nTop
       lResize := True
-   ENDIF
-   IF hb_IsNumeric(nLeft) .AND. nLeft != ::nLeft
+   EndIf
+   If hb_IsNumeric(nLeft) .AND. nLeft != ::nLeft
       ::nLeft := nLeft
       lResize := True
-   ENDIF
-   IF hb_IsNumeric(nBottom) .AND. nBottom != ::nBottom
+   EndIf
+   If hb_IsNumeric(nBottom) .AND. nBottom != ::nBottom
       ::nBottom := nBottom
       lResize := True
-   ENDIF
-   IF hb_IsNumeric(nRight) .AND. nRight != ::nRight
+   EndIf
+   If hb_IsNumeric(nRight) .AND. nRight != ::nRight
       ::nRight := nRight
       lResize := True
-   ENDIF
+   EndIf
 
-   IF lResize
+   If lResize
       ::Configure():ForceStable()
-   ENDIF
+   EndIf
 
    Return Self
 

@@ -60,9 +60,9 @@ CLASS WAS_POINT
 END CLASS
 
 PROCEDURE destroyObject() CLASS WAS_POINT
-   IF ::self_destruction
+   If ::self_destruction
       ::delete()
-   ENDIF
+   EndIf
 Return
 
 // clang-format on

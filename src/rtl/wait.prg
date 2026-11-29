@@ -60,18 +60,18 @@ Function __Wait(xPrompt)
 
       nKey := Inkey(0)
 
-      IF (bBlock := SetKey(nKey)) != NIL
+      If (bBlock := SetKey(nKey)) != NIL
          Eval(bBlock, ProcName(1), ProcLine(1), "")
-      ELSE
+      Else
          cKey := hb_keyChar(nKey)
-         IF Len(cKey) > 0
+         If Len(cKey) > 0
             QQOut(cKey)
-         ELSE
+         Else
             cKey := Chr(0)
-         ENDIF
+         EndIf
 
          Exit
-      ENDIF
+      EndIf
 
    EndDo
 

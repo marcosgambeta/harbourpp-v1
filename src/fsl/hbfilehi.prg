@@ -53,17 +53,17 @@ Function hb_PathNormalize(cPath)
    Local aDir
    Local cDir
 
-   IF !hb_IsString(cPath)
+   If !hb_IsString(cPath)
       Return ""
-   ENDIF
+   EndIf
 
-   IF !Empty(cPath)
+   If !Empty(cPath)
 
       aDir := hb_ATokens(cPath, hb_ps())
 
       For Each cDir In aDir DESCEND
 
-         IF cDir == "." .OR. ;
+         If cDir == "." .OR. ;
             (Empty(cDir) .AND. ;
             !cDir:__enumIsLast() .AND. ;
             (cDir:__enumIndex() > 2 .OR. ;
@@ -71,30 +71,30 @@ Function hb_PathNormalize(cPath)
 
             hb_ADel(aDir, cDir:__enumIndex(), True)
 
-         ELSEIF !(cDir == "..") .AND. ;
+         ElseIf !(cDir == "..") .AND. ;
             !Empty(cDir) .AND. ;
             !_ISDRIVESPEC(cDir)
 
-            IF !cDir:__enumIsLast() .AND. ;
+            If !cDir:__enumIsLast() .AND. ;
                aDir[cDir:__enumIndex() + 1] == ".."
                hb_ADel(aDir, cDir:__enumIndex() + 1, True)
                hb_ADel(aDir, cDir:__enumIndex(), True)
-            ENDIF
-         ENDIF
+            EndIf
+         EndIf
       Next
 
       cPath := ""
       For Each cDir In aDir
          cPath += cDir
-         IF !cDir:__enumIsLast()
+         If !cDir:__enumIsLast()
             cPath += hb_ps()
-         ENDIF
+         EndIf
       Next
 
-      IF Empty(cPath)
+      If Empty(cPath)
          cPath := "." + hb_ps()
-      ENDIF
-   ENDIF
+      EndIf
+   EndIf
 
    Return cPath
 
@@ -106,23 +106,23 @@ Function hb_PathJoin(cPathA, cPathR)
    Local cNameR
    Local cExtR
 
-   IF !hb_IsString(cPathR)
+   If !hb_IsString(cPathR)
       Return ""
-   ENDIF
+   EndIf
 
-   IF !hb_IsString(cPathA) .OR. Empty(cPathA)
+   If !hb_IsString(cPathA) .OR. Empty(cPathA)
       Return cPathR
-   ENDIF
+   EndIf
 
    hb_FNameSplit(cPathR, @cDirR, @cNameR, @cExtR, @cDriveR)
 
-   IF !Empty(cDriveR) .OR. (!Empty(cDirR) .AND. Left(cDirR, 1) $ hb_osPathDelimiters())
+   If !Empty(cDriveR) .OR. (!Empty(cDirR) .AND. Left(cDirR, 1) $ hb_osPathDelimiters())
       Return cPathR
-   ENDIF
+   EndIf
 
-   IF Empty(cDirA := hb_FNameDir(cPathA))
+   If Empty(cDirA := hb_FNameDir(cPathA))
       Return cPathR
-   ENDIF
+   EndIf
 
    Return hb_FNameMerge(cDirA + cDirR, cNameR, cExtR)
 
@@ -135,9 +135,9 @@ Function hb_PathRelativize(cPathBase, cPathTarget, lForceRelative)
    Local cTestTarget
    Local cTargetFileName
 
-   IF !hb_IsString(cPathBase) .OR. !hb_IsString(cPathTarget)
+   If !hb_IsString(cPathBase) .OR. !hb_IsString(cPathTarget)
       Return ""
-   ENDIF
+   EndIf
 
    cPathBase   := hb_PathJoin(hb_DirBase(), hb_DirSepAdd(cPathBase))
    cPathTarget := hb_PathJoin(hb_DirBase(), cPathTarget)
@@ -153,33 +153,33 @@ Function hb_PathRelativize(cPathBase, cPathTarget, lForceRelative)
    Do While tmp <= Len(aPathTarget) .AND. tmp <= Len(aPathBase)
       cTestBase   += aPathBase[tmp]
       cTestTarget += aPathTarget[tmp]
-      IF !hb_FileMatch(cTestBase, cTestTarget)
+      If !hb_FileMatch(cTestBase, cTestTarget)
          Exit
-      ENDIF
+      EndIf
       ++tmp
    EndDo
 
-   IF tmp > Len(aPathTarget) .AND. tmp > Len(aPathBase)
+   If tmp > Len(aPathTarget) .AND. tmp > Len(aPathBase)
       tmp--
-   ENDIF
+   EndIf
 
-   IF tmp == Len(aPathBase)
+   If tmp == Len(aPathBase)
       Return s_FN_FromArray(aPathTarget, tmp, cTargetFileName, "")
-   ENDIF
+   EndIf
 
    // Different drive spec. There is no way to solve that using relative dirs.
-   IF !Empty(hb_osDriveSeparator()) .AND. ;
+   If !Empty(hb_osDriveSeparator()) .AND. ;
       tmp == 1 .AND. ( ;
       Right(aPathBase[1]  , Len(hb_osDriveSeparator())) == hb_osDriveSeparator() .OR. ;
       Right(aPathTarget[1], Len(hb_osDriveSeparator())) == hb_osDriveSeparator())
       Return cPathTarget
-   ENDIF
+   EndIf
 
    // Force to return relative paths even when base is different.
-   IF hb_defaultValue(lForceRelative, True) .AND. ;
+   If hb_defaultValue(lForceRelative, True) .AND. ;
       hb_DirExists(cPathBase + (cTestTarget := s_FN_FromArray(aPathTarget, tmp, cTargetFileName, Replicate(".." + hb_ps(), Len(aPathBase) - tmp))))
       Return cTestTarget
-   ENDIF
+   EndIf
 
    Return cPathTarget
 
@@ -191,9 +191,9 @@ Static Function s_FN_ToArray(cPath, /* @ */ cFileName)
 
    hb_FNameSplit(cPath, @cDir, @cName, @cExt)
 
-   IF !Empty(cName) .OR. !Empty(cExt)
+   If !Empty(cName) .OR. !Empty(cExt)
       cFileName := cName + cExt
-   ENDIF
+   EndIf
 
    Return hb_ATokens(cDir, hb_ps())
 
@@ -203,67 +203,67 @@ Static Function s_FN_FromArray(aPath, nFrom, cFileName, cDirPrefix)
    Local cDir
    Local tmp
 
-   IF nFrom > Len(aPath) .OR. nTo < 1
+   If nFrom > Len(aPath) .OR. nTo < 1
       Return ""
-   ENDIF
+   EndIf
 
-   IF nFrom < 1
+   If nFrom < 1
       nFrom := 1
-   ENDIF
+   EndIf
 
    cDir := ""
    For tmp := nFrom To nTo
       cDir += aPath[tmp]
-      IF nFrom < nTo
+      If nFrom < nTo
          cDir += hb_ps()
-      ENDIF
+      EndIf
    Next
 
    Return hb_FNameMerge(hb_DirSepDel(hb_DirSepAdd(cDirPrefix) + cDir), cFileName)
 
 Function hb_DirSepAdd(cDir)
 
-   IF !hb_IsString(cDir)
+   If !hb_IsString(cDir)
       Return ""
-   ENDIF
+   EndIf
 
-   IF !Empty(cDir) .AND. ;
+   If !Empty(cDir) .AND. ;
       !_ISDRIVESPEC(cDir) .AND. ;
       !Right(cDir, 1) == hb_ps()
 
       cDir += hb_ps()
-   ENDIF
+   EndIf
 
    Return cDir
 
 Function hb_DirSepDel(cDir)
 
-   IF !hb_IsString(cDir)
+   If !hb_IsString(cDir)
       Return ""
-   ENDIF
+   EndIf
 
-   IF Empty(hb_osDriveSeparator())
+   If Empty(hb_osDriveSeparator())
       Do While Len(cDir) > 1 .AND. Right(cDir, 1) == hb_ps() .AND. ;
          !cDir == hb_ps() + hb_ps()
 
          cDir := hb_StrShrink(cDir)
       EndDo
-   ELSE
+   Else
       Do While Len(cDir) > 1 .AND. Right(cDir, 1) == hb_ps() .AND. ;
          !cDir == hb_ps() + hb_ps() .AND. ;
          !Right(cDir, Len(hb_osDriveSeparator()) + 1) == hb_osDriveSeparator() + hb_ps()
 
          cDir := hb_StrShrink(cDir)
       EndDo
-   ENDIF
+   EndIf
 
    Return cDir
 
 Function hb_DirSepToOS(cFileName)
 
-   IF hb_IsString(cFileName)
+   If hb_IsString(cFileName)
       Return StrTran(cFileName, IIf(hb_ps() == "\", "/", "\"), hb_ps())
-   ENDIF
+   EndIf
 
    Return ""
 
@@ -273,48 +273,48 @@ Function hb_DirBuild(cDir)
    Local cDirItem
    Local tmp
 
-   IF !hb_IsString(cDir)
+   If !hb_IsString(cDir)
       Return False
-   ENDIF
+   EndIf
 
    cDir := hb_PathNormalize(cDir)
 
-   IF !hb_DirExists(cDir)
+   If !hb_DirExists(cDir)
 
       cDir := hb_DirSepAdd(cDir)
 
-      IF !hb_osDriveSeparator() == "" .AND. ;
+      If !hb_osDriveSeparator() == "" .AND. ;
          (tmp := At(hb_osDriveSeparator(), cDir)) > 0
          cDirTemp := Left(cDir, tmp)
          cDir := SubStr(cDir, tmp + 1)
 #ifdef __PLATFORM__WINDOWS
-      ELSEIF hb_LeftEq(cDir, "\\") // UNC Path, network share
+      ElseIf hb_LeftEq(cDir, "\\") // UNC Path, network share
          cDirTemp := Left(cDir, hb_At("\", cDir, 3))
          cDir := SubStr(cDir, Len(cDirTemp) + 1)
 #endif
-      ELSEIF hb_LeftEq(cDir, hb_ps())
+      ElseIf hb_LeftEq(cDir, hb_ps())
          cDirTemp := Left(cDir, 1)
          cDir := SubStr(cDir, 2)
-      ELSE
+      Else
          cDirTemp := ""
-      ENDIF
+      EndIf
 
       For Each cDirItem In hb_ATokens(cDir, hb_ps())
-         IF !Right(cDirTemp, 1) == hb_ps() .AND. !cDirTemp == ""
+         If !Right(cDirTemp, 1) == hb_ps() .AND. !cDirTemp == ""
             cDirTemp += hb_ps()
-         ENDIF
-         IF !cDirItem == ""  // Skip root path, if any
+         EndIf
+         If !cDirItem == ""  // Skip root path, if any
             cDirTemp += cDirItem
-            IF hb_FileExists(cDirTemp)
+            If hb_FileExists(cDirTemp)
                Return False
-            ELSEIF !hb_DirExists(cDirTemp)
-               IF hb_DirCreate(cDirTemp) != 0
+            ElseIf !hb_DirExists(cDirTemp)
+               If hb_DirCreate(cDirTemp) != 0
                   Return False
-               ENDIF
-            ENDIF
-         ENDIF
+               EndIf
+            EndIf
+         EndIf
       Next
-   ENDIF
+   EndIf
 
    Return True
 
@@ -322,28 +322,28 @@ Function hb_DirUnbuild(cDir)
 
    Local tmp
 
-   IF !hb_IsString(cDir)
+   If !hb_IsString(cDir)
       Return False
-   ENDIF
+   EndIf
 
-   IF hb_DirExists(cDir)
+   If hb_DirExists(cDir)
 
       cDir := hb_DirSepDel(cDir)
 
       Do While !Empty(cDir)
-         IF hb_DirExists(cDir) .AND. ;
+         If hb_DirExists(cDir) .AND. ;
             hb_DirDelete(cDir) != 0
             Return False
-         ENDIF
-         IF (tmp := RAt(hb_ps(), cDir)) == 0  // FIXME: use hb_URAt() function
+         EndIf
+         If (tmp := RAt(hb_ps(), cDir)) == 0  // FIXME: use hb_URAt() function
             Exit
-         ENDIF
+         EndIf
          cDir := Left(cDir, tmp - 1)
-         IF !hb_osDriveSeparator() == "" .AND. ;
+         If !hb_osDriveSeparator() == "" .AND. ;
             Right(cDir, Len(hb_osDriveSeparator())) == hb_osDriveSeparator()
             Exit
-         ENDIF
+         EndIf
       EndDo
-   ENDIF
+   EndIf
 
    Return True

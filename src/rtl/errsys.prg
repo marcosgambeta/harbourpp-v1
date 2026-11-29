@@ -62,32 +62,32 @@ Static Function DefError(oError)
    Local n
 
    // By default, division by zero results in zero
-   IF oError:genCode == EG_ZERODIV .AND. oError:canSubstitute
+   If oError:genCode == EG_ZERODIV .AND. oError:canSubstitute
       Return 0
-   ENDIF
+   EndIf
 
    // By default, retry on RDD lock error failure
-   IF oError:genCode == EG_LOCK .AND. oError:canRetry
+   If oError:genCode == EG_LOCK .AND. oError:canRetry
       // oError:tries++
       Return True
-   ENDIF
+   EndIf
 
    // Set NetErr() of there was a database open error
-   IF oError:genCode == EG_OPEN .AND. oError:osCode == 32 .AND. oError:canDefault
+   If oError:genCode == EG_OPEN .AND. oError:osCode == 32 .AND. oError:canDefault
       NetErr(True)
       Return False
-   ENDIF
+   EndIf
 
    // Set NetErr() if there was a lock error on dbAppend()
-   IF oError:genCode == EG_APPENDLOCK .AND. oError:canDefault
+   If oError:genCode == EG_APPENDLOCK .AND. oError:canDefault
       NetErr(True)
       Return False
-   ENDIF
+   EndIf
 
    cMessage := ErrorMessage(oError)
-   IF !Empty(oError:osCode)
+   If !Empty(oError:osCode)
       cOSError := hb_StrFormat("(DOS Error %1$d)", oError:osCode)
-   ENDIF
+   EndIf
 
    // Build buttons
 
@@ -95,20 +95,20 @@ Static Function DefError(oError)
 
    AAdd(aOptions, "Quit")
 
-   IF oError:canRetry
+   If oError:canRetry
       AAdd(aOptions, "Retry")
-   ENDIF
+   EndIf
 
-   IF oError:canDefault
+   If oError:canDefault
       AAdd(aOptions, "Default")
-   ENDIF
+   EndIf
 
    // Show alert box
 
    Do While (nChoice := Alert(cMessage + IIf(cOSError == NIL, "", ";" + cOSError), aOptions)) == 0
    EndDo
 
-   IF !Empty(nChoice)  // Alert() may return NIL
+   If !Empty(nChoice)  // Alert() may return NIL
       Switch aOptions[nChoice]
       Case "Break"
          Break(oError)
@@ -117,13 +117,13 @@ Static Function DefError(oError)
       Case "Default"
          Return False
       EndSwitch
-   ENDIF
+   EndIf
 
    // "Quit" selected
 
-   IF cOSError != NIL
+   If cOSError != NIL
       cMessage += " " + cOSError
-   ENDIF
+   EndIf
 
    OutErr(hb_eol())
    OutErr(cMessage)
@@ -145,23 +145,23 @@ Static Function ErrorMessage(oError)
    Local cMessage := IIf(oError:severity > ES_WARNING, "Error", "Warning") + " "
 
    // add subsystem name if available
-   IF hb_IsString(oError:subsystem)
+   If hb_IsString(oError:subsystem)
       cMessage += oError:subsystem()
-   ELSE
+   Else
       cMessage += "???"
-   ENDIF
+   EndIf
 
    // add subsystem's error code if available
-   IF hb_IsNumeric(oError:subCode)
+   If hb_IsNumeric(oError:subCode)
       cMessage += "/" + hb_ntos(oError:subCode)
-   ELSE
+   Else
       cMessage += "/???"
-   ENDIF
+   EndIf
 
    // add error description if available
-   IF hb_IsString(oError:description)
+   If hb_IsString(oError:description)
       cMessage += "  " + oError:description
-   ENDIF
+   EndIf
 
    // add either filename or operation
    Do Case

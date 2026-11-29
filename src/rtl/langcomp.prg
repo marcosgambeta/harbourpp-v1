@@ -61,7 +61,7 @@ Function hb_langSelect(cLangID, cCP)
    Local cCPDef
    Local cLangIDBase
 
-   IF hb_IsString(cLangID)
+   If hb_IsString(cLangID)
 
       cCPDef := hb_cdpSelect()
 
@@ -146,32 +146,32 @@ Function hb_langSelect(cLangID, cCP)
 
 #endif
 
-      IF !hb_IsString(cCP)
+      If !hb_IsString(cCP)
          cCP := cCPDef
-      ENDIF
+      EndIf
 
 #ifdef HB_LEGACY_LEVEL4
-      IF Empty(cLangIDBase)
+      If Empty(cLangIDBase)
 #endif
          // Support standard ISO language IDs
-         IF Empty(tmp := __LangStdToLangHb(cLangID))
+         If Empty(tmp := __LangStdToLangHb(cLangID))
             // Normal case
             cLangIDBase := cLangID
-         ELSE
+         Else
             cLangID := cLangIDBase := tmp
-         ENDIF
+         EndIf
 #ifdef HB_LEGACY_LEVEL4
-      ELSE
+      Else
          // Legacy emulation
          cLangID := cLangIDBase
-      ENDIF
+      EndIf
 #endif
 
-      IF !hb_cdpIsUTF8(cCP)
+      If !hb_cdpIsUTF8(cCP)
          cLangID += "." + cCP
          hb_langNew(cLangID, cCP, cLangIDBase, "UTF8")
-      ENDIF
-   ENDIF
+      EndIf
+   EndIf
 
    Return __hb_langSelect(cLangID)
 
@@ -179,7 +179,7 @@ Static Function __LangStdToLangHb(cLangStd)
 
    Local cLangHb := ""
 
-   IF hb_IsString(cLangStd)
+   If hb_IsString(cLangStd)
       Switch Lower(StrTran(cLangStd, "_", "-"))
 #if 0
       Case "af-za"      ; Exit
@@ -423,6 +423,6 @@ Static Function __LangStdToLangHb(cLangStd)
       Case "zh-tw"
       Case "zh"         ; cLangHb := "zh" ; Exit
       EndSwitch
-   ENDIF
+   EndIf
 
    Return cLangHb

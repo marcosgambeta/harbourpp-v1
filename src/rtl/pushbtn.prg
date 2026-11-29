@@ -113,14 +113,14 @@ ENDCLASS
 
 METHOD PushButton:setFocus()
 
-   IF !::lHasFocus
+   If !::lHasFocus
       ::lHasFocus := True
       ::display()
 
-      IF hb_IsEvalItem(::bFBlock)
+      If hb_IsEvalItem(::bFBlock)
          Eval(::bFBlock)
-      ENDIF
-   ENDIF
+      EndIf
+   EndIf
 
    Return Self
 
@@ -128,45 +128,45 @@ METHOD PushButton:select(nPos)
 
    Local nCurPos := nPos
 
-   IF ::lHasFocus
+   If ::lHasFocus
       ::lbuffer := True
       ::display()
 
-      IF hb_IsNumeric(nPos)
+      If hb_IsNumeric(nPos)
 
-         IF nPos == 32
+         If nPos == 32
 
             Inkey(0.4)
             Do While nCurPos == 32
                nCurPos := Inkey(0.1)
             EndDo
-         ELSE
+         Else
             Do While nPos == Inkey(0)
             EndDo
-         ENDIF
-      ENDIF
+         EndIf
+      EndIf
 
-      IF hb_IsEvalItem(::bSBlock)
+      If hb_IsEvalItem(::bSBlock)
          Eval(::bSBlock)
-      ENDIF
+      EndIf
 
       ::lBuffer := False
       ::display()
-   ENDIF
+   EndIf
 
    Return Self
 
 METHOD PushButton:killFocus()
 
-   IF ::lHasFocus
+   If ::lHasFocus
       ::lHasFocus := False
 
-      IF hb_IsEvalItem(::bFBlock)
+      If hb_IsEvalItem(::bFBlock)
          Eval(::bFBlock)
-      ENDIF
+      EndIf
 
       ::display()
-   ENDIF
+   EndIf
 
    Return Self
 
@@ -177,20 +177,20 @@ METHOD PushButton:hitTest(nMRow, nMCol)
    Local nStyleLen
    Local nAccelPos
 
-   IF (nAccelPos := At("&", ::cCaption)) > 0 .AND. nAccelPos < nLen
+   If (nAccelPos := At("&", ::cCaption)) > 0 .AND. nAccelPos < nLen
       nLen--
-   ENDIF
+   EndIf
 
-   IF (nStyleLen := Len(::cStyle)) == 2
+   If (nStyleLen := Len(::cStyle)) == 2
       nLen += 2
-   ELSEIF nStyleLen == 8
+   ElseIf nStyleLen == 8
       nCurrentPos := 3
       nLen += 2
-   ENDIF
+   EndIf
 
-   IF nMRow >= ::Row .AND. nMCol >= ::Col .AND. nMRow < ::Row + nCurrentPos .AND. nMCol < ::Col + nLen
+   If nMRow >= ::Row .AND. nMCol >= ::Col .AND. nMRow < ::Row + nCurrentPos .AND. nMCol < ::Col + nLen
       Return HTCLIENT
-   ENDIF
+   EndIf
 
    Return HTNOWHERE
 
@@ -214,34 +214,34 @@ METHOD PushButton:display()
       cColor := hb_ColorIndex(::cColorSpec, 0)
    EndCase
 
-   IF (nPos := At("&", cCaption)) == 0
-   ELSEIF nPos == Len(cCaption)
+   If (nPos := At("&", cCaption)) == 0
+   ElseIf nPos == Len(cCaption)
       nPos := 0
-   ELSE
+   Else
       cCaption := Stuff(cCaption, nPos, 1, "")
-   ENDIF
+   EndIf
 
-   IF !Empty(cStyle)
+   If !Empty(cStyle)
 
       nCol++
 
-      IF Len(cStyle) == 2
+      If Len(cStyle) == 2
          hb_DispOutAt(::nRow, ::nCol, SubStr(cStyle, 1, 1), cColor)
          hb_DispOutAt(::nRow, ::nCol + Len(cCaption) + 1, SubStr(cStyle, 2, 1), cColor)
-      ELSE
+      Else
          nRow++
          hb_DispBox(::nRow, ::nCol, ::nRow + 2, ::nCol + Len(cCaption) + 1, cStyle, cColor)
-      ENDIF
-   ENDIF
+      EndIf
+   EndIf
 
-   IF !Empty(cCaption)
+   If !Empty(cCaption)
 
       hb_DispOutAt(nRow, nCol, cCaption, cColor)
 
-      IF nPos != 0
+      If nPos != 0
          hb_DispOutAt(nRow, nCol + nPos - 1, SubStr(cCaption, nPos, 1), hb_ColorIndex(::cColorSpec, 3))
-      ENDIF
-   ENDIF
+      EndIf
+   EndIf
 
    DispEnd()
 
@@ -249,9 +249,9 @@ METHOD PushButton:display()
 
 METHOD PushButton:bitmap(cBitmap)
 
-   IF cBitmap != NIL
+   If cBitmap != NIL
       ::cBitmap := __eInstVar53(Self, "BITMAP", cBitmap, "C", 1001)
-   ENDIF
+   EndIf
 
    Return ::cBitmap
 
@@ -260,33 +260,33 @@ METHOD PushButton:buffer()
 
 METHOD PushButton:caption(cCaption)
 
-   IF cCaption != NIL
+   If cCaption != NIL
       ::cCaption := __eInstVar53(Self, "CAPTION", cCaption, "C", 1001)
-   ENDIF
+   EndIf
 
    Return ::cCaption
 
 METHOD PushButton:col(nCol)
 
-   IF nCol != NIL
+   If nCol != NIL
       ::nCol := __eInstVar53(Self, "COL", nCol, "N", 1001)
-   ENDIF
+   EndIf
 
    Return ::nCol
 
 METHOD PushButton:colorSpec(cColorSpec)
 
-   IF cColorSpec != NIL
+   If cColorSpec != NIL
       ::cColorSpec := __eInstVar53(Self, "COLORSPEC", cColorSpec, "C", 1001, {||!Empty(hb_ColorIndex(cColorSpec, 3)) .AND. Empty(hb_ColorIndex(cColorSpec, 5))})
-   ENDIF
+   EndIf
 
    Return ::cColorSpec
 
 METHOD PushButton:fBlock(bFBlock)
 
-   IF PCount() > 0
+   If PCount() > 0
       ::bFBlock := IIf(bFBlock == NIL, NIL, __eInstVar53(Self, "FBLOCK", bFBlock, "B", 1001))
-   ENDIF
+   EndIf
 
    Return ::bFBlock
 
@@ -295,25 +295,25 @@ METHOD PushButton:hasFocus()
 
 METHOD PushButton:message(cMessage)
 
-   IF cMessage != NIL
+   If cMessage != NIL
       ::cMessage := __eInstVar53(Self, "MESSAGE", cMessage, "C", 1001)
-   ENDIF
+   EndIf
 
    Return ::cMessage
 
 METHOD PushButton:row(nRow)
 
-   IF nRow != NIL
+   If nRow != NIL
       ::nRow := __eInstVar53(Self, "ROW", nRow, "N", 1001)
-   ENDIF
+   EndIf
 
    Return ::nRow
 
 METHOD PushButton:sBlock(bSBlock)
 
-   IF PCount() > 0
+   If PCount() > 0
       ::bSBlock := IIf(bSBlock == NIL, NIL, __eInstVar53(Self, "SBLOCK", bSBlock, "B", 1001))
-   ENDIF
+   EndIf
 
    Return ::bSBlock
 
@@ -322,9 +322,9 @@ METHOD PushButton:typeOut()
 
 METHOD PushButton:style(cStyle)
 
-   IF cStyle != NIL
+   If cStyle != NIL
       ::cStyle := __eInstVar53(Self, "STYLE", cStyle, "C", 1001, {||Len(cStyle) == 0 .OR. Len(cStyle) == 2 .OR. Len(cStyle) == 8})
-   ENDIF
+   EndIf
 
    Return ::cStyle
 
@@ -332,9 +332,9 @@ METHOD PushButton:Init(nRow, nCol, cCaption)
 
    Local cColor
 
-   IF !hb_IsNumeric(nRow) .OR. !hb_IsNumeric(nCol)
+   If !hb_IsNumeric(nRow) .OR. !hb_IsNumeric(nCol)
       Return Nil
-   ENDIF
+   EndIf
 
    __defaultNIL(@cCaption, "")
 
@@ -342,16 +342,16 @@ METHOD PushButton:Init(nRow, nCol, cCaption)
    ::nCol     := nCol
    ::nRow     := nRow
 
-   IF IsDefColor()
+   If IsDefColor()
       ::cColorSpec := "W/N,N/W,W+/N,W+/N"
-   ELSE
+   Else
       cColor := SetColor()
       ::cColorSpec := ;
          hb_ColorIndex(cColor, CLR_UNSELECTED) + "," + ;
          hb_ColorIndex(cColor, CLR_ENHANCED) + "," + ;
          hb_ColorIndex(cColor, CLR_STANDARD) + "," + ;
          hb_ColorIndex(cColor, CLR_BACKGROUND)
-   ENDIF
+   EndIf
 
    Return Self
 

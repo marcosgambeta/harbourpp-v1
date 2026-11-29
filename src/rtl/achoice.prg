@@ -46,18 +46,18 @@ Function AChoice(nTop, nLeft, nBottom, nRight, acItems, xSelect, xUserFunc, nPos
    hb_default(@nLeft, 0)
    hb_default(@nRight, 0)
 
-   IF nRight > MaxCol()
+   If nRight > MaxCol()
       nRight := MaxCol()
-   ENDIF
+   EndIf
 
-   IF nBottom > MaxRow()
+   If nBottom > MaxRow()
       nBottom := MaxRow()
-   ENDIF
+   EndIf
 
-   IF !hb_IsArray(acItems) .OR. Len(acItems) == 0
+   If !hb_IsArray(acItems) .OR. Len(acItems) == 0
       SetPos(nTop, nRight + 1)
       Return 0
-   ENDIF
+   EndIf
 
    nSaveCsr := SetCursor(SC_NONE)
 
@@ -68,16 +68,16 @@ Function AChoice(nTop, nLeft, nBottom, nRight, acItems, xSelect, xUserFunc, nPos
    //       supplied with Clipper 5.x. 6th parameter is the
    //       user function and 7th parameter is zero (empty I
    //       suppose). [vszakats]
-   IF Empty(xUserFunc) .AND. ValType(xSelect) $ "CBS"
+   If Empty(xUserFunc) .AND. ValType(xSelect) $ "CBS"
       xUserFunc := xSelect
       xSelect := NIL
-   ENDIF
+   EndIf
 
    lUserFunc := !Empty(xUserFunc) .AND. ValType(xUserFunc) $ "CBS"
 
-   IF !hb_IsArray(xSelect) .AND. !hb_IsLogical(xSelect)
+   If !hb_IsArray(xSelect) .AND. !hb_IsLogical(xSelect)
       xSelect := True               // Array or logical, what is selectable
-   ENDIF
+   EndIf
 
    hb_default(@nPos, 1)          // The number of the selected item
    hb_default(@nHiLiteRow, 0)    // The row to be highlighted
@@ -85,16 +85,16 @@ Function AChoice(nTop, nLeft, nBottom, nRight, acItems, xSelect, xUserFunc, nPos
    nNumCols := nRight - nLeft + 1
    nNumRows := nBottom - nTop + 1
 
-   IF hb_IsArray(xSelect)
+   If hb_IsArray(xSelect)
       alSelect := xSelect
-   ELSE
+   Else
       alSelect := Array(Len(acItems))
       AFill(alSelect, xSelect)
-   ENDIF
+   EndIf
 
-   IF (nMode := Ach_Limits(@nFrstItem, @nLastItem, @nItems, alSelect, acItems)) == AC_NOITEM
+   If (nMode := Ach_Limits(@nFrstItem, @nLastItem, @nItems, alSelect, acItems)) == AC_NOITEM
       nPos := 0
-   ENDIF
+   EndIf
 
    // Ensure highlighted item can be selected
    nPos := BETWEEN(nFrstItem, nPos, nLastItem)
@@ -106,64 +106,64 @@ Function AChoice(nTop, nLeft, nBottom, nRight, acItems, xSelect, xUserFunc, nPos
    nAtTop := BETWEEN(1, Max(1, nPos - nHiLiteRow), nItems)
 
    // Ensure as much of the selection area as possible is covered
-   IF (nAtTop + nNumRows - 1) > nItems
+   If (nAtTop + nNumRows - 1) > nItems
       nAtTop := Max(1, nItems - nNumrows + 1)
-   ENDIF
+   EndIf
 
    DispPage(acItems, alSelect, nTop, nLeft, nRight, nNumRows, nPos, nAtTop, nItems, nItems)
 
    lFinished := (nMode == AC_NOITEM)
-   IF lFinished .AND. lUserFunc
+   If lFinished .AND. lUserFunc
       Do(xUserFunc, nMode, nPos, nPos - nAtTop)
-   ENDIF
+   EndIf
    Do While !lFinished
 
-      IF nMode != AC_EXCEPT .AND. nMode != AC_NOITEM
+      If nMode != AC_EXCEPT .AND. nMode != AC_NOITEM
          nKey  := Inkey(0)
          nMode := AC_IDLE
-      ENDIF
+      EndIf
 
       Do Case
       Case (bAction := SetKey(nKey)) != NIL
 
          Eval(bAction, ProcName(1), ProcLine(1), "")
-         IF NextKey() == 0
+         If NextKey() == 0
             hb_keySetLast(255)
             nKey := 0
-         ENDIF
+         EndIf
 
          nRowsClr := Min(nNumRows, nItems)
 
-         IF (nMode := Ach_Limits(@nFrstItem, @nLastItem, @nItems, alSelect, acItems)) == AC_NOITEM
+         If (nMode := Ach_Limits(@nFrstItem, @nLastItem, @nItems, alSelect, acItems)) == AC_NOITEM
             nPos := 0
             nAtTop := Max(1, nPos - nNumRows + 1)
-         ELSE
+         Else
             Do While nPos < nLastItem .AND. !Ach_Select(alSelect, nPos)
                nPos++
             EndDo
 
-            IF nPos > nLastItem
+            If nPos > nLastItem
                nPos := BETWEEN(nFrstItem, nPos, nLastItem)
-            ENDIF
+            EndIf
 
             nAtTop := Min(nAtTop, nPos)
 
-            IF nAtTop + nNumRows - 1 > nItems
+            If nAtTop + nNumRows - 1 > nItems
                nAtTop := BETWEEN(1, nPos - nNumRows + 1, nItems - nNumRows + 1)
-            ENDIF
+            EndIf
 
-            IF nAtTop < 1
+            If nAtTop < 1
                nAtTop := 1
-            ENDIF
-         ENDIF
+            EndIf
+         EndIf
 
          DispPage(acItems, alSelect, nTop, nLeft, nRight, nNumRows, nPos, nAtTop, nItems, nRowsClr)
 
       Case (nKey == K_ESC .OR. nMode == AC_NOITEM) .AND. !lUserFunc
 
-         IF nPos != 0
+         If nPos != 0
             DispLine(acItems[nPos], nTop + nPos - nAtTop, nLeft, True, False, nNumCols)
-         ENDIF
+         EndIf
 
          nMode     := AC_IDLE
          nPos      := 0
@@ -171,16 +171,16 @@ Function AChoice(nTop, nLeft, nBottom, nRight, acItems, xSelect, xUserFunc, nPos
 
       Case nKey == K_LDBLCLK .OR. nKey == K_LBUTTONDOWN
          nAux := HitTest(nTop, nLeft, nBottom, nRight, MRow(), MCol())
-         IF nAux != 0 .AND. (nNewPos := nAtTop + nAux - 1) <= nItems
-            IF Ach_Select(alSelect, nNewPos)
+         If nAux != 0 .AND. (nNewPos := nAtTop + nAux - 1) <= nItems
+            If Ach_Select(alSelect, nNewPos)
                DispLine(acItems[nPos], nTop + nPos - nAtTop, nLeft, Ach_Select(alSelect, nPos), False, nNumCols)
                nPos := nNewPos
                DispLine(acItems[nPos], nTop + nPos - nAtTop, nLeft, Ach_Select(alSelect, nPos), True, nNumCols)
-               IF nKey == K_LDBLCLK
+               If nKey == K_LDBLCLK
                   hb_keyIns(K_ENTER)
-               ENDIF
-            ENDIF
-         ENDIF
+               EndIf
+            EndIf
+         EndIf
 
 #ifdef HB_CLP_STRICT
       Case nKey == K_UP
@@ -188,37 +188,37 @@ Function AChoice(nTop, nLeft, nBottom, nRight, acItems, xSelect, xUserFunc, nPos
       Case nKey == K_UP .OR. nKey == K_MWFORWARD
 #endif
 
-         IF nPos == nFrstItem
+         If nPos == nFrstItem
             nMode := AC_HITTOP
-            IF nAtTop > Max(1, nPos - nNumRows + 1)
+            If nAtTop > Max(1, nPos - nNumRows + 1)
                nAtTop := Max(1, nPos - nNumRows + 1)
                DispPage(acItems, alSelect, nTop, nLeft, nRight, nNumRows, nPos, nAtTop, nItems)
-            ENDIF
-         ELSE
+            EndIf
+         Else
             nNewPos := nPos - 1
             Do While !Ach_Select(alSelect, nNewPos)
                nNewPos--
             EndDo
-            IF INRANGE(nAtTop, nNewPos, nAtTop + nNumRows - 1)
+            If INRANGE(nAtTop, nNewPos, nAtTop + nNumRows - 1)
                DispLine(acItems[nPos], nTop + nPos - nAtTop, nLeft, Ach_Select(alSelect, nPos), False, nNumCols)
                nPos := nNewPos
                DispLine(acItems[nPos], nTop + nPos - nAtTop, nLeft, Ach_Select(alSelect, nPos), True, nNumCols)
-            ELSE
+            Else
                DispBegin()
                DispLine(acItems[nPos], nTop + nPos - nAtTop, nLeft, Ach_Select(alSelect, nPos), False, nNumCols)
                Scroll(nTop, nLeft, nBottom, nRight, nNewPos - (nAtTop + nNumRows - 1))
                nAtTop := nNewPos
                nPos   := Max(nPos, nAtTop + nNumRows - 1)
                Do While nPos > nNewPos
-                  IF nTop + nPos - nAtTop <= nBottom
+                  If nTop + nPos - nAtTop <= nBottom
                      DispLine(acItems[nPos], nTop + nPos - nAtTop, nLeft, Ach_Select(alSelect, nPos), False, nNumCols)
-                  ENDIF
+                  EndIf
                   nPos--
                EndDo
                DispLine(acItems[nPos], nTop + nPos - nAtTop, nLeft, Ach_Select(alSelect, nPos), True, nNumCols)
                DispEnd()
-            ENDIF
-         ENDIF
+            EndIf
+         EndIf
 
 #ifdef HB_CLP_STRICT
       Case nKey == K_DOWN
@@ -227,13 +227,13 @@ Function AChoice(nTop, nLeft, nBottom, nRight, acItems, xSelect, xUserFunc, nPos
 #endif
 
          // Find the next selectable item to display
-         IF nPos == nLastItem
+         If nPos == nLastItem
             nMode := AC_HITBOTTOM
-            IF nAtTop < Min(nPos, nItems - nNumRows + 1)
+            If nAtTop < Min(nPos, nItems - nNumRows + 1)
                nAtTop := Min(nPos, nItems - nNumRows + 1)
                DispPage(acItems, alSelect, nTop, nLeft, nRight, nNumRows, nPos, nAtTop, nItems)
-            ENDIF
-         ELSE
+            EndIf
+         Else
 
             nNewPos := nPos + 1
 
@@ -241,11 +241,11 @@ Function AChoice(nTop, nLeft, nBottom, nRight, acItems, xSelect, xUserFunc, nPos
                nNewPos++
             EndDo
 
-            IF INRANGE(nAtTop, nNewPos, nAtTop + nNumRows - 1)
+            If INRANGE(nAtTop, nNewPos, nAtTop + nNumRows - 1)
                DispLine(acItems[nPos], nTop + nPos - nAtTop, nLeft, Ach_Select(alSelect, nPos), False, nNumCols)
                nPos := nNewPos
                DispLine(acItems[nPos], nTop + nPos - nAtTop, nLeft, Ach_Select(alSelect, nPos), True, nNumCols)
-            ELSE
+            Else
                DispBegin()
                DispLine(acItems[nPos], nTop + nPos - nAtTop, nLeft, Ach_Select(alSelect, nPos), False, nNumCols)
                Scroll(nTop, nLeft, nBottom, nRight, nNewPos - (nAtTop + nNumRows - 1))
@@ -257,105 +257,105 @@ Function AChoice(nTop, nLeft, nBottom, nRight, acItems, xSelect, xUserFunc, nPos
                EndDo
                DispLine(acItems[nPos], nTop + nPos - nAtTop, nLeft, Ach_Select(alSelect, nPos), True, nNumCols)
                DispEnd()
-            ENDIF
-         ENDIF
+            EndIf
+         EndIf
 
       Case nKey == K_CTRL_PGUP .OR. (nKey == K_HOME .AND. !lUserFunc)
 
-         IF nPos == nFrstItem
-            IF nAtTop == Max(1, nPos - nNumRows + 1)
+         If nPos == nFrstItem
+            If nAtTop == Max(1, nPos - nNumRows + 1)
                nMode := AC_HITTOP
-            ELSE
+            Else
                nAtTop := Max(1, nPos - nNumRows + 1)
                DispPage(acItems, alSelect, nTop, nLeft, nRight, nNumRows, nPos, nAtTop, nItems)
-            ENDIF
-         ELSE
+            EndIf
+         Else
             nPos   := nFrstItem
             nAtTop := nPos
             DispPage(acItems, alSelect, nTop, nLeft, nRight, nNumRows, nPos, nAtTop, nItems)
-         ENDIF
+         EndIf
 
       Case nKey == K_CTRL_PGDN .OR. (nKey == K_END .AND. !lUserFunc)
 
-         IF nPos == nLastItem
-            IF nAtTop == Min(nLastItem, nItems - Min(nItems, nNumRows) + 1)
+         If nPos == nLastItem
+            If nAtTop == Min(nLastItem, nItems - Min(nItems, nNumRows) + 1)
                nMode := AC_HITBOTTOM
-            ELSE
+            Else
                nAtTop := Min(nLastItem, nItems - nNumRows + 1)
                DispPage(acItems, alSelect, nTop, nLeft, nRight, nNumRows, nPos, nAtTop, nItems)
-            ENDIF
-         ELSE
-            IF INRANGE(nAtTop, nLastItem, nAtTop + nNumRows - 1)
+            EndIf
+         Else
+            If INRANGE(nAtTop, nLastItem, nAtTop + nNumRows - 1)
                DispLine(acItems[nPos], nTop + nPos - nAtTop, nLeft, Ach_Select(alSelect, nPos), False, nNumCols)
                nPos := nLastItem
                DispLine(acItems[nPos], nTop + nPos - nAtTop, nLeft, Ach_Select(alSelect, nPos), True, nNumCols)
-            ELSE
+            Else
                nPos   := nLastItem
                nAtTop := Max(1, nPos - nNumRows + 1)
                DispPage(acItems, alSelect, nTop, nLeft, nRight, nNumRows, nPos, nAtTop, nItems)
-            ENDIF
-         ENDIF
+            EndIf
+         EndIf
 
       Case nKey == K_CTRL_HOME
 
-         IF nPos == nFrstItem
-            IF nAtTop == Max(1, nPos - nNumRows + 1)
+         If nPos == nFrstItem
+            If nAtTop == Max(1, nPos - nNumRows + 1)
                nMode := AC_HITTOP
-            ELSE
+            Else
                nAtTop := Max(1, nPos - nNumRows + 1)
                DispPage(acItems, alSelect, nTop, nLeft, nRight, nNumRows, nPos, nAtTop, nItems)
-            ENDIF
-         ELSE
+            EndIf
+         Else
             nNewPos := nAtTop
             Do While !Ach_Select(alSelect, nNewPos)
                nNewPos++
             EndDo
-            IF nNewPos != nPos
+            If nNewPos != nPos
                DispLine(acItems[nPos], nTop + nPos - nAtTop, nLeft, Ach_Select(alSelect, nPos), False, nNumCols)
                nPos := nNewPos
                DispLine(acItems[nPos], nTop + nPos - nAtTop, nLeft, Ach_Select(alSelect, nPos), True, nNumCols)
-            ENDIF
-         ENDIF
+            EndIf
+         EndIf
 
       Case nKey == K_CTRL_END
 
-         IF nPos == nLastItem
-            IF nAtTop == Min(nPos, nItems - Min(nItems, nNumRows) + 1) .OR. nPos == nItems
+         If nPos == nLastItem
+            If nAtTop == Min(nPos, nItems - Min(nItems, nNumRows) + 1) .OR. nPos == nItems
                nMode := AC_HITBOTTOM
-            ELSE
+            Else
                nAtTop := Min(nPos, nItems - nNumRows + 1)
                DispPage(acItems, alSelect, nTop, nLeft, nRight, nNumRows, nPos, nAtTop, nItems)
-            ENDIF
-         ELSE
+            EndIf
+         Else
             nNewPos := Min(nAtTop + nNumRows - 1, nItems)
             Do While !Ach_Select(alSelect, nNewPos)
                nNewPos--
             EndDo
-            IF nNewPos != nPos
+            If nNewPos != nPos
                DispLine(acItems[nPos], nTop + nPos - nAtTop, nLeft, Ach_Select(alSelect, nPos), False, nNumCols)
                nPos := nNewPos
                DispLine(acItems[nPos], nTop + nPos - nAtTop, nLeft, Ach_Select(alSelect, nPos), True, nNumCols)
-            ENDIF
-         ENDIF
+            EndIf
+         EndIf
 
       Case nKey == K_PGUP
 
-         IF nPos == nFrstItem
+         If nPos == nFrstItem
             nMode := AC_HITTOP
-            IF nAtTop > Max(1, nPos - nNumRows + 1)
+            If nAtTop > Max(1, nPos - nNumRows + 1)
                nAtTop := Max(1, nPos - nNumRows + 1)
                DispPage(acItems, alSelect, nTop, nLeft, nRight, nNumRows, nPos, nAtTop, nItems)
-            ENDIF
-         ELSE
-            IF INRANGE(nAtTop, nFrstItem, nAtTop + nNumRows - 1)
+            EndIf
+         Else
+            If INRANGE(nAtTop, nFrstItem, nAtTop + nNumRows - 1)
                // On same page as nFrstItem
                nPos   := nFrstItem
                nAtTop := Max(nPos - nNumRows + 1, 1)
-            ELSE
-               IF (nPos - nNumRows + 1) < nFrstItem
+            Else
+               If (nPos - nNumRows + 1) < nFrstItem
                   nPos   := nFrstItem
                   nAtTop := nFrstItem
-               ELSE
+               Else
                   nPos   := Max(nFrstItem, nPos - nNumRows + 1)
                   nAtTop := Max(1, nAtTop - nNumRows + 1)
                   Do While nPos > nFrstItem .AND. !Ach_Select(alSelect, nPos)
@@ -363,40 +363,40 @@ Function AChoice(nTop, nLeft, nBottom, nRight, acItems, xSelect, xUserFunc, nPos
                      nAtTop--
                   EndDo
                   nAtTop := Max(1, nAtTop)
-                  IF nAtTop < nNumRows .AND. nPos < nNumRows
+                  If nAtTop < nNumRows .AND. nPos < nNumRows
                      nPos := nNumRows
                      nAtTop := 1
-                  ENDIF
-               ENDIF
-            ENDIF
+                  EndIf
+               EndIf
+            EndIf
             DispPage(acItems, alSelect, nTop, nLeft, nRight, nNumRows, nPos, nAtTop, nItems)
-         ENDIF
+         EndIf
 
       Case nKey == K_PGDN
 
-         IF nPos == nLastItem
+         If nPos == nLastItem
             nMode := AC_HITBOTTOM
-            IF nAtTop < Min(nPos, nItems - nNumRows + 1)
+            If nAtTop < Min(nPos, nItems - nNumRows + 1)
                nAtTop := Min(nPos, nItems - nNumRows + 1)
                DispPage(acItems, alSelect, nTop, nLeft, nRight, nNumRows, nPos, nAtTop, nItems)
-            ENDIF
-         ELSE
-            IF INRANGE(nAtTop, nLastItem, nAtTop + nNumRows - 1)
+            EndIf
+         Else
+            If INRANGE(nAtTop, nLastItem, nAtTop + nNumRows - 1)
                // On the same page as nLastItem
                DispLine(acItems[nPos], nTop + nPos - nAtTop, nLeft, Ach_Select(alSelect, nPos), False, nNumCols)
                nPos := nLastItem
                DispLine(acItems[nPos], nTop + nPos - nAtTop, nLeft, Ach_Select(alSelect, nPos), True, nNumCols)
-            ELSE
+            Else
                nGap := nPos - nAtTop
                nPos := Min(nLastItem, nPos + nNumRows - 1)
-               IF (nPos + nNumRows - 1) > nLastItem
+               If (nPos + nNumRows - 1) > nLastItem
                   // On the last page
                   nAtTop := nLastItem - nNumRows + 1
                   nPos   := Min(nLastItem, nAtTop + nGap)
-               ELSE
+               Else
                   // Not on the last page
                   nAtTop := nPos - nGap
-               ENDIF
+               EndIf
                // Make sure that the item is selectable
                Do While nPos < nLastItem .AND. !Ach_Select(alSelect, nPos)
                   nPos++
@@ -407,32 +407,32 @@ Function AChoice(nTop, nLeft, nBottom, nRight, acItems, xSelect, xUserFunc, nPos
                   nAtTop--
                EndDo
                DispPage(acItems, alSelect, nTop, nLeft, nRight, nNumRows, nPos, nAtTop, nItems)
-            ENDIF
-         ENDIF
+            EndIf
+         EndIf
 
       Case nKey == K_ENTER .AND. !lUserFunc
 
-         IF nPos != 0
+         If nPos != 0
             DispLine(acItems[nPos], nTop + nPos - nAtTop, nLeft, True, False, nNumCols)
-         ENDIF
+         EndIf
 
          nMode     := AC_IDLE
          lFinished := True
 
       Case nKey == K_RIGHT .AND. !lUserFunc
 
-         IF nPos != 0
+         If nPos != 0
             DispLine(acItems[nPos], nTop + nPos - nAtTop, nLeft, True, False, nNumCols)
-         ENDIF
+         EndIf
 
          nPos      := 0
          lFinished := True
 
       Case nKey == K_LEFT .AND. !lUserFunc
 
-         IF nPos != 0
+         If nPos != 0
             DispLine(acItems[nPos], nTop + nPos - nAtTop, nLeft, True, False, nNumCols)
-         ENDIF
+         EndIf
 
          nPos      := 0
          lFinished := True
@@ -441,31 +441,31 @@ Function AChoice(nTop, nLeft, nBottom, nRight, acItems, xSelect, xUserFunc, nPos
 
          // Find next selectable item
          For nNewPos := nPos + 1 To nItems
-            IF Ach_Select(alSelect, nNewPos) .AND. hb_LeftEqI(acItems[nNewPos], cKey)
+            If Ach_Select(alSelect, nNewPos) .AND. hb_LeftEqI(acItems[nNewPos], cKey)
                Exit
-            ENDIF
+            EndIf
          Next
-         IF nNewPos == nItems + 1
+         If nNewPos == nItems + 1
             For nNewPos := 1 To nPos - 1
-               IF Ach_Select(alSelect, nNewPos) .AND. hb_LeftEqI(acItems[nNewPos], cKey)
+               If Ach_Select(alSelect, nNewPos) .AND. hb_LeftEqI(acItems[nNewPos], cKey)
                   Exit
-               ENDIF
+               EndIf
             Next
-         ENDIF
+         EndIf
 
-         IF nNewPos != nPos
-            IF INRANGE(nAtTop, nNewPos, nAtTop + nNumRows - 1)
+         If nNewPos != nPos
+            If INRANGE(nAtTop, nNewPos, nAtTop + nNumRows - 1)
                // On same page
                DispLine(acItems[nPos], nTop + nPos - nAtTop, nLeft, Ach_Select(alSelect, nPos), False, nNumCols)
                nPos := nNewPos
                DispLine(acItems[nPos], nTop + nPos - nAtTop, nLeft, Ach_Select(alSelect, nPos), True, nNumCols)
-            ELSE
+            Else
                // On different page
                nPos   := nNewPos
                nAtTop := BETWEEN(1, nPos - nNumRows + 1, nItems)
                DispPage(acItems, alSelect, nTop, nLeft, nRight, nNumRows, nPos, nAtTop, nItems)
-            ENDIF
-         ENDIF
+            EndIf
+         EndIf
 
          nMode := AC_IDLE
 
@@ -480,23 +480,23 @@ Function AChoice(nTop, nLeft, nBottom, nRight, acItems, xSelect, xUserFunc, nPos
 
       EndCase
 
-      IF lUserFunc
+      If lUserFunc
 
-         IF hb_IsNumeric(nUserFunc := Do(xUserFunc, nMode, nPos, nPos - nAtTop))
+         If hb_IsNumeric(nUserFunc := Do(xUserFunc, nMode, nPos, nPos - nAtTop))
 
             Switch nUserFunc
             Case AC_ABORT
             Case AC_REDRAW  // QUESTION: Is this correct?
-               IF nPos != 0
+               If nPos != 0
                   DispLine(acItems[nPos], nTop + nPos - nAtTop, nLeft, True, False, nNumCols)
-               ENDIF
+               EndIf
                lFinished := True
                nPos      := 0
                Exit
             Case AC_SELECT
-               IF nPos != 0
+               If nPos != 0
                   DispLine(acItems[nPos], nTop + nPos - nAtTop, nLeft, True, False, nNumCols)
-               ENDIF
+               EndIf
                lFinished := True
                Exit
             Case AC_CONT
@@ -510,7 +510,7 @@ Function AChoice(nTop, nLeft, nBottom, nRight, acItems, xSelect, xUserFunc, nPos
                Exit
             EndSwitch
 
-            IF nPos > 0 .AND. nMode != AC_EXCEPT
+            If nPos > 0 .AND. nMode != AC_EXCEPT
 
 #if 0
                // TODO: Disabled nRowsClr in DispPage() call:
@@ -518,39 +518,39 @@ Function AChoice(nTop, nLeft, nBottom, nRight, acItems, xSelect, xUserFunc, nPos
                // it breaks code which adds dynamically new acItems positions
                nRowsClr := Min(nNumRows, nItems)
 #endif
-               IF (nMode := Ach_Limits(@nFrstItem, @nLastItem, @nItems, alSelect, acItems)) == AC_NOITEM
+               If (nMode := Ach_Limits(@nFrstItem, @nLastItem, @nItems, alSelect, acItems)) == AC_NOITEM
                   nPos := 0
                   nAtTop := Max(1, nPos - nNumRows + 1)
-               ELSE
+               Else
                   Do While nPos < nLastItem .AND. !Ach_Select(alSelect, nPos)
                      nPos++
                   EndDo
 
-                  IF nPos > nLastItem
+                  If nPos > nLastItem
                      nPos := BETWEEN(nFrstItem, nPos, nLastItem)
-                  ENDIF
+                  EndIf
 
                   nAtTop := Min(nAtTop, nPos)
 
-                  IF nAtTop + nNumRows - 1 > nItems
+                  If nAtTop + nNumRows - 1 > nItems
                      nAtTop := BETWEEN(1, nPos - nNumRows + 1, nItems - nNumRows + 1)
-                  ENDIF
+                  EndIf
 
-                  IF nAtTop < 1
+                  If nAtTop < 1
                      nAtTop := 1
-                  ENDIF
-               ENDIF
+                  EndIf
+               EndIf
 
                DispPage(acItems, alSelect, nTop, nLeft, nRight, nNumRows, nPos, nAtTop, nItems /*, nRowsClr */)
-            ENDIF
-         ELSE
-            IF nPos != 0
+            EndIf
+         Else
+            If nPos != 0
                DispLine(acItems[nPos], nTop + nPos - nAtTop, nLeft, True, False, nNumCols)
-            ENDIF
+            EndIf
             nPos      := 0
             lFinished := True
-         ENDIF
-      ENDIF
+         EndIf
+      EndIf
    EndDo
 
    SetCursor(nSaveCsr)
@@ -559,9 +559,9 @@ Function AChoice(nTop, nLeft, nBottom, nRight, acItems, xSelect, xUserFunc, nPos
 
 Static Function HitTest(nTop, nLeft, nBottom, nRight, mRow, mCol)
 
-   IF mCol >= nLeft .AND. mCol <= nRight .AND. mRow >= nTop .AND. mRow <= nBottom
+   If mCol >= nLeft .AND. mCol <= nRight .AND. mRow >= nTop .AND. mRow <= nBottom
       Return mRow - nTop + 1
-   ENDIF
+   EndIf
 
    Return 0
 
@@ -580,12 +580,12 @@ Static Procedure DispPage(acItems, alSelect, nTop, nLeft, nRight, nNumRows, nPos
       nRow   := nTop + nCntr - 1
       nIndex := nCntr + nAtTop - 1
 
-      IF INRANGE(1, nIndex, nArrLen)
+      If INRANGE(1, nIndex, nArrLen)
          DispLine(acItems[nIndex], nRow, nLeft, Ach_Select(alSelect, nIndex), nIndex == nPos, nRight - nLeft + 1)
-      ELSE
+      Else
          ColorSelect(CLR_STANDARD)
          hb_DispOutAt(nRow, nLeft, Space(nRight - nLeft + 1))
-      ENDIF
+      EndIf
    Next
 
    DispEnd()
@@ -597,9 +597,9 @@ Static Procedure DispLine(cLine, nRow, nCol, lSelect, lHiLite, nNumCols)
    ColorSelect(IIf(lSelect .AND. hb_IsString(cLine), IIf(lHiLite, CLR_ENHANCED, CLR_STANDARD), CLR_UNSELECTED))
 
    hb_DispOutAt(nRow, nCol, IIf(hb_IsString(cLine), PadR(cLine, nNumCols), Space(nNumCols)))
-   IF lHiLite
+   If lHiLite
       SetPos(nRow, nCol)
-   ENDIF
+   EndIf
 
    ColorSelect(CLR_STANDARD)
 
@@ -612,24 +612,24 @@ Static Function Ach_Limits(/* @ */ nFrstItem, /* @ */ nLastItem, /* @ */ nItems,
    nFrstItem := nLastItem := nItems := 0
 
    For nCntr := 1 To Len(acItems)
-      IF hb_IsString(acItems[nCntr]) .AND. Len(acItems[nCntr]) > 0
+      If hb_IsString(acItems[nCntr]) .AND. Len(acItems[nCntr]) > 0
          nItems++
-         IF Ach_Select(alSelect, nCntr)
-            IF nFrstItem == 0
+         If Ach_Select(alSelect, nCntr)
+            If nFrstItem == 0
                nFrstItem := nLastItem := nCntr
-            ELSE
+            Else
                nLastItem := nItems
-            ENDIF
-         ENDIF
-      ELSE
+            EndIf
+         EndIf
+      Else
          Exit
-      ENDIF
+      EndIf
    Next
 
-   IF nFrstItem == 0
+   If nFrstItem == 0
       nLastItem := nItems
       Return AC_NOITEM
-   ENDIF
+   EndIf
 
    Return AC_IDLE
 
@@ -637,7 +637,7 @@ Static Function Ach_Select(alSelect, nPos)
 
    Local sel
 
-   IF nPos >= 1 .AND. nPos <= Len(alSelect)
+   If nPos >= 1 .AND. nPos <= Len(alSelect)
       sel := alSelect[nPos]
       Do Case
       Case hb_IsEvalItem(sel)
@@ -645,9 +645,9 @@ Static Function Ach_Select(alSelect, nPos)
       Case hb_IsString(sel) .AND. !Empty(sel)
          sel := Eval(hb_macroBlock(sel))
       EndCase
-      IF hb_IsLogical(sel)
+      If hb_IsLogical(sel)
          Return sel
-      ENDIF
-   ENDIF
+      EndIf
+   EndIf
 
    Return True

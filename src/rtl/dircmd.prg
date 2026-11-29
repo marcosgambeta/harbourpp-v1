@@ -56,7 +56,7 @@ Procedure __Dir(cFileMask)
    Local cName
    Local cExt
 
-   IF Empty(cFileMask)
+   If Empty(cFileMask)
 
       // NOTE: Although Cl*pper has this string in the national language
       //       module, it will not use it from there.
@@ -70,15 +70,15 @@ Procedure __Dir(cFileMask)
 #endif
 
       AEval(Directory(hb_FNameMerge(Set(_SET_DEFAULT), "*", ".dbf")), {|aDirEntry|PutDbf(aDirEntry)})
-   ELSE
+   Else
 
       hb_FNameSplit(IIf(Set(_SET_TRIMFILENAME), AllTrim(cFileMask), cFileMask), @cPath, @cName, @cExt)
-      IF Empty(cPath)
+      If Empty(cPath)
          cPath := Set(_SET_DEFAULT)
-      ENDIF
+      EndIf
 
       AEval(Directory(hb_FNameMerge(cPath, cName, cExt)), {|aDirEntry|PutNormal(aDirEntry)})
-   ENDIF
+   EndIf
 
    QOut()
 
@@ -97,18 +97,18 @@ Static Procedure PutDBF(aDirEntry)
    Local nRecCount := 0
    Local dLastUpdate := hb_SToD()
 
-   IF (fhnd := FOpen(aDirEntry[F_NAME])) != F_ERROR
+   If (fhnd := FOpen(aDirEntry[F_NAME])) != F_ERROR
 
       buffer := hb_FReadLen(fhnd, 8)
 
-      IF hb_BLen(buffer) == 8 .AND. hb_BAt(hb_BLeft(buffer, 1), _DBF_HEAD_MARK) > 0
+      If hb_BLen(buffer) == 8 .AND. hb_BAt(hb_BLeft(buffer, 1), _DBF_HEAD_MARK) > 0
          nRecCount := Bin2L(hb_BSubStr(buffer, 5, 4))
          dLastUpdate := hb_Date(hb_BPeek(buffer, 2) + 1900, hb_BPeek(buffer, 3), hb_BPeek(buffer, 4))
-      ENDIF
+      EndIf
 
       FClose(fhnd)
 
-   ENDIF
+   EndIf
 
    QOut(PadR(aDirEntry[F_NAME], 15) + Str(nRecCount, 12) + "    " + DToC(dLastUpdate) + Str(aDirEntry[F_SIZE], 12))
 

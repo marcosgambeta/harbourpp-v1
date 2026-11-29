@@ -55,21 +55,21 @@ Function __eInstVar52(oVar, cMethod, xValue, cType, nSubCode, xMin, xMax)
    Local oError
    Local lError
 
-   IF ValType(xValue) == cType
+   If ValType(xValue) == cType
       lError := False
-      IF xMin != NIL
+      If xMin != NIL
          lError := !xValue >= xMin
-      ENDIF
+      EndIf
       // NOTE: In CA-Cl*pper 5.2, xMin validation result is
       //       ignored when xMax != NIL. Harbour is doing the same.
-      IF xMax != NIL
+      If xMax != NIL
          lError := !xValue <= xMax
-      ENDIF
-   ELSE
+      EndIf
+   Else
       lError := True
-   ENDIF
+   EndIf
 
-   IF lError
+   If lError
       oError := ErrorNew()
       oError:description := hb_langErrMsg(EG_ARG)
       oError:gencode := EG_ARG
@@ -84,9 +84,9 @@ Function __eInstVar52(oVar, cMethod, xValue, cType, nSubCode, xMin, xMax)
       oError:subcode := nSubCode
       oError:args := {xValue}
       xValue := Eval(ErrorBlock(), oError)
-      IF !ValType(xValue) == cType
+      If !ValType(xValue) == cType
          __errInHandler()
-      ENDIF
-   ENDIF
+      EndIf
+   EndIf
 
    Return xValue

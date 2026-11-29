@@ -120,9 +120,9 @@ CLASS WAS_SYSTEM_INFO
 END CLASS
 
 PROCEDURE destroyObject() CLASS WAS_SYSTEM_INFO
-   IF ::self_destruction
+   If ::self_destruction
       ::delete()
-   ENDIF
+   EndIf
 Return
 
 // clang-format on

@@ -90,13 +90,13 @@ METHOD HBDbObject:New(oObject, cVarName, lEditable)
    ASort(aMessages, NIL, NIL, {| x, y | x + Chr(0) < y + Chr(0) })
    aMethods := {}
    For Each cMsg In aMessages
-      IF hb_LeftEq(cMsg, "_") .AND. ;
+      If hb_LeftEq(cMsg, "_") .AND. ;
          hb_AScan(aMessages, cMsgAcc := SubStr(cMsg, 2), NIL, NIL, True) > 0
          xValue := __dbgObjGetValue(oObject, cMsgAcc)
          AAdd(::pItems, {cMsgAcc, xValue, True})
-      ELSEIF hb_AScan(aMessages, "_" + cMsg, NIL, NIL, True) == 0
+      ElseIf hb_AScan(aMessages, "_" + cMsg, NIL, NIL, True) == 0
          AAdd(aMethods, cMsg)
-      ENDIF
+      EndIf
    Next
    For Each cMsg In aMethods
       AAdd(::pItems, {Lower(cMsg), "Method", False})
@@ -118,16 +118,16 @@ METHOD HBDbObject:addWindows(nRow)
    Local oCol
    Local nMaxLen
 
-   IF nSize < MaxRow() - 2
-      IF hb_IsNumeric(nRow)
+   If nSize < MaxRow() - 2
+      If hb_IsNumeric(nRow)
          oWndSets := HBDbWindow():New(nRow, 5, IIf(nRow + nSize + 1 < MaxRow() - 2, nRow + nSize + 1, MaxRow() - 2), MaxCol() - 5, ;
             ::objname + " is of class: " + ::TheObj:ClassName(), "N/W")
-      ELSE
+      Else
          oWndSets := HBDbWindow():New(1, 5, 2 + nSize, MaxCol() - 5, ::objname + " is of class: " + ::TheObj:ClassName(), "N/W")
-      ENDIF
-   ELSE
+      EndIf
+   Else
       oWndSets := HBDbWindow():New(1, 5, MaxRow() - 2, MaxCol() - 5, ::objname + " is of class: " + ::TheObj:ClassName(), "N/W")
-   ENDIF
+   EndIf
 
    ::nCurWindow++
    oWndSets:lFocused := True
@@ -178,19 +178,19 @@ METHOD PROCEDURE HBDbObject:doGet(oBrowse)
 
    aItemRef := ::pItems[::ArrayIndex]
    cValue := __dbgObjGetValue(::TheObj, aItemRef[OMSG_NAME], @lCanAcc)
-   IF !lCanAcc
+   If !lCanAcc
       __dbgAlert(cValue)
       Return
-   ENDIF
+   EndIf
    cValue := __dbgValToExp(cValue)
 
-   IF __dbgInput(Row(), oBrowse:nLeft + oBrowse:GetColumn(1):width + 1, oBrowse:getColumn(oBrowse:colPos):Width, @cValue, __dbgExprValidBlock(), __dbgColors()[2], 256)
+   If __dbgInput(Row(), oBrowse:nLeft + oBrowse:GetColumn(1):width + 1, oBrowse:getColumn(oBrowse:colPos):Width, @cValue, __dbgExprValidBlock(), __dbgColors()[2], 256)
       BEGIN SEQUENCE WITH __BreakBlock()
          __dbgObjSetValue(::TheObj, aItemRef[OMSG_NAME], &cValue)
       RECOVER USING oErr
          __dbgAlert(oErr:description)
       END SEQUENCE
-   ENDIF
+   EndIf
 
    Return
 
@@ -232,13 +232,13 @@ METHOD PROCEDURE HBDbObject:SetsKeyPressed(nKey, oBrwSets)
       aItemRef := ::pItems[::ArrayIndex]
       Do Case
       Case hb_IsArray(aItemRef[OMSG_VALUE])
-         IF Len(aItemRef[OMSG_VALUE]) > 0
+         If Len(aItemRef[OMSG_VALUE]) > 0
             HBDbArray():New(aItemRef[OMSG_VALUE], aItemRef[OMSG_NAME])
-         ENDIF
+         EndIf
       Case hb_IsHash(aItemRef[OMSG_VALUE])
-         IF Len(aItemRef[OMSG_VALUE]) > 0
+         If Len(aItemRef[OMSG_VALUE]) > 0
             HBDbHash():New(aItemRef[OMSG_VALUE], aItemRef[OMSG_NAME])
-         ENDIF
+         EndIf
       Case hb_IsObject(aItemRef[OMSG_VALUE])
          HBDbObject():New(aItemRef[OMSG_VALUE], aItemRef[OMSG_NAME])
       Case !aItemRef[OMSG_EDIT] .OR. ;

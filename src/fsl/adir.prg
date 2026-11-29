@@ -50,9 +50,9 @@
 Function ADir(cFileMask, aName, aSize, aDate, aTime, aAttr)
 
    // CA-Cl*pper would fail on this case.
-   IF !hb_IsString(cFileMask)
+   If !hb_IsString(cFileMask)
       Return 0
-   ENDIF
+   EndIf
 
    // If no drive/dir specified, use the SET DEFAULT setting.
 
@@ -62,9 +62,9 @@ Function ADir(cFileMask, aName, aSize, aDate, aTime, aAttr)
 
    hb_FNameSplit(cFileMask, @cDir, @cName, @cExt)
 
-   IF Empty(cDir)
+   If Empty(cDir)
       cFileMask := hb_FNameMerge(__DefPath(), cName, cExt)
-   ENDIF
+   EndIf
 
    //
 
@@ -74,21 +74,21 @@ Function ADir(cFileMask, aName, aSize, aDate, aTime, aAttr)
    Local nTimeLen
    Local nAttrLen
 
-   IF hb_IsArray(aName)
+   If hb_IsArray(aName)
       nNameLen := Len(aName)
-   ENDIF
-   IF hb_IsArray(aSize)
+   EndIf
+   If hb_IsArray(aSize)
       nSizeLen := Len(aSize)
-   ENDIF
-   IF hb_IsArray(aDate)
+   EndIf
+   If hb_IsArray(aDate)
       nDateLen := Len(aDate)
-   ENDIF
-   IF hb_IsArray(aTime)
+   EndIf
+   If hb_IsArray(aTime)
       nTimeLen := Len(aTime)
-   ENDIF
-   IF hb_IsArray(aAttr)
+   EndIf
+   If hb_IsArray(aAttr)
       nAttrLen := Len(aAttr)
-   ENDIF
+   EndIf
 
    //
 
@@ -102,21 +102,21 @@ Function ADir(cFileMask, aName, aSize, aDate, aTime, aAttr)
 
       aFileInfo := aDir[nDirPos]
 
-      IF nNameLen != NIL .AND. nNameLen >= nDirPos
+      If nNameLen != NIL .AND. nNameLen >= nDirPos
          aName[nDirPos] := aFileInfo[F_NAME]
-      ENDIF
-      IF nSizeLen != NIL .AND. nSizeLen >= nDirPos
+      EndIf
+      If nSizeLen != NIL .AND. nSizeLen >= nDirPos
          aSize[nDirPos] := aFileInfo[F_SIZE]
-      ENDIF
-      IF nDateLen != NIL .AND. nDateLen >= nDirPos
+      EndIf
+      If nDateLen != NIL .AND. nDateLen >= nDirPos
          aDate[nDirPos] := aFileInfo[F_DATE]
-      ENDIF
-      IF nTimeLen != NIL .AND. nTimeLen >= nDirPos
+      EndIf
+      If nTimeLen != NIL .AND. nTimeLen >= nDirPos
          aTime[nDirPos] := aFileInfo[F_TIME]
-      ENDIF
-      IF nAttrLen != NIL .AND. nAttrLen >= nDirPos
+      EndIf
+      If nAttrLen != NIL .AND. nAttrLen >= nDirPos
          aAttr[nDirPos] := aFileInfo[F_ATTR]
-      ENDIF
+      EndIf
 
    Next
 

@@ -92,40 +92,40 @@ Function __dbTotal(cFile, xKey, aFields, xFor, xWhile, nNext, nRec, lRest, cRDD,
 
    __defaultNIL(@lRest, False)
 
-   IF nRec != NIL
+   If nRec != NIL
       dbGoto(nRec)
       nNext := 1
-   ELSEIF nNext == NIL
+   ElseIf nNext == NIL
       nNext := -1
-      IF !lRest
+      If !lRest
          dbGoTop()
-      ENDIF
-   ELSE
+      EndIf
+   Else
       lRest := True
-   ENDIF
+   EndIf
 
    nOldArea := Select()
 
    aNewDbStruct := {}
    AEval(dbStruct(), {| aField | IIf(aField[DBS_TYPE] == "M", NIL, AAdd(aNewDbStruct, aField)) })
-   IF Empty(aNewDbStruct)
+   If Empty(aNewDbStruct)
       Return False
-   ENDIF
+   EndIf
 
    BEGIN SEQUENCE
 
-      IF hb_IsEvalItem(xKey)
+      If hb_IsEvalItem(xKey)
          bKeyBlock := xKey
-      ELSE
-         IF Empty(xKey)
+      Else
+         If Empty(xKey)
             xKey := ordKey()
-         ENDIF
-         IF hb_IsString(xKey) .AND. !Empty(xKey)
+         EndIf
+         If hb_IsString(xKey) .AND. !Empty(xKey)
             bKeyBlock := hb_macroBlock(xKey)
-         ELSE
+         Else
             bKeyBlock := {|| NIL }
-         ENDIF
-      ENDIF
+         EndIf
+      EndIf
 
       aGetField := {}
       AEval(aFields, {| cField | AAdd(aGetField, __GetField(cField)) })
@@ -147,23 +147,23 @@ Function __dbTotal(cFile, xKey, aFields, xFor, xWhile, nNext, nRec, lRest, cRDD,
          Do While !Eof() .AND. nNext-- != 0 .AND. Eval(bWhileBlock) .AND. ;
                xCurKey == Eval(bKeyBlock)
 
-            IF Eval(bForBlock)
-               IF !lDbTransRecord
+            If Eval(bForBlock)
+               If !lDbTransRecord
                   __dbTransRec(nNewArea, aNewDbStruct)
                   dbSelectArea(nOldArea)
                   lDbTransRecord := True
-               ENDIF
+               EndIf
                AEval(aGetField, {| bFieldBlock, nFieldPos | aFieldsSum[nFieldPos] += Eval(bFieldBlock) })
-            ENDIF
+            EndIf
 
             dbSkip()
          EndDo
 
-         IF lDbTransRecord
+         If lDbTransRecord
             dbSelectArea(nNewArea)
             AEval(aGetField, {| bFieldBlock, nFieldPos | Eval(bFieldBlock, aFieldsSum[nFieldPos]) })
             dbSelectArea(nOldArea)
-         ENDIF
+         EndIf
 
       EndDo
 
@@ -171,16 +171,16 @@ Function __dbTotal(cFile, xKey, aFields, xFor, xWhile, nNext, nRec, lRest, cRDD,
       lError := True
    END SEQUENCE
 
-   IF nNewArea != NIL
+   If nNewArea != NIL
       dbSelectArea(nNewArea)
       dbCloseArea()
-   ENDIF
+   EndIf
 
    dbSelectArea(nOldArea)
 
-   IF lError
+   If lError
       Break(oError)
-   ENDIF
+   EndIf
 
    Return True
 
@@ -191,9 +191,9 @@ Static Function __GetField(cField)
    Local oError
 
    // Is the field aliased?
-   IF (nPos := At("->", cField)) > 0
+   If (nPos := At("->", cField)) > 0
 
-      IF Select(Left(cField, nPos - 1)) != nCurrArea
+      If Select(Left(cField, nPos - 1)) != nCurrArea
 
          oError := ErrorNew()
          oError:severity   := ES_ERROR
@@ -203,15 +203,15 @@ Static Function __GetField(cField)
          oError:operation  := cField
          oError:subCode    := 1101
 
-         IF hb_defaultValue(Eval(ErrorBlock(), oError), True)
+         If hb_defaultValue(Eval(ErrorBlock(), oError), True)
             __errInHandler()
-         ENDIF
+         EndIf
 
          Break(oError)
-      ENDIF
+      EndIf
 
       cField := SubStr(cField, nPos + 2)
-   ENDIF
+   EndIf
 
    Return FieldBlock(cField)
 

@@ -111,15 +111,15 @@ ENDCLASS
 
 METHOD CheckBox:setFocus()
 
-   IF !::lHasFocus
+   If !::lHasFocus
       ::nCursor := SetCursor(SC_NONE)
       ::lHasFocus := True
       ::display()
 
-      IF hb_IsEvalItem(::bFBlock)
+      If hb_IsEvalItem(::bFBlock)
          Eval(::bFBlock)
-      ENDIF
-   ENDIF
+      EndIf
+   EndIf
 
    Return Self
 
@@ -129,28 +129,28 @@ METHOD CheckBox:select(lState)
 
    ::lBuffer := IIf(hb_IsLogical(lState), lState, !::lBuffer)
 
-   IF lOldState != ::lBuffer
+   If lOldState != ::lBuffer
       ::display()
 
-      IF hb_IsEvalItem(::bSBlock)
+      If hb_IsEvalItem(::bSBlock)
          Eval(::bSBlock)
-      ENDIF
-   ENDIF
+      EndIf
+   EndIf
 
    Return Self
 
 METHOD CheckBox:killFocus()
 
-   IF ::lHasFocus
+   If ::lHasFocus
       ::lHasFocus := False
 
-      IF hb_IsEvalItem(::bFBlock)
+      If hb_IsEvalItem(::bFBlock)
          Eval(::bFBlock)
-      ENDIF
+      EndIf
 
       ::display()
       SetCursor(::nCursor)
-   ENDIF
+   EndIf
 
    Return Self
 
@@ -159,19 +159,19 @@ METHOD CheckBox:hitTest(nMRow, nMCol)
    Local nPosAccel
    Local nLenCaption
 
-   IF nMRow == ::nRow .AND. nMCol >= ::nCol .AND. nMCol < ::nCol + 3
+   If nMRow == ::nRow .AND. nMCol >= ::nCol .AND. nMCol < ::nCol + 3
       Return HTCLIENT
-   ENDIF
+   EndIf
 
    nLenCaption := Len(::cCaption)
 
-   IF (nPosAccel := At("&", ::cCaption)) > 0 .AND. nPosAccel < nLenCaption
+   If (nPosAccel := At("&", ::cCaption)) > 0 .AND. nPosAccel < nLenCaption
       nLenCaption--
-   ENDIF
+   EndIf
 
-   IF nMRow == ::nCapRow .AND. nMCol >= ::nCapCol .AND. nMCol < ::nCapCol + nLenCaption
+   If nMRow == ::nCapRow .AND. nMCol >= ::nCapCol .AND. nMCol < ::nCapCol + nLenCaption
       Return HTCAPTION
-   ENDIF
+   EndIf
 
    Return HTNOWHERE
 
@@ -190,25 +190,25 @@ METHOD CheckBox:display()
    hb_DispOutAt(::nRow, ::nCol, Left(cStyle, 1), cColor)
    hb_DispOutAt(::nRow, ::nCol + 2, Right(cStyle, 1), cColor)
 
-   IF !Empty(cCaption := ::cCaption)
+   If !Empty(cCaption := ::cCaption)
 
-      IF (nPos := At("&", cCaption)) == 0
-      ELSEIF nPos == Len(cCaption)
+      If (nPos := At("&", cCaption)) == 0
+      ElseIf nPos == Len(cCaption)
          nPos := 0
-      ELSE
+      Else
          cCaption := Stuff(cCaption, nPos, 1, "")
-      ENDIF
+      EndIf
 
-      IF ::lHasFocus
+      If ::lHasFocus
          cColor := hb_ColorIndex(::cColorSpec, 3)
-      ENDIF
+      EndIf
 
       hb_DispOutAt(::nCapRow, ::nCapCol, cCaption, cColor)
 
-      IF !::lHasFocus .AND. nPos != 0
+      If !::lHasFocus .AND. nPos != 0
          hb_DispOutAt(::nCapRow, ::nCapCol + nPos - 1, SubStr(cCaption, nPos, 1), hb_ColorIndex(::cColorSpec, 3))
-      ENDIF
-   ENDIF
+      EndIf
+   EndIf
 
    DispEnd()
 
@@ -216,9 +216,9 @@ METHOD CheckBox:display()
 
 METHOD CheckBox:bitmaps(aBitmaps)
 
-   IF aBitmaps != NIL
+   If aBitmaps != NIL
       ::aBitmaps := __eInstVar53(Self, "BITMAPS", aBitmaps, "A", 1001)
-   ENDIF
+   EndIf
 
    Return ::aBitmaps
 
@@ -227,49 +227,49 @@ METHOD CheckBox:buffer()
 
 METHOD CheckBox:capCol(nCapCol)
 
-   IF nCapCol != NIL
+   If nCapCol != NIL
       ::nCapCol := __eInstVar53(Self, "CAPCOL", nCapCol, "N", 1001)
-   ENDIF
+   EndIf
 
    Return ::nCapCol
 
 METHOD CheckBox:capRow(nCapRow)
 
-   IF nCapRow != NIL
+   If nCapRow != NIL
       ::nCapRow := __eInstVar53(Self, "CAPROW", nCapRow, "N", 1001)
-   ENDIF
+   EndIf
 
    Return ::nCapRow
 
 METHOD CheckBox:caption(cCaption)
 
-   IF cCaption != NIL
+   If cCaption != NIL
       ::cCaption := __eInstVar53(Self, "CAPTION", cCaption, "C", 1001)
-   ENDIF
+   EndIf
 
    Return ::cCaption
 
 METHOD CheckBox:col(nCol)
 
-   IF nCol != NIL
+   If nCol != NIL
       ::nCol := __eInstVar53(Self, "COL", nCol, "N", 1001)
-   ENDIF
+   EndIf
 
    Return ::nCol
 
 METHOD CheckBox:colorSpec(cColorSpec)
 
-   IF cColorSpec != NIL
+   If cColorSpec != NIL
       ::cColorSpec := __eInstVar53(Self, "COLORSPEC", cColorSpec, "C", 1001, {||!Empty(hb_ColorIndex(cColorSpec, 3)) .AND. Empty(hb_ColorIndex(cColorSpec, 4))})
-   ENDIF
+   EndIf
 
    Return ::cColorSpec
 
 METHOD CheckBox:fBlock(bFBlock)
 
-   IF PCount() > 0
+   If PCount() > 0
       ::bFBlock := IIf(bFBlock == NIL, NIL, __eInstVar53(Self, "FBLOCK", bFBlock, "B", 1001))
-   ENDIF
+   EndIf
 
    Return ::bFBlock
 
@@ -278,33 +278,33 @@ METHOD CheckBox:hasFocus()
 
 METHOD CheckBox:message(cMessage)
 
-   IF cMessage != NIL
+   If cMessage != NIL
       ::cMessage := __eInstVar53(Self, "MESSAGE", cMessage, "C", 1001)
-   ENDIF
+   EndIf
 
    Return ::cMessage
 
 METHOD CheckBox:row(nRow)
 
-   IF nRow != NIL
+   If nRow != NIL
       ::nRow := __eInstVar53(Self, "ROW", nRow, "N", 1001)
-   ENDIF
+   EndIf
 
    Return ::nRow
 
 METHOD CheckBox:sBlock(bSBlock)
 
-   IF PCount() > 0
+   If PCount() > 0
       ::bSBlock := IIf(bSBlock == NIL, NIL, __eInstVar53(Self, "SBLOCK", bSBlock, "B", 1001))
-   ENDIF
+   EndIf
 
    Return ::bSBlock
 
 METHOD CheckBox:style(cStyle)
 
-   IF cStyle != NIL
+   If cStyle != NIL
       ::cStyle := __eInstVar53(Self, "STYLE", cStyle, "C", 1001, {||Len(cStyle) == 0 .OR. Len(cStyle) == 4})
-   ENDIF
+   EndIf
 
    Return ::cStyle
 
@@ -323,16 +323,16 @@ METHOD CheckBox:Init(nRow, nCol, cCaption)
    ::row     := nRow
    ::col     := nCol
 
-   IF IsDefColor()
+   If IsDefColor()
       ::cColorSpec := "W/N,W+/N,W/N,W+/N"
-   ELSE
+   Else
       cColor := SetColor()
       ::cColorSpec := ;
          hb_ColorIndex(cColor, CLR_UNSELECTED) + "," + ;
          hb_ColorIndex(cColor, CLR_ENHANCED) + "," + ;
          hb_ColorIndex(cColor, CLR_STANDARD) + "," + ;
          hb_ColorIndex(cColor, CLR_BACKGROUND)
-   ENDIF
+   EndIf
 
    Return Self
 

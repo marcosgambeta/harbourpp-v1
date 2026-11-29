@@ -28,39 +28,39 @@ Function Alert(cMessage, aOptions, cColorNorm)
 
 #ifdef HB_CLP_UNDOC
 
-   IF s_lNoAlert == NIL
+   If s_lNoAlert == NIL
       s_lNoAlert := hb_argCheck("NOALERT")
-   ENDIF
+   EndIf
 
-   IF s_lNoAlert
+   If s_lNoAlert
       Return Nil
-   ENDIF
+   EndIf
 
 #endif
 
-   IF !hb_IsString(cMessage)
+   If !hb_IsString(cMessage)
       Return Nil
-   ENDIF
+   EndIf
 
    cMessage := StrTran(cMessage, ";", Chr(10))
 
    Local cColorHigh
 
-   IF !hb_IsString(cColorNorm) .OR. Empty(cColorNorm)
+   If !hb_IsString(cColorNorm) .OR. Empty(cColorNorm)
       cColorNorm := "W+/R"  // first pair color (Box line and Text)
       cColorHigh := "W+/B"  // second pair color (Options buttons)
-   ELSE
+   Else
       cColorNorm := hb_ColorIndex(cColorNorm, CLR_STANDARD)
       Local nPos
       cColorHigh := hb_StrReplace(IIf((nPos := At("/", cColorNorm)) > 0, SubStr(cColorNorm, nPos + 1) + "/" + Left(cColorNorm, nPos - 1), "N/" + cColorNorm), "+*")
-   ENDIF
+   EndIf
 
    Local cOption
    Local aOptionsOK := {}
    For Each cOption In hb_defaultValue(aOptions, {})
-      IF hb_IsString(cOption) .AND. !Empty(cOption)
+      If hb_IsString(cOption) .AND. !Empty(cOption)
          AAdd(aOptionsOK, cOption)
-      ENDIF
+      EndIf
    Next
 
    Do Case
@@ -81,19 +81,19 @@ Function hb_Alert(xMessage, aOptions, cColorNorm, nDelay)
 
 #ifdef HB_CLP_UNDOC
 
-   IF s_lNoAlert == NIL
+   If s_lNoAlert == NIL
       s_lNoAlert := hb_argCheck("NOALERT")
-   ENDIF
+   EndIf
 
-   IF s_lNoAlert
+   If s_lNoAlert
       Return Nil
-   ENDIF
+   EndIf
 
 #endif
 
-   IF PCount() == 0
+   If PCount() == 0
       Return Nil
-   ENDIF
+   EndIf
 
    Local cMessage
    Local cString
@@ -108,29 +108,29 @@ Function hb_Alert(xMessage, aOptions, cColorNorm, nDelay)
       cMessage := StrTran(xMessage, ";", Chr(10))
    Case hb_IsHash(xMessage) .AND. "TXT" $ xMessage
       cMessage := xMessage
-      IF !hb_IsArray(aOptions) .OR. Empty(aOptions)
+      If !hb_IsArray(aOptions) .OR. Empty(aOptions)
          aOptions := hb_HGetDef(xMessage, "BTN")
-      ENDIF
+      EndIf
    Otherwise
       cMessage := hb_CStr(xMessage)
    EndCase
 
    Local cColorHigh
 
-   IF !hb_IsString(cColorNorm) .OR. Empty(cColorNorm)
+   If !hb_IsString(cColorNorm) .OR. Empty(cColorNorm)
       cColorNorm := "W+/R"  // first pair color (Box line and Text)
       cColorHigh := "W+/B"  // second pair color (Options buttons)
-   ELSE
+   Else
       cColorNorm := hb_ColorIndex(cColorNorm, CLR_STANDARD)
       Local nPos
       cColorHigh := hb_StrReplace(IIf((nPos := At("/", cColorNorm)) > 0, SubStr(cColorNorm, nPos + 1) + "/" + Left(cColorNorm, nPos - 1), "N/" + cColorNorm), "+*")
-   ENDIF
+   EndIf
 
    Local aOptionsOK := {}
    For Each cString In hb_defaultValue(aOptions, {})
-      IF hb_IsString(cString) .AND. !Empty(cString)
+      If hb_IsString(cString) .AND. !Empty(cString)
          AAdd(aOptionsOK, cString)
-      ENDIF
+      EndIf
    Next
 
    Do Case

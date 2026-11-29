@@ -157,14 +157,14 @@ METHOD HBEditor:Init(cText, nTop, nLeft, nBottom, nRight, lEditMode, nLineLength
 
    ::lEditAllow := hb_defaultValue(lEditMode, True)
 
-   IF hb_IsNumeric(nLineLength) .AND. nLineLength >= 1
+   If hb_IsNumeric(nLineLength) .AND. nLineLength >= 1
       ::lWordWrap := True
       ::nWordWrapCol := nLineLength
-   ENDIF
+   EndIf
 
-   IF hb_IsNumeric(nTabSize) .AND. nTabSize >= 1
+   If hb_IsNumeric(nTabSize) .AND. nTabSize >= 1
       ::nTabWidth := Max(nTabSize, 2)
-   ENDIF
+   EndIf
 
    ::LoadText(hb_defaultValue(cText, ""))
    ::InsertState(Set(_SET_INSERT))
@@ -181,18 +181,18 @@ METHOD HBEditor:Init(cText, nTop, nLeft, nBottom, nRight, lEditMode, nLineLength
 METHOD HBEditor:Resize(nTop, nLeft, nBottom, nRight)
 
    // don't change coordinates not given
-   IF hb_IsNumeric(nTop)
+   If hb_IsNumeric(nTop)
       ::nTop := nTop
-   ENDIF
-   IF hb_IsNumeric(nLeft)
+   EndIf
+   If hb_IsNumeric(nLeft)
       ::nLeft := nLeft
-   ENDIF
-   IF hb_IsNumeric(nBottom)
+   EndIf
+   If hb_IsNumeric(nBottom)
       ::nBottom := nBottom
-   ENDIF
-   IF hb_IsNumeric(nRight)
+   EndIf
+   If hb_IsNumeric(nRight)
       ::nRight := nRight
-   ENDIF
+   EndIf
 
    // How many cols and rows are available
    ::nNumCols := ::nRight - ::nLeft + 1
@@ -256,9 +256,9 @@ METHOD HBEditor:GetText(lSoftCR)
    cText := ""
    For Each oLine In ::aText
       cText += oLine:cText
-      IF !oLine:__enumIsLast()
+      If !oLine:__enumIsLast()
          cText += IIf(oLine:lSoftCR, cSoftCR, cEOL)
-      ENDIF
+      EndIf
    Next
 
    Return cText
@@ -307,46 +307,46 @@ METHOD HBEditor:GoTo(nRow, nCol, nRefreshMode)
 
    hb_default(@nRefreshMode, _REFRESH_NONE)
 
-   IF nRow < 1
+   If nRow < 1
       nRow := 1
-   ELSEIF nRow > ::LineCount
+   ElseIf nRow > ::LineCount
       nRow := ::LineCount
-   ENDIF
-   IF nFirstRow < 1
+   EndIf
+   If nFirstRow < 1
       nFirstRow := 1
-   ELSEIF nRow < nFirstRow
+   ElseIf nRow < nFirstRow
       nFirstRow := nRow
-   ELSEIF nRow > nFirstRow + ::nNumRows - 1
+   ElseIf nRow > nFirstRow + ::nNumRows - 1
       nFirstRow := nRow - ::nNumRows + 1
-   ENDIF
+   EndIf
 
-   IF nCol == -1
+   If nCol == -1
       nCol := ::LineLen(nRow) + 1
-   ENDIF
-   IF nCol < 1
+   EndIf
+   If nCol < 1
       nCol := 1
-   ELSEIF ::lWordWrap .AND. nCol > ::nWordWrapCol + 1
+   ElseIf ::lWordWrap .AND. nCol > ::nWordWrapCol + 1
       nCol := ::nWordWrapCol + 1
-   ENDIF
-   IF nFirstCol < 1
+   EndIf
+   If nFirstCol < 1
       nFirstCol := 1
-   ELSEIF nCol < nFirstCol
+   ElseIf nCol < nFirstCol
       nFirstCol := nCol
-   ELSEIF nCol > nFirstCol + ::nNumCols - 1
+   ElseIf nCol > nFirstCol + ::nNumCols - 1
       nFirstCol := nCol - ::nNumCols + 1
-   ENDIF
+   EndIf
 
    ::nRow := nRow
    ::nCol := nCol
 
-   IF nRefreshMode == _REFRESH_ALL .OR. nFirstRow != ::nFirstRow .OR. nFirstCol != ::nFirstCol
+   If nRefreshMode == _REFRESH_ALL .OR. nFirstRow != ::nFirstRow .OR. nFirstCol != ::nFirstCol
 
       ::nFirstRow := nFirstRow
       ::nFirstCol := nFirstCol
       ::Display()
-   ELSEIF nRefreshMode == _REFRESH_LINE
+   ElseIf nRefreshMode == _REFRESH_LINE
       ::RefreshLine()
-   ENDIF
+   EndIf
    SetPos(::Row(), ::Col())
 
    Return Self
@@ -364,11 +364,11 @@ METHOD HBEditor:MoveCursor(nKey)
 
    Switch hb_keyStd(nKey)
    Case K_DOWN
-      IF ::lEditAllow
+      If ::lEditAllow
          ::Goto(::nRow + 1, ::nCol)
-      ELSE
+      Else
          ::Goto(::nFirstRow + ::nNumRows, ::nCol)
-      ENDIF
+      EndIf
       Exit
 
    Case K_PGDN
@@ -380,11 +380,11 @@ METHOD HBEditor:MoveCursor(nKey)
       Exit
 
    Case K_UP
-      IF ::lEditAllow
+      If ::lEditAllow
          ::Goto(::nRow - 1, ::nCol)
-      ELSE
+      Else
          ::Goto(::nFirstRow - 1, ::nCol)
-      ENDIF
+      EndIf
       Exit
 
    Case K_PGUP
@@ -401,9 +401,9 @@ METHOD HBEditor:MoveCursor(nKey)
 
    Case K_CTRL_RIGHT
       // Resolve K_CTRL_B and K_CTRL_RIGHT Cl*pper keycode collision
-      IF nKey != K_CTRL_RIGHT .AND. hb_keyVal(nKey) != HB_KX_RIGHT
+      If nKey != K_CTRL_RIGHT .AND. hb_keyVal(nKey) != HB_KX_RIGHT
          Return False
-      ENDIF
+      EndIf
       ::Goto(::nRow, NextWord(::GetLine(::nRow), ::nCol))
       Exit
 
@@ -430,9 +430,9 @@ METHOD HBEditor:MoveCursor(nKey)
 
    Case K_CTRL_END
       // Resolve K_CTRL_W and K_CTRL_END Cl*pper keycode collision
-      IF nKey != K_CTRL_END .AND. hb_keyVal(nKey) != HB_KX_END
+      If nKey != K_CTRL_END .AND. hb_keyVal(nKey) != HB_KX_END
          Return False
-      ENDIF
+      EndIf
       ::Goto(::nFirstRow + ::nNumRows - 1, -1)
       Exit
 
@@ -460,20 +460,20 @@ METHOD HBEditor:Edit(nPassedKey)
    Local bKeyBlock
    Local oLine
 
-   IF !::lEditAllow
+   If !::lEditAllow
       Return ::BrowseText(nPassedKey)
-   ENDIF
+   EndIf
 
    Do While !::lExitEdit
 
-      IF nPassedKey == NIL
-         IF (nKey := Inkey(NIL, hb_bitOr(Set(_SET_EVENTMASK), HB_INKEY_EXT))) == 0
+      If nPassedKey == NIL
+         If (nKey := Inkey(NIL, hb_bitOr(Set(_SET_EVENTMASK), HB_INKEY_EXT))) == 0
             ::IdleHook()
             nKey := Inkey(0, hb_bitOr(Set(_SET_EVENTMASK), HB_INKEY_EXT))
-         ENDIF
-      ELSE
+         EndIf
+      Else
          nKey := nPassedKey
-      ENDIF
+      EndIf
       nKeyStd := hb_keyStd(nKey)
 
       Do Case
@@ -483,81 +483,81 @@ METHOD HBEditor:Edit(nPassedKey)
       Case !hb_IsNull(cKey := IIf(nKeyStd == K_TAB .AND. Set(_SET_INSERT), Space(TabCount(::nTabWidth, ::nCol)), hb_keyChar(nKey)))
          ::lDirty := True
          oLine := ::aText[::nRow]
-         IF (nPos := ::nCol - hb_ULen(oLine:cText) - 1) > 0
+         If (nPos := ::nCol - hb_ULen(oLine:cText) - 1) > 0
             oLine:cText += Space(nPos)
-         ENDIF
+         EndIf
          oLine:cText := hb_UStuff(oLine:cText, ::nCol, IIf(Set(_SET_INSERT), 0, 1), cKey)
          ::nCol += hb_ULen(cKey)
-         IF ::lWordWrap .AND. hb_ULen(oLine:cText) > ::nWordWrapCol
+         If ::lWordWrap .AND. hb_ULen(oLine:cText) > ::nWordWrapCol
             ::ReformParagraph()
-         ELSE
+         Else
             ::GoTo(::nRow, ::nCol, _REFRESH_LINE)
-         ENDIF
+         EndIf
 
       Case nKeyStd == K_ENTER
-         IF Set(_SET_INSERT)
+         If Set(_SET_INSERT)
             ::lDirty := True
             oLine := ::aText[::nRow]
             ::InsertLine(hb_USubStr(oLine:cText, ::nCol), oLine:lSoftCR, ::nRow + 1)
             oLine:cText := hb_ULeft(oLine:cText, ::nCol - 1)
             oLine:lSoftCR := False
             ::Goto(::nRow + 1, 1, _REFRESH_ALL)
-         ELSE
-            IF ::nRow == ::LineCount
+         Else
+            If ::nRow == ::LineCount
                ::lDirty := True
                ::AddLine()
-            ENDIF
+            EndIf
             ::Goto(::nRow + 1, 1)
-         ENDIF
+         EndIf
 
       Case nKeyStd == K_INS
          ::InsertState(!Set(_SET_INSERT))
 
       Case nKeyStd == K_BS
-         IF ::nCol > 1
+         If ::nCol > 1
             ::lDirty := True
             ::aText[::nRow]:cText := hb_UStuff(::aText[::nRow]:cText, --::nCol, 1, "")
             ::GoTo(::nRow, ::nCol, _REFRESH_LINE)
-         ENDIF
+         EndIf
 
       Case nKeyStd == K_DEL
-         IF ::nRow < ::LineCount .OR. ::nCol <= ::LineLen(::nRow)
+         If ::nRow < ::LineCount .OR. ::nCol <= ::LineLen(::nRow)
             ::lDirty := True
             oLine := ::aText[::nRow]
-            IF ::nCol <= hb_ULen(oLine:cText)
+            If ::nCol <= hb_ULen(oLine:cText)
                oLine:cText := hb_UStuff(oLine:cText, ::nCol, 1, "")
                ::GoTo(::nRow, ::nCol, _REFRESH_LINE)
-            ELSE
-               IF ::nCol > hb_ULen(oLine:cText) + 1
+            Else
+               If ::nCol > hb_ULen(oLine:cText) + 1
                   oLine:cText += Space(::nCol - hb_ULen(oLine:cText) - 1)
-               ENDIF
+               EndIf
                oLine:cText += ::aText[::nRow + 1]:cText
                oLine:lSoftCR := ::aText[::nRow + 1]:lSoftCR
                ::RemoveLine(::nRow + 1)
-               IF ::lWordWrap .AND. hb_ULen(oLine:cText) > ::nWordWrapCol
+               If ::lWordWrap .AND. hb_ULen(oLine:cText) > ::nWordWrapCol
                   ::ReformParagraph()
-               ELSE
+               Else
                   ::GoTo(::nRow, ::nCol, _REFRESH_ALL)
-               ENDIF
-            ENDIF
-         ENDIF
+               EndIf
+            EndIf
+         EndIf
 
       Case nKeyStd == K_CTRL_Y
          ::lDirty := True
-         IF ::nRow == ::LineCount
+         If ::nRow == ::LineCount
             ::aText[::nRow]:cText := ""
             ::GoTo(::nRow, ::nCol, _REFRESH_LINE)
-         ELSE
+         Else
             ::RemoveLine(::nRow)
             ::GoTo(::nRow, ::nCol, _REFRESH_ALL)
-         ENDIF
+         EndIf
 
       Case nKeyStd == K_CTRL_T
-         IF (nPos := SkipWord(::GetLine(::nRow), ::nCol) - ::nCol) > 0
+         If (nPos := SkipWord(::GetLine(::nRow), ::nCol) - ::nCol) > 0
             ::lDirty := True
             ::aText[::nRow]:cText := hb_UStuff(::aText[::nRow]:cText, ::nCol, nPos, "")
             ::GoTo(::nRow, ::nCol, _REFRESH_LINE)
-         ENDIF
+         EndIf
 
       Case ::MoveCursor(nKey)
          // if it's a movement key ::MoveCursor() handles it
@@ -584,9 +584,9 @@ METHOD HBEditor:Edit(nPassedKey)
          ::KeyboardHook(nKeyStd)
       EndCase
 
-      IF nPassedKey != NIL
+      If nPassedKey != NIL
          Exit
-      ENDIF
+      EndIf
    EndDo
 
    Return Self
@@ -599,27 +599,27 @@ METHOD HBEditor:BrowseText(nPassedKey)
    Local bKeyBlock
 
    Do While !::lExitEdit
-      IF nPassedKey == NIL
-         IF (nKey := Inkey(NIL, hb_bitOr(Set(_SET_EVENTMASK), HB_INKEY_EXT))) == 0
+      If nPassedKey == NIL
+         If (nKey := Inkey(NIL, hb_bitOr(Set(_SET_EVENTMASK), HB_INKEY_EXT))) == 0
             ::IdleHook()
             nKey := Inkey(0, hb_bitOr(Set(_SET_EVENTMASK), HB_INKEY_EXT))
-         ENDIF
-      ELSE
+         EndIf
+      Else
          nKey := nPassedKey
-      ENDIF
+      EndIf
 
       nKeyStd := hb_keyStd(nKey)
-      IF (bKeyBlock := SetKey(nKeyStd)) != NIL
+      If (bKeyBlock := SetKey(nKeyStd)) != NIL
          Eval(bKeyBlock)
-      ELSEIF nKeyStd == K_ESC
+      ElseIf nKeyStd == K_ESC
          ::lExitEdit := True
-      ELSEIF !::MoveCursor(nKey)
+      ElseIf !::MoveCursor(nKey)
          ::KeyboardHook(nKey)
-      ENDIF
+      EndIf
 
-      IF nPassedKey != NIL
+      If nPassedKey != NIL
          Exit
-      ENDIF
+      EndIf
    EndDo
 
    Return Self
@@ -627,10 +627,10 @@ METHOD HBEditor:BrowseText(nPassedKey)
 // This method can be overloaded by HBEditor descendants to handle custom keys.
 METHOD HBEditor:KeyboardHook(nKey)
 
-   IF hb_keyStd(nKey) == K_ESC
+   If hb_keyStd(nKey) == K_ESC
       ::lSaved := False
       ::lExitEdit := True
-   ENDIF
+   EndIf
 
    Return Self
 
@@ -656,20 +656,20 @@ METHOD HBEditor:ReformParagraph()
 
    nLine := ::nRow
    hb_MLEval(cText, {|cLine, lSoftCR|::InsertLine(cLine, lSoftCR, nLine++)}, ::nWordWrapCol + 1, ::nTabWidth, NIL, nCol, @nRow, @nCol)
-   IF nRow > 0
+   If nRow > 0
       ::nRow += nRow - 1
       ::nCol := nCol + 1
-   ENDIF
+   EndIf
 
    Return ::GoTo(::nRow, ::nCol, _REFRESH_ALL)
 
 // Changes insert state and insertion / overstrike mode of editor
 METHOD HBEditor:InsertState(lInsState)
 
-   IF hb_IsLogical(lInsState) .AND. ::lEditAllow
+   If hb_IsLogical(lInsState) .AND. ::lEditAllow
       Set(_SET_INSERT, lInsState)
       SetCursor(IIf(lInsState, SC_INSERT, SC_NORMAL))
-   ENDIF
+   EndIf
 
    Return Self
 
@@ -680,9 +680,9 @@ METHOD HBEditor:SetColor(cColorString)
 
    Local cOldColor := ::cColorSpec
 
-   IF hb_IsString(cColorString)
+   If hb_IsString(cColorString)
       ::cColorSpec := cColorString
-   ENDIF
+   EndIf
 
    Return cOldColor
 
@@ -724,9 +724,9 @@ METHOD HBEditor:WordWrapCol()
 
 METHOD HBEditor:hitTest(nMRow, nMCol)
 
-   IF nMRow >= ::nTop .AND. nMRow <= ::nBottom .AND. nMCol >= ::nLeft .AND. nMCol <= ::nRight
+   If nMRow >= ::nTop .AND. nMRow <= ::nBottom .AND. nMCol >= ::nLeft .AND. nMCol <= ::nRight
       Return HTCLIENT
-   ENDIF
+   EndIf
 
    Return HTNOWHERE
 
@@ -738,9 +738,9 @@ Static Function Text2Array(cText, nWordWrapCol, nTabWidth)
    hb_MLEval(cText, {|cLine, lSoftCR|AAdd(aArray, HBTextLine():New(cLine, lSoftCR))}, ;
              IIf(nWordWrapCol != NIL, nWordWrapCol + 1, 0xFFFF), nTabWidth, nWordWrapCol != NIL)
 
-   IF Empty(aArray)
+   If Empty(aArray)
       AAdd(aArray, HBTextLine():New())
-   ENDIF
+   EndIf
 
    Return aArray
 
@@ -755,20 +755,20 @@ Static Function SkipWord(cText, nPos)
    Do While nPos < hb_ULen(cText) .AND. hb_USubStr(cText, nPos, 1) == " "
       ++nPos
    EndDo
-   IF (nPos := hb_UAt(" ", cText, nPos)) == 0
+   If (nPos := hb_UAt(" ", cText, nPos)) == 0
       nPos := hb_ULen(cText) + 1
-   ENDIF
+   EndIf
 
    Return nPos
 
 Static Function NextWord(cText, nPos)
 
-   IF (nPos := hb_UAt(" ", cText, nPos)) == 0
+   If (nPos := hb_UAt(" ", cText, nPos)) == 0
       nPos := hb_ULen(cText) + 1
-   ELSE
+   Else
       Do While hb_USubStr(cText, ++nPos, 1) == " "
       EndDo
-   ENDIF
+   EndIf
 
    Return nPos
 

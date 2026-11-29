@@ -72,9 +72,9 @@ CLASS WAS_TRACKMOUSEEVENT
 END CLASS
 
 PROCEDURE destroyObject() CLASS WAS_TRACKMOUSEEVENT
-   IF ::self_destruction
+   If ::self_destruction
       ::delete()
-   ENDIF
+   EndIf
 Return
 
 // clang-format on

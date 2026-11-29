@@ -72,9 +72,9 @@ CLASS WAS_BLENDFUNCTION
 END CLASS
 
 PROCEDURE destroyObject() CLASS WAS_BLENDFUNCTION
-   IF ::self_destruction
+   If ::self_destruction
       ::delete()
-   ENDIF
+   EndIf
 Return
 
 // clang-format on

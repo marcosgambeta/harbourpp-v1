@@ -61,10 +61,10 @@ Procedure __SetFunction(nFunctionKey, xKeySeq)
    Otherwise               ; nFunctionKey := -nFunctionKey + 1
    EndCase
 
-   IF hb_IsString(xKeySeq)
+   If hb_IsString(xKeySeq)
       SetKey(nFunctionKey, {||__Keyboard(), hb_keyPut(xKeySeq)})
-   ELSE
+   Else
       SetKey(nFunctionKey, NIL)
-   ENDIF
+   EndIf
 
    Return

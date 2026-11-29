@@ -57,9 +57,9 @@ Function __dbCopyXStruct(cFileName)
    Local oError
    Local lError := False
 
-   IF Empty(aStruct := dbStruct())
+   If Empty(aStruct := dbStruct())
       Return False
-   ENDIF
+   EndIf
 
    nOldArea := Select()
 
@@ -83,14 +83,14 @@ Function __dbCopyXStruct(cFileName)
       lError := True
    END SEQUENCE
 
-   IF Select() != nOldArea
+   If Select() != nOldArea
       dbCloseArea()
       dbSelectArea(nOldArea)
-   ENDIF
+   EndIf
 
-   IF lError
+   If lError
       Break(oError)
-   ENDIF
+   EndIf
 
    Return True
 
@@ -105,17 +105,17 @@ Function __dbCreate(cFileName, cFileFrom, cRDD, lNew, cAlias, cCodePage, nConnec
 
    __defaultNIL(@lNew, False)
 
-   IF cAlias == NIL
+   If cAlias == NIL
       hb_FNameSplit(cFileName, NIL, @cAlias)
-   ENDIF
+   EndIf
 
-   IF Used() .AND. !lNew
+   If Used() .AND. !lNew
       dbCloseArea()
-   ENDIF
+   EndIf
 
    BEGIN SEQUENCE
 
-      IF Empty(cFileFrom)
+      If Empty(cFileFrom)
 
          dbCreate(cFileName, { ;
             { "FIELD_NAME", "C", 10, 0 }, ;
@@ -123,7 +123,7 @@ Function __dbCreate(cFileName, cFileFrom, cRDD, lNew, cAlias, cCodePage, nConnec
             { "FIELD_LEN" , "N",  3, 0 }, ;
             { "FIELD_DEC" , "N",  3, 0 } }, ;
             cRDD, False, cAlias, NIL, cCodePage, nConnection)
-      ELSE
+      Else
          dbUseArea(lNew, NIL, cFileFrom, "")
 
          dbEval({|| AAdd(aStruct, { ;
@@ -133,9 +133,9 @@ Function __dbCreate(cFileName, cFileFrom, cRDD, lNew, cAlias, cCodePage, nConnec
             FIELD->FIELD_DEC }) })
          dbCloseArea()
 
-         IF lNew
+         If lNew
             dbSelectArea(nOldArea)
-         ENDIF
+         EndIf
 
          // Type detection is more in sync with dbCreate() logic in Harbour, as lowercase "C"
          // and padded/continued strings ("C ", "C...") are also accepted.
@@ -145,7 +145,7 @@ Function __dbCreate(cFileName, cFileFrom, cRDD, lNew, cAlias, cCodePage, nConnec
 
          dbCreate(cFileName, aStruct, cRDD, lNew, cAlias, NIL, cCodePage, nConnection)
 
-      ENDIF
+      EndIf
 
    RECOVER USING oError
       dbCloseArea()
@@ -162,9 +162,9 @@ Function __dbStructFilter(aStruct, aFieldList)
    Local bFindName
    Local cName
 
-   IF Empty(aFieldList)
+   If Empty(aFieldList)
       Return aStruct
-   ENDIF
+   EndIf
 
    // Build a filtered list of the requested fields.
 

@@ -308,12 +308,12 @@ METHOD TBrowse:init(nTop, nLeft, nBottom, nRight)
    __defaultNIL(@nTop, 0)
    __defaultNIL(@nLeft, 0)
 
-   IF nBottom == NIL
+   If nBottom == NIL
       nBottom := MaxRow()
-   ENDIF
-   IF nRight == NIL
+   EndIf
+   If nRight == NIL
       nRight := MaxCol()
-   ENDIF
+   EndIf
 
    ::nTop    := nTop
    ::nLeft   := nLeft
@@ -338,7 +338,7 @@ Static Procedure _DISP_FHSEP(nRow, nType, cColor, aColData)
    Local lFirstVisible := True
 
    For Each aCol In aColData
-      IF aCol[_TBCI_COLPOS] != NIL
+      If aCol[_TBCI_COLPOS] != NIL
          cSep := aCol[nType]
          nWidth := aCol[_TBCI_COLWIDTH]
 
@@ -348,43 +348,43 @@ Static Procedure _DISP_FHSEP(nRow, nType, cColor, aColData)
           * Now I replicated exact CA-Cl*pper behavior but
           * probably in the future it will be changed. [druzus]
           */
-         IF lFirst
+         If lFirst
             lFirst := lFirstVisible := False
             cSep := Replicate(Right(cSep, 1), nWidth + aCol[_TBCI_FROZENSPACE])
-         ELSEIF lFirstVisible
+         ElseIf lFirstVisible
             lFirstVisible := False
             nLen := Len(cSep)
-            IF nLen <= aCol[_TBCI_SEPWIDTH]
+            If nLen <= aCol[_TBCI_SEPWIDTH]
                cSep := Replicate(Right(cSep, 1), nWidth + aCol[_TBCI_FROZENSPACE])
-            ELSE
+            Else
                cSep := SubStr(cSep, aCol[_TBCI_SEPWIDTH] + 1, nWidth)
-               IF (nLen -= aCol[_TBCI_SEPWIDTH] + nWidth) < 0
+               If (nLen -= aCol[_TBCI_SEPWIDTH] + nWidth) < 0
                   cSep += Replicate(Right(cSep, 1), -nLen)
-               ENDIF
-               IF aCol[_TBCI_FROZENSPACE] > 0
+               EndIf
+               If aCol[_TBCI_FROZENSPACE] > 0
                   cSep := Replicate(Left(cSep, 1), aCol[_TBCI_FROZENSPACE]) + cSep
-               ENDIF
-            ENDIF
-         ELSE
+               EndIf
+            EndIf
+         Else
             nLen := Len(cSep) - aCol[_TBCI_SEPWIDTH] - nWidth
-            IF nLen > 0
+            If nLen > 0
                cSep := Left(cSep, aCol[_TBCI_SEPWIDTH] + nWidth)
-            ELSEIF nLen < 0
+            ElseIf nLen < 0
                cSep += Replicate(Right(cSep, 1), -nLen)
-            ENDIF
-            IF aCol[_TBCI_FROZENSPACE] > 0
+            EndIf
+            If aCol[_TBCI_FROZENSPACE] > 0
                cSep := Stuff(cSep, aCol[_TBCI_SEPWIDTH] + 1, 0, Replicate(SubStr(cSep, aCol[_TBCI_SEPWIDTH] + 1, 1), aCol[_TBCI_FROZENSPACE]), cSep)
-            ENDIF
-         ENDIF
-         IF aCol[_TBCI_LASTSPACE] > 0
+            EndIf
+         EndIf
+         If aCol[_TBCI_LASTSPACE] > 0
             cSep += Replicate(Right(cSep, 1), aCol[_TBCI_LASTSPACE])
-         ELSEIF aCol[_TBCI_LASTSPACE] < 0
+         ElseIf aCol[_TBCI_LASTSPACE] < 0
             cSep := Left(cSep, Len(cSep) + aCol[_TBCI_LASTSPACE])
-         ENDIF
+         EndIf
          hb_DispOutAtBox(nRow, aCol[_TBCI_COLPOS] - aCol[_TBCI_FROZENSPACE], cSep, cColor)
-      ELSEIF aCol[_TBCI_CELLWIDTH] > 0
+      ElseIf aCol[_TBCI_CELLWIDTH] > 0
          lFirst := False
-      ENDIF
+      EndIf
    Next
 
    Return
@@ -402,24 +402,24 @@ Static Procedure _DISP_FHNAME(nRow, nHeight, nLeft, nRight, nType, nColor, aColo
    hb_DispBox(nRow, nLeft, nRow + nHeight - 1, nRight, Space(9), aColors[_TBC_CLR_STANDARD])
 
    For Each aCol In aColData
-      IF aCol[_TBCI_COLPOS] != NIL
+      If aCol[_TBCI_COLPOS] != NIL
          cName := aCol[nType]
          nCol := aCol[_TBCI_COLPOS]
-         IF lFirst
+         If lFirst
             lFirst := False
-         ELSE
+         Else
             nCol += aCol[_TBCI_SEPWIDTH]
-         ENDIF
+         EndIf
          nWidth := aCol[_TBCI_COLWIDTH]
-         IF aCol[_TBCI_LASTSPACE] < 0
+         If aCol[_TBCI_LASTSPACE] < 0
             nWidth += aCol[_TBCI_LASTSPACE]
-         ENDIF
+         EndIf
          For nPos := 1 To nHeight
             hb_DispOutAt(nRow + nPos - 1, nCol, ;
                           PadR(hb_tokenGet(cName, nPos, _TBR_CHR_LINEDELIMITER), nWidth), ;
                           IIf(aCol[_TBCI_DEFCOLOR][nColor] == 0, "N/N", aColors[aCol[_TBCI_DEFCOLOR][nColor]]))
          Next
-      ENDIF
+      EndIf
    Next
 
    Return
@@ -427,28 +427,28 @@ Static Procedure _DISP_FHNAME(nRow, nHeight, nLeft, nRight, nType, nColor, aColo
 
 METHOD TBrowse:dispFrames()
 
-   IF ::nConfigure != 0
+   If ::nConfigure != 0
       ::doConfigure()
-   ENDIF
+   EndIf
 
    DispBegin()
 
-   IF ::lInvalid .AND. !Empty(::cBorder)
+   If ::lInvalid .AND. !Empty(::cBorder)
       hb_DispBox(::nTop, ::nLeft, ::nBottom, ::nRight, ::cBorder, ::colorValue(_TBC_CLR_STANDARD))
-   ENDIF
+   EndIf
 
-   IF ::nHeadHeight > 0
+   If ::nHeadHeight > 0
       _DISP_FHNAME(::n_Top, ::nHeadHeight, ::n_Left, ::n_Right, _TBCI_HEADING, IIf(::lHeadSep, _TBC_CLR_HEADING, _TBC_CLR_STANDARD), ::aColors, ::aColData)
-   ENDIF
-   IF ::lHeadSep
+   EndIf
+   If ::lHeadSep
       _DISP_FHSEP(::n_Top + ::nHeadHeight, _TBCI_HEADSEP, ::colorValue(_TBC_CLR_STANDARD), ::aColData)
-   ENDIF
-   IF ::lFootSep
+   EndIf
+   If ::lFootSep
       _DISP_FHSEP(::n_Bottom - ::nFootHeight, _TBCI_FOOTSEP, ::colorValue(_TBC_CLR_STANDARD), ::aColData)
-   ENDIF
-   IF ::nFootHeight > 0
+   EndIf
+   If ::nFootHeight > 0
       _DISP_FHNAME(::n_Bottom - ::nFootHeight + 1, ::nFootHeight, ::n_Left, ::n_Right, _TBCI_FOOTING, IIf(::lFootSep, _TBC_CLR_FOOTING, _TBC_CLR_STANDARD), ::aColors, ::aColData)
-   ENDIF
+   EndIf
 
    DispEnd()
 
@@ -468,7 +468,7 @@ METHOD TBrowse:dispRow(nRow)
    Local cStdColor
    Local aColors
 
-   IF nRow >= 1 .AND. nRow <= ::rowCount
+   If nRow >= 1 .AND. nRow <= ::rowCount
 
       DispBegin()
 
@@ -479,32 +479,32 @@ METHOD TBrowse:dispRow(nRow)
 
       lFirst := True
       For Each aCol, cValue, aColors In ::aColData, ::aCellValues[nRow], ::aCellColors[nRow]
-         IF aCol[_TBCI_COLPOS] != NIL
+         If aCol[_TBCI_COLPOS] != NIL
             nColPos := aCol[_TBCI_COLPOS]
-            IF lFirst
+            If lFirst
                lFirst := False
-            ELSEIF aCol[_TBCI_SEPWIDTH] > 0
+            ElseIf aCol[_TBCI_SEPWIDTH] > 0
                hb_DispOutAtBox(nRowPos, aCol[_TBCI_COLPOS] - aCol[_TBCI_FROZENSPACE], aCol[_TBCI_COLSEP], cStdColor)
                nColPos += aCol[_TBCI_SEPWIDTH]
-            ENDIF
+            EndIf
             nColPos += aCol[_TBCI_CELLPOS]
             cColor := ::colorValue(aColors[_TBC_CLR_STANDARD])
-            IF aCol[_TBCI_LASTSPACE] < 0
+            If aCol[_TBCI_LASTSPACE] < 0
                hb_DispOutAt(nRowPos, nColPos, Left(cValue, ::n_Right - nColPos + 1), cColor)
-            ELSE
+            Else
 #ifdef HB_CLP_STRICT
                hb_DispOutAt(nRowPos, nColPos, Left(cValue, aCol[_TBCI_COLWIDTH] - aCol[_TBCI_CELLPOS]), cColor)
 #else
                hb_DispOutAt(nRowPos, nColPos, cValue, cColor)
 #endif
-            ENDIF
-         ENDIF
+            EndIf
+         EndIf
       Next
 
       ::aDispStatus[nRow] := False
 
       DispEnd()
-   ENDIF
+   EndIf
 
    Return Self
 
@@ -515,7 +515,7 @@ METHOD TBrowse:colorRect(aRect, aColors)
    Local nCol := ::colCount
 
    /* CA-Cl*pper checks all this conditions */
-   IF hb_IsArray(aRect) .AND. Len(aRect) >= 4 .AND. ;
+   If hb_IsArray(aRect) .AND. Len(aRect) >= 4 .AND. ;
       hb_IsNumeric(aRect[1]) .AND. hb_IsNumeric(aRect[2]) .AND. ;
       hb_IsNumeric(aRect[3]) .AND. hb_IsNumeric(aRect[4]) .AND. ;
       aRect[1] >= 1 .AND. aRect[1] <= nRow .AND. ;
@@ -539,7 +539,7 @@ METHOD TBrowse:colorRect(aRect, aColors)
          Next
          ::dispRow(nRow)
       Next
-   ENDIF
+   EndIf
 
    Return Self
 
@@ -553,13 +553,13 @@ METHOD TBrowse:scrollBuffer(nRows)
    /* Store last scroll value to chose refresh order. [druzus] */
    ::nLastScroll := nRows
 
-   IF nRows >= nRowCount .OR. nRows <= -nRowCount
+   If nRows >= nRowCount .OR. nRows <= -nRowCount
       AFill(::aCellStatus, False)
-   ELSE
+   Else
       hb_Scroll(::n_Top + ::nHeadHeight + IIf(::lHeadSep, 1, 0), ::n_Left, ;
                 ::n_Bottom - ::nFootHeight - IIf(::lFootSep, 1, 0), ::n_Right, ;
                 nRows, NIL, ::colorValue(_TBC_CLR_STANDARD))
-      IF nRows > 0
+      If nRows > 0
          Do While --nRows >= 0
             aValues := ::aCellValues[1]
             aColors := ::aCellColors[1]
@@ -572,15 +572,15 @@ METHOD TBrowse:scrollBuffer(nRows)
             ::aCellStatus[nRowCount] := False
             ::aDispStatus[nRowCount] := True
          EndDo
-      ELSEIF nRows < 0
+      ElseIf nRows < 0
          Do While ++nRows <= 0
             hb_AIns(::aCellValues, 1, ATail(::aCellValues), False)
             hb_AIns(::aCellColors, 1, ATail(::aCellColors), False)
             hb_AIns(::aCellStatus, 1, False, False)
             hb_AIns(::aDispStatus, 1, True, False)
          EndDo
-      ENDIF
-   ENDIF
+      EndIf
+   EndIf
 
    Return Self
 
@@ -597,9 +597,9 @@ METHOD TBrowse:readRecord(nRow)
    Local nRowCount := ::rowCount
    Local lRead := False
 
-   IF nRow >= 1 .AND. nRow <= nRowCount .AND. !::aCellStatus[nRow]
+   If nRow >= 1 .AND. nRow <= nRowCount .AND. !::aCellStatus[nRow]
 
-      IF nRow <= ::nLastRow
+      If nRow <= ::nLastRow
          nToMove := nRow - ::nBufferPos
          nMoved := _SKIP_RESULT(Eval(::bSkipBlock, nToMove))
          /* FIXME: add protection against unexpected results
@@ -609,46 +609,46 @@ METHOD TBrowse:readRecord(nRow)
           *        with concurrent modifications wrong records can be
           *        shown. [druzus]
           */
-         IF nToMove > 0
-            IF nMoved < 0
+         If nToMove > 0
+            If nMoved < 0
                nMoved := 0
-            ENDIF
-         ELSEIF nToMove < 0
+            EndIf
+         ElseIf nToMove < 0
             nMoved := nToMove
-         ELSE
+         Else
             nMoved := 0
-         ENDIF
+         EndIf
          ::nBufferPos += nMoved
-         IF nToMove > 0 .AND. nMoved < nToMove
+         If nToMove > 0 .AND. nMoved < nToMove
             ::nLastRow := ::nBufferPos
-         ELSE
+         Else
             lRead := True
-         ENDIF
-      ENDIF
+         EndIf
+      EndIf
 
       nColors := Len(::aColors)
-      IF nRow <= ::nLastRow
+      If nRow <= ::nLastRow
          For Each aCol, cValue, aColor In ::aColData, ::aCellValues[nRow], ::aCellColors[nRow]
             oCol := aCol[_TBCI_COLOBJECT]
             cValue := Eval(oCol:block)
             aColor := _CELLCOLORS(aCol, cValue, nColors)
-            IF ValType(cValue) $ "CMNDTL"
+            If ValType(cValue) $ "CMNDTL"
                cValue := PadR(Transform(cValue, IIf(hb_IsString(oCol:picture), oCol:picture, NIL)), aCol[_TBCI_CELLWIDTH])
-            ELSE
+            Else
                cValue := Space(aCol[_TBCI_CELLWIDTH])
-            ENDIF
+            EndIf
          Next
-      ELSE
+      Else
          For Each aCol, cValue, aColor In ::aColData, ::aCellValues[nRow], ::aCellColors[nRow]
             aColor := {aCol[_TBCI_DEFCOLOR][1], aCol[_TBCI_DEFCOLOR][2]}
             cValue := Space(aCol[_TBCI_CELLWIDTH])
          Next
-      ENDIF
+      EndIf
 
       ::aCellStatus[nRow] := True
       ::aDispStatus[nRow] := True
 
-   ENDIF
+   EndIf
 
    Return lRead
 
@@ -661,67 +661,67 @@ METHOD TBrowse:setPosition()
    Local nNewPos := ::nBufferPos + nMoveOffset
    Local lSetPos := True
 
-   IF nNewPos < 1
-      IF ::nMoveOffset < -1
+   If nNewPos < 1
+      If ::nMoveOffset < -1
          nMoveOffset -= ::nRowPos - 1
-      ENDIF
-   ELSEIF nNewPos > ::nLastRow
-      IF ::nMoveOffset > 1
+      EndIf
+   ElseIf nNewPos > ::nLastRow
+      If ::nMoveOffset > 1
          nMoveOffset += ::nLastRow - ::nRowPos
-      ENDIF
-   ELSEIF lSetPos
+      EndIf
+   ElseIf lSetPos
       ::nRowPos := nNewPos
-   ENDIF
+   EndIf
 
    nMoved := _SKIP_RESULT(Eval(::bSkipBlock, nMoveOffset))
 
-   IF nMoved > 0
+   If nMoved > 0
       ::nBufferPos += nMoved
-      IF ::nBufferPos > ::nLastRow
+      If ::nBufferPos > ::nLastRow
          AFill(::aCellStatus, False, ::nLastRow + 1, ::nBufferPos - ::nLastRow)
-      ENDIF
-      IF ::nBufferPos > nRowCount
+      EndIf
+      If ::nBufferPos > nRowCount
          ::scrollBuffer(::nBufferPos - nRowCount)
          ::nBufferPos := nRowCount
          lSetPos := False
-      ENDIF
-      IF ::nBufferPos > ::nLastRow
+      EndIf
+      If ::nBufferPos > ::nLastRow
          ::nLastRow := ::nBufferPos
-         IF nMoved != nMoveOffset
+         If nMoved != nMoveOffset
             lSetPos := False
-         ENDIF
-      ENDIF
-   ELSEIF nMoved < 0
+         EndIf
+      EndIf
+   ElseIf nMoved < 0
       ::nBufferPos += nMoved
-      IF ::nBufferPos < 1
+      If ::nBufferPos < 1
          ::nLastRow := Min(nRowCount, ::nLastRow - ::nBufferPos + 1)
          ::scrollBuffer(::nBufferPos - 1)
          ::nBufferPos := 1
          lSetPos := False
-      ENDIF
-   ELSE  /* nMoved == 0 */
-      IF nMoveOffset > 0
-         IF nMoveOffset != 0 .AND. ::nBufferPos == ::nRowPos
+      EndIf
+   Else  /* nMoved == 0 */
+      If nMoveOffset > 0
+         If nMoveOffset != 0 .AND. ::nBufferPos == ::nRowPos
             ::lHitBottom := True
-         ENDIF
+         EndIf
          ::nLastRow := ::nBufferPos
          /* CA-Cl*pper does not do that */
          AFill(::aCellStatus, False, ::nLastRow + 1)
-      ELSEIF nMoveOffset < 0
-         IF nMoveOffset != 0 .AND. ::nBufferPos == ::nRowPos
+      ElseIf nMoveOffset < 0
+         If nMoveOffset != 0 .AND. ::nBufferPos == ::nRowPos
             ::lHitTop := True
-         ENDIF
+         EndIf
          /* CA-Cl*pper does not do that */
-         IF ::nBufferPos > 1
+         If ::nBufferPos > 1
             ::scrollBuffer(::nBufferPos - 1)
             ::nBufferPos := 1
-         ENDIF
-      ENDIF
-   ENDIF
+         EndIf
+      EndIf
+   EndIf
 
-   IF lSetPos
+   If lSetPos
       ::nRowPos := ::nBufferPos
-   ENDIF
+   EndIf
 
    ::nMoveOffset := 0
 
@@ -737,64 +737,64 @@ METHOD TBrowse:stabilize()
    Local lRead
    Local lStat
 
-   IF ::nConfigure != 0
+   If ::nConfigure != 0
       ::doConfigure()
-   ENDIF
+   EndIf
 
-   IF !::lStable .OR. ::lInvalid .OR. ::lFrames .OR. ::lRefresh .OR. ::nMoveOffset != 0 .OR. ::nBufferPos != ::nRowPos
+   If !::lStable .OR. ::lInvalid .OR. ::lFrames .OR. ::lRefresh .OR. ::nMoveOffset != 0 .OR. ::nBufferPos != ::nRowPos
 
       nRowCount := ::rowCount
 
-      IF ::lRefresh
+      If ::lRefresh
          AFill(::aCellStatus, False)
          ::nLastRow := nRowCount
          ::nLastScroll := 0
          ::lRefresh := False
-      ENDIF
+      EndIf
 
       ::setVisible()
 
-      IF ::lFrames
+      If ::lFrames
          ::dispFrames()
          AFill(::aDispStatus, True)
-      ENDIF
+      EndIf
 
       lRead := False
-      IF ::nMoveOffset != 0
+      If ::nMoveOffset != 0
          ::setPosition()
          lRead := True
-      ENDIF
+      EndIf
 
-      IF ::nLastScroll > 0
+      If ::nLastScroll > 0
          For Each lStat, lDisp In ::aCellStatus, ::aDispStatus DESCEND
-            IF !lStat
-               IF lRead
+            If !lStat
+               If lRead
                   Return False
-               ENDIF
+               EndIf
                lRead := ::readRecord(lStat:__enumIndex())
-            ENDIF
-            IF lDisp
+            EndIf
+            If lDisp
                ::dispRow(lDisp:__enumIndex())
-            ENDIF
+            EndIf
          Next
-      ELSE
+      Else
          For Each lStat, lDisp In ::aCellStatus, ::aDispStatus
-            IF !lStat
-               IF lRead
+            If !lStat
+               If lRead
                   Return False
-               ENDIF
+               EndIf
                lRead := ::readRecord(lStat:__enumIndex())
-            ENDIF
-            IF lDisp
+            EndIf
+            If lDisp
                ::dispRow(lDisp:__enumIndex())
-            ENDIF
+            EndIf
          Next
-      ENDIF
+      EndIf
 
-      IF ::nRowPos > ::nLastRow
+      If ::nRowPos > ::nLastRow
          ::nRowPos := ::nLastRow
-      ENDIF
-      IF ::nBufferPos != ::nRowPos
+      EndIf
+      If ::nBufferPos != ::nRowPos
          /* FIXME: add protection against unexpected results
           *        CA-Cl*pper does not fully respect here the returned
           *        value and current code below replicates what Clipper
@@ -804,27 +804,27 @@ METHOD TBrowse:stabilize()
           */
          nToMove := ::nRowPos - ::nBufferPos
          nMoved := _SKIP_RESULT(Eval(::bSkipBlock, nToMove))
-         IF nToMove > 0
-            IF nMoved < 0
+         If nToMove > 0
+            If nMoved < 0
                nMoved := 0
-            ENDIF
-         ELSEIF nToMove < 0
+            EndIf
+         ElseIf nToMove < 0
             nMoved := nToMove
-         ELSE
+         Else
             nMoved := 0
-         ENDIF
+         EndIf
          ::nBufferPos += nMoved
          ::nRowPos := ::nBufferPos
-      ENDIF
+      EndIf
       ::lStable := True
       ::lInvalid := False
-   ENDIF
+   EndIf
 
-   IF ::autoLite
+   If ::autoLite
       ::hilite()
-   ELSE
+   Else
       ::setCursorPos()
-   ENDIF
+   EndIf
 
    Return True
 
@@ -852,38 +852,38 @@ METHOD TBrowse:forceStable()
 
 METHOD TBrowse:colorValue(nColorIndex)
 
-   IF ::nConfigure != 0
+   If ::nConfigure != 0
       ::doConfigure()
-   ENDIF
+   EndIf
 
-   IF hb_IsNumeric(nColorIndex)
-      IF nColorIndex >= 1 .AND. nColorIndex <= Len(::aColors)
+   If hb_IsNumeric(nColorIndex)
+      If nColorIndex >= 1 .AND. nColorIndex <= Len(::aColors)
          Return ::aColors[nColorIndex]
       /* In CA-Cl*pper index 0 has special meaning - it's always N/N color */
-      ELSEIF nColorIndex == 0
+      ElseIf nColorIndex == 0
          Return "N/N"
-      ENDIF
-   ENDIF
+      EndIf
+   EndIf
 
    Return ::aColors[_TBC_CLR_STANDARD]
 
 
 METHOD TBrowse:cellValue(nRow, nCol)
 
-   IF nRow >= 1 .AND. nRow <= ::rowCount .AND. nCol >= 1 .AND. nCol <= ::colCount .AND. ::aCellStatus[nRow]
+   If nRow >= 1 .AND. nRow <= ::rowCount .AND. nCol >= 1 .AND. nCol <= ::colCount .AND. ::aCellStatus[nRow]
 
       Return ::aCellValues[nRow][nCol]
-   ENDIF
+   EndIf
 
    Return Nil
 
 
 METHOD TBrowse:cellColor(nRow, nCol)
 
-   IF nRow >= 1 .AND. nRow <= ::rowCount .AND. nCol >= 1 .AND. nCol <= ::colCount .AND. ::aCellStatus[nRow]
+   If nRow >= 1 .AND. nRow <= ::rowCount .AND. nCol >= 1 .AND. nCol <= ::colCount .AND. ::aCellStatus[nRow]
 
       Return ::aCellColors[nRow][nCol]
-   ENDIF
+   EndIf
 
    Return Nil
 
@@ -907,17 +907,17 @@ Static Function _DECODECOLORS(cColorSpec)
        * as CA-Cl*pper but some new GTs may accept extended color
        * definitions and use a little bit different rules. [druzus]
        */
-      IF nPos <= 2 .AND. hb_ColorToN(cColor) == -1
+      If nPos <= 2 .AND. hb_ColorToN(cColor) == -1
          cColor := IIf(nPos == 1, "W/N", "N/W")
-      ENDIF
+      EndIf
       AAdd(aColors, cColor)
    Next
-   IF Empty(aColors)
+   If Empty(aColors)
       AAdd(aColors, "W/N")
-   ENDIF
-   IF Len(aColors) < 2
+   EndIf
+   If Len(aColors) < 2
       AAdd(aColors, "N/W")
-   ENDIF
+   EndIf
    Do While Len(aColors) < _TBC_CLR_MAX
       AAdd(aColors, aColors[_TBC_CLR_STANDARD])
    EndDo
@@ -938,19 +938,19 @@ Static Function _COLDEFCOLORS(aDefColorsIdx, nMaxColorIndex)
    Local nColorIndex
    Local nPos
 
-   IF hb_IsArray(aDefColorsIdx)
+   If hb_IsArray(aDefColorsIdx)
       For nPos := 1 To _TBC_CLR_MAX
-         IF nPos <= Len(aDefColorsIdx) .AND. ;
+         If nPos <= Len(aDefColorsIdx) .AND. ;
             hb_IsNumeric(nColorIndex := aDefColorsIdx[nPos]) .AND. ;
             (nColorIndex := Int(nColorIndex)) >= 0 .AND. ;
             nColorIndex <= nMaxColorIndex
 
             aColorsIdx[nPos] := nColorIndex
-         ELSEIF nPos > 2
+         ElseIf nPos > 2
             aColorsIdx[nPos] := aColorsIdx[1]
-         ENDIF
+         EndIf
       Next
-   ENDIF
+   EndIf
 
    Return aColorsIdx
 
@@ -968,18 +968,18 @@ Static Function _CELLCOLORS(aCol, xValue, nMaxColorIndex)
    Local nPos
    Local nMax
 
-   IF hb_IsArray(xColor)
+   If hb_IsArray(xColor)
       nMax := Min(Len(xColor), 2)
       For nPos := 1 To nMax
          nColorIndex := xColor[nPos]
-         IF hb_IsNumeric(nColorIndex)
+         If hb_IsNumeric(nColorIndex)
             nColorIndex := Int(nColorIndex)
-            IF nColorIndex >= 0 .AND. nColorIndex <= nMaxColorIndex
+            If nColorIndex >= 0 .AND. nColorIndex <= nMaxColorIndex
                aColors[nPos] := nColorIndex
-            ENDIF
-         ENDIF
+            EndIf
+         EndIf
       Next
-   ENDIF
+   EndIf
 
    Return aColors
 
@@ -990,44 +990,44 @@ METHOD TBrowse:setCursorPos()
    Local nRow
    Local nCol
 
-   IF ::nConfigure != 0
+   If ::nConfigure != 0
       ::doConfigure()
-   ENDIF
+   EndIf
 
    nRow := ::nRowPos
    nCol := ::nColPos
 
-   IF nRow >= 1 .AND. nRow <= ::rowCount .AND. ;
+   If nRow >= 1 .AND. nRow <= ::rowCount .AND. ;
       nCol >= 1 .AND. nCol <= ::colCount .AND. ;
       (aCol := ::aColData[nCol])[_TBCI_COLPOS] != NIL
 
       ::n_Row := ::n_Top + ::nHeadHeight + IIf(::lHeadSep, 0, -1) + nRow
       ::n_Col := ::aColData[nCol][_TBCI_COLPOS] + ::aColData[nCol][_TBCI_CELLPOS]
-      IF aCol[_TBCI_SEPWIDTH] > 0
+      If aCol[_TBCI_SEPWIDTH] > 0
          Do While --nCol >= 1
-            IF ::aColData[nCol][_TBCI_COLPOS] != NIL
+            If ::aColData[nCol][_TBCI_COLPOS] != NIL
                ::n_Col += aCol[_TBCI_SEPWIDTH]
                Exit
-            ENDIF
+            EndIf
          EndDo
-      ENDIF
+      EndIf
       SetPos(::n_Row, ::n_Col)
       Return True
-   ENDIF
+   EndIf
 
    Return False
 
 
 METHOD TBrowse:setUnstable()
 
-   IF ::nConfigure != 0
+   If ::nConfigure != 0
       ::doConfigure()
-   ENDIF
+   EndIf
 
    /* CA-Cl*pper de-highlights the current cell */
-   IF ::lHiLited
+   If ::lHiLited
       ::deHilite()
-   ENDIF
+   EndIf
 
    ::lHitTop    := False
    ::lHitBottom := False
@@ -1065,9 +1065,9 @@ METHOD TBrowse:refreshCurrent()
 
    ::setUnstable()
 
-   IF ::nRowPos >= 1 .AND. ::nRowPos <= ::rowCount
+   If ::nRowPos >= 1 .AND. ::nRowPos <= ::rowCount
       ::aCellStatus[::nRowPos] := False
-   ENDIF
+   EndIf
 
    Return Self
 
@@ -1109,9 +1109,9 @@ METHOD TBrowse:left()
    ::setUnstable()
    Do While True
       ::nColPos--
-      IF ::nColPos < 1 .OR. ::nColPos > ::colCount .OR. ::aColData[::nColPos][_TBCI_CELLWIDTH] != 0
+      If ::nColPos < 1 .OR. ::nColPos > ::colCount .OR. ::aColData[::nColPos][_TBCI_CELLWIDTH] != 0
          Exit
-      ENDIF
+      EndIf
    EndDo
 
    Return Self
@@ -1122,9 +1122,9 @@ METHOD TBrowse:right()
    ::setUnstable()
    Do While True
       ::nColPos++
-      IF ::nColPos < 1 .OR. ::nColPos > ::colCount .OR. ::aColData[::nColPos][_TBCI_CELLWIDTH] != 0
+      If ::nColPos < 1 .OR. ::nColPos > ::colCount .OR. ::aColData[::nColPos][_TBCI_CELLWIDTH] != 0
          Exit
-      ENDIF
+      EndIf
    EndDo
 
    Return Self
@@ -1152,11 +1152,11 @@ METHOD TBrowse:panLeft()
    ::setUnstable()
    nNewPos := _PREVCOLUMN(::aColData, Min(::colCount, ::nLeftVisible - 1))
 
-   IF nNewPos != 0 .AND. nNewPos != ::nLeftVisible
+   If nNewPos != 0 .AND. nNewPos != ::nLeftVisible
       /* It's replicated CA-Cl*pper behavior */
       ::nRightVisible := 0
       ::nLeftVisible := nNewPos
-   ENDIF
+   EndIf
 
    Return Self
 
@@ -1168,11 +1168,11 @@ METHOD TBrowse:panRight()
    ::setUnstable()
    nNewPos := _NEXTCOLUMN(::aColData, Max(1, ::nRightVisible + 1))
 
-   IF nNewPos != 0 .AND. nNewPos != ::nRightVisible
+   If nNewPos != 0 .AND. nNewPos != ::nRightVisible
       /* It's replicated CA-Cl*pper behavior */
       ::nLeftVisible := 0
       ::nRightVisible := nNewPos
-   ENDIF
+   EndIf
 
    Return Self
 
@@ -1240,9 +1240,9 @@ METHOD TBrowse:configure(nMode)
     * accessing [druzus]
     */
 
-   IF !hb_IsNumeric(nMode) .OR. nMode == 0 .OR. nMode > _TBR_CONF_ALL
+   If !hb_IsNumeric(nMode) .OR. nMode == 0 .OR. nMode > _TBR_CONF_ALL
       nMode := _TBR_CONF_ALL
-   ENDIF
+   EndIf
    ::nConfigure := hb_bitOr(::nConfigure, nMode)
 
    Return Self
@@ -1292,17 +1292,17 @@ METHOD TBrowse:doConfigure()
       cType  := ValType(xValue)
       nWidth := IIf(cType $ "CMNDTL", Len(Transform(xValue, IIf(hb_IsString(oCol:picture), oCol:picture, NIL))), 0)
       cColSep := oCol:colSep
-      IF cColSep == NIL
+      If cColSep == NIL
          cColSep := ::cColSep
-      ENDIF
+      EndIf
       cHeadSep := hb_defaultValue(oCol:headSep, "")
-      IF cHeadSep == ""
+      If cHeadSep == ""
          cHeadSep := hb_defaultValue(::cHeadSep, "")
-      ENDIF
+      EndIf
       cFootSep := hb_defaultValue(oCol:footSep, "")
-      IF cFootSep == ""
+      If cFootSep == ""
          cFootSep := hb_defaultValue(::cFootSep, "")
-      ENDIF
+      EndIf
       aCol := Array(_TBCI_SIZE)
       aCol[_TBCI_COLOBJECT  ] := oCol
       aCol[_TBCI_COLWIDTH   ] := nWidth
@@ -1316,47 +1316,47 @@ METHOD TBrowse:doConfigure()
       aCol[_TBCI_DEFCOLOR   ] := _COLDEFCOLORS(oCol:defColor, Len(::aColors))
       aCol[_TBCI_FROZENSPACE] := 0
       aCol[_TBCI_LASTSPACE  ] := 0
-      IF Len(cHeadSep) > 0
+      If Len(cHeadSep) > 0
          lHeadSep := True
-      ENDIF
-      IF Len(cFootSep) > 0
+      EndIf
+      If Len(cFootSep) > 0
          lFootSep := True
-      ENDIF
+      EndIf
       cHeading := oCol:heading
-      IF _DECODE_FH(@cHeading, @nHeight, @nWidth)
+      If _DECODE_FH(@cHeading, @nHeight, @nWidth)
          aCol[_TBCI_COLWIDTH] := Max(aCol[_TBCI_COLWIDTH], nWidth)
-         IF nHeight > nHeadHeight
+         If nHeight > nHeadHeight
             nHeadHeight := nHeight
-         ENDIF
-      ENDIF
+         EndIf
+      EndIf
       aCol[_TBCI_HEADING] := cHeading
       cFooting := oCol:footing
-      IF _DECODE_FH(@cFooting, @nHeight, @nWidth)
+      If _DECODE_FH(@cFooting, @nHeight, @nWidth)
          aCol[_TBCI_COLWIDTH] := Max(aCol[_TBCI_COLWIDTH], nWidth)
-         IF nHeight > nFootHeight
+         If nHeight > nFootHeight
             nFootHeight := nHeight
-         ENDIF
-      ENDIF
+         EndIf
+      EndIf
       aCol[_TBCI_FOOTING] := cFooting
       nWidth := oCol:width
-      IF nWidth != NIL
-         IF nWidth > 0
+      If nWidth != NIL
+         If nWidth > 0
             aCol[_TBCI_COLWIDTH] := nWidth
-            IF nWidth < aCol[_TBCI_CELLWIDTH] .OR. cType == "C"
+            If nWidth < aCol[_TBCI_CELLWIDTH] .OR. cType == "C"
                aCol[_TBCI_CELLWIDTH] := nWidth
-            ENDIF
-         ELSE
+            EndIf
+         Else
             aCol[_TBCI_CELLWIDTH] := 0
-         ENDIF
-      ENDIF
-      IF aCol[_TBCI_CELLWIDTH] > 0
-         IF aCol[_TBCI_COLWIDTH] > aCol[_TBCI_CELLWIDTH]
-            IF cType == "N"
+         EndIf
+      EndIf
+      If aCol[_TBCI_CELLWIDTH] > 0
+         If aCol[_TBCI_COLWIDTH] > aCol[_TBCI_CELLWIDTH]
+            If cType == "N"
                aCol[_TBCI_CELLPOS] := aCol[_TBCI_COLWIDTH] - aCol[_TBCI_CELLWIDTH]
-            ELSEIF cType == "L"
+            ElseIf cType == "L"
                aCol[_TBCI_CELLPOS] := Int((aCol[_TBCI_COLWIDTH] - aCol[_TBCI_CELLWIDTH]) / 2)
-            ENDIF
-         ENDIF
+            EndIf
+         EndIf
 #ifdef HB_CLP_STRICT
          /* This is bug in CA-Cl*pper TBrowse. It causes that column
           * is not well centered when picture increase the field size
@@ -1367,34 +1367,34 @@ METHOD TBrowse:doConfigure()
           * TBrowse data becomes corrupted. I do not want to replicate
           * it. [druzus]
           */
-         IF cType == "L"
+         If cType == "L"
             aCol[_TBCI_CELLPOS] := Int(aCol[_TBCI_COLWIDTH] / 2)
-         ENDIF
+         EndIf
 #endif
-      ENDIF
+      EndIf
    Next
 
    nHeight := Max(_TBR_COORD(::n_Bottom) - _TBR_COORD(::n_Top), 0)
-   IF lHeadSep .AND. nHeight > 0
+   If lHeadSep .AND. nHeight > 0
       --nHeight
-   ELSE
+   Else
       lHeadSep := False
-   ENDIF
-   IF lFootSep .AND. nHeight > 0
+   EndIf
+   If lFootSep .AND. nHeight > 0
       --nHeight
-   ELSE
+   Else
       lFootSep := False
-   ENDIF
-   IF nHeadHeight >= nHeight
+   EndIf
+   If nHeadHeight >= nHeight
       nHeadHeight := nHeight
       nHeight := 0
-   ELSE
+   Else
       nHeight -= nHeadHeight
-   ENDIF
-   IF nFootHeight >= nHeight
+   EndIf
+   If nFootHeight >= nHeight
       nFootHeight := nHeight
       nHeight := 0
-   ENDIF
+   EndIf
    ::lHeadSep := lHeadSep
    ::nHeadHeight := nHeadHeight
    ::nFootHeight := nFootHeight
@@ -1403,18 +1403,18 @@ METHOD TBrowse:doConfigure()
    /* update headings to maximum size and missing head/foot separators */
    For Each aCol In ::aColData
       aCol[_TBCI_HEADING] := Replicate(_TBR_CHR_LINEDELIMITER, nHeadHeight - hb_tokenCount(aCol[_TBCI_HEADING], _TBR_CHR_LINEDELIMITER)) + aCol[_TBCI_HEADING]
-      IF lHeadSep .AND. aCol[_TBCI_HEADSEP] == ""
+      If lHeadSep .AND. aCol[_TBCI_HEADSEP] == ""
          aCol[_TBCI_HEADSEP] := " "
-      ENDIF
-      IF lFootSep .AND. aCol[_TBCI_FOOTSEP] == ""
+      EndIf
+      If lFootSep .AND. aCol[_TBCI_FOOTSEP] == ""
          aCol[_TBCI_FOOTSEP] := " "
-      ENDIF
+      EndIf
    Next
 
    nRowCount := ::rowCount
-   IF nRowCount == 0
+   If nRowCount == 0
       _GENLIMITRTE()
-   ENDIF
+   EndIf
 
    /* create new record buffer */
    ASize(::aCellStatus, nRowCount)
@@ -1424,16 +1424,16 @@ METHOD TBrowse:doConfigure()
    AFill(::aCellStatus, False)
    AFill(::aDispStatus, True)
    For Each aVal, aCol In ::aCellValues, ::aCellColors
-      IF aVal == NIL
+      If aVal == NIL
          aVal := Array(nColCount)
-      ELSE
+      Else
          ASize(aVal, nColCount)
-      ENDIF
-      IF aCol == NIL
+      EndIf
+      If aCol == NIL
          aCol := Array(nColCount)
-      ELSE
+      Else
          ASize(aCol, nColCount)
-      ENDIF
+      EndIf
    Next
 
    ::lStable := False
@@ -1452,11 +1452,11 @@ METHOD TBrowse:doConfigure()
 
    ::nLastPos := 0
 
-   IF ::nRowPos > nRowCount
+   If ::nRowPos > nRowCount
       ::nRowPos := nRowCount
-   ELSEIF ::nRowPos < 1
+   ElseIf ::nRowPos < 1
       ::nRowPos := 1
-   ENDIF
+   EndIf
 
    ::nBufferPos := ::nRowPos
 
@@ -1489,28 +1489,28 @@ Static Function _DECODE_FH(cName, nHeight, nWidth)
    Local i
 
    nHeight := nWidth := 0
-   IF hb_IsString(cName)
+   If hb_IsString(cName)
 
-      IF Len(cName) > 0
+      If Len(cName) > 0
          /* When last character of heading/footing is ';' then CA-Cl*pper
           * does not calculate it as separator
           */
-         IF Right(cName, 1) == _TBR_CHR_LINEDELIMITER
+         If Right(cName, 1) == _TBR_CHR_LINEDELIMITER
             cName := hb_StrShrink(cName)
-         ENDIF
+         EndIf
          nHeight := hb_tokenCount(cName, _TBR_CHR_LINEDELIMITER)
          For i := 1 To nHeight
             nWidth := Max(nWidth, Len(hb_tokenGet(cName, i, _TBR_CHR_LINEDELIMITER)))
          Next
-      ENDIF
+      EndIf
 
-   ELSE
+   Else
       /* CA-Cl*per bug, it accepts non character values though cannot
        * display them properly
        */
       /* nHeight := 1 */
       cName := ""
-   ENDIF
+   EndIf
 
    Return nHeight != 0
 
@@ -1523,35 +1523,35 @@ Static Function _MAXFREEZE(nColumns, aColData, nWidth)
    Local nColWidth
    Local nTot
 
-   IF nColumns > Len(aColData) .OR. nColumns < 1
+   If nColumns > Len(aColData) .OR. nColumns < 1
       Return 0
-   ENDIF
+   EndIf
 
    nTot := nWidth
    lFirst := True
    For nCol := 1 To nColumns
       aCol := aColData[nCol]
-      IF aCol[_TBCI_CELLWIDTH] > 0
+      If aCol[_TBCI_CELLWIDTH] > 0
          nColWidth := aCol[_TBCI_COLWIDTH]
-         IF lFirst
+         If lFirst
             lFirst := False
-         ELSE
+         Else
             nColWidth += aCol[_TBCI_SEPWIDTH]
-         ENDIF
-         IF (nWidth -= nColWidth) < 0
+         EndIf
+         If (nWidth -= nColWidth) < 0
             Exit
-         ENDIF
-      ENDIF
+         EndIf
+      EndIf
    Next
 
    /* CA-Cl*pper allows to freeze all columns only when they
     * are fully visible, otherwise it reserves at least one
     * character for 1st unfrozen column [druzus]
     */
-   IF nWidth > 0 .OR. nWidth == 0 .AND. _NEXTCOLUMN(aColData, nColumns + 1) == 0
+   If nWidth > 0 .OR. nWidth == 0 .AND. _NEXTCOLUMN(aColData, nColumns + 1) == 0
 
       Return nColumns
-   ENDIF
+   EndIf
 
    nWidth := nTot
 
@@ -1564,9 +1564,9 @@ Static Function _NEXTCOLUMN(aColData, nCol)
 
    Do While nCol <= Len(aColData)
       aCol := aColData[nCol]
-      IF aCol[_TBCI_CELLWIDTH] > 0
+      If aCol[_TBCI_CELLWIDTH] > 0
          Return nCol
-      ENDIF
+      EndIf
       ++nCol
    EndDo
 
@@ -1579,9 +1579,9 @@ Static Function _PREVCOLUMN(aColData, nCol)
 
    Do While nCol >= 1
       aCol := aColData[nCol]
-      IF aCol[_TBCI_CELLWIDTH] > 0
+      If aCol[_TBCI_CELLWIDTH] > 0
          Return nCol
-      ENDIF
+      EndIf
       --nCol
    EndDo
 
@@ -1595,35 +1595,35 @@ Static Function _SETCOLUMNS(nFrom, nTo, nStep, aColData, nFirst, nWidth, lFirst)
    Local nColWidth
    Local nLast := 0
 
-   IF nWidth > 0
+   If nWidth > 0
       For nCol := nFrom To nTo Step nStep
          aCol := aColData[nCol]
-         IF aCol[_TBCI_CELLWIDTH] > 0
-            IF nFirst == 0 .OR. nCol == nFirst
+         If aCol[_TBCI_CELLWIDTH] > 0
+            If nFirst == 0 .OR. nCol == nFirst
                nColWidth := aCol[_TBCI_COLWIDTH]
-            ELSEIF nCol < nFirst
+            ElseIf nCol < nFirst
                nColWidth := aCol[_TBCI_COLWIDTH] + aColData[nFirst][_TBCI_SEPWIDTH]
-            ELSE
+            Else
                nColWidth := aCol[_TBCI_COLWIDTH] + aCol[_TBCI_SEPWIDTH]
-            ENDIF
-            IF nWidth >= nColWidth
+            EndIf
+            If nWidth >= nColWidth
                nLast := nCol
                nWidth -= nColWidth
                lFirst := False
-               IF nFirst == 0 .OR. nCol < nFirst
+               If nFirst == 0 .OR. nCol < nFirst
                   nFirst := nCol
-               ENDIF
-            ELSE
-               IF lFirst
+               EndIf
+            Else
+               If lFirst
                   nLast := nCol
                   nWidth := 0
                   lFirst := False
-               ENDIF
+               EndIf
                Exit
-            ENDIF
-         ENDIF
+            EndIf
+         EndIf
       Next
-   ENDIF
+   EndIf
 
    Return IIf(nLast == 0, nFrom - nStep, nLast)
 
@@ -1648,49 +1648,49 @@ Static Procedure _SETVISIBLE(aColData, nWidth, nFrozen, nLeft, nRight)
     * Using linkers like EXOSPACE with memory protection it causes
     * application crash with GPF. [druzus]
     */
-   IF nColCount == 0 .OR. _NEXTCOLUMN(aColData, 1) == 0
+   If nColCount == 0 .OR. _NEXTCOLUMN(aColData, 1) == 0
       nLeft := nRight := 0
-   ELSE
+   Else
       /* This algorithms keeps CA-Cl*pper precedence in visible column
        * updating. It's also important for proper working panLeft and
        * panRight methods which use leftVisible and rightVisible values
        * for horizontal scrolling just like in CA-Cl*pper. [druzus]
        */
-      IF nWidth >= 1
+      If nWidth >= 1
          lRight := nRight > nFrozen .AND. nRight <= nColCount .AND. aColData[nRight][_TBCI_CELLWIDTH] > 0
          lLeft  := nLeft > nFrozen .AND. nLeft <= nColCount .AND. aColData[nLeft][_TBCI_CELLWIDTH] > 0
-         IF !lLeft
-            IF lRight
-               IF (nLeft := _PREVCOLUMN(aColData, nRight)) < nFrozen
+         If !lLeft
+            If lRight
+               If (nLeft := _PREVCOLUMN(aColData, nRight)) < nFrozen
                   nLeft := nRight
-               ENDIF
-            ELSE
+               EndIf
+            Else
                nPos := _NEXTCOLUMN(aColData, Max(nLeft + 1, nFrozen + 1))
-               IF nPos == 0
+               If nPos == 0
                   nPos := _PREVCOLUMN(aColData, Min(nColCount, nLeft - 1))
-               ENDIF
-               IF nPos > nFrozen
+               EndIf
+               If nPos > nFrozen
                   nLeft := nPos
                   lLeft := True
-               ENDIF
-            ENDIF
-         ENDIF
+               EndIf
+            EndIf
+         EndIf
          lFirst := True
          nFirst := _PREVCOLUMN(aColData, nFrozen)
-      ELSE
+      Else
          lLeft := lRight := False
-      ENDIF
-      IF lLeft
+      EndIf
+      If lLeft
          nRight := _SETCOLUMNS(nLeft, nColCount, 1, aColData, @nFirst, @nWidth, @lFirst)
          nLeft := _SETCOLUMNS(nLeft - 1, nFrozen + 1, -1, aColData, @nFirst, @nWidth, @lFirst)
-      ELSEIF lRight
+      ElseIf lRight
          nLeft := _SETCOLUMNS(nRight, nFrozen + 1, -1, aColData, @nFirst, @nWidth, @lFirst)
          nRight := _SETCOLUMNS(nRight + 1, nColCount, 1, aColData, @nFirst, @nWidth, @lFirst)
-      ELSE
+      Else
          nLeft := nFrozen + 1
          nRight := nFrozen
-      ENDIF
-   ENDIF
+      EndIf
+   EndIf
 
    Return
 
@@ -1710,7 +1710,7 @@ METHOD TBrowse:setVisible()
    Local aCol
 
    nColPos := ::nColPos
-   IF nColPos < 1 .OR. nColPos > ::colCount .OR. ::nLastPos != nColPos .OR. ;
+   If nColPos < 1 .OR. nColPos > ::colCount .OR. ::nLastPos != nColPos .OR. ;
       ::lFrames .OR. ::nLeftVisible == 0 .OR. ::nRightVisible == 0 .OR. ;
       ::aColData[nColPos][_TBCI_COLPOS] == NIL
 
@@ -1718,43 +1718,43 @@ METHOD TBrowse:setVisible()
       nWidth := _TBR_COORD(::n_Right) - _TBR_COORD(::n_Left) + 1
       nColumns := Len(::aColData)
 
-      IF nColPos > nColumns
+      If nColPos > nColumns
          ::nColPos := nColumns
          ::nLeftVisible := nColumns
          ::nRightVisible := nColumns
-      ELSEIF ::nColPos < 1
+      ElseIf ::nColPos < 1
          ::nColPos := 1
          ::nLeftVisible := 1
          ::nRightVisible := 1
-      ELSEIF nColPos != ::nLastPos
-         IF nColPos > ::nRightVisible
+      ElseIf nColPos != ::nLastPos
+         If nColPos > ::nRightVisible
             ::nRightVisible := ::nColPos
             ::nLeftVisible := 0
-         ELSEIF nColPos < ::nLeftVisible
+         ElseIf nColPos < ::nLeftVisible
             ::nLeftVisible := ::nColPos
             ::nRightVisible := 0
-         ENDIF
-      ELSEIF ::nColPos <= ::nFrozen .AND. ::nLeftVisible == 0
+         EndIf
+      ElseIf ::nColPos <= ::nFrozen .AND. ::nLeftVisible == 0
          nCol := _NEXTCOLUMN(::aColData, ::nFrozen + 1)
          ::nColPos := IIf(nCol == 0, nColumns, nCol)
-      ENDIF
+      EndIf
 
       _SETVISIBLE(::aColData, @nWidth, @::nFrozen, @::nLeftVisible, @::nRightVisible)
 
-      IF ::nColPos > ::nRightVisible
+      If ::nColPos > ::nRightVisible
          ::nColPos := ::nRightVisible
-      ELSEIF ::nColPos > ::nFrozen .AND. ::nColPos < ::nLeftVisible
+      ElseIf ::nColPos > ::nFrozen .AND. ::nColPos < ::nLeftVisible
          ::nColPos := ::nLeftVisible
-      ENDIF
+      EndIf
 
 #if 0
       /* Always try to locate visible column.
        * CA-Cl*pper does not have such condition. [druzus]
        */
-      IF ::nColPos >= 1 .AND. ::aColData[::nColPos][_TBCI_CELLWIDTH] <= 0
+      If ::nColPos >= 1 .AND. ::aColData[::nColPos][_TBCI_CELLWIDTH] <= 0
          nCol := _PREVCOLUMN(::aColData, ::nColPos - 1)
          ::nColPos := IIf(nCol == 0, _NEXTCOLUMN(::aColData, ::nColPos + 1), nCol)
-      ENDIF
+      EndIf
 #endif
 
       /* update column size and positions on the screen */
@@ -1762,47 +1762,47 @@ METHOD TBrowse:setVisible()
       lFirst := True
       For nCol := 1 To ::nRightVisible
          aCol := ::aColData[nCol]
-         IF aCol[_TBCI_CELLWIDTH] > 0 .AND. (nCol <= ::nFrozen .OR. nCol >= ::nLeftVisible)
+         If aCol[_TBCI_CELLWIDTH] > 0 .AND. (nCol <= ::nFrozen .OR. nCol >= ::nLeftVisible)
 
             nFrozen := IIf(nCol == ::nLeftVisible, Int(nWidth / 2), 0)
             nColPos := nLeft += nFrozen
             nLeft += aCol[_TBCI_COLWIDTH]
-            IF lFirst
+            If lFirst
                lFirst := False
-            ELSE
+            Else
                nLeft += aCol[_TBCI_SEPWIDTH]
-            ENDIF
+            EndIf
             nLast := IIf(nCol == ::nRightVisible, _TBR_COORD(::n_Right) - nLeft + 1, 0)
 
-            IF aCol[_TBCI_COLPOS] != nColPos .OR. aCol[_TBCI_FROZENSPACE] != nFrozen .OR. aCol[_TBCI_LASTSPACE] != nLast
+            If aCol[_TBCI_COLPOS] != nColPos .OR. aCol[_TBCI_FROZENSPACE] != nFrozen .OR. aCol[_TBCI_LASTSPACE] != nLast
 
                lFrames := True
                aCol[_TBCI_COLPOS     ] := nColPos
                aCol[_TBCI_FROZENSPACE] := nFrozen
                aCol[_TBCI_LASTSPACE  ] := nLast
-            ENDIF
-         ELSE
-            IF aCol[_TBCI_COLPOS] != NIL
+            EndIf
+         Else
+            If aCol[_TBCI_COLPOS] != NIL
                lFrames := True
-            ENDIF
+            EndIf
             aCol[_TBCI_COLPOS] := NIL
-         ENDIF
+         EndIf
       Next
       For nCol := ::nRightVisible + 1 To nColumns
          aCol := ::aColData[nCol]
-         IF aCol[_TBCI_COLPOS] != NIL
+         If aCol[_TBCI_COLPOS] != NIL
             lFrames := True
-         ENDIF
+         EndIf
          aCol[_TBCI_COLPOS] := NIL
       Next
 
       ::nLastPos := ::nColPos
 
-      IF lFrames
+      If lFrames
          ::lFrames := True
-      ENDIF
+      EndIf
 
-   ENDIF
+   EndIf
 
    Return Self
 
@@ -1812,23 +1812,23 @@ METHOD TBrowse:hiLite()
    Local cValue
    Local cColor
 
-   IF ::nConfigure != 0
+   If ::nConfigure != 0
       ::doConfigure()
-   ENDIF
+   EndIf
 
    DispBegin()
 
-   IF ::setCursorPos()
-      IF (cValue := ::cellValue(::nRowPos, ::nColPos)) != NIL
+   If ::setCursorPos()
+      If (cValue := ::cellValue(::nRowPos, ::nColPos)) != NIL
          cColor := ::colorValue(::cellColor(::nRowPos, ::nColPos)[_TBC_CLR_SELECTED])
-         IF ::n_Col + Len(cValue) > _TBR_COORD(::n_Right)
+         If ::n_Col + Len(cValue) > _TBR_COORD(::n_Right)
             cValue := Left(cValue, _TBR_COORD(::n_Right) - ::n_Col + 1)
-         ENDIF
+         EndIf
          hb_DispOutAt(::n_Row, ::n_Col, cValue, cColor)
          SetPos(::n_Row, ::n_Col)
          ::lHiLited := True
-      ENDIF
-   ENDIF
+      EndIf
+   EndIf
 
    DispEnd()
 
@@ -1840,22 +1840,22 @@ METHOD TBrowse:deHilite()
    Local cValue
    Local cColor
 
-   IF ::nConfigure != 0
+   If ::nConfigure != 0
       ::doConfigure()
-   ENDIF
+   EndIf
 
    DispBegin()
 
-   IF ::setCursorPos()
-      IF (cValue := ::cellValue(::nRowPos, ::nColPos)) != NIL
+   If ::setCursorPos()
+      If (cValue := ::cellValue(::nRowPos, ::nColPos)) != NIL
          cColor := ::colorValue(::cellColor(::nRowPos, ::nColPos)[_TBC_CLR_STANDARD])
-         IF ::n_Col + Len(cValue) > _TBR_COORD(::n_Right)
+         If ::n_Col + Len(cValue) > _TBR_COORD(::n_Right)
             cValue := Left(cValue, _TBR_COORD(::n_Right) - ::n_Col + 1)
-         ENDIF
+         EndIf
          hb_DispOutAt(::n_Row, ::n_Col, cValue, cColor)
          SetPos(::n_Row, ::n_Col)
-      ENDIF
-   ENDIF
+      EndIf
+   EndIf
    ::lHiLited := False
 
    DispEnd()
@@ -1866,13 +1866,13 @@ METHOD TBrowse:deHilite()
 /* Returns the display width of a particular column */
 METHOD TBrowse:colWidth(nColumn)
 
-   IF ::nConfigure != 0
+   If ::nConfigure != 0
       ::doConfigure()
-   ENDIF
+   EndIf
 
-   IF hb_IsNumeric(nColumn) .AND. nColumn >= 1 .AND. nColumn <= ::colCount
+   If hb_IsNumeric(nColumn) .AND. nColumn >= 1 .AND. nColumn <= ::colCount
       Return ::aColData[nColumn][_TBCI_COLWIDTH]
-   ENDIF
+   EndIf
 
    Return 0
 
@@ -1880,9 +1880,9 @@ METHOD TBrowse:colWidth(nColumn)
 /* get number of frozen columns */
 METHOD TBrowse:getFrozen()
 
-   IF ::nConfigure != 0
+   If ::nConfigure != 0
       ::doConfigure()
-   ENDIF
+   EndIf
 
    Return ::nFrozen
 
@@ -1892,14 +1892,14 @@ METHOD TBrowse:freeze(nColumns)
 
    Local nCols
 
-   IF ::nConfigure != 0
+   If ::nConfigure != 0
       ::doConfigure()
-   ENDIF
+   EndIf
 
-   IF hb_IsNumeric(nColumns)
+   If hb_IsNumeric(nColumns)
 
       nCols := Int(nColumns)
-      IF _MAXFREEZE(nCols, ::aColData, _TBR_COORD(::n_Right) - _TBR_COORD(::n_Left) + 1) == nCols
+      If _MAXFREEZE(nCols, ::aColData, _TBR_COORD(::n_Right) - _TBR_COORD(::n_Left) + 1) == nCols
 
          ::nFrozen := nCols
          ::lFrames := True
@@ -1908,10 +1908,10 @@ METHOD TBrowse:freeze(nColumns)
           * colPos repositioning. [druzus]
           */
          _SETVISIBLE(::aColData, _TBR_COORD(::n_Right) - _TBR_COORD(::n_Left) + 1, @::nFrozen, @::nLeftVisible, @::nRightVisible)
-      ENDIF
+      EndIf
       /* NOTE: CA-Cl*pper compatible behaviour. [vszakats] */
       Return nCols
-   ENDIF
+   EndIf
 
    Return ::nFrozen
 
@@ -1919,10 +1919,10 @@ METHOD TBrowse:freeze(nColumns)
 /* get/set string value with color table for the TBrowse display */
 METHOD TBrowse:colorSpec(cColorSpec)
 
-   IF cColorSpec != NIL
+   If cColorSpec != NIL
       ::cColorSpec := __eInstVar53(Self, "COLORSPEC", cColorSpec, "C", 1001)
       ::configure(_TBR_CONF_COLORS)
-   ENDIF
+   EndIf
 
    Return ::cColorSpec
 
@@ -1935,9 +1935,9 @@ METHOD TBrowse:rowCount()
 
    Local nRows
 
-   IF ::nConfigure != 0
+   If ::nConfigure != 0
       ::doConfigure()
-   ENDIF
+   EndIf
 
    nRows := _TBR_COORD(::n_Bottom) - _TBR_COORD(::n_Top) + 1 - ;
             ::nHeadHeight - IIf(::lHeadSep, 1, 0) - ;
@@ -1954,23 +1954,23 @@ METHOD TBrowse:setRowPos(nRowPos)
    Local nRow
    Local nRowCount := ::rowCount    /* executes doConfigure internally */
 
-   IF hb_IsNumeric(nRowPos)
+   If hb_IsNumeric(nRowPos)
       nRow := Int(nRowPos)
       ::nRowPos := IIf(nRow > nRowCount, nRowCount, IIf(nRow < 1, 1, nRow))
       Return nRow
-   ELSE
+   Else
       ::nRowPos := Min(nRowCount, 1)
       Return 0
-   ENDIF
+   EndIf
 
    Return ::nRowPos
 
 
 METHOD TBrowse:getRowPos()
 
-   IF ::nConfigure != 0
+   If ::nConfigure != 0
       ::doConfigure()
-   ENDIF
+   EndIf
 
    Return ::nRowPos
 
@@ -1980,46 +1980,46 @@ METHOD TBrowse:getRowPos()
          [vszakats] */
 METHOD TBrowse:setColPos(nColPos)
 
-   IF ::nConfigure != 0
+   If ::nConfigure != 0
       ::doConfigure()
-   ENDIF
+   EndIf
 
-   IF hb_IsNumeric(nColPos)
+   If hb_IsNumeric(nColPos)
       ::nColPos := nColPos
-   ELSE
+   Else
       ::nColPos := 0
-   ENDIF
+   EndIf
 
    Return ::nColPos
 
 
 METHOD TBrowse:getColPos()
 
-   IF ::nConfigure != 0
+   If ::nConfigure != 0
       ::doConfigure()
-   ENDIF
+   EndIf
 
    Return ::nColPos
 
 
 METHOD TBrowse:getTopFlag()
 
-   IF ::nConfigure != 0
+   If ::nConfigure != 0
       ::doConfigure()
-   ENDIF
+   EndIf
 
    Return ::lHitTop
 
 
 METHOD TBrowse:setTopFlag(lTop)
 
-   IF ::nConfigure != 0
+   If ::nConfigure != 0
       ::doConfigure()
-   ENDIF
+   EndIf
 
-   IF !hb_IsLogical(lTop)
+   If !hb_IsLogical(lTop)
       Return True
-   ENDIF
+   EndIf
 
    ::lHitTop := lTop
 
@@ -2028,22 +2028,22 @@ METHOD TBrowse:setTopFlag(lTop)
 
 METHOD TBrowse:getBottomFlag()
 
-   IF ::nConfigure != 0
+   If ::nConfigure != 0
       ::doConfigure()
-   ENDIF
+   EndIf
 
    Return ::lHitBottom
 
 
 METHOD TBrowse:setBottomFlag(lBottom)
 
-   IF ::nConfigure != 0
+   If ::nConfigure != 0
       ::doConfigure()
-   ENDIF
+   EndIf
 
-   IF !hb_IsLogical(lBottom)
+   If !hb_IsLogical(lBottom)
       Return True
-   ENDIF
+   EndIf
 
    ::lHitBottom := lBottom
 
@@ -2052,22 +2052,22 @@ METHOD TBrowse:setBottomFlag(lBottom)
 
 METHOD TBrowse:getAutoLite()
 
-   IF ::nConfigure != 0
+   If ::nConfigure != 0
       ::doConfigure()
-   ENDIF
+   EndIf
 
    Return ::lAutoLite
 
 
 METHOD TBrowse:setAutoLite(lAutoLite)
 
-   IF ::nConfigure != 0
+   If ::nConfigure != 0
       ::doConfigure()
-   ENDIF
+   EndIf
 
-   IF !hb_IsLogical(lAutoLite)
+   If !hb_IsLogical(lAutoLite)
       Return True
-   ENDIF
+   EndIf
 
    ::lAutoLite := lAutoLite
 
@@ -2076,22 +2076,22 @@ METHOD TBrowse:setAutoLite(lAutoLite)
 
 METHOD TBrowse:getStableFlag()
 
-   IF ::nConfigure != 0
+   If ::nConfigure != 0
       ::doConfigure()
-   ENDIF
+   EndIf
 
    Return ::lStable
 
 
 METHOD TBrowse:setStableFlag(lStable)
 
-   IF ::nConfigure != 0
+   If ::nConfigure != 0
       ::doConfigure()
-   ENDIF
+   EndIf
 
-   IF !hb_IsLogical(lStable)
+   If !hb_IsLogical(lStable)
       Return True
-   ENDIF
+   EndIf
 
    ::lStable := lStable
 
@@ -2100,18 +2100,18 @@ METHOD TBrowse:setStableFlag(lStable)
 
 METHOD TBrowse:leftVisible()
 
-   IF ::nConfigure != 0
+   If ::nConfigure != 0
       ::doConfigure()
-   ENDIF
+   EndIf
 
    Return ::nLeftVisible
 
 
 METHOD TBrowse:rightVisible()
 
-   IF ::nConfigure != 0
+   If ::nConfigure != 0
       ::doConfigure()
-   ENDIF
+   EndIf
 
    Return ::nRightVisible
 
@@ -2134,13 +2134,13 @@ METHOD TBrowse:delColumn(nColumn)
 
    /* NOTE: CA-Cl*pper doesn't check the parameters. */
 #ifndef HB_CLP_STRICT
-   IF nColumn >= 1 .AND. nColumn <= ::colCount
+   If nColumn >= 1 .AND. nColumn <= ::colCount
 #endif
       oCol := ::columns[nColumn]
       hb_ADel(::columns, nColumn, True)
       ::configure(_TBR_CONF_COLUMNS)
 #ifndef HB_CLP_STRICT
-   ENDIF
+   EndIf
 #endif
 
    Return oCol
@@ -2151,12 +2151,12 @@ METHOD TBrowse:insColumn(nColumn, oCol)
 
    /* NOTE: CA-Cl*pper doesn't check the parameters. */
 #ifndef HB_CLP_STRICT
-   IF nColumn >= 1 .AND. nColumn <= ::colCount + 1
+   If nColumn >= 1 .AND. nColumn <= ::colCount + 1
 #endif
       hb_AIns(::columns, nColumn, oCol, True)
       ::configure(_TBR_CONF_COLUMNS)
 #ifndef HB_CLP_STRICT
-   ENDIF
+   EndIf
 #endif
 
    Return oCol
@@ -2167,7 +2167,7 @@ METHOD TBrowse:setColumn(nColumn, oCol)
 
    Local oPrevCol
 
-   IF nColumn != NIL .AND. oCol != NIL
+   If nColumn != NIL .AND. oCol != NIL
 
       nColumn := __eInstVar53(Self, "COLUMN", nColumn, "N", 1001)
       oCol := __eInstVar53(Self, "COLUMN", oCol, "O", 1001)
@@ -2176,15 +2176,15 @@ METHOD TBrowse:setColumn(nColumn, oCol)
                but crashes instead. */
 
 #ifndef HB_CLP_STRICT
-      IF nColumn >= 1 .AND. nColumn <= ::colCount
+      If nColumn >= 1 .AND. nColumn <= ::colCount
 #endif
          oPrevCol := ::columns[nColumn]
          ::columns[nColumn] := oCol
          ::configure(_TBR_CONF_COLUMNS)
 #ifndef HB_CLP_STRICT
-      ENDIF
+      EndIf
 #endif
-   ENDIF
+   EndIf
 
    /* NOTE: CA-Cl*pper 5.2 NG says this will return the previously set
             column, but it's returning Self instead. In C5.3 this bug
@@ -2208,77 +2208,77 @@ METHOD TBrowse:getColumn(nColumn)
 
 METHOD TBrowse:footSep(cFootSep)
 
-   IF cFootSep != NIL
+   If cFootSep != NIL
       ::cFootSep := __eInstVar53(Self, "FOOTSEP", cFootSep, "C", 1001)
-   ENDIF
+   EndIf
 
    Return ::cFootSep
 
 
 METHOD TBrowse:colSep(cColSep)
 
-   IF cColSep != NIL
+   If cColSep != NIL
       ::cColSep := __eInstVar53(Self, "COLSEP", cColSep, "C", 1001)
-   ENDIF
+   EndIf
 
    Return ::cColSep
 
 
 METHOD TBrowse:headSep(cHeadSep)
 
-   IF cHeadSep != NIL
+   If cHeadSep != NIL
       ::cHeadSep := __eInstVar53(Self, "HEADSEP", cHeadSep, "C", 1001)
-   ENDIF
+   EndIf
 
    Return ::cHeadSep
 
 
 METHOD TBrowse:skipBlock(bSkipBlock)
 
-   IF bSkipBlock != NIL
+   If bSkipBlock != NIL
       ::bSkipBlock := __eInstVar53(Self, "SKIPBLOCK", bSkipBlock, "B", 1001)
-   ENDIF
+   EndIf
 
    Return ::bSkipBlock
 
 
 METHOD TBrowse:goTopBlock(bBlock)
 
-   IF bBlock != NIL
+   If bBlock != NIL
       ::bGoTopBlock := __eInstVar53(Self, "GOTOPBLOCK", bBlock, "B", 1001)
-   ENDIF
+   EndIf
 
    Return ::bGoTopBlock
 
 
 METHOD TBrowse:goBottomBlock(bBlock)
 
-   IF bBlock != NIL
+   If bBlock != NIL
       /* NOTE: In CA-Cl*pper the string is: "GOBOTTOMBL" */
       ::bGoBottomBlock := __eInstVar53(Self, "GOBOTTOMBLOCK", bBlock, "B", 1001)
-   ENDIF
+   EndIf
 
    Return ::bGoBottomBlock
 
 
 METHOD TBrowse:nTop(nTop)
 
-   IF nTop != NIL
+   If nTop != NIL
 #ifdef HB_COMPAT_C53
       ::n_Top := __eInstVar53(Self, "NTOP", nTop, "N", 1001)
-      IF !Empty(::cBorder)
+      If !Empty(::cBorder)
          ::n_Top++
-      ENDIF
+      EndIf
 #else
       ::n_Top := __eInstVar53(Self, "NTOP", nTop, "N", 1001, {|o, x|HB_SYMBOL_UNUSED(o), x >= 0})
 #endif
       ::configure(_TBR_CONF_COLUMNS)
-   ENDIF
+   EndIf
 
 #ifdef HB_COMPAT_C53
-   IF !Empty(::cBorder)
+   If !Empty(::cBorder)
       Return ::n_Top - 1
-   ENDIF
+   EndIf
 #endif
 
    Return ::n_Top
@@ -2286,22 +2286,22 @@ METHOD TBrowse:nTop(nTop)
 
 METHOD TBrowse:nLeft(nLeft)
 
-   IF nLeft != NIL
+   If nLeft != NIL
 #ifdef HB_COMPAT_C53
       ::n_Left := __eInstVar53(Self, "NLEFT", nLeft, "N", 1001)
-      IF !Empty(::cBorder)
+      If !Empty(::cBorder)
          ::n_Left++
-      ENDIF
+      EndIf
 #else
       ::n_Left := __eInstVar53(Self, "NLEFT", nLeft, "N", 1001, {|o, x|HB_SYMBOL_UNUSED(o), x >= 0})
 #endif
       ::configure(_TBR_CONF_COLUMNS)
-   ENDIF
+   EndIf
 
 #ifdef HB_COMPAT_C53
-   IF !Empty(::cBorder)
+   If !Empty(::cBorder)
       Return ::n_Left - 1
-   ENDIF
+   EndIf
 #endif
 
    Return ::n_Left
@@ -2309,20 +2309,20 @@ METHOD TBrowse:nLeft(nLeft)
 
 METHOD TBrowse:nBottom(nBottom)
 
-   IF nBottom != NIL
+   If nBottom != NIL
       ::n_Bottom := __eInstVar53(Self, "NBOTTOM", nBottom, "N", 1001, {|o, x|x >= o:nTop})
 #ifdef HB_COMPAT_C53
-      IF !Empty(::cBorder)
+      If !Empty(::cBorder)
          ::n_Bottom--
-      ENDIF
+      EndIf
 #endif
       ::configure(_TBR_CONF_COLUMNS)
-   ENDIF
+   EndIf
 
 #ifdef HB_COMPAT_C53
-   IF !Empty(::cBorder)
+   If !Empty(::cBorder)
       Return ::n_Bottom + 1
-   ENDIF
+   EndIf
 #endif
 
    Return ::n_Bottom
@@ -2330,20 +2330,20 @@ METHOD TBrowse:nBottom(nBottom)
 
 METHOD TBrowse:nRight(nRight)
 
-   IF nRight != NIL
+   If nRight != NIL
       ::n_Right := __eInstVar53(Self, "NRIGHT", nRight, "N", 1001, {|o, x|x >= o:nLeft})
 #ifdef HB_COMPAT_C53
-      IF !Empty(::cBorder)
+      If !Empty(::cBorder)
          ::n_Right--
-      ENDIF
+      EndIf
 #endif
       ::configure(_TBR_CONF_COLUMNS)
-   ENDIF
+   EndIf
 
 #ifdef HB_COMPAT_C53
-   IF !Empty(::cBorder)
+   If !Empty(::cBorder)
       Return ::n_Right + 1
-   ENDIF
+   EndIf
 #endif
 
    Return ::n_Right
@@ -2351,18 +2351,18 @@ METHOD TBrowse:nRight(nRight)
 #ifdef HB_COMPAT_C53
 METHOD TBrowse:nRow()
 
-   IF ::nConfigure != 0
+   If ::nConfigure != 0
       ::doConfigure()
-   ENDIF
+   EndIf
 
    Return ::n_Row
 
 
 METHOD TBrowse:nCol()
 
-   IF ::nConfigure != 0
+   If ::nConfigure != 0
       ::doConfigure()
-   ENDIF
+   EndIf
 
    Return ::n_Col
 
@@ -2378,9 +2378,9 @@ METHOD TBrowse:hitTest(mRow, mCol)
    Local lFirst
    Local aCol
 
-   IF ::nConfigure != 0
+   If ::nConfigure != 0
       ::doConfigure()
-   ENDIF
+   EndIf
 
 #ifdef HB_BRW_STATICMOUSE
    /* This is not CA-Cl*pper compatible, in Clipper ::mRowPos and ::mColPos
@@ -2389,50 +2389,50 @@ METHOD TBrowse:hitTest(mRow, mCol)
    ::mRowPos := ::mColPos := 0
 #endif
 
-   IF !hb_IsNumeric(mRow) .OR. !hb_IsNumeric(mCol) .OR. ;
+   If !hb_IsNumeric(mRow) .OR. !hb_IsNumeric(mCol) .OR. ;
       mRow < (nTop    := _TBR_COORD(::n_Top)) .OR. ;
       mRow > (nBottom := _TBR_COORD(::n_Bottom)) .OR. ;
       mCol < (nLeft   := _TBR_COORD(::n_Left)) .OR. ;
       mCol > (nRight  := _TBR_COORD(::n_Right))
       Return HTNOWHERE
-   ENDIF
+   EndIf
 
    nRet := HTNOWHERE
 
-   IF !Empty(::cBorder)
-      IF mRow == nTop - 1
-         IF mCol == nLeft - 1
+   If !Empty(::cBorder)
+      If mRow == nTop - 1
+         If mCol == nLeft - 1
             nRet := HTTOPLEFT
-         ELSEIF mCol == nRight + 1
+         ElseIf mCol == nRight + 1
             nRet := HTTOPRIGHT
-         ELSE
+         Else
             nRet := HTTOP
-         ENDIF
-      ELSEIF mRow == nBottom + 1
-         IF mCol == nLeft - 1
+         EndIf
+      ElseIf mRow == nBottom + 1
+         If mCol == nLeft - 1
             nRet := HTBOTTOMLEFT
-         ELSEIF mCol == nRight + 1
+         ElseIf mCol == nRight + 1
             nRet := HTBOTTOMRIGHT
-         ELSE
+         Else
             nRet := HTBOTTOM
-         ENDIF
-      ELSEIF mCol == nLeft - 1
+         EndIf
+      ElseIf mCol == nLeft - 1
          nRet := HTLEFT
-      ELSEIF mCol == nRight + 1
+      ElseIf mCol == nRight + 1
          nRet := HTRIGHT
-      ENDIF
-   ENDIF
+      EndIf
+   EndIf
 
-   IF nRet == HTNOWHERE
-      IF mRow < nTop + ::nHeadHeight
+   If nRet == HTNOWHERE
+      If mRow < nTop + ::nHeadHeight
          nRet := HTHEADING
-      ELSEIF ::lHeadSep .AND. mRow == nTop + ::nHeadHeight
+      ElseIf ::lHeadSep .AND. mRow == nTop + ::nHeadHeight
          nRet := HTHEADSEP
-      ELSEIF ::lFootSep .AND. mRow == nBottom - ::nFootHeight
+      ElseIf ::lFootSep .AND. mRow == nBottom - ::nFootHeight
          nRet := HTFOOTSEP
-      ELSEIF mRow > nBottom - ::nFootHeight
+      ElseIf mRow > nBottom - ::nFootHeight
          nRet := HTFOOTING
-      ELSE
+      Else
          nRet := HTCELL
 #ifdef HB_BRW_STATICMOUSE
          ::mRowPos := mRow - nTop - ::nHeadHeight - IIf(::lHeadSep, 1, 0)
@@ -2441,33 +2441,33 @@ METHOD TBrowse:hitTest(mRow, mCol)
          nCol := 1
          Do While nCol <= ::nRightVisible
             aCol := ::aColData[nCol]
-            IF aCol[_TBCI_COLPOS] != NIL
-               IF lFirst
+            If aCol[_TBCI_COLPOS] != NIL
+               If lFirst
                   lFirst := False
-               ELSE
+               Else
                   /* NOTE: CA-Cl*pper has bug here, it takes the size of
                    *       next column separator instead of the current one
                    */
-                  IF (nLeft += aCol[_TBCI_SEPWIDTH]) > mCol
+                  If (nLeft += aCol[_TBCI_SEPWIDTH]) > mCol
                      nRet := HTCOLSEP
                      Exit
-                  ENDIF
-               ENDIF
+                  EndIf
+               EndIf
 #ifdef HB_BRW_STATICMOUSE
                ::mColPos := nCol
 #endif
-               IF (nLeft += aCol[_TBCI_COLWIDTH] + aCol[_TBCI_FROZENSPACE] + aCol[_TBCI_LASTSPACE]) > mCol
+               If (nLeft += aCol[_TBCI_COLWIDTH] + aCol[_TBCI_FROZENSPACE] + aCol[_TBCI_LASTSPACE]) > mCol
                   Exit
-               ENDIF
-            ENDIF
-            IF nCol == ::nFrozen .AND. nCol < ::nLeftVisible
+               EndIf
+            EndIf
+            If nCol == ::nFrozen .AND. nCol < ::nLeftVisible
                nCol := ::nLeftVisible
-            ELSE
+            Else
                nCol++
-            ENDIF
+            EndIf
          EndDo
-      ENDIF
-   ENDIF
+      EndIf
+   EndIf
 
    Return nRet
 
@@ -2485,45 +2485,45 @@ Static Procedure _mBrwPos(oBrw, mRow, mCol)
    mRow := MRow()
    mCol := MCol()
 
-   IF mRow >= (nTop    := _TBR_COORD(oBrw:n_Top)) .AND. ;
+   If mRow >= (nTop    := _TBR_COORD(oBrw:n_Top)) .AND. ;
       mRow <= (nBottom := _TBR_COORD(oBrw:n_Bottom)) .AND. ;
       mCol >= (nLeft   := _TBR_COORD(oBrw:n_Left)) .AND. ;
       mCol <= (           _TBR_COORD(oBrw:n_Right))
 
-      IF mRow < nTop + oBrw:nHeadHeight + IIf(oBrw:lHeadSep, 1, 0) .OR. mRow > nBottom - oBrw:nFootHeight - IIf(oBrw:lFootSep, 1, 0)
+      If mRow < nTop + oBrw:nHeadHeight + IIf(oBrw:lHeadSep, 1, 0) .OR. mRow > nBottom - oBrw:nFootHeight - IIf(oBrw:lFootSep, 1, 0)
          mRow := 0
-      ELSE
+      Else
          mRow -= nTop + oBrw:nHeadHeight - IIf(oBrw:lHeadSep, 0, 1)
-      ENDIF
+      EndIf
 
       nPos := 0
       nCol := 1
       Do While nCol <= oBrw:nRightVisible
          aCol := oBrw:aColData[nCol]
-         IF aCol[_TBCI_COLPOS] != NIL
-            IF nPos != 0
-               IF (nLeft += aCol[_TBCI_SEPWIDTH]) > mCol
+         If aCol[_TBCI_COLPOS] != NIL
+            If nPos != 0
+               If (nLeft += aCol[_TBCI_SEPWIDTH]) > mCol
                   Exit
-               ENDIF
-            ENDIF
+               EndIf
+            EndIf
             nPos := nCol
-            IF (nLeft += aCol[_TBCI_COLWIDTH] + aCol[_TBCI_FROZENSPACE] + aCol[_TBCI_LASTSPACE]) > mCol
+            If (nLeft += aCol[_TBCI_COLWIDTH] + aCol[_TBCI_FROZENSPACE] + aCol[_TBCI_LASTSPACE]) > mCol
                Exit
-            ENDIF
-         ENDIF
-         IF nCol == oBrw:nFrozen .AND. nCol < oBrw:nLeftVisible
+            EndIf
+         EndIf
+         If nCol == oBrw:nFrozen .AND. nCol < oBrw:nLeftVisible
             nCol := oBrw:nLeftVisible
-         ELSE
+         Else
             nCol++
-         ENDIF
+         EndIf
       EndDo
       mCol := nPos
-      IF nPos == 0
+      If nPos == 0
          mRow := 0
-      ENDIF
-   ELSE
+      EndIf
+   Else
       mRow := mCol := 0
-   ENDIF
+   EndIf
 
    Return
 
@@ -2533,9 +2533,9 @@ METHOD TBrowse:mRowPos()
    Local mRow
    Local mCol
 
-   IF ::nConfigure != 0
+   If ::nConfigure != 0
       ::doConfigure()
-   ENDIF
+   EndIf
 
    _mBrwPos(Self, @mRow, @mCol)
 
@@ -2547,9 +2547,9 @@ METHOD TBrowse:mColPos()
    Local mRow
    Local mCol
 
-   IF ::nConfigure != 0
+   If ::nConfigure != 0
       ::doConfigure()
-   ENDIF
+   EndIf
 
    _mBrwPos(Self, @mRow, @mCol)
 
@@ -2559,38 +2559,38 @@ METHOD TBrowse:mColPos()
 
 METHOD TBrowse:border(cBorder)
 
-   IF cBorder != NIL
+   If cBorder != NIL
 
       cBorder := __eInstVar53(Self, "BORDER", cBorder, "C", 1001)
 
-      IF Len(cBorder) == 0 .OR. Len(cBorder) == 8
+      If Len(cBorder) == 0 .OR. Len(cBorder) == 8
 
-         IF Empty(::cBorder) .AND. !Empty(cBorder)
+         If Empty(::cBorder) .AND. !Empty(cBorder)
             ::n_Top++
             ::n_Left++
             ::n_Bottom--
             ::n_Right--
             ::configure(_TBR_CONF_COLUMNS)
-         ELSEIF !Empty(::cBorder) .AND. Empty(cBorder)
+         ElseIf !Empty(::cBorder) .AND. Empty(cBorder)
             ::n_Top--
             ::n_Left--
             ::n_Bottom++
             ::n_Right++
             ::configure(_TBR_CONF_COLUMNS)
-         ENDIF
+         EndIf
 
          ::cBorder := cBorder
-      ENDIF
-   ENDIF
+      EndIf
+   EndIf
 
    Return ::cBorder
 
 
 METHOD TBrowse:message(cMessage)
 
-   IF cMessage != NIL
+   If cMessage != NIL
       ::cMessage := __eInstVar53(Self, "MESSAGE", cMessage, "C", 1001)
-   ENDIF
+   EndIf
 
    Return ::cMessage
 
@@ -2599,13 +2599,13 @@ METHOD TBrowse:applyKey(nKey)
 
    Local bBlock := ::SetKey(nKey)
 
-   IF bBlock == NIL
+   If bBlock == NIL
       bBlock := ::SetKey(0)
 
-      IF bBlock == NIL
+      If bBlock == NIL
          Return TBR_EXCEPTION
-      ENDIF
-   ENDIF
+      EndIf
+   EndIf
 
    Return Eval(bBlock, Self, nKey)
 
@@ -2618,7 +2618,7 @@ METHOD TBrowse:setKey(nKey, bBlock)
    /* NOTE: Assigned codeblock receives two parameters:
             {|oTBrowse, nKey|<action>} */
 
-   IF ::keys == NIL
+   If ::keys == NIL
       ::keys := { ;
          {K_DOWN       , {|o|o:Down()    , TBR_CONTINUE}}, ;
          {K_END        , {|o|o:End()     , TBR_CONTINUE}}, ;
@@ -2641,24 +2641,24 @@ METHOD TBrowse:setKey(nKey, bBlock)
          AAdd(::keys, {K_MWFORWARD  , {|o|o:Up()  , TBR_CONTINUE}})
          AAdd(::keys, {K_MWBACKWARD , {|o|o:Down(), TBR_CONTINUE}})
       #endif
-   ENDIF
+   EndIf
 
-   IF (nPos := AScan(::keys, {|x|x[_TBC_SETKEY_KEY] == nKey})) == 0
-      IF hb_IsEvalItem(bBlock)
+   If (nPos := AScan(::keys, {|x|x[_TBC_SETKEY_KEY] == nKey})) == 0
+      If hb_IsEvalItem(bBlock)
          AAdd(::keys, {nKey, bBlock})
-      ENDIF
+      EndIf
       bReturn := bBlock
-   ELSEIF hb_IsEvalItem(bBlock)
+   ElseIf hb_IsEvalItem(bBlock)
       ::keys[nPos][_TBC_SETKEY_BLOCK] := bBlock
       bReturn := bBlock
-   ELSEIF PCount() == 1
+   ElseIf PCount() == 1
       bReturn := ::keys[nPos][_TBC_SETKEY_BLOCK]
-   ELSE
+   Else
       bReturn := ::keys[nPos][_TBC_SETKEY_BLOCK]
-      IF PCount() == 2 .AND. bBlock == NIL .AND. nKey != 0
+      If PCount() == 2 .AND. bBlock == NIL .AND. nKey != 0
          hb_ADel(::keys, nPos, True)
-      ENDIF
-   ENDIF
+      EndIf
+   EndIf
 
    Return bReturn
 
@@ -2673,13 +2673,13 @@ METHOD TBrowse:setStyle(nStyle, lNewValue)
    /* NOTE: CA-Cl*pper 5.3 does no checks on the value of nStyle, so in case
             it is zero or non-numeric, a regular RTE will happen. [vszakats] */
 
-   IF nStyle > Len(::styles) .AND. nStyle <= 4096 /* some reasonable limit for maximum number of styles */
+   If nStyle > Len(::styles) .AND. nStyle <= 4096 /* some reasonable limit for maximum number of styles */
       ASize(::styles, nStyle)
-   ENDIF
+   EndIf
 
-   IF hb_IsLogical(lNewValue)
+   If hb_IsLogical(lNewValue)
       ::styles[nStyle] := lNewValue
-   ENDIF
+   EndIf
 
    Return ::styles[nStyle]
 
@@ -2688,7 +2688,7 @@ Function TBMouse(oBrw, nMRow, nMCol)
 
    Local n
 
-   IF oBrw:hitTest(nMRow, nMCol) == HTCELL
+   If oBrw:hitTest(nMRow, nMCol) == HTCELL
 
       Do Case
       Case (n := oBrw:mRowPos - oBrw:rowPos) < 0
@@ -2713,7 +2713,7 @@ Function TBMouse(oBrw, nMRow, nMCol)
       EndCase
 
       Return TBR_CONTINUE
-   ENDIF
+   EndIf
 
    Return TBR_EXCEPTION
 #endif

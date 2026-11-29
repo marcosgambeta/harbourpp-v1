@@ -63,9 +63,9 @@ Function dbReindex()
 
 Procedure dbSetOrder(nOrderNum)
 
-   IF hb_IsString(nOrderNum) .AND. !Empty(Val(nOrderNum))
+   If hb_IsString(nOrderNum) .AND. !Empty(Val(nOrderNum))
       nOrderNum := Val(nOrderNum)
-   ENDIF
+   EndIf
 
    ordSetFocus(nOrderNum)
 
@@ -76,13 +76,13 @@ Function IndexExt()
 
 Function IndexKey(nOrder)
 
-   IF !hb_IsNumeric(nOrder)
+   If !hb_IsNumeric(nOrder)
       Return ordKey(nOrder)
-   ENDIF
+   EndIf
 
-   IF Used()
+   If Used()
       Return ordKey(nOrder)
-   ENDIF
+   EndIf
 
    Return ""
 

@@ -152,22 +152,22 @@ Static Function __UnixParseLangCP(cString, /* @ */ cLang)
    Local tmp
    Local cCP
 
-   IF (tmp := At(".", cString)) > 0
+   If (tmp := At(".", cString)) > 0
       cLang := Left(cString, tmp - 1)
       cCP := SubStr(cString, tmp + 1)
-      IF (tmp := At("@", cString)) > 0
+      If (tmp := At("@", cString)) > 0
          cCP := Left(cString, tmp - 1)
-      ENDIF
-   ELSE
+      EndIf
+   Else
       cLang := cString
       cCP := "UTF-8"
-   ENDIF
+   EndIf
 
    // Tricks to make the manual translation table shorter
    cCP := hb_StrReplace(Lower(cCP), {"_" => "", "-" => "", "ibm" => "cp", "windows" => "cp"})
-   IF hb_LeftEq(cCP, "iso8859")
+   If hb_LeftEq(cCP, "iso8859")
       cCP := Stuff(cCP, Len("iso8859") + 1, 0, "-")
-   ENDIF
+   EndIf
 
    // Convert Unix CP name to Harbour CP ID
    Switch cCP
@@ -226,7 +226,7 @@ Static Function __CPStdToHb(cCPStd, cCtryStd)
    Local cdp
    Local aCP
 
-   IF cCPStd != NIL
+   If cCPStd != NIL
       Switch cCPStd := Lower(cCPStd)
       Case "utf8"
          Return "UTF8"
@@ -236,17 +236,17 @@ Static Function __CPStdToHb(cCPStd, cCtryStd)
          aCP := hb_cdpList()
          cCtryHb := __LangStdToCPCtryHb(cCtryStd)
          For Each cdp In aCP
-            IF hb_LeftEq(cdp, cCtryHb) .AND. cCPStd == hb_cdpUniID(cdp)
+            If hb_LeftEq(cdp, cCtryHb) .AND. cCPStd == hb_cdpUniID(cdp)
                Return cdp
-            ENDIF
+            EndIf
          Next
          For Each cdp In aCP
-            IF cCPStd == hb_cdpUniID(cdp)
+            If cCPStd == hb_cdpUniID(cdp)
                Return hb_cdpUniID(cdp)
-            ENDIF
+            EndIf
          Next
       EndSwitch
-   ENDIF
+   EndIf
 
    Return Nil
 

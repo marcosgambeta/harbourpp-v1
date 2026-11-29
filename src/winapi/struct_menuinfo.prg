@@ -90,9 +90,9 @@ CLASS WAS_MENUINFO
 END CLASS
 
 PROCEDURE destroyObject() CLASS WAS_MENUINFO
-   IF ::self_destruction
+   If ::self_destruction
       ::delete()
-   ENDIF
+   EndIf
 Return
 
 // clang-format on

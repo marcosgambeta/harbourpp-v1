@@ -66,12 +66,12 @@ Function _GetNumCol(cColor)
 
    Local nPos
 
-   IF (nPos := At("/", cColor)) > 0
+   If (nPos := At("/", cColor)) > 0
       cColor := Left(cColor, nPos - 1)
-   ENDIF
-   IF (nPos := At(",", cColor)) > 0
+   EndIf
+   If (nPos := At(",", cColor)) > 0
       cColor := Left(cColor, nPos - 1)
-   ENDIF
+   EndIf
 
    Return hb_AScan({"B", "G", "BG", "R", "RB", "GR", "W", "N+", "B+", "G+", "BG+", "R+", "RB+", "GR+", "W+"}, cColor, NIL, NIL, True)
 

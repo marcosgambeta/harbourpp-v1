@@ -63,9 +63,9 @@ Function hb_CStr(xVal)
    Case "H" ; Return "{ Hash of " + hb_ntos(Len(xVal)) + " Items }"
    Case "P" ; Return "<pointer>"
    Otherwise
-      IF xVal == NIL
+      If xVal == NIL
          Return "NIL"
-      ENDIF
+      EndIf
    EndSwitch
 
    Return "???:" + v
@@ -95,76 +95,76 @@ Static Function s_valToExp(xVal, lRaw, cInd, hRefs, cRefs, cObjs)
    Case "A"
    Case "H"
       tmp := __vmItemID(xVal)
-      IF cInd == NIL
+      If cInd == NIL
          cInd := cRefs := ""
          hRefs := {tmp => cInd}
-      ELSEIF tmp $ hRefs
-         IF !(cRefs == "")
+      ElseIf tmp $ hRefs
+         If !(cRefs == "")
             cRefs += ","
-         ENDIF
+         EndIf
          cRefs += "{{" + cInd + "}," + hRefs[tmp] + "}"
          Return "NIL"
-      ELSE
+      Else
          hRefs[tmp] := "{" + cInd + "}"
          cInd += ","
-      ENDIF
+      EndIf
 
-      IF v == "H"
-         IF Empty(xVal)
+      If v == "H"
+         If Empty(xVal)
             cVal := "{=>}"
-         ELSE
+         Else
             cVal := "{"
             For Each tmp In xVal
                cKey := s_valToExp(tmp:__enumKey(), lRaw)
                cVal += IIf(tmp:__enumIsFirst(), "", ", ") + cKey + "=>" + s_valToExp(tmp, lRaw, cInd + cKey, hRefs, @cRefs, @cObjs)
             Next
             cVal += "}"
-         ENDIF
-      ELSE
+         EndIf
+      Else
          cVal := "{"
-         IF !lRaw .AND. v == "O"
+         If !lRaw .AND. v == "O"
             For Each tmp In __objGetIVars(xVal)
                cVal += IIf(tmp:__enumIsFirst(), '{"', ', {"') + ;
                        tmp[1] + '", ' + ;
                        s_valToExp(tmp[2], lRaw, cInd + hb_ntos(tmp:__enumIndex()) + ",2", hRefs, @cRefs, @cObjs) + "}"
             Next
-         ELSE
+         Else
             For Each tmp In xVal
                cVal += IIf(tmp:__enumIsFirst(), "", ", ") + s_valToExp(tmp, lRaw, cInd + hb_ntos(tmp:__enumIndex()), hRefs, @cRefs, @cObjs)
             Next
-         ENDIF
+         EndIf
          cVal += "}"
-      ENDIF
+      EndIf
 
-      IF v == "O"
-         IF cObjs == NIL
+      If v == "O"
+         If cObjs == NIL
             cObjs := ""
-         ELSE
+         Else
             cObjs += ","
-         ENDIF
+         EndIf
          cObjs += '{"' + cClass + '",'
-         IF !cInd == ""
+         If !cInd == ""
             cObjs += "{" + hb_StrShrink(cInd) + "}"
-         ENDIF
+         EndIf
          cObjs += "}"
-      ENDIF
-      IF cInd == ""
-         IF !Empty(cRefs)
+      EndIf
+      If cInd == ""
+         If !Empty(cRefs)
             cVal := "__itemSetRef( " + cVal + ", {" + cRefs + "} )"
-         ENDIF
-         IF !Empty(cObjs)
+         EndIf
+         If !Empty(cObjs)
             cVal := IIf(lRaw, "__itemSetObjRaw( ", "__itemSetObj( ") + cVal + ", {" + cObjs + "} )"
-         ENDIF
-      ENDIF
+         EndIf
+      EndIf
       Exit
    Case "P" ; Return "<pointer>"
    Case "B" ; Return "{|| ... }"
    Otherwise
-      IF xVal == NIL
+      If xVal == NIL
          cVal := "NIL"
-      ELSE
+      Else
          cVal := "???:" + v
-      ENDIF
+      EndIf
    EndSwitch
 
    Return cVal

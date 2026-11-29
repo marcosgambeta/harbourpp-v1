@@ -150,9 +150,9 @@ CLASS WAS_IMAGELISTDRAWPARAMS
 END CLASS
 
 PROCEDURE destroyObject() CLASS WAS_IMAGELISTDRAWPARAMS
-   IF ::self_destruction
+   If ::self_destruction
       ::delete()
-   ENDIF
+   EndIf
 Return
 
 // clang-format on

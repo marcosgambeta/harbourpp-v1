@@ -51,18 +51,18 @@ Function hb_libName(cLibName, cLibDir)
    Local cName
    Local cExt
 
-   IF hb_IsString(cLibName)
+   If hb_IsString(cLibName)
 
       hb_FNameSplit(cLibName, @cDir, @cName, @cExt)
 
-      IF Empty(cDir) .AND. hb_IsString(cLibDir)
+      If Empty(cDir) .AND. hb_IsString(cLibDir)
          cDir := cLibDir
-      ENDIF
-      IF Empty(cExt)
+      EndIf
+      If Empty(cExt)
          cExt := hb_libExt()
-      ENDIF
+      EndIf
 
       Return hb_FNameMerge(cDir, hb_libPrefix() + cName, cExt)
-   ENDIF
+   EndIf
 
    Return ""

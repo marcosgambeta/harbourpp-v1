@@ -78,9 +78,9 @@ CLASS WAS_DELETEITEMSTRUCT
 END CLASS
 
 PROCEDURE destroyObject() CLASS WAS_DELETEITEMSTRUCT
-   IF ::self_destruction
+   If ::self_destruction
       ::delete()
-   ENDIF
+   EndIf
 Return
 
 // clang-format on

@@ -64,9 +64,9 @@ CLASS WAS_LOGPALETTE
 END CLASS
 
 PROCEDURE destroyObject() CLASS WAS_LOGPALETTE
-   IF ::self_destruction
+   If ::self_destruction
       ::delete()
-   ENDIF
+   EndIf
 Return
 
 // clang-format on

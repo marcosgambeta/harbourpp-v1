@@ -51,15 +51,15 @@ THREAD STATIC t_oGetListActive
 
 Procedure __GetListSetActive(oGetList)
 
-   IF t_oGetListActive != NIL
+   If t_oGetListActive != NIL
       t_oGetListActive:HasFocus := False
-   ENDIF
+   EndIf
 
    t_oGetListActive := oGetList
 
-   IF t_oGetListActive != NIL
+   If t_oGetListActive != NIL
       t_oGetListActive:HasFocus := True
-   ENDIF
+   EndIf
 
    Return
 
@@ -72,8 +72,8 @@ Function __GetListLast(oGetListLast)
 
    THREAD STATIC t_oGetListLast
 
-   IF oGetListLast != NIL
+   If oGetListLast != NIL
       t_oGetListLast := oGetListLast
-   ENDIF
+   EndIf
 
    Return t_oGetListLast

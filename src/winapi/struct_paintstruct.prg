@@ -76,9 +76,9 @@ CLASS WAS_PAINTSTRUCT
 END CLASS
 
 PROCEDURE destroyObject() CLASS WAS_PAINTSTRUCT
-   IF ::self_destruction
+   If ::self_destruction
       ::delete()
-   ENDIF
+   EndIf
 Return
 
 // clang-format on

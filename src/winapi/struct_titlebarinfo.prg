@@ -63,9 +63,9 @@ CLASS WAS_TITLEBARINFO
 END CLASS
 
 PROCEDURE destroyObject() CLASS WAS_TITLEBARINFO
-   IF ::self_destruction
+   If ::self_destruction
       ::delete()
-   ENDIF
+   EndIf
 Return
 
 // clang-format on

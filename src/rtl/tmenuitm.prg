@@ -94,78 +94,78 @@ ENDCLASS
 
 METHOD MenuItem:caption(cCaption)
 
-   IF cCaption != NIL
+   If cCaption != NIL
 
       ::cCaption := __eInstVar53(Self, "CAPTION", cCaption, "C", 1001)
 
-      IF ::cCaption == HB_MENU_SEPARATOR_UNI
+      If ::cCaption == HB_MENU_SEPARATOR_UNI
          ::__issep  := True
          ::boData   := NIL
          ::lChecked := ::lEnabled := False
-      ELSE
+      Else
          ::__issep  := False
-      ENDIF
-   ENDIF
+      EndIf
+   EndIf
 
    Return ::cCaption
 
 METHOD MenuItem:checked(lChecked)
 
-   IF lChecked != NIL .AND. !::__issep
+   If lChecked != NIL .AND. !::__issep
       ::lChecked := __eInstVar53(Self, "CHECKED", lChecked, "L", 1001)
-   ENDIF
+   EndIf
 
    Return ::lChecked
 
 METHOD MenuItem:data(boData)
 
-   IF boData != NIL
-      IF hb_IsEvalItem(boData)
+   If boData != NIL
+      If hb_IsEvalItem(boData)
          ::boData := boData
-      ELSE
+      Else
          ::boData := __eInstVar53(Self, "DATA", boData, "O", 1001, {||IS_IN(boData:ClassName(), "POPUPMENU|HB_POPUPMENU")})
-      ENDIF
-   ENDIF
+      EndIf
+   EndIf
 
    Return ::boData
 
 METHOD MenuItem:enabled(lEnabled)
 
-   IF lEnabled != NIL .AND. !::__issep
+   If lEnabled != NIL .AND. !::__issep
       ::lEnabled := __eInstVar53(Self, "ENABLED", lEnabled, "L", 1001)
-   ENDIF
+   EndIf
 
    Return ::lEnabled
 
 METHOD MenuItem:id(nID)
 
-   IF nID != NIL
+   If nID != NIL
       ::nID := __eInstVar53(Self, "ID", nID, "N", 1001)
-   ENDIF
+   EndIf
 
    Return ::nID
 
 METHOD MenuItem:message(cMessage)
 
-   IF cMessage != NIL
+   If cMessage != NIL
       ::cMessage := __eInstVar53(Self, "MESSAGE", cMessage, "C", 1001)
-   ENDIF
+   EndIf
 
    Return ::cMessage
 
 METHOD MenuItem:shortcut(nShortcut)
 
-   IF nShortcut != NIL
+   If nShortcut != NIL
       ::nShortcut := __eInstVar53(Self, "SHORTCUT", nShortcut, "N", 1001)
-   ENDIF
+   EndIf
 
    Return ::nShortcut
 
 METHOD MenuItem:style(cStyle)
 
-   IF cStyle != NIL
+   If cStyle != NIL
       ::cStyle := __eInstVar53(Self, "STYLE", cStyle, "C", 1001, {||Len(cStyle) == 2})
-   ENDIF
+   EndIf
 
    Return ::cStyle
 
@@ -189,27 +189,27 @@ Function MenuItem(cCaption, boData, nShortcut, cMessage, nID)
 
 Function __MIColumn(o, nColumn)
 
-   IF hb_IsObject(o) .AND. o:ClassName() == "MENUITEM"
+   If hb_IsObject(o) .AND. o:ClassName() == "MENUITEM"
 
-      IF hb_IsNumeric(nColumn)
+      If hb_IsNumeric(nColumn)
          o:__col := nColumn
-      ENDIF
+      EndIf
 
       Return o:__col
-   ENDIF
+   EndIf
 
    Return -1
 
 Function __MIRow(o, nRow)
 
-   IF hb_IsObject(o) .AND. o:ClassName() == "MENUITEM"
+   If hb_IsObject(o) .AND. o:ClassName() == "MENUITEM"
 
-      IF hb_IsNumeric(nRow)
+      If hb_IsNumeric(nRow)
          o:__row := nRow
-      ENDIF
+      EndIf
 
       Return o:__row
-   ENDIF
+   EndIf
 
    Return -1
 

@@ -234,14 +234,14 @@ METHOD HBProfile:gatherFunctions()
    For n := 1 To nSymCount
 
       // Is the symbol a function?
-      IF __dynsIsFun(n)
+      If __dynsIsFun(n)
 
          // If we're not ignoring the symbol...
-         IF !::ignoreSymbol(cName := __dynsGetName(n))
+         If !::ignoreSymbol(cName := __dynsGetName(n))
             // Yes, it is, add it to the profile.
             AAdd(::aProfile, HBProfileFunction():new(cName, __dynsGetPrf(n)))
-         ENDIF
-      ENDIF
+         EndIf
+      EndIf
    Next
 
    __SetProfiler(lProfile)
@@ -261,7 +261,7 @@ METHOD HBProfile:gatherMethods()
    Do While !Empty(cClass := __className(n))
 
       // If we're not ignoring the class' methods...
-      IF !::ignoreSymbol(cClass)
+      If !::ignoreSymbol(cClass)
 
          // Collect class members.
          nMembers := Len(aMembers := __classSel(n))
@@ -269,12 +269,12 @@ METHOD HBProfile:gatherMethods()
          For nMember := 1 To nMembers
 
             // If we've got a member name...
-            IF !Empty(aMembers[nMember])
+            If !Empty(aMembers[nMember])
                // Add it to the profile.
                AAdd(::aProfile, HBProfileMethod():new(cClass + ":" + aMembers[nMember], __GetMsgPrf(n, aMembers[nMember])))
-            ENDIF
+            EndIf
          Next
-      ENDIF
+      EndIf
 
       ++n
    EndDo
@@ -417,10 +417,10 @@ METHOD HBProfileLowLevel:gatherOPCodes()
    // Loop over all the Harbour OP codes. Note that they start at 0.
    For nOP := 0 To nMax - 1
       // If we're not ignoring this opcode.
-      IF !::ignoreSymbol(cName := "OPCODE( " + Str(nOP, 3) + " )")
+      If !::ignoreSymbol(cName := "OPCODE( " + Str(nOP, 3) + " )")
          // Add it to the profile.
          AAdd(::aProfile, HBProfileOpcode():new(cName, __opGetPrf(nOP)))
-      ENDIF
+      EndIf
    Next
 
    Return Self
@@ -521,9 +521,9 @@ ENDCLASS
 
 METHOD HBProfileReportToFile:writeLines(aLines)
 
-   IF ::hFile != F_ERROR
+   If ::hFile != F_ERROR
       AEval(aLines, {|c|FWrite(::hFile, c + hb_eol())})
-   ENDIF
+   EndIf
 
    Return Self
 
@@ -531,12 +531,12 @@ METHOD HBProfileReportToFile:generate(bFilter, cFile)
 
    Local lProfile := __SetProfiler(False)
 
-   IF (::hFile := FCreate(hb_defaultValue(cFile, "hbprof.txt"))) != F_ERROR
+   If (::hFile := FCreate(hb_defaultValue(cFile, "hbprof.txt"))) != F_ERROR
       ::super:generate(bFilter)
       FClose(::hFile)
-   ELSE
+   Else
       // TODO: Throw an error
-   ENDIF
+   EndIf
 
    __SetProfiler(lProfile)
 

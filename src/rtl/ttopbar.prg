@@ -102,13 +102,13 @@ ENDCLASS
 
 METHOD TopBarMenu:addItem(oItem)
 
-   IF hb_IsObject(oItem) .AND. oItem:ClassName() == "MENUITEM"
+   If hb_IsObject(oItem) .AND. oItem:ClassName() == "MENUITEM"
 
       ::nItemCount++
       AAdd(::aItems, oItem)
 
       ::nWidth := Max(__CapMetrics(oItem), ::nWidth)
-   ENDIF
+   EndIf
 
    Return Self
 
@@ -118,21 +118,21 @@ METHOD TopBarMenu:delItem(nPos)
    Local nWidth
    Local item
 
-   IF nPos >= 1 .AND. nPos <= ::nItemCount
+   If nPos >= 1 .AND. nPos <= ::nItemCount
 
       nLen := Len(::aItems[nPos]:caption)
 
       hb_ADel(::aItems, nPos, True)
       ::nItemCount--
 
-      IF ::nWidth == nLen + 2
+      If ::nWidth == nLen + 2
          nWidth := 0
          For Each item In ::aItems
             nWidth := Max(__CapMetrics(item), nWidth)
          Next
          ::nWidth := nWidth
-      ENDIF
-   ENDIF
+      EndIf
+   EndIf
 
    Return Self
 
@@ -159,47 +159,47 @@ METHOD TopBarMenu:display()
       cCaption := " " + RTrim(item:caption) + " "
       nCaptionLen := Len(cCaption)
 
-      IF nCaptionLen == 0
+      If nCaptionLen == 0
          Loop
-      ENDIF
+      EndIf
 
-      IF nLeft > nRight - nCaptionLen
+      If nLeft > nRight - nCaptionLen
          nLeft := nRight - nCaptionLen
-      ENDIF
+      EndIf
 
       item:__row := nRow
       item:__col := nLeft
 
-      IF item:isPopUp()
+      If item:isPopUp()
          oPopUp := item:data
          oPopUp:top := nRow + 1
          oPopUp:left := nLeft
          oPopUp:bottom := NIL
          oPopUp:right := NIL
-      ENDIF
+      EndIf
 
-      IF (nPos := At("&", cCaption)) > 0
-         IF nPos == Len(cCaption)
+      If (nPos := At("&", cCaption)) > 0
+         If nPos == Len(cCaption)
             nPos := 0
-         ELSE
+         Else
             cCaption := Stuff(cCaption, nPos, 1, "")
             nCaptionLen--
-         ENDIF
-      ENDIF
+         EndIf
+      EndIf
 
       hb_DispOutAt(nRow, nLeft, cCaption, IIf(item:__enumIndex() == nCurrent, cColor2, IIf(item:enabled, cColor1, hb_ColorIndex(::cColorSpec, 4))))
 
-      IF item:enabled .AND. nPos > 0
+      If item:enabled .AND. nPos > 0
          hb_DispOutAt(nRow, nLeft + nPos - 1, SubStr(cCaption, nPos, 1), IIf(item:__enumIndex() == nCurrent, hb_ColorIndex(::cColorSpec, 3), hb_ColorIndex(::cColorSpec, 2)))
-      ENDIF
+      EndIf
 
       nLeft += nCaptionLen
    Next
 
-   IF nCurrent != 0 .AND. ::aItems[nCurrent]:isPopUp() .AND. ::aItems[nCurrent]:data:isOpen
+   If nCurrent != 0 .AND. ::aItems[nCurrent]:isPopUp() .AND. ::aItems[nCurrent]:data:isOpen
 
       ::aItems[nCurrent]:data:display()
-   ENDIF
+   EndIf
 
    DispEnd()
 
@@ -210,9 +210,9 @@ METHOD TopBarMenu:getFirst()
    Local item
 
    For Each item In ::aItems
-      IF item:enabled
+      If item:enabled
          Return item:__enumIndex()
-      ENDIF
+      EndIf
    Next
 
    Return 0
@@ -225,9 +225,9 @@ METHOD TopBarMenu:getLast()
    Local item
 
    For Each item In ::aItems DESCEND
-      IF item:enabled
+      If item:enabled
          Return item:__enumIndex()
-      ENDIF
+      EndIf
    Next
 
    Return 0
@@ -237,9 +237,9 @@ METHOD TopBarMenu:getNext()
    Local n
 
    For n := ::nCurrent + 1 To ::nItemCount
-      IF ::aItems[n]:enabled
+      If ::aItems[n]:enabled
          Return n
-      ENDIF
+      EndIf
    Next
 
    Return 0
@@ -249,9 +249,9 @@ METHOD TopBarMenu:getPrev()
    Local n
 
    For n := ::nCurrent - 1 To 1 Step -1
-      IF ::aItems[n]:enabled
+      If ::aItems[n]:enabled
          Return n
-      ENDIF
+      EndIf
    Next
 
    Return 0
@@ -273,14 +273,14 @@ METHOD TopBarMenu:getAccel(nKey)
    Local cKey
    Local item
 
-   IF nIndex > 0
+   If nIndex > 0
       cKey := "&" + SubStr("ABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890", nIndex, 1)
       For Each item In ::aItems
-         IF hb_AtI(cKey, item:caption) > 0
+         If hb_AtI(cKey, item:caption) > 0
             Return item:__enumIndex()
-         ENDIF
+         EndIf
       Next
-   ENDIF
+   EndIf
 
    Return 0
 
@@ -289,9 +289,9 @@ METHOD TopBarMenu:getShortCt(nKey)
    Local item
 
    For Each item In ::aItems
-      IF item:shortcut == nKey
+      If item:shortcut == nKey
          Return item:__enumIndex()
-      ENDIF
+      EndIf
    Next
 
    Return 0
@@ -308,65 +308,65 @@ METHOD TopBarMenu:hitTest(nMRow, nMCol)
    Local nColumn
    Local item
 
-   IF nMRow == ::nRow
+   If nMRow == ::nRow
 
       For Each item In ::aItems
 
          nColumn := item:__col
 
-         IF nMCol >= nColumn .AND. nMCol <= nColumn + Len(item:caption)
+         If nMCol >= nColumn .AND. nMCol <= nColumn + Len(item:caption)
             Return item:__enumIndex()
-         ENDIF
+         EndIf
       Next
-   ENDIF
+   EndIf
 
    Return HTNOWHERE
 
 METHOD TopBarMenu:insItem(nPos, oItem)
 
-   IF nPos >= 1 .AND. nPos <= ::nItemCount .AND. hb_IsObject(oItem) .AND. oItem:ClassName() == "MENUITEM"
+   If nPos >= 1 .AND. nPos <= ::nItemCount .AND. hb_IsObject(oItem) .AND. oItem:ClassName() == "MENUITEM"
 
       hb_AIns(::aItems, nPos, oItem, True)
       ::nItemCount++
 
       ::nWidth := Max(__CapMetrics(oItem), ::nWidth)
-   ENDIF
+   EndIf
 
    Return Self
 
 METHOD TopBarMenu:select(nPos)
 
-   IF (nPos >= 1 .AND. nPos <= ::nItemCount .AND. ::nCurrent != nPos .AND. ::aItems[nPos]:enabled) .OR. nPos == 0
+   If (nPos >= 1 .AND. nPos <= ::nItemCount .AND. ::nCurrent != nPos .AND. ::aItems[nPos]:enabled) .OR. nPos == 0
 
 #if 0
-      IF ::isOpen() .AND. ::nCurrent > 0 .AND. ::aItems[::nCurrent]:isPopUp()
+      If ::isOpen() .AND. ::nCurrent > 0 .AND. ::aItems[::nCurrent]:isPopUp()
 
          ::aItems[::nCurrent]:data:close()
-      ENDIF
+      EndIf
 #endif
 
       ::nCurrent := nPos
-   ENDIF
+   EndIf
 
    Return Self
 
 METHOD TopBarMenu:setItem(nPos, oItem)
 
-   IF nPos >= 1 .AND. nPos <= ::nItemCount .AND. hb_IsObject(oItem) .AND. oItem:ClassName() == "MENUITEM"
+   If nPos >= 1 .AND. nPos <= ::nItemCount .AND. hb_IsObject(oItem) .AND. oItem:ClassName() == "MENUITEM"
 
       ::aItems[nPos] := oItem
 
       ::nWidth := Max(__CapMetrics(oItem), ::nWidth)
-   ENDIF
+   EndIf
 
    Return Self
 
 METHOD TopBarMenu:colorSpec(cColorSpec)
 
-   IF cColorSpec != NIL
+   If cColorSpec != NIL
       ::cColorSpec := __eInstVar53(Self, "COLORSPEC", cColorSpec, "C", 1001, {||!Empty(hb_ColorIndex(cColorSpec, 5)) .AND. Empty(hb_ColorIndex(cColorSpec, 6))})
 
-   ENDIF
+   EndIf
 
    Return ::cColorSpec
 
@@ -378,26 +378,26 @@ METHOD TopBarMenu:itemCount()
 
 METHOD TopBarMenu:left(nLeft)
 
-   IF nLeft != NIL
+   If nLeft != NIL
       ::nLeft := __eInstVar53(Self, "LEFT", nLeft, "N", 1001)
-   ENDIF
+   EndIf
 
    Return ::nLeft
 
 METHOD TopBarMenu:right(nRight)
 
-   IF nRight != NIL
+   If nRight != NIL
       ::nRight := __eInstVar53(Self, "RIGHT", nRight, "N", 1001)
-   ENDIF
+   EndIf
 
    Return ::nRight
 
 METHOD TopBarMenu:row(nRow)
 
-   IF nRow != NIL
+   If nRow != NIL
       // NOTE: CA-Cl*pper 5.3 has a bug, where it would show "TOP" in case of an error.
       ::nRow := __eInstVar53(Self, "ROW", nRow, "N", 1001)
-   ENDIF
+   EndIf
 
    Return ::nRow
 
@@ -407,17 +407,17 @@ METHOD TopBarMenu:Init(nRow, nLeft, nRight)
 
    Local cColor
 
-   IF !hb_IsNumeric(nRow) .OR. !hb_IsNumeric(nLeft) .OR. !hb_IsNumeric(nRight)
+   If !hb_IsNumeric(nRow) .OR. !hb_IsNumeric(nLeft) .OR. !hb_IsNumeric(nRight)
       Return Nil
-   ENDIF
+   EndIf
 
    ::nLeft  := nLeft
    ::nRight := nRight
    ::nRow   := nRow
 
-   IF IsDefColor()
+   If IsDefColor()
       ::cColorSpec := "N/W,W/N,W+/W,W+/N,N+/W,W/N"
-   ELSE
+   Else
       cColor := SetColor()
       ::cColorSpec := ;
          hb_ColorIndex(cColor, CLR_UNSELECTED) + "," + ;
@@ -426,7 +426,7 @@ METHOD TopBarMenu:Init(nRow, nLeft, nRight)
          hb_ColorIndex(cColor, CLR_ENHANCED) + "," + ;
          hb_ColorIndex(cColor, CLR_STANDARD) + "," + ;
          hb_ColorIndex(cColor, CLR_BORDER)
-   ENDIF
+   EndIf
 
    Return Self
 

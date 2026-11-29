@@ -57,7 +57,7 @@ Function HBObject()
 
    Local oClass
 
-   IF s_oClass == NIL .AND. __clsLockDef(@s_oClass)
+   If s_oClass == NIL .AND. __clsLockDef(@s_oClass)
 
       BEGIN SEQUENCE
 
@@ -120,7 +120,7 @@ Function HBObject()
 
       END SEQUENCE
 
-   ENDIF
+   EndIf
 
 #if 0
    oInstance := s_oClass:Instance()

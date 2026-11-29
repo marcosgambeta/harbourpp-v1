@@ -110,9 +110,9 @@ CLASS WAS_UPDATELAYEREDWINDOWINFO
 END CLASS
 
 PROCEDURE destroyObject() CLASS WAS_UPDATELAYEREDWINDOWINFO
-   IF ::self_destruction
+   If ::self_destruction
       ::delete()
-   ENDIF
+   EndIf
 Return
 
 // clang-format on

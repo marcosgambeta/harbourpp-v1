@@ -84,9 +84,9 @@ CLASS WAS_XFORM
 END CLASS
 
 PROCEDURE destroyObject() CLASS WAS_XFORM
-   IF ::self_destruction
+   If ::self_destruction
       ::delete()
-   ENDIF
+   EndIf
 Return
 
 // clang-format on

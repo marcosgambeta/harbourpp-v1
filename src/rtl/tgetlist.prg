@@ -163,16 +163,16 @@ METHOD HBGetList:ReadModal()
 #ifdef HB_COMPAT_C53
    ::nPos := ::Settle(hb_defaultValue(nPos, 0), True)
 
-   IF (lMsgFlag := hb_IsNumeric(nMsgRow) .AND. hb_IsNumeric(nMsgLeft) .AND. hb_IsNumeric(nMsgRight))
+   If (lMsgFlag := hb_IsNumeric(nMsgRow) .AND. hb_IsNumeric(nMsgLeft) .AND. hb_IsNumeric(nMsgRight))
 
-      IF !hb_IsString(cMsgColor)
+      If !hb_IsString(cMsgColor)
          cMsgColor := GetClrPair(SetColor(), 1)
-      ENDIF
+      EndIf
 
       Scroll(nMsgRow, nMsgLeft, nMsgRow, nMsgRight)
 
       ::cMsgSaveS := SaveScreen(nMsgRow, nMsgLeft, nMsgRow, nMsgRight)
-   ENDIF
+   EndIf
 
    ::nNextGet := 0
    ::nHitCode := 0
@@ -189,17 +189,17 @@ METHOD HBGetList:ReadModal()
       ::PostActiveGet()
 
 #ifdef HB_COMPAT_C53
-      IF hb_IsEvalItem(::oGet:reader)
+      If hb_IsEvalItem(::oGet:reader)
          Eval(::oGet:reader, ::oGet, Self, oMenu, aMsg)
-      ELSE
+      Else
          ::Reader(oMenu, aMsg)
-      ENDIF
+      EndIf
 #else
-      IF hb_IsEvalItem(::oGet:reader)
+      If hb_IsEvalItem(::oGet:reader)
          Eval(::oGet:reader, ::oGet)
-      ELSE
+      Else
          ::Reader()
-      ENDIF
+      EndIf
 #endif
 
       ::nPos := ::Settle(::nPos)
@@ -207,9 +207,9 @@ METHOD HBGetList:ReadModal()
    EndDo
 
 #ifdef HB_COMPAT_C53
-   IF lMsgFlag
+   If lMsgFlag
       RestScreen(nMsgRow, nMsgLeft, nMsgRow, nMsgRight, ::cMsgSaveS)
-   ENDIF
+   EndIf
 
    SetCursor(::nSaveCursor)
 #endif
@@ -241,9 +241,9 @@ METHOD HBGetList:Reader(oMenu, aMsg)
 #endif
 
 #ifdef HB_COMPAT_C53
-   IF ::nLastExitState == GE_SHORTCUT .OR. ::nLastExitState == GE_MOUSEHIT .OR. ::GetPreValidate(oGet, aMsg)
+   If ::nLastExitState == GE_SHORTCUT .OR. ::nLastExitState == GE_MOUSEHIT .OR. ::GetPreValidate(oGet, aMsg)
 #else
-   IF ::GetPreValidate(oGet, aMsg)
+   If ::GetPreValidate(oGet, aMsg)
 #endif
 
       ::ShowGetMsg(oGet, aMsg)
@@ -253,13 +253,13 @@ METHOD HBGetList:Reader(oMenu, aMsg)
       oGet:setFocus()
 
       Do While oGet:exitState == GE_NOEXIT .AND. !::lKillRead
-         IF oGet:typeOut
+         If oGet:typeOut
             oGet:exitState := GE_ENTER
-         ENDIF
+         EndIf
 
-//       IF oGet:buffer == NIL
+//       If oGet:buffer == NIL
 //          oGet:exitState := GE_ENTER
-//       ENDIF
+//       EndIf
 
          Do While oGet:exitState == GE_NOEXIT .AND. !::lKillRead
 #ifdef HB_COMPAT_C53
@@ -277,12 +277,12 @@ METHOD HBGetList:Reader(oMenu, aMsg)
          EndDo
 
 #ifdef HB_COMPAT_C53
-         IF !::nLastExitState == GE_SHORTCUT .AND. !::nLastExitState == GE_MOUSEHIT .AND. !::GetPostValidate(oGet, aMsg)
+         If !::nLastExitState == GE_SHORTCUT .AND. !::nLastExitState == GE_MOUSEHIT .AND. !::GetPostValidate(oGet, aMsg)
 #else
-         IF !::GetPostValidate(oGet, aMsg)
+         If !::GetPostValidate(oGet, aMsg)
 #endif
             oGet:exitState := GE_NOEXIT
-         ENDIF
+         EndIf
       EndDo
 
 #ifdef HB_COMPAT_C53
@@ -297,7 +297,7 @@ METHOD HBGetList:Reader(oMenu, aMsg)
 #endif
 
       ::EraseGetMsg(aMsg)
-   ENDIF
+   EndIf
 
    Return Self
 
@@ -314,25 +314,25 @@ METHOD HBGetList:GetApplyKey(nKey, oGet, oMenu, aMsg)
 
    hb_default(@oGet, ::oGet)
 
-   IF (bKeyBlock := SetKey(nKey)) != NIL
-      IF ::GetDoSetKey(bKeyBlock, oGet)
+   If (bKeyBlock := SetKey(nKey)) != NIL
+      If ::GetDoSetKey(bKeyBlock, oGet)
          Return Self
-      ENDIF
-   ENDIF
+      EndIf
+   EndIf
 
 #ifdef HB_COMPAT_C53
-   IF ::aGetList != NIL .AND. (nHotItem := ::Accelerator(nKey, aMsg)) != 0
+   If ::aGetList != NIL .AND. (nHotItem := ::Accelerator(nKey, aMsg)) != 0
 
       oGet:exitState := GE_SHORTCUT
       ::nNextGet := nHotItem
       ::nLastExitState := GE_SHORTCUT
-   ELSEIF !hb_IsObject(oMenu)
-   ELSEIF (nHotItem := oMenu:getAccel(nKey)) != 0
+   ElseIf !hb_IsObject(oMenu)
+   ElseIf (nHotItem := oMenu:getAccel(nKey)) != 0
       ::nMenuID := MenuModal(oMenu, nHotItem, aMsg[MSGROW], aMsg[MSGLEFT], aMsg[MSGRIGHT], aMsg[MSGCOLOR])
       nKey := 0
-   ELSEIF IsShortcut(oMenu, nKey)
+   ElseIf IsShortcut(oMenu, nKey)
       nKey := 0
-   ENDIF
+   EndIf
 #else
    HB_SYMBOL_UNUSED(oMenu)
    HB_SYMBOL_UNUSED(aMsg)
@@ -360,10 +360,10 @@ METHOD HBGetList:GetApplyKey(nKey, oGet, oMenu, aMsg)
       Exit
 
    Case K_ESC
-      IF Set(_SET_ESCAPE)
+      If Set(_SET_ESCAPE)
          oGet:undo()
          oGet:exitState := GE_ESCAPE
-      ENDIF
+      EndIf
       Exit
 
    Case K_PGUP
@@ -395,27 +395,27 @@ METHOD HBGetList:GetApplyKey(nKey, oGet, oMenu, aMsg)
       nMRow := MRow()
       nMCol := MCol()
 
-      IF !hb_IsObject(oMenu)
+      If !hb_IsObject(oMenu)
          nButton := 0
-      ELSEIF !oMenu:ClassName() == "TOPBARMENU"
+      ElseIf !oMenu:ClassName() == "TOPBARMENU"
          nButton := 0
-      ELSEIF (nButton := oMenu:hitTest(nMRow, nMCol)) != 0
+      ElseIf (nButton := oMenu:hitTest(nMRow, nMCol)) != 0
          ::nMenuID := MenuModal(oMenu, nHotItem, aMsg[MSGROW], aMsg[MSGLEFT], aMsg[MSGRIGHT], aMsg[MSGCOLOR])
          nButton := 1
-      ENDIF
+      EndIf
 
-      IF nButton != 0
-      ELSEIF (nButton := oGet:hitTest(nMRow, nMCol)) == HTCLIENT
+      If nButton != 0
+      ElseIf (nButton := oGet:hitTest(nMRow, nMCol)) == HTCLIENT
 
          Do While oGet:col + oGet:pos - 1 > nMCol
             oGet:left()
 
             // Handle editing buffer if first character is non-editable:
-            IF oGet:typeOut
+            If oGet:typeOut
                // reset typeout:
                oGet:home()
                Exit
-            ENDIF
+            EndIf
 
          EndDo
 
@@ -423,21 +423,21 @@ METHOD HBGetList:GetApplyKey(nKey, oGet, oMenu, aMsg)
             oGet:right()
 
             // Handle editing buffer if last character is non-editable:
-            IF oGet:typeOut
+            If oGet:typeOut
                // reset typeout:
                oGet:end()
                Exit
-            ENDIF
+            EndIf
 
          EndDo
 
-      ELSEIF nButton != HTNOWHERE
-      ELSEIF ::aGetList != NIL .AND. ::hitTest(nMRow, nMCol, aMsg) != 0
+      ElseIf nButton != HTNOWHERE
+      ElseIf ::aGetList != NIL .AND. ::hitTest(nMRow, nMCol, aMsg) != 0
          oGet:exitState := GE_MOUSEHIT
          ::nLastExitState := GE_MOUSEHIT
-      ELSE
+      Else
          oGet:exitState := GE_NOEXIT
-      ENDIF
+      EndIf
       Exit
 #endif
 
@@ -496,26 +496,26 @@ METHOD HBGetList:GetApplyKey(nKey, oGet, oMenu, aMsg)
 
    Otherwise
 
-      IF !(cKey := hb_keyChar(nKey)) == ""
-         IF oGet:type == "N" .AND. (cKey == "." .OR. cKey == ",")
+      If !(cKey := hb_keyChar(nKey)) == ""
+         If oGet:type == "N" .AND. (cKey == "." .OR. cKey == ",")
             oGet:toDecPos()
-         ELSE
-            IF Set(_SET_INSERT)
+         Else
+            If Set(_SET_INSERT)
                oGet:insert(cKey)
-            ELSE
+            Else
                oGet:overStrike(cKey)
-            ENDIF
+            EndIf
 
-            IF oGet:typeOut
-               IF Set(_SET_BELL)
+            If oGet:typeOut
+               If Set(_SET_BELL)
                   QQOut(Chr(7))
-               ENDIF
-               IF !Set(_SET_CONFIRM)
+               EndIf
+               If !Set(_SET_CONFIRM)
                   oGet:exitState := GE_ENTER
-               ENDIF
-            ENDIF
-         ENDIF
-      ENDIF
+               EndIf
+            EndIf
+         EndIf
+      EndIf
    EndSwitch
 
    Return Self
@@ -527,31 +527,31 @@ METHOD HBGetList:GetPreValidate(oGet, aMsg)
 
    hb_default(@oGet, ::oGet)
 
-   IF oGet:preBlock != NIL
+   If oGet:preBlock != NIL
 
       lUpdated := ::lUpdated
 
       lWhen := Eval(oGet:preBlock, oGet, aMsg)
 
-      IF !hb_IsObject(oGet:control) .AND. !lWhen
+      If !hb_IsObject(oGet:control) .AND. !lWhen
          oGet:display()
-      ENDIF
+      EndIf
 
       ::ShowScoreBoard()
 
       ::lUpdated := lUpdated
 
       __GetListLast(Self)
-   ENDIF
+   EndIf
 
-   IF ::lKillRead
+   If ::lKillRead
       lWhen := False
       oGet:exitState := GE_ESCAPE
-   ELSEIF !lWhen
+   ElseIf !lWhen
       oGet:exitState := GE_WHEN
-   ELSE
+   Else
       oGet:exitState := GE_NOEXIT
-   ENDIF
+   EndIf
 
    Return lWhen
 
@@ -565,21 +565,21 @@ METHOD HBGetList:GetPostValidate(oGet, aMsg)
 
    hb_default(@oGet, ::oGet)
 
-   IF oGet:exitState == GE_ESCAPE
+   If oGet:exitState == GE_ESCAPE
       Return True
-   ENDIF
+   EndIf
 
-   IF oGet:badDate
+   If oGet:badDate
       oGet:home()
       ::DateMsg()
       ::ShowScoreboard()
       Return False
-   ENDIF
+   EndIf
 
-   IF oGet:changed
+   If oGet:changed
       oGet:assign()
       ::lUpdated := True
-   ENDIF
+   EndIf
 
 #ifdef HB_COMPAT_C53
    nOldCursor := SetCursor()
@@ -589,13 +589,13 @@ METHOD HBGetList:GetPostValidate(oGet, aMsg)
    SetCursor(nOldCursor)
 #endif
 
-   IF oGet:postBlock != NIL
+   If oGet:postBlock != NIL
 
       lUpdated := ::lUpdated
 
-      IF hb_IsString(oGet:buffer)
+      If hb_IsString(oGet:buffer)
          SetPos(oGet:row, oGet:col + Len(oGet:buffer))
-      ENDIF
+      EndIf
       lValid := Eval(oGet:postBlock, oGet, aMsg)
       SetPos(oGet:row, oGet:col)
 
@@ -610,11 +610,11 @@ METHOD HBGetList:GetPostValidate(oGet, aMsg)
 
       __GetListLast(Self)
 
-      IF ::lKillRead
+      If ::lKillRead
          oGet:exitState := GE_ESCAPE
          lValid := True
-      ENDIF
-   ENDIF
+      EndIf
+   EndIf
 
    Return lValid
 
@@ -625,10 +625,10 @@ METHOD HBGetList:GetDoSetKey(bKeyBlock, oGet)
 
    hb_default(@oGet, ::oGet)
 
-   IF oGet:changed
+   If oGet:changed
       oGet:assign()
       ::lUpdated := True
-   ENDIF
+   EndIf
 
    lUpdated := ::lUpdated
 
@@ -641,9 +641,9 @@ METHOD HBGetList:GetDoSetKey(bKeyBlock, oGet)
 
    __GetListLast(Self)
 
-   IF ::lKillRead
+   If ::lKillRead
       oGet:exitState := GE_ESCAPE
-   ENDIF
+   EndIf
 
    Return hb_defaultValue(lSetKey, True)
 
@@ -653,32 +653,32 @@ METHOD HBGetList:Settle(nPos, lInit)
 
    hb_default(@nPos, ::nPos)
 
-   IF nPos == 0
+   If nPos == 0
       nExitState := GE_DOWN
-   ELSEIF nPos > 0 .AND. hb_defaultValue(lInit, False)  // NOTE: Never True in C5.2 mode.
+   ElseIf nPos > 0 .AND. hb_defaultValue(lInit, False)  // NOTE: Never True in C5.2 mode.
       nExitState := GE_NOEXIT
-   ELSE
+   Else
       nExitState := ::aGetList[nPos]:exitState
-   ENDIF
+   EndIf
 
-   IF nExitState == GE_ESCAPE .OR. nExitState == GE_WRITE
+   If nExitState == GE_ESCAPE .OR. nExitState == GE_WRITE
       Return 0
-   ENDIF
+   EndIf
 
-   IF nExitState != GE_WHEN
+   If nExitState != GE_WHEN
       ::nLastPos := nPos
       ::lBumpTop := False
       ::lBumpBot := False
-   ELSE
-      IF ::nLastExitState != 0
+   Else
+      If ::nLastExitState != 0
          nExitState := ::nLastExitState
-      ELSEIF ::nNextGet < ::nLastPos
+      ElseIf ::nNextGet < ::nLastPos
          nExitState := GE_UP
-      ELSE
+      Else
          nExitState := GE_DOWN
-      ENDIF
+      EndIf
 
-   ENDIF
+   EndIf
 
    Switch nExitState
    Case GE_UP
@@ -713,28 +713,28 @@ METHOD HBGetList:Settle(nPos, lInit)
 
    EndSwitch
 
-   IF nPos == 0
-      IF !Set(_SET_EXIT) .AND. !::lBumpBot
+   If nPos == 0
+      If !Set(_SET_EXIT) .AND. !::lBumpBot
          ::lBumpTop := True
          nPos       := ::nLastPos
          nExitState := GE_DOWN
-      ENDIF
+      EndIf
 
-   ELSEIF nPos == Len(::aGetList) + 1
-      IF !Set(_SET_EXIT) .AND. nExitState != GE_ENTER .AND. !::lBumpTop
+   ElseIf nPos == Len(::aGetList) + 1
+      If !Set(_SET_EXIT) .AND. nExitState != GE_ENTER .AND. !::lBumpTop
          ::lBumpBot := True
          nPos       := ::nLastPos
          nExitState := GE_UP
-      ELSE
+      Else
          nPos := 0
-      ENDIF
-   ENDIF
+      EndIf
+   EndIf
 
    ::nLastExitState := nExitState
 
-   IF nPos != 0
+   If nPos != 0
       ::aGetList[nPos]:exitState := nExitState
-   ENDIF
+   EndIf
 
    Return nPos
 
@@ -753,9 +753,9 @@ METHOD HBGetList:SetFormat(bFormat)
 
    Local bSavFormat := ::bFormat
 
-   IF hb_IsEvalItem(bFormat)
+   If hb_IsEvalItem(bFormat)
       ::bFormat := bFormat
-   ENDIF
+   EndIf
 
    Return bSavFormat
 
@@ -763,9 +763,9 @@ METHOD HBGetList:KillRead(lKill)
 
    Local lSavKill := ::lKillRead
 
-   IF PCount() > 0
+   If PCount() > 0
       ::lKillRead := lKill
-   ENDIF
+   EndIf
 
    Return lSavKill
 
@@ -773,15 +773,15 @@ METHOD HBGetList:GetActive(oGet)
 
    Local oOldGet := ::oActiveGet
 
-   IF PCount() > 0
+   If PCount() > 0
       ::oActiveGet := oGet
-   ENDIF
+   EndIf
 
    Return oOldGet
 
 METHOD HBGetList:ShowScoreboard()
 
-   IF Set(_SET_SCOREBOARD)
+   If Set(_SET_SCOREBOARD)
 
       hb_DispOutAt(SCORE_ROW, SCORE_COL, IIf(Set(_SET_INSERT), ;
          __natMsg(_GET_INSERT_ON), ;
@@ -789,7 +789,7 @@ METHOD HBGetList:ShowScoreboard()
             __natMsg(_GET_INSERT_OFF), ;
             Space(Len(__natMsg(_GET_INSERT_ON))))))
 
-   ENDIF
+   EndIf
 
    Return Self
 
@@ -797,7 +797,7 @@ METHOD HBGetList:DateMsg()
 
    Local nKey
 
-   IF Set(_SET_SCOREBOARD)
+   If Set(_SET_SCOREBOARD)
 
       hb_DispOutAt(SCORE_ROW, SCORE_COL, __natMsg(_GET_INVD_DATE))
 
@@ -807,7 +807,7 @@ METHOD HBGetList:DateMsg()
 
       hb_DispOutAt(SCORE_ROW, SCORE_COL, Space(Len(__natMsg(_GET_INVD_DATE))))
 
-   ENDIF
+   EndIf
 
    Return Self
 
@@ -815,9 +815,9 @@ METHOD HBGetList:ReadVar(cNewVarName)
 
    Local cOldName := ::cVarName
 
-   IF hb_IsString(cNewVarName)
+   If hb_IsString(cNewVarName)
       ::cVarName := cNewVarName
-   ENDIF
+   EndIf
 
    Return cOldName
 
@@ -825,9 +825,9 @@ METHOD HBGetList:ReadUpdated(lUpdated)
 
    Local lSavUpdated := ::lUpdated
 
-   IF PCount() > 0
+   If PCount() > 0
       ::lUpdated := lUpdated
-   ENDIF
+   EndIf
 
    Return lSavUpdated
 
@@ -837,7 +837,7 @@ METHOD HBGetList:GUIReader(oGet, oMenu, aMsg)
 
    Local oGUI
 
-   IF hb_IsObject(oGet:control) .AND. ::nLastExitState == GE_SHORTCUT .OR. ::nLastExitState == GE_MOUSEHIT .OR. ::GetPreValidate(oGet, aMsg)
+   If hb_IsObject(oGet:control) .AND. ::nLastExitState == GE_SHORTCUT .OR. ::nLastExitState == GE_MOUSEHIT .OR. ::GetPreValidate(oGet, aMsg)
 
       ::ShowGetMsg(oGet, aMsg)
 
@@ -848,7 +848,7 @@ METHOD HBGetList:GUIReader(oGet, oMenu, aMsg)
       oGUI:Select(oGet:varGet())
       oGUI:setFocus()
 
-      IF oGet:exitState == GE_NOEXIT  // Added.
+      If oGet:exitState == GE_NOEXIT  // Added.
          Do Case
          Case ::nHitCode > 0
             oGUI:Select(::nHitCode)
@@ -861,16 +861,16 @@ METHOD HBGetList:GUIReader(oGet, oMenu, aMsg)
          Case ::nHitCode >= HTSCROLLFIRST .AND. ::nHitCode <= HTSCROLLLAST
             oGUI:Scroll(::nHitCode)
          EndCase
-      ENDIF
+      EndIf
 
       ::nHitCode := 0
 
       Do While oGet:exitState == GE_NOEXIT .AND. !::lKillRead
 
          // Check for initial typeout (no editable positions)
-         IF oGUI:typeOut
+         If oGUI:typeOut
             oGet:exitState := GE_ENTER
-         ENDIF
+         EndIf
 
          // Apply keystrokes until exit
          Do While oGet:exitState == GE_NOEXIT .AND. !::lKillRead
@@ -879,19 +879,19 @@ METHOD HBGetList:GUIReader(oGet, oMenu, aMsg)
             ::ShowGetMsg(oGet, aMsg)
          EndDo
 
-         IF ::nLastExitState != GE_SHORTCUT .AND. ::nLastExitState != GE_MOUSEHIT .AND. !::GetPostValidate(oGet, aMsg)
+         If ::nLastExitState != GE_SHORTCUT .AND. ::nLastExitState != GE_MOUSEHIT .AND. !::GetPostValidate(oGet, aMsg)
             oGet:exitState := GE_NOEXIT
-         ENDIF
+         EndIf
       EndDo
 
       // De-activate the GET
       Switch oGUI:ClassName()
       Case "LISTBOX"
       Case "RADIOGROUP"
-         IF hb_IsNumeric(oGet:varGet())
+         If hb_IsNumeric(oGet:varGet())
             oGet:varPut(oGUI:value)
             Exit
-         ENDIF
+         EndIf
          // fallthrough
       Otherwise
          oGet:varPut(oGUI:buffer)
@@ -900,12 +900,12 @@ METHOD HBGetList:GUIReader(oGet, oMenu, aMsg)
 
       ::EraseGetMsg(aMsg)
 
-      IF oGUI:ClassName() == "LISTBOX" .AND. oGUI:dropDown .AND. oGUI:isOpen
+      If oGUI:ClassName() == "LISTBOX" .AND. oGUI:dropDown .AND. oGUI:isOpen
 
          oGUI:Close()
-      ENDIF
+      EndIf
 
-   ENDIF
+   EndIf
 
    Return Self
 
@@ -921,83 +921,83 @@ METHOD HBGetList:GUIApplyKey(oGet, oGUI, nKey, oMenu, aMsg)
    Local cKey
 
    // Check for SET KEY first
-   IF (bKeyBlock := SetKey(nKey)) != NIL
-      IF ::GetDoSetKey(bKeyBlock, oGet)
+   If (bKeyBlock := SetKey(nKey)) != NIL
+      If ::GetDoSetKey(bKeyBlock, oGet)
          Return Self
-      ENDIF
-   ENDIF
+      EndIf
+   EndIf
 
-   IF (nHotItem := ::Accelerator(nKey, aMsg)) != 0
+   If (nHotItem := ::Accelerator(nKey, aMsg)) != 0
       oGet:exitState := GE_SHORTCUT
       ::nNextGet := nHotItem
-   ELSEIF !hb_IsObject(oMenu)
-   ELSEIF (nHotItem := oMenu:getAccel(nKey)) != 0
+   ElseIf !hb_IsObject(oMenu)
+   ElseIf (nHotItem := oMenu:getAccel(nKey)) != 0
       ::nMenuID := MenuModal(oMenu, nHotItem, aMsg[MSGROW], aMsg[MSGLEFT], aMsg[MSGRIGHT], aMsg[MSGCOLOR])
       nKey := 0
-   ELSEIF IsShortcut(oMenu, nKey)
+   ElseIf IsShortcut(oMenu, nKey)
       nKey := 0
-   ENDIF
+   EndIf
 
-   IF nKey == 0
-   ELSEIF (oTheClass := oGUI:ClassName()) == "RADIOGROUP"
-      IF nKey == K_UP
+   If nKey == 0
+   ElseIf (oTheClass := oGUI:ClassName()) == "RADIOGROUP"
+      If nKey == K_UP
          oGUI:PrevItem()
          nKey := 0
 
-      ELSEIF nKey == K_DOWN
+      ElseIf nKey == K_DOWN
          oGUI:NextItem()
          nKey := 0
 
-      ELSEIF (nHotItem := oGUI:getAccel(nKey)) != 0
+      ElseIf (nHotItem := oGUI:getAccel(nKey)) != 0
          oGUI:Select(nHotItem)
 
-      ENDIF
+      EndIf
 
-      IF hb_IsNumeric(oGet:varGet())
+      If hb_IsNumeric(oGet:varGet())
          oGet:varPut(oGUI:Value)
-      ENDIF
+      EndIf
 
-   ELSEIF oTheClass == "CHECKBOX"
-      IF nKey == K_SPACE
+   ElseIf oTheClass == "CHECKBOX"
+      If nKey == K_SPACE
          oGUI:Select()
-      ENDIF
+      EndIf
 
-   ELSEIF oTheClass == "PUSHBUTTON"
-      IF nKey == K_SPACE
+   ElseIf oTheClass == "PUSHBUTTON"
+      If nKey == K_SPACE
          oGUI:Select(K_SPACE)
 
-      ELSEIF nKey == K_ENTER
+      ElseIf nKey == K_ENTER
          oGUI:Select()
          nKey := 0
 
-      ENDIF
+      EndIf
 
-   ELSEIF oTheClass == "LISTBOX"
-      IF nKey == K_UP
+   ElseIf oTheClass == "LISTBOX"
+      If nKey == K_UP
          oGUI:PrevItem()
          nKey := 0
 
-      ELSEIF nKey == K_DOWN
+      ElseIf nKey == K_DOWN
          oGUI:NextItem()
          nKey := 0
 
-      ELSEIF nKey == K_SPACE
-         IF !oGUI:DropDown
-         ELSEIF !oGUI:IsOpen
+      ElseIf nKey == K_SPACE
+         If !oGUI:DropDown
+         ElseIf !oGUI:IsOpen
             oGUI:Open()
             nKey := 0
-         ENDIF
+         EndIf
 
-      ELSEIF !((cKey := hb_keyChar(nKey)) == "") .AND. (nButton := oGUI:FindText(cKey, oGUI:Value + 1, False, False)) != 0
+      ElseIf !((cKey := hb_keyChar(nKey)) == "") .AND. (nButton := oGUI:FindText(cKey, oGUI:Value + 1, False, False)) != 0
          oGUI:Select(nButton)
 
-      ENDIF
+      EndIf
 
-      IF hb_IsNumeric(oGet:varGet())
+      If hb_IsNumeric(oGet:varGet())
          oGet:varPut(oGUI:Value)
-      ENDIF
+      EndIf
 
-   ENDIF
+   EndIf
 
    Switch nKey
    Case K_UP
@@ -1021,9 +1021,9 @@ METHOD HBGetList:GUIApplyKey(oGet, oGUI, nKey, oMenu, aMsg)
       Exit
 
    Case K_ESC
-      IF Set(_SET_ESCAPE)
+      If Set(_SET_ESCAPE)
          oGet:exitState := GE_ESCAPE
-      ENDIF
+      EndIf
       Exit
 
    Case K_PGUP
@@ -1061,48 +1061,48 @@ METHOD HBGetList:GUIApplyKey(oGet, oGUI, nKey, oMenu, aMsg)
       nMRow := MRow()
       nMCol := MCol()
 
-      IF !hb_IsObject(oMenu)
+      If !hb_IsObject(oMenu)
          nButton := 0
-      ELSEIF !oMenu:ClassName() == "TOPBARMENU"
+      ElseIf !oMenu:ClassName() == "TOPBARMENU"
          nButton := 0
-      ELSEIF (nButton := oMenu:hitTest(nMRow, nMCol)) != 0
+      ElseIf (nButton := oMenu:hitTest(nMRow, nMCol)) != 0
          ::nMenuID := MenuModal(oMenu, nHotItem, aMsg[MSGROW], aMsg[MSGLEFT], aMsg[MSGRIGHT], aMsg[MSGCOLOR])
          nButton := 1
-      ENDIF
+      EndIf
 
       lClose := True
 
-      IF nButton != 0
-      ELSEIF (nButton := oGUI:hitTest(nMRow, nMCol)) == HTNOWHERE
-         IF ::HitTest(nMRow, nMCol, aMsg) != 0
+      If nButton != 0
+      ElseIf (nButton := oGUI:hitTest(nMRow, nMCol)) == HTNOWHERE
+         If ::HitTest(nMRow, nMCol, aMsg) != 0
             oGet:exitState := GE_MOUSEHIT
             ::nLastExitState := GE_MOUSEHIT
-         ELSE
+         Else
             oGet:exitState := GE_NOEXIT
-         ENDIF
+         EndIf
 
-      ELSEIF nButton >= HTCLIENT
+      ElseIf nButton >= HTCLIENT
          oGUI:Select(nButton)
 
-      ELSEIF nButton == HTDROPBUTTON
-         IF !oGUI:IsOpen
+      ElseIf nButton == HTDROPBUTTON
+         If !oGUI:IsOpen
             oGUI:Open()
             lClose := False
-         ENDIF
+         EndIf
 
-      ELSEIF nButton >= HTSCROLLFIRST .AND. nButton <= HTSCROLLLAST
+      ElseIf nButton >= HTSCROLLFIRST .AND. nButton <= HTSCROLLLAST
          oGUI:Scroll(nButton)
          lClose := False
 
-      ENDIF
+      EndIf
 
-      IF !lClose
-      ELSEIF !oTheClass == "LISTBOX"
-      ELSEIF !oGUI:DropDown
-      ELSEIF oGUI:IsOpen
+      If !lClose
+      ElseIf !oTheClass == "LISTBOX"
+      ElseIf !oGUI:DropDown
+      ElseIf oGUI:IsOpen
          oGUI:Close()
          oGUI:Display()
-      ENDIF
+      EndIf
 
       Exit
 
@@ -1117,30 +1117,30 @@ METHOD HBGetList:GUIPreValidate(oGet, oGUI, aMsg)
 
    hb_default(@oGet, ::oGet)
 
-   IF oGet:preBlock != NIL
+   If oGet:preBlock != NIL
 
       lUpdated := ::lUpdated
 
       lWhen := Eval(oGet:preBlock, oGet, aMsg)
 
-      IF !oGUI:ClassName() == "TBROWSE"
+      If !oGUI:ClassName() == "TBROWSE"
          oGet:display()
-      ENDIF
+      EndIf
 
       ::ShowScoreBoard()
       ::lUpdated := lUpdated
 
       __GetListLast(Self)
-   ENDIF
+   EndIf
 
-   IF ::lKillRead
+   If ::lKillRead
       lWhen := False
       oGet:exitState := GE_ESCAPE
-   ELSEIF !lWhen
+   ElseIf !lWhen
       oGet:exitState := GE_WHEN
-   ELSE
+   Else
       oGet:exitState := GE_NOEXIT
-   ENDIF
+   EndIf
 
    Return lWhen
 
@@ -1153,32 +1153,32 @@ METHOD HBGetList:GUIPostValidate(oGet, oGUI, aMsg)
 
    hb_default(@oGet, ::oGet)
 
-   IF oGet:exitState == GE_ESCAPE
+   If oGet:exitState == GE_ESCAPE
       Return True                   // NOTE
-   ENDIF
+   EndIf
 
-   IF !oGUI:ClassName() == "TBROWSE"
+   If !oGUI:ClassName() == "TBROWSE"
       xOldValue := oGet:varGet()
       Switch oGUI:ClassName()
       Case "LISTBOX"
       Case "RADIOGROUP"
-         IF hb_IsNumeric(oGet:varGet())
+         If hb_IsNumeric(oGet:varGet())
             xNewValue := oGUI:value
             Exit
-         ENDIF
+         EndIf
          // fallthrough
       Otherwise
          xNewValue := oGUI:buffer
       EndSwitch
-   ENDIF
+   EndIf
 
-   IF !xOldValue == xNewValue
+   If !xOldValue == xNewValue
       oGet:varPut(xNewValue)
       ::lUpdated := True
-   ENDIF
+   EndIf
 
    // Check VALID condition if specified
-   IF oGet:postBlock != NIL
+   If oGet:postBlock != NIL
 
       lUpdated := ::lUpdated
 
@@ -1188,20 +1188,20 @@ METHOD HBGetList:GUIPostValidate(oGet, oGUI, aMsg)
       SetPos(oGet:row, oGet:col)
 
       ::ShowScoreBoard()
-      IF !oGUI:ClassName() == "TBROWSE"
+      If !oGUI:ClassName() == "TBROWSE"
          oGUI:Select(oGet:varGet())
-      ENDIF
+      EndIf
 
       ::lUpdated := lUpdated
 
       __GetListLast(Self)
 
-      IF ::lKillRead
+      If ::lKillRead
          oGet:exitState := GE_ESCAPE  // Provokes ReadModal() exit
          lValid := True
-      ENDIF
+      EndIf
 
-   ENDIF
+   EndIf
 
    Return lValid
 
@@ -1214,22 +1214,22 @@ METHOD HBGetList:TBApplyKey(oGet, oTB, nKey, oMenu, aMsg)
    Local nHotItem
 
    // Check for SET KEY first
-   IF (bKeyBlock := SetKey(nKey)) != NIL
-      IF ::GetDoSetKey(bKeyBlock, oGet)
+   If (bKeyBlock := SetKey(nKey)) != NIL
+      If ::GetDoSetKey(bKeyBlock, oGet)
          Return Self
-      ENDIF
-   ENDIF
+      EndIf
+   EndIf
 
-   IF (nHotItem := ::Accelerator(nKey, aMsg)) != 0
+   If (nHotItem := ::Accelerator(nKey, aMsg)) != 0
       oGet:exitState := GE_SHORTCUT
       ::nNextGet := nHotItem
-   ELSEIF !hb_IsObject(oMenu)
-   ELSEIF (nHotItem := oMenu:getAccel(nKey)) != 0
+   ElseIf !hb_IsObject(oMenu)
+   ElseIf (nHotItem := oMenu:getAccel(nKey)) != 0
       ::nMenuID := MenuModal(oMenu, nHotItem, aMsg[MSGROW], aMsg[MSGLEFT], aMsg[MSGRIGHT], aMsg[MSGCOLOR])
       nKey := 0
-   ELSEIF IsShortcut(oMenu, nKey)
+   ElseIf IsShortcut(oMenu, nKey)
       nKey := 0
-   ENDIF
+   EndIf
 
    Switch nKey
    Case K_TAB
@@ -1242,17 +1242,17 @@ METHOD HBGetList:TBApplyKey(oGet, oTB, nKey, oMenu, aMsg)
 
    Case K_ENTER
 #ifndef HB_CLP_STRICT
-      IF !oTb:Stable
+      If !oTb:Stable
          oTb:ForceStable()
-      ENDIF
+      EndIf
 #endif
       oGet:exitState := GE_ENTER
       Exit
 
    Case K_ESC
-      IF Set(_SET_ESCAPE)
+      If Set(_SET_ESCAPE)
          oGet:exitState := GE_ESCAPE
-      ENDIF
+      EndIf
       Exit
 
 #ifdef CTRL_END_SPECIAL
@@ -1277,24 +1277,24 @@ METHOD HBGetList:TBApplyKey(oGet, oTB, nKey, oMenu, aMsg)
       nMRow := MRow()
       nMCol := MCol()
 
-      IF !hb_IsObject(oMenu)
+      If !hb_IsObject(oMenu)
          nButton := 0
-      ELSEIF !oMenu:ClassName() == "TOPBARMENU"
+      ElseIf !oMenu:ClassName() == "TOPBARMENU"
          nButton := 0
-      ELSEIF (nButton := oMenu:hitTest(nMRow, nMCol)) != 0
+      ElseIf (nButton := oMenu:hitTest(nMRow, nMCol)) != 0
          ::nMenuID := MenuModal(oMenu, nHotItem, aMsg[MSGROW], aMsg[MSGLEFT], aMsg[MSGRIGHT], aMsg[MSGCOLOR])
          nButton := 1
-      ENDIF
+      EndIf
 
-      IF nButton != 0
-      ELSEIF oTB:hitTest(nMRow, nMCol) == HTNOWHERE
-         IF ::hitTest(nMRow, nMCol, aMsg) != 0
+      If nButton != 0
+      ElseIf oTB:hitTest(nMRow, nMCol) == HTNOWHERE
+         If ::hitTest(nMRow, nMCol, aMsg) != 0
             oGet:exitState := GE_MOUSEHIT
             ::nLastExitState := GE_MOUSEHIT
-         ELSE
+         Else
             oGet:exitState := GE_NOEXIT
-         ENDIF
-      ENDIF
+         EndIf
+      EndIf
 
       Exit
 
@@ -1312,7 +1312,7 @@ METHOD HBGetList:TBReader(oGet, oMenu, aMsg)
 // Local oGUI := oGet:control
 
    // Read the GET if the WHEN condition is satisfied
-   IF hb_IsObject(oGet:control) .AND. ::nLastExitState == GE_SHORTCUT .OR. ::nLastExitState == GE_MOUSEHIT .OR. ::GetPreValidate(oGet, aMsg)
+   If hb_IsObject(oGet:control) .AND. ::nLastExitState == GE_SHORTCUT .OR. ::nLastExitState == GE_MOUSEHIT .OR. ::GetPreValidate(oGet, aMsg)
 
       ::ShowGetMsg(oGet, aMsg)
       ::nLastExitState := 0
@@ -1326,14 +1326,14 @@ METHOD HBGetList:TBReader(oGet, oMenu, aMsg)
       oTB:Autolite := True
       oTB:Hilite()
 
-      IF oGet:exitState == GE_NOEXIT
-         IF ::nHitcode == HTCELL
+      If oGet:exitState == GE_NOEXIT
+         If ::nHitcode == HTCELL
             // Replaces call to TBMouse(oTB, MRow(), MCol()):
             oTB:RowPos := oTb:mRowPos
             oTB:ColPos := oTb:mColPos
             oTB:Invalidate()
-         ENDIF
-      ENDIF
+         EndIf
+      EndIf
 
       ::nHitcode := 0
 
@@ -1347,30 +1347,30 @@ METHOD HBGetList:TBReader(oGet, oMenu, aMsg)
                nKey := Inkey()
             EndDo
 
-            IF nKey == 0
+            If nKey == 0
                nKey := Inkey(0)
-            ENDIF
+            EndIf
 
             nProcessed := oTB:ApplyKey(nKey)
-            IF nProcessed == TBR_EXIT
+            If nProcessed == TBR_EXIT
                oGet:exitState := GE_ESCAPE
                Exit
 
-            ELSEIF nProcessed == TBR_EXCEPTION
+            ElseIf nProcessed == TBR_EXCEPTION
                ::TBApplyKey(oGet, oTB, nKey, oMenu, aMsg)
 
                ::ShowGetMsg(oGet, aMsg)
 
-            ENDIF
+            EndIf
 
          EndDo
 
          // Disallow exit if the VALID condition is not satisfied
-         IF ::nLastExitState == GE_SHORTCUT
-         ELSEIF ::nLastExitState == GE_MOUSEHIT
-         ELSEIF !::GetPostValidate(oGet, aMsg)
+         If ::nLastExitState == GE_SHORTCUT
+         ElseIf ::nLastExitState == GE_MOUSEHIT
+         ElseIf !::GetPostValidate(oGet, aMsg)
             oGet:exitState := GE_NOEXIT
-         ENDIF
+         EndIf
 
       EndDo
 
@@ -1381,7 +1381,7 @@ METHOD HBGetList:TBReader(oGet, oMenu, aMsg)
       ::EraseGetMsg(aMsg)
 
       SetCursor(nSaveCursor)
-   ENDIF
+   EndIf
 
    Return Self
 
@@ -1414,43 +1414,43 @@ METHOD HBGetList:Accelerator(nKey, aMsg)
 
          oGet  := ::aGetList[nGet]
 
-         IF hb_IsObject(oGet:control) .AND. !oGet:Control:ClassName() == "TBROWSE"
+         If hb_IsObject(oGet:control) .AND. !oGet:Control:ClassName() == "TBROWSE"
 
             cCaption := oGet:control:caption
-         ELSE
+         Else
             cCaption := oGet:caption
-         ENDIF
+         EndIf
 
-         IF (nHotPos := At("&", cCaption)) == 0
-         ELSEIF nHotPos == Len(cCaption)
-         ELSEIF Lower(SubStr(cCaption, nHotPos + 1, 1)) == cKey
+         If (nHotPos := At("&", cCaption)) == 0
+         ElseIf nHotPos == Len(cCaption)
+         ElseIf Lower(SubStr(cCaption, nHotPos + 1, 1)) == cKey
 
             // Test the current GUI-GET or Get PostValidation:
             lGUI := hb_IsObject(::aGetList[::nPos]:control)
 
-            IF lGUI .AND. !::GUIPostValidate(::aGetList[::nPos], ::aGetList[::nPos]:control, aMsg)
+            If lGUI .AND. !::GUIPostValidate(::aGetList[::nPos], ::aGetList[::nPos]:control, aMsg)
                Return 0
 
-            ELSEIF !lGUI .AND. !::GetPostValidate(::aGetList[::nPos], aMsg)
+            ElseIf !lGUI .AND. !::GetPostValidate(::aGetList[::nPos], aMsg)
                Return 0
 
-            ENDIF
+            EndIf
 
             // Test the next GUI-GET or Get PreValidation:
             lGUI := hb_IsObject(oGet:control)
 
-            IF lGUI .AND. !::GUIPreValidate(oGet, oGet:control, aMsg)
+            If lGUI .AND. !::GUIPreValidate(oGet, oGet:control, aMsg)
                // Return 0  // Commented out.
                Return nGet  // Changed.
 
-            ELSEIF !lGUI .AND. !::GetPreValidate(oGet, aMsg)
+            ElseIf !lGUI .AND. !::GetPreValidate(oGet, aMsg)
                // Return 0  // Commented out.
                Return nGet  // Changed.
 
-            ENDIF
+            EndIf
 
             Return nGet
-         ENDIF
+         EndIf
       Next
 
       nStart := 1
@@ -1467,55 +1467,55 @@ METHOD HBGetList:HitTest(nMRow, nMCol, aMsg)
    ::nNextGet := 0
 
    For Each oGet In ::aGetList
-      IF (::nHitCode := oGet:hitTest(nMRow, nMCol)) != HTNOWHERE
+      If (::nHitCode := oGet:hitTest(nMRow, nMCol)) != HTNOWHERE
          ::nNextGet := oGet:__enumIndex()
          Exit
-      ENDIF
+      EndIf
    Next
 
    // Do While ::nNextGet != 0  // Commented out.
 
-   IF ::nNextGet != 0  // Changed.
+   If ::nNextGet != 0  // Changed.
 
       // Test the current GUI-GET or Get PostValidation:
       lGUI := hb_IsObject(::aGetList[::nPos]:control)
 
-      IF lGUI .AND. !::GUIPostValidate(::aGetList[::nPos], ::aGetList[::nPos]:control, aMsg)
+      If lGUI .AND. !::GUIPostValidate(::aGetList[::nPos], ::aGetList[::nPos]:control, aMsg)
 
          ::nNextGet := 0
          // Exit  // Commented out.
          Return 0  // Changed.
 
-      ELSEIF !lGUI .AND. !::GetPostValidate(::aGetList[::nPos], aMsg)
+      ElseIf !lGUI .AND. !::GetPostValidate(::aGetList[::nPos], aMsg)
 
          ::nNextGet := 0
          // Exit  // Commented out.
          Return 0  // Changed.
 
-      ENDIF
+      EndIf
 
       // Test the next GUI-GET or Get PreValidation:
       lGUI := hb_IsObject(::aGetList[::nNextGet]:control)
 
-      IF lGUI .AND. !::GUIPreValidate(::aGetList[::nNextGet], ::aGetList[::nNextGet]:control, aMsg)
+      If lGUI .AND. !::GUIPreValidate(::aGetList[::nNextGet], ::aGetList[::nNextGet]:control, aMsg)
 
          ::nNextGet := 0
          // Exit  // Commented out.
          Return ::nNextGet  // Changed.
 
-      ELSEIF !lGUI .AND. !::GetPreValidate(::aGetList[::nNextGet], aMsg)
+      ElseIf !lGUI .AND. !::GetPreValidate(::aGetList[::nNextGet], aMsg)
 
          ::nNextGet := 0
          // Exit  // Commented out.
          Return ::nNextGet  // Changed.
 
-      ENDIF
+      EndIf
 
       // Exit  // Commented out.
       Return ::nNextGet  // Changed.
    // EndDo  // Commented out.
 
-   ENDIF
+   EndIf
 
    // Return ::nNextGet != 0  // Commented out.
    Return 0
@@ -1565,7 +1565,7 @@ METHOD HBGetList:ReadStats(nElement, xNewValue)
    Otherwise           ; xRetVal := NIL
    EndSwitch
 
-   IF PCount() > 1
+   If PCount() > 1
 
       Switch nElement
       Case SLUPDATED      ; ::lUpdated       := xNewValue ; Exit
@@ -1586,7 +1586,7 @@ METHOD HBGetList:ReadStats(nElement, xNewValue)
       Case SNMENUID       ; ::nMenuID        := xNewValue ; Exit
       Case SNSVCURSOR     ; ::nSaveCursor    := xNewValue ; Exit
       EndSwitch
-   ENDIF
+   EndIf
 
    Return xRetVal
 
@@ -1596,18 +1596,18 @@ METHOD HBGetList:ShowGetMsg(oGet, aMsg)
    Local cMsg
    Local lMOldState
 
-   IF !Empty(aMsg) .AND. aMsg[MSGFLAG]
+   If !Empty(aMsg) .AND. aMsg[MSGFLAG]
 
       hb_default(@oGet, ::oGet)
 
       cMsg := IIf(hb_IsObject(oGet:control), oGet:control:message, oGet:message)
 
-      IF !Empty(cMsg)
+      If !Empty(cMsg)
          lMOldState := MSetCursor(False)
          hb_DispOutAt(aMsg[MSGROW], aMsg[MSGLEFT], PadC(cMsg, aMsg[MSGRIGHT] - aMsg[MSGLEFT] + 1), aMsg[MSGCOLOR])
          MSetCursor(lMOldState)
-      ENDIF
-   ENDIF
+      EndIf
+   EndIf
 #else
    HB_SYMBOL_UNUSED(oGet)
    HB_SYMBOL_UNUSED(aMsg)
@@ -1622,11 +1622,11 @@ METHOD HBGetList:EraseGetMsg(aMsg)
    Local nCol := Col()
    Local lMOldState
 
-   IF !Empty(aMsg) .AND. aMsg[MSGFLAG]
+   If !Empty(aMsg) .AND. aMsg[MSGFLAG]
       lMOldState := MSetCursor(False)
       RestScreen(aMsg[MSGROW], aMsg[MSGLEFT], aMsg[MSGROW], aMsg[MSGRIGHT], ::cMsgSaveS)
       MSetCursor(lMOldState)
-   ENDIF
+   EndIf
 
    SetPos(nRow, nCol)
 #else
@@ -1641,8 +1641,8 @@ METHOD HBGetList:Init(GetList)
 
    ::aGetList := GetList
 
-   IF hb_IsArray(GetList) .AND. Len(GetList) >= 1
+   If hb_IsArray(GetList) .AND. Len(GetList) >= 1
       ::oGet := GetList[1]
-   ENDIF
+   EndIf
 
    Return Self

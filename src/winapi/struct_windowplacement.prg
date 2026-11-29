@@ -74,9 +74,9 @@ CLASS WAS_WINDOWPLACEMENT
 END CLASS
 
 PROCEDURE destroyObject() CLASS WAS_WINDOWPLACEMENT
-   IF ::self_destruction
+   If ::self_destruction
       ::delete()
-   ENDIF
+   EndIf
 Return
 
 // clang-format on

@@ -70,7 +70,7 @@ Procedure __TypeFile(cFile, lPrint)
 
    hb_default(@lPrint, False)
 
-   IF !hb_IsString(cFile)
+   If !hb_IsString(cFile)
       oErr := ErrorNew()
       oErr:severity    := ES_ERROR
       oErr:genCode     := EG_ARG
@@ -78,13 +78,13 @@ Procedure __TypeFile(cFile, lPrint)
       oErr:SubCode     := 2009
       oErr:Description := ProcName()
       Eval(ErrorBlock(), oErr)
-   ENDIF
+   EndIf
 
    // If no drive/dir specified, search the SET DEFAULT and PATH directories
 
    hb_FNameSplit(cFile, @cDir, @cName, @cExt)
 
-   IF Empty(cDir)
+   If Empty(cDir)
 
       cTmp := StrTran(Set(_SET_DEFAULT) + ";" + Set(_SET_PATH), ",", ";")
 
@@ -94,12 +94,12 @@ Procedure __TypeFile(cFile, lPrint)
       EndDo
 
       For Each cPath In hb_ATokens(cTmp, ";")
-         IF hb_FileExists(cTmp := hb_FNameMerge(cPath, cName, cExt))
+         If hb_FileExists(cTmp := hb_FNameMerge(cPath, cName, cExt))
             cFile := cTmp
             Exit
-         ENDIF
+         EndIf
       Next
-   ENDIF
+   EndIf
 
    nRetries := 0
    Do While (nHandle := FOpen(cFile, FO_READWRITE)) == F_ERROR
@@ -113,18 +113,18 @@ Procedure __TypeFile(cFile, lPrint)
       oErr:fileName    := cFile
       oErr:OsCode      := FError()
       oErr:tries       := ++nRetries
-      IF !hb_defaultValue(Eval(ErrorBlock(), oErr), True)  // user select "Default"
+      If !hb_defaultValue(Eval(ErrorBlock(), oErr), True)  // user select "Default"
          Return
-      ENDIF
+      EndIf
    EndDo
 
    // NOTE: the NG say you should explicitly SET CONSOLE OFF if you wish to
    //       suppress output to screen. [ckedem]
 
-   IF lPrint
+   If lPrint
       aSaveSet[1] := Set(_SET_DEVICE, "PRINTER")
       aSaveSet[2] := Set(_SET_PRINTER, True)
-   ENDIF
+   EndIf
 
    nSize   := FSeek(nHandle, 0, FS_END)
    nBuffer := Min(nSize, BUFFER_LENGTH)
@@ -147,9 +147,9 @@ Procedure __TypeFile(cFile, lPrint)
 
    FClose(nHandle)
 
-   IF lPrint
+   If lPrint
       Set(_SET_DEVICE,  aSaveSet[1])
       Set(_SET_PRINTER, aSaveSet[2])
-   ENDIF
+   EndIf
 
    Return
