@@ -104,7 +104,7 @@ ENDCLASS
 
 METHOD HBDbMenu:aMenus(xNewVal)
 
-   THREAD STATIC t_aMenus
+   Thread Static t_aMenus
 
    If PCount() > 0
       t_aMenus := xNewVal
@@ -264,7 +264,7 @@ METHOD HBDbMenu:GetItemOrdByCoors(nRow, nCol)
    Local oMenuItem
 
    For Each oMenuItem In ::aItems
-      If oMenuItem:nRow == nRow .AND. nCol >= oMenuItem:nCol .AND. ;
+      If oMenuItem:nRow == nRow .And. nCol >= oMenuItem:nCol .And. ;
          nCol <= oMenuItem:nCol + Len(oMenuItem:cPrompt) - 2
          Return oMenuItem:__enumIndex()
       EndIf
@@ -282,7 +282,7 @@ METHOD HBDbMenu:GetItemByIdent(uIdent)
          If (oItem := oMenuItem:bAction:GetItemByIdent(uIdent)) != Nil
             Return oItem
          EndIf
-      ElseIf ValType(oMenuItem:Ident) == ValType(uIdent) .AND. ;
+      ElseIf ValType(oMenuItem:Ident) == ValType(uIdent) .And. ;
          oMenuItem:Ident == uIdent
          Return oMenuItem
       EndIf
@@ -314,7 +314,7 @@ METHOD PROCEDURE HBDbMenu:GoLeft()
       EndIf
       If ::nOpenPopup > 1
          --::nOpenPopup
-         Do While ::nOpenPopup > 1 .AND. ;
+         Do While ::nOpenPopup > 1 .And. ;
             hb_LeftEq(::aItems[::nOpenPopup]:cPrompt, "-")
             --::nOpenPopup
          EndDo
@@ -338,7 +338,7 @@ METHOD PROCEDURE HBDbMenu:GoRight()
       EndIf
       If ::nOpenPopup < Len(::aItems)
          ++::nOpenPopup
-         Do While ::nOpenPopup < Len(::aItems) .AND. ;
+         Do While ::nOpenPopup < Len(::aItems) .And. ;
             hb_LeftEq(::aItems[::nOpenPopup]:cPrompt, "-")
             ++::nOpenPopup
          EndDo

@@ -50,9 +50,9 @@
 // These cannot have a compatibility puller symbol in langlgcy.prg,
 // which in turn pulls all CP modules, so we're pulling them from
 // here.
-REQUEST HB_CODEPAGE_CS852
-REQUEST HB_CODEPAGE_DE850
-REQUEST HB_CODEPAGE_EL737
+Request HB_CODEPAGE_CS852
+Request HB_CODEPAGE_DE850
+Request HB_CODEPAGE_EL737
 #endif
 
 Function hb_langSelect(cLangID, cCP)

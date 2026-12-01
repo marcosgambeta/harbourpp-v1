@@ -21,7 +21,7 @@
 //       This is fixed. [vszakats]
 
 #ifdef HB_CLP_UNDOC
-STATIC s_lNoAlert
+Static s_lNoAlert
 #endif
 
 Function Alert(cMessage, aOptions, cColorNorm)
@@ -46,7 +46,7 @@ Function Alert(cMessage, aOptions, cColorNorm)
 
    Local cColorHigh
 
-   If !hb_IsString(cColorNorm) .OR. Empty(cColorNorm)
+   If !hb_IsString(cColorNorm) .Or. Empty(cColorNorm)
       cColorNorm := "W+/R"  // first pair color (Box line and Text)
       cColorHigh := "W+/B"  // second pair color (Options buttons)
    Else
@@ -58,7 +58,7 @@ Function Alert(cMessage, aOptions, cColorNorm)
    Local cOption
    Local aOptionsOK := {}
    For Each cOption In hb_defaultValue(aOptions, {})
-      If hb_IsString(cOption) .AND. !Empty(cOption)
+      If hb_IsString(cOption) .And. !Empty(cOption)
          AAdd(aOptionsOK, cOption)
       EndIf
    Next
@@ -106,9 +106,9 @@ Function hb_Alert(xMessage, aOptions, cColorNorm, nDelay)
       Next
    Case hb_IsString(xMessage)
       cMessage := StrTran(xMessage, ";", Chr(10))
-   Case hb_IsHash(xMessage) .AND. "TXT" $ xMessage
+   Case hb_IsHash(xMessage) .And. "TXT" $ xMessage
       cMessage := xMessage
-      If !hb_IsArray(aOptions) .OR. Empty(aOptions)
+      If !hb_IsArray(aOptions) .Or. Empty(aOptions)
          aOptions := hb_HGetDef(xMessage, "BTN")
       EndIf
    Otherwise
@@ -117,7 +117,7 @@ Function hb_Alert(xMessage, aOptions, cColorNorm, nDelay)
 
    Local cColorHigh
 
-   If !hb_IsString(cColorNorm) .OR. Empty(cColorNorm)
+   If !hb_IsString(cColorNorm) .Or. Empty(cColorNorm)
       cColorNorm := "W+/R"  // first pair color (Box line and Text)
       cColorHigh := "W+/B"  // second pair color (Options buttons)
    Else
@@ -128,7 +128,7 @@ Function hb_Alert(xMessage, aOptions, cColorNorm, nDelay)
 
    Local aOptionsOK := {}
    For Each cString In hb_defaultValue(aOptions, {})
-      If hb_IsString(cString) .AND. !Empty(cString)
+      If hb_IsString(cString) .And. !Empty(cString)
          AAdd(aOptionsOK, cString)
       EndIf
    Next

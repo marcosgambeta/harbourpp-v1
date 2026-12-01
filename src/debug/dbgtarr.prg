@@ -202,7 +202,7 @@ METHOD HBDbArray:SetsKeyPressed(nKey, oBrwSets, oWnd, cName, aArray)
                ::nCurWindow--
             EndIf
          EndIf
-      ElseIf hb_IsPointer(aArray[nSet]) .OR. !::lEditable
+      ElseIf hb_IsPointer(aArray[nSet]) .Or. !::lEditable
          __dbgAlert("Value cannot be edited")
       Else
          oBrwSets:RefreshCurrent()

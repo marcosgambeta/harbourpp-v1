@@ -70,11 +70,11 @@ Function __dbUpdate(cAlias, bKey, lRandom, bAssign)
                Eval(bAssign)
             EndIf
          Else
-            Do While Eval(bKey) < xKey .AND. !Eof()
+            Do While Eval(bKey) < xKey .And. !Eof()
                dbSkip()
             EndDo
 
-            If Eval(bKey) == xKey .AND. !Eof()
+            If Eval(bKey) == xKey .And. !Eof()
                Eval(bAssign)
             EndIf
          EndIf

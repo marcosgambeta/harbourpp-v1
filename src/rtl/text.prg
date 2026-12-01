@@ -45,10 +45,10 @@
 // If you do not wish that, delete this exception notice.
 // $HB_END_LICENSE$
 
-THREAD STATIC t_cFile
-THREAD STATIC t_lOldPrinter
-THREAD STATIC t_lOldExtra
-THREAD STATIC t_cOldExtraFile
+Thread Static t_cFile
+Thread Static t_lOldPrinter
+Thread Static t_lOldExtra
+Thread Static t_cOldExtraFile
 
 Procedure __TextSave(cFile)
 

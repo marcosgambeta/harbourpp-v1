@@ -111,7 +111,7 @@ METHOD MenuItem:caption(cCaption)
 
 METHOD MenuItem:checked(lChecked)
 
-   If lChecked != Nil .AND. !::__issep
+   If lChecked != Nil .And. !::__issep
       ::lChecked := __eInstVar53(Self, "CHECKED", lChecked, "L", 1001)
    EndIf
 
@@ -131,7 +131,7 @@ METHOD MenuItem:data(boData)
 
 METHOD MenuItem:enabled(lEnabled)
 
-   If lEnabled != Nil .AND. !::__issep
+   If lEnabled != Nil .And. !::__issep
       ::lEnabled := __eInstVar53(Self, "ENABLED", lEnabled, "L", 1001)
    EndIf
 
@@ -170,7 +170,7 @@ METHOD MenuItem:style(cStyle)
    Return ::cStyle
 
 METHOD MenuItem:isPopUp()
-   Return hb_IsObject(::data) .AND. IS_IN(::data:ClassName(), "POPUPMENU|HB_POPUPMENU")
+   Return hb_IsObject(::data) .And. IS_IN(::data:ClassName(), "POPUPMENU|HB_POPUPMENU")
 
 METHOD MenuItem:Init(cCaption, boData, nShortcut, cMessage, nID)
 
@@ -189,7 +189,7 @@ Function MenuItem(cCaption, boData, nShortcut, cMessage, nID)
 
 Function __MIColumn(o, nColumn)
 
-   If hb_IsObject(o) .AND. o:ClassName() == "MENUITEM"
+   If hb_IsObject(o) .And. o:ClassName() == "MENUITEM"
 
       If hb_IsNumeric(nColumn)
          o:__col := nColumn
@@ -202,7 +202,7 @@ Function __MIColumn(o, nColumn)
 
 Function __MIRow(o, nRow)
 
-   If hb_IsObject(o) .AND. o:ClassName() == "MENUITEM"
+   If hb_IsObject(o) .And. o:ClassName() == "MENUITEM"
 
       If hb_IsNumeric(nRow)
          o:__row := nRow

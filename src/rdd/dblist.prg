@@ -77,11 +77,11 @@ Procedure __dbList(lOff, abEval, lAll, bFor, bWhile, nNext, nRecord, lRest, lToP
 
    BEGIN SEQUENCE
 
-      If Empty(lAll) .AND. ;  // => hb_defaultValue(lAll, False)
-         Empty(bFor) .AND. ;
-         Empty(bWhile) .AND. ;
-         Empty(nNext) .AND. ;  // => nNext == Nil .OR. nNext == 0
-         Empty(nRecord) .AND. ;  // => nRecord == Nil .OR. nRecord == 0
+      If Empty(lAll) .And. ;  // => hb_defaultValue(lAll, False)
+         Empty(bFor) .And. ;
+         Empty(bWhile) .And. ;
+         Empty(nNext) .And. ;  // => nNext == Nil .Or. nNext == 0
+         Empty(nRecord) .And. ;  // => nRecord == Nil .Or. nRecord == 0
          Empty(lRest)  // => hb_defaultValue(lRest, False)
 
          Eval(bOutBlock)

@@ -47,8 +47,8 @@
 
 // Standard Harbour RDDSys system
 
-ANNOUNCE RDDSYS
+Announce RDDSYS
 
-REQUEST _DBF
-REQUEST DBFNTX
-REQUEST DBFFPT
+Request _DBF
+Request DBFNTX
+Request DBFFPT

@@ -91,7 +91,7 @@ Function _sx_IniInit(nArea)
     */
 
    If hb_LeftEq(Type("SxIniInfo"), "U")
-      PUBLIC SxIniInfo := { => }
+      Public SxIniInfo := { => }
       hb_HCaseMatch(SxIniInfo, False)
       hb_HAutoAdd(SxIniInfo, HB_HAUTOADD_ASSIGN)
    EndIf
@@ -149,7 +149,7 @@ Function sx_IniHeader(cHeaderName, nArea)
       nArea := Select()
    EndIf
 
-   If nArea $ SxIniInfo .AND. ;
+   If nArea $ SxIniInfo .And. ;
       cHeaderName $ SxIniInfo[nArea]
       Return SxIniInfo[nArea][cHeaderName]
    EndIf

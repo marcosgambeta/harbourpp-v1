@@ -90,7 +90,7 @@ METHOD HBDbObject:New(oObject, cVarName, lEditable)
    ASort(aMessages, Nil, Nil, {| x, y | x + Chr(0) < y + Chr(0) })
    aMethods := {}
    For Each cMsg In aMessages
-      If hb_LeftEq(cMsg, "_") .AND. ;
+      If hb_LeftEq(cMsg, "_") .And. ;
          hb_AScan(aMessages, cMsgAcc := SubStr(cMsg, 2), Nil, Nil, True) > 0
          xValue := __dbgObjGetValue(oObject, cMsgAcc)
          AAdd(::pItems, {cMsgAcc, xValue, True})
@@ -241,9 +241,9 @@ METHOD PROCEDURE HBDbObject:SetsKeyPressed(nKey, oBrwSets)
          EndIf
       Case hb_IsObject(aItemRef[OMSG_VALUE])
          HBDbObject():New(aItemRef[OMSG_VALUE], aItemRef[OMSG_NAME])
-      Case !aItemRef[OMSG_EDIT] .OR. ;
-           hb_IsBlock(aItemRef[OMSG_VALUE]) .OR. ;
-           hb_IsPointer(aItemRef[OMSG_VALUE]) .OR. ;
+      Case !aItemRef[OMSG_EDIT] .Or. ;
+           hb_IsBlock(aItemRef[OMSG_VALUE]) .Or. ;
+           hb_IsPointer(aItemRef[OMSG_VALUE]) .Or. ;
            !::lEditable
          __dbgAlert("Value cannot be edited")
       Otherwise

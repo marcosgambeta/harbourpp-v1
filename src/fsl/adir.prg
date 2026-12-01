@@ -102,19 +102,19 @@ Function ADir(cFileMask, aName, aSize, aDate, aTime, aAttr)
 
       aFileInfo := aDir[nDirPos]
 
-      If nNameLen != Nil .AND. nNameLen >= nDirPos
+      If nNameLen != Nil .And. nNameLen >= nDirPos
          aName[nDirPos] := aFileInfo[F_NAME]
       EndIf
-      If nSizeLen != Nil .AND. nSizeLen >= nDirPos
+      If nSizeLen != Nil .And. nSizeLen >= nDirPos
          aSize[nDirPos] := aFileInfo[F_SIZE]
       EndIf
-      If nDateLen != Nil .AND. nDateLen >= nDirPos
+      If nDateLen != Nil .And. nDateLen >= nDirPos
          aDate[nDirPos] := aFileInfo[F_DATE]
       EndIf
-      If nTimeLen != Nil .AND. nTimeLen >= nDirPos
+      If nTimeLen != Nil .And. nTimeLen >= nDirPos
          aTime[nDirPos] := aFileInfo[F_TIME]
       EndIf
-      If nAttrLen != Nil .AND. nAttrLen >= nDirPos
+      If nAttrLen != Nil .And. nAttrLen >= nDirPos
          aAttr[nDirPos] := aFileInfo[F_ATTR]
       EndIf
 

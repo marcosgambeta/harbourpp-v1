@@ -63,7 +63,7 @@ Function dbReindex()
 
 Procedure dbSetOrder(nOrderNum)
 
-   If hb_IsString(nOrderNum) .AND. !Empty(Val(nOrderNum))
+   If hb_IsString(nOrderNum) .And. !Empty(Val(nOrderNum))
       nOrderNum := Val(nOrderNum)
    EndIf
 

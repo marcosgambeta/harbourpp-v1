@@ -105,7 +105,7 @@ CREATE CLASS HBDbBrowser
    METHOD PageUp()             INLINE ::MoveCursor(-::rowCount)
    METHOD GetColumn(nColumn) INLINE ::aColumns[nColumn]
    METHOD RefreshAll()         INLINE AFill(::aRowState, False), Self
-   METHOD RefreshCurrent()     INLINE IIf(::rowCount >= 1 .AND. ::rowPos <= Len(::aRowState), ::aRowState[::rowPos] := False, Nil), Self
+   METHOD RefreshCurrent()     INLINE IIf(::rowCount >= 1 .And. ::rowPos <= Len(::aRowState), ::aRowState[::rowPos] := False, Nil), Self
    METHOD Invalidate()         INLINE ::RefreshAll()
    METHOD Stabilize()          INLINE ::ForceStable()
    METHOD ForceStable()
@@ -148,7 +148,7 @@ METHOD HBDbBrowser:MoveCursor(nSkip)
    Local nSkipped
 
    nSkipped := ::GoTo(::rowPos + ::nFirstVisible - 1 + nSkip)
-   If !::hitBottom .OR. nSkipped != 0
+   If !::hitBottom .Or. nSkipped != 0
       If IIf(nSkipped > 0, ::rowPos + nSkipped <= ::rowCount, ::rowPos + nSkipped >= 1)
          ::RefreshCurrent()
          ::rowPos += nSkipped
@@ -241,7 +241,7 @@ METHOD HBDbBrowser:GoBottom()
    Do While !::hitBottom
       ::PageDown()
    EndDo
-   If ::rowPos < ::rowCount .AND. ::nFirstVisible > 1
+   If ::rowPos < ::rowCount .And. ::nFirstVisible > 1
       nScroll := Min(::nFirstVisible - 1, ::rowCount - ::rowPos)
       ::nFirstVisible -= nScroll
       ::rowPos += nScroll
@@ -253,19 +253,19 @@ METHOD HBDbBrowser:Resize(nTop, nLeft, nBottom, nRight)
 
    Local lResize := False
 
-   If hb_IsNumeric(nTop) .AND. nTop != ::nTop
+   If hb_IsNumeric(nTop) .And. nTop != ::nTop
       ::nTop := nTop
       lResize := True
    EndIf
-   If hb_IsNumeric(nLeft) .AND. nLeft != ::nLeft
+   If hb_IsNumeric(nLeft) .And. nLeft != ::nLeft
       ::nLeft := nLeft
       lResize := True
    EndIf
-   If hb_IsNumeric(nBottom) .AND. nBottom != ::nBottom
+   If hb_IsNumeric(nBottom) .And. nBottom != ::nBottom
       ::nBottom := nBottom
       lResize := True
    EndIf
-   If hb_IsNumeric(nRight) .AND. nRight != ::nRight
+   If hb_IsNumeric(nRight) .And. nRight != ::nRight
       ::nRight := nRight
       lResize := True
    EndIf

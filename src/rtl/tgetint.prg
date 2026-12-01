@@ -45,7 +45,7 @@
 // If you do not wish that, delete this exception notice.
 // $HB_END_LICENSE$
 
-REQUEST HB_PValue
+Request HB_PValue
 
 Function __Get(bSetGet, cVarName, cPicture, bValid, bWhen)
 
@@ -83,7 +83,7 @@ Function __GetA(bGetArray, cVarName, cPicture, bValid, bWhen, aIndex)
 
    Local oGet
 
-   If !hb_IsString(cVarName) .OR. !hb_IsArray(aIndex)
+   If !hb_IsString(cVarName) .Or. !hb_IsArray(aIndex)
       Return Nil
    EndIf
 

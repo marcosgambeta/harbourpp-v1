@@ -69,7 +69,7 @@ Function __dbCopyXStruct(cFileName)
       __dbCreate(cFileName, Nil, Nil, False)
 
       AEval(aStruct, {| aField | ;
-         IIf(aField[DBS_TYPE] == "C" .AND. aField[DBS_LEN] > 255, ;
+         IIf(aField[DBS_TYPE] == "C" .And. aField[DBS_LEN] > 255, ;
             (aField[DBS_DEC] := Int(aField[DBS_LEN] / 256), aField[DBS_LEN] := aField[DBS_LEN] % 256), Nil), ;
          dbAppend(), ;
          FIELD->FIELD_NAME := aField[DBS_NAME], ;
@@ -109,7 +109,7 @@ Function __dbCreate(cFileName, cFileFrom, cRDD, lNew, cAlias, cCodePage, nConnec
       hb_FNameSplit(cFileName, Nil, @cAlias)
    EndIf
 
-   If Used() .AND. !lNew
+   If Used() .And. !lNew
       dbCloseArea()
    EndIf
 
@@ -140,7 +140,7 @@ Function __dbCreate(cFileName, cFileFrom, cRDD, lNew, cAlias, cCodePage, nConnec
          // Type detection is more in sync with dbCreate() logic in Harbour, as lowercase "C"
          // and padded/continued strings ("C ", "C...") are also accepted.
 
-         AEval(aStruct, {| aField | IIf(hb_LeftEqI(aField[DBS_TYPE], "C") .AND. aField[DBS_DEC] != 0, ;
+         AEval(aStruct, {| aField | IIf(hb_LeftEqI(aField[DBS_TYPE], "C") .And. aField[DBS_DEC] != 0, ;
             (aField[DBS_LEN] += aField[DBS_DEC] * 256, aField[DBS_DEC] := 0), Nil) })
 
          dbCreate(cFileName, aStruct, cRDD, lNew, cAlias, Nil, cCodePage, nConnection)

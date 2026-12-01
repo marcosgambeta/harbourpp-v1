@@ -125,7 +125,7 @@ METHOD RadioButtn:select(lState)
 
    ::lBuffer := IIf(hb_IsLogical(lState), lState, !::lBuffer)
 
-   If lOldState != ::lBuffer .AND. hb_IsEvalItem(::bSBlock)
+   If lOldState != ::lBuffer .And. hb_IsEvalItem(::bSBlock)
 
       Eval(::bSBlock)
    EndIf
@@ -191,24 +191,24 @@ METHOD RadioButtn:isAccel(xKey)
       Return False
    EndCase
 
-   Return Len(cKey) > 0 .AND. hb_AtI("&" + cKey, ::cCaption) > 0
+   Return Len(cKey) > 0 .And. hb_AtI("&" + cKey, ::cCaption) > 0
 
 METHOD RadioButtn:hitTest(nMRow, nMCol)
 
    Local nPos
    Local nLen
 
-   If nMRow == ::Row .AND. nMCol >= ::Col .AND. nMCol < ::Col + 3
+   If nMRow == ::Row .And. nMCol >= ::Col .And. nMCol < ::Col + 3
       Return HTCLIENT
    EndIf
 
    nLen := Len(::cCaption)
 
-   If (nPos := At("&", ::cCaption)) == 0 .AND. nPos < nLen
+   If (nPos := At("&", ::cCaption)) == 0 .And. nPos < nLen
       nLen--
    EndIf
 
-   If nMRow == ::CapRow .AND. nMCol >= ::CapCol .AND. nMCol < ::CapCol + nLen
+   If nMRow == ::CapRow .And. nMCol >= ::CapCol .And. nMCol < ::CapCol + nLen
       Return HTCLIENT
    EndIf
 
@@ -268,7 +268,7 @@ METHOD RadioButtn:col(nCol)
 METHOD RadioButtn:colorSpec(cColorSpec)
 
    If cColorSpec != Nil
-      ::cColorSpec := __eInstVar53(Self, "COLORSPEC", cColorSpec, "C", 1001, {||!Empty(hb_ColorIndex(cColorSpec, 6)) .AND. Empty(hb_ColorIndex(cColorSpec, 7))})
+      ::cColorSpec := __eInstVar53(Self, "COLORSPEC", cColorSpec, "C", 1001, {||!Empty(hb_ColorIndex(cColorSpec, 6)) .And. Empty(hb_ColorIndex(cColorSpec, 7))})
    EndIf
 
    Return ::cColorSpec
@@ -303,7 +303,7 @@ METHOD RadioButtn:sBlock(bSBlock)
 METHOD RadioButtn:style(cStyle)
 
    If cStyle != Nil
-      ::cStyle := __eInstVar53(Self, "STYLE", cStyle, "C", 1001, {||Len(cStyle) == 0 .OR. Len(cStyle) == 4})
+      ::cStyle := __eInstVar53(Self, "STYLE", cStyle, "C", 1001, {||Len(cStyle) == 0 .Or. Len(cStyle) == 4})
    EndIf
 
    Return ::cStyle
@@ -312,7 +312,7 @@ METHOD RadioButtn:Init(nRow, nCol, cCaption, cData)
 
    Local cColor
 
-   If !hb_IsNumeric(nRow) .OR. !hb_IsNumeric(nCol)
+   If !hb_IsNumeric(nRow) .Or. !hb_IsNumeric(nCol)
       Return Nil
    EndIf
 

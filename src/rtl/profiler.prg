@@ -219,7 +219,7 @@ METHOD HBProfile:reset()
    Return Self
 
 METHOD HBProfile:ignoreSymbol(cSymbol)
-   Return hb_LeftEq(cSymbol, "HBPROFILE") .OR. cSymbol == "__SETPROFILER"
+   Return hb_LeftEq(cSymbol, "HBPROFILE") .Or. cSymbol == "__SETPROFILER"
 
 METHOD HBProfile:gatherFunctions()
 

@@ -17,8 +17,8 @@
 #define _ITM_MSG     4
 #define _ITM_COLOR   5
 
-THREAD STATIC t_aLevel   := {}
-THREAD STATIC t_nPointer := 1
+Thread Static t_aLevel   := {}
+Thread Static t_nPointer := 1
 
 // NOTE: <cColor> parameter is a Harbour extension.
 
@@ -85,7 +85,7 @@ Function __MenuTo(bBlock, cVariable)
 
    // if no prompts were defined, exit with 0
 
-   If t_nPointer < 1 .OR. t_nPointer > Len(t_aLevel)
+   If t_nPointer < 1 .Or. t_nPointer > Len(t_aLevel)
 
       n := 0
 
@@ -98,7 +98,7 @@ Function __MenuTo(bBlock, cVariable)
 
       // put choice in a valid range
 
-      If !hb_IsNumeric(n) .OR. n < 1
+      If !hb_IsNumeric(n) .Or. n < 1
          n := 1
       EndIf
 
@@ -291,7 +291,7 @@ Static Function HitTest(aMenu, nMRow, nMCol)
    Local aMenuItem
 
    For Each aMenuItem In aMenu
-      If nMRow == aMenuItem[_ITM_ROW] .AND. nMCol >= aMenuItem[_ITM_COL] .AND. nMCol < aMenuItem[_ITM_COL] + Len(aMenuItem[_ITM_PROMPT])
+      If nMRow == aMenuItem[_ITM_ROW] .And. nMCol >= aMenuItem[_ITM_COL] .And. nMCol < aMenuItem[_ITM_COL] + Len(aMenuItem[_ITM_PROMPT])
 
          Return aMenuItem:__enumIndex()
       EndIf

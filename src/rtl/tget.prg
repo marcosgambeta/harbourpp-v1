@@ -265,16 +265,16 @@ METHOD Get:display()
    ::nMaxLen := Len(cBuffer)
    ::nDispLen := IIf(::nPicLen == Nil, ::nMaxLen, ::nPicLen)
 
-   If ::cType == "N" .AND. ::hasFocus .AND. !::lMinusPrinted .AND. ;
-      ::decPos != 0 .AND. ::lMinus2 .AND. ;
-      ::nPos > ::decPos .AND. Val(Left(cBuffer, ::decPos - 1)) == 0
+   If ::cType == "N" .And. ::hasFocus .And. !::lMinusPrinted .And. ;
+      ::decPos != 0 .And. ::lMinus2 .And. ;
+      ::nPos > ::decPos .And. Val(Left(cBuffer, ::decPos - 1)) == 0
 
       /* Display "-." only in case when value on the left side of
          the decimal point is equal 0 */
       cBuffer := Stuff(cBuffer, ::decPos - 1, 2, "-.")
    EndIf
 
-   If ::nDispLen != ::nMaxLen .AND. ::nPos != 0 /* has scroll? */
+   If ::nDispLen != ::nMaxLen .And. ::nPos != 0 /* has scroll? */
       If ::nDispLen > 8
          nDispPos := Max(1, Min(::nPos - ::nDispLen + 4       , ::nMaxLen - ::nDispLen + 1))
       Else
@@ -319,7 +319,7 @@ METHOD Get:display()
 
    /* Display the GET */
 
-   If !::lSuppDisplay .OR. nDispPos != ::nOldPos
+   If !::lSuppDisplay .Or. nDispPos != ::nOldPos
 
       hb_DispOutAt(::nRow, ::nCol, ;
                    IIf(::lHideInput, PadR(Replicate(Left(::cStyle, 1), Len(RTrim(cBuffer))), ::nDispLen), SubStr(cBuffer, nDispPos, ::nDispLen)), ;
@@ -328,7 +328,7 @@ METHOD Get:display()
       nRowPos := ::nRow
       nColPos := ::nCol + Min(::nDispLen, Len(cBuffer))
 
-      If Set(_SET_DELIMITERS) .AND. !::hasFocus
+      If Set(_SET_DELIMITERS) .And. !::hasFocus
 #ifdef HB_COMPAT_C53
          hb_DispOutAt(nRowPos, ::nCol - 1, SubStr(Set(_SET_DELIMCHARS), 1, 1), hb_ColorIndex(::cColorSpec, GET_CLR_UNSELECTED))
          hb_DispOutAt(nRowPos, nColPos   , SubStr(Set(_SET_DELIMCHARS), 2, 1), hb_ColorIndex(::cColorSpec, GET_CLR_UNSELECTED))
@@ -372,7 +372,7 @@ METHOD Get:end()
    If ::hasFocus
       nLastCharPos := Len(RTrim(::cBuffer)) + 1
       /* check for spaces before non-template chars */
-      If nLastCharPos > 2 .AND. !::IsEditable(nLastCharPos - 1)
+      If nLastCharPos > 2 .And. !::IsEditable(nLastCharPos - 1)
          For nFor := nLastCharPos - 2 To ::FirstEditable() Step -1
             If ::IsEditable(nFor)
                If Empty(SubStr(::cBuffer, nFor, 1))
@@ -384,7 +384,7 @@ METHOD Get:end()
          Next
       EndIf
       nLastCharPos := Min(nLastCharPos, ::nMaxEdit)
-      If ::nPos < nLastCharPos .OR. ::nPos == ::LastEditable()
+      If ::nPos < nLastCharPos .Or. ::nPos == ::LastEditable()
          nPos := nLastCharPos
       Else
          nPos := ::nMaxEdit
@@ -422,11 +422,11 @@ METHOD Get:reset()
       ::xVarGet  := ::original
       ::cType    := ValType(::xVarGet)
       ::pos      := ::FirstEditable() /* Simple 0 in CA-Cl*pper [vszakats] */
-      ::lClear   := ("K" $ ::cPicFunc .OR. ::cType == "N")
+      ::lClear   := ("K" $ ::cPicFunc .Or. ::cType == "N")
       ::lEdit    := False
       ::lMinus   := False
       ::rejected := False
-      ::typeOut  := !(::type $ "CNDTL") .OR. (::nPos == 0) /* Simple False in CA-Cl*pper [vszakats] */
+      ::typeOut  := !(::type $ "CNDTL") .Or. (::nPos == 0) /* Simple False in CA-Cl*pper [vszakats] */
       ::display()
    EndIf
 
@@ -461,7 +461,7 @@ METHOD Get:setFocus()
       ::cBuffer  := ::PutMask(xVarGet, False)
 
       ::lChanged := False
-      ::lClear   := ("K" $ ::cPicFunc .OR. ::cType == "N")
+      ::lClear   := ("K" $ ::cPicFunc .Or. ::cType == "N")
       ::lEdit    := False
       ::pos      := 1
 
@@ -512,19 +512,19 @@ METHOD Get:varPut(xValue)
    Local i
    Local aValue
 
-   If hb_IsEvalItem(::bBlock) .AND. ValType(xValue) $ "CNDTLU"
+   If hb_IsEvalItem(::bBlock) .And. ValType(xValue) $ "CNDTLU"
       aSubs := ::xSubScript
-      If hb_IsArray(aSubs) .AND. !Empty(aSubs)
+      If hb_IsArray(aSubs) .And. !Empty(aSubs)
          nLen := Len(aSubs)
          aValue := Eval(::bBlock)
          For i := 1 To nLen - 1
-            If hb_IsNumeric(aSubs[i]) .OR. (hb_IsHash(aValue) .AND. ValType(aSubs[i]) $ "CDT")
+            If hb_IsNumeric(aSubs[i]) .Or. (hb_IsHash(aValue) .And. ValType(aSubs[i]) $ "CDT")
                aValue := aValue[aSubs[i]]
             Else
                Exit
             EndIf
          Next
-         If hb_IsNumeric(aSubs[i]) .OR. (hb_IsHash(aValue) .AND. ValType(aSubs[i]) $ "CDT")
+         If hb_IsNumeric(aSubs[i]) .Or. (hb_IsHash(aValue) .And. ValType(aSubs[i]) $ "CDT")
             aValue[aSubs[i]] := xValue
          EndIf
       Else
@@ -545,11 +545,11 @@ METHOD Get:varGet()
 
    If hb_IsEvalItem(::bBlock)
       aSubs := ::xSubScript
-      If hb_IsArray(aSubs) .AND. !Empty(aSubs)
+      If hb_IsArray(aSubs) .And. !Empty(aSubs)
          nLen := Len(aSubs)
          xValue := Eval(::bBlock)
          For i := 1 To nLen
-            If hb_IsNumeric(aSubs[i]) .OR. (hb_IsHash(xValue) .AND. ValType(aSubs[i]) $ "CDT")
+            If hb_IsNumeric(aSubs[i]) .Or. (hb_IsHash(xValue) .And. ValType(aSubs[i]) $ "CDT")
                xValue := xValue[aSubs[i]]
             Else
                Exit
@@ -569,9 +569,9 @@ METHOD Get:varGet()
 
 METHOD Get:overStrike(cChar)
 
-   If ::hasFocus .AND. hb_IsString(cChar)
+   If ::hasFocus .And. hb_IsString(cChar)
 
-      If ::cType == "N" .AND. !::lEdit .AND. ::lClear
+      If ::cType == "N" .And. !::lEdit .And. ::lClear
          ::pos := ::FirstEditable()
       EndIf
 
@@ -584,7 +584,7 @@ METHOD Get:overStrike(cChar)
          Else
             ::rejected := False
 
-            If ::lClear .AND. ::nPos == ::FirstEditable()
+            If ::lClear .And. ::nPos == ::FirstEditable()
                ::DeleteAll()
                ::lClear := False
             EndIf
@@ -595,7 +595,7 @@ METHOD Get:overStrike(cChar)
                ::pos := 1
             EndIf
 
-            Do While !::IsEditable(::nPos) .AND. ::nPos <= ::nMaxEdit .AND. !::typeOut
+            Do While !::IsEditable(::nPos) .And. ::nPos <= ::nMaxEdit .And. !::typeOut
                ::pos++
             EndDo
 
@@ -623,11 +623,11 @@ METHOD Get:insert(cChar)
    Local nFor
    Local nMaxEdit
 
-   If ::hasFocus .AND. hb_IsString(cChar)
+   If ::hasFocus .And. hb_IsString(cChar)
 
       nMaxEdit := ::nMaxEdit
 
-      If ::cType == "N" .AND. !::lEdit .AND. ::lClear
+      If ::cType == "N" .And. !::lEdit .And. ::lClear
          ::pos := ::FirstEditable()
       EndIf
 
@@ -640,7 +640,7 @@ METHOD Get:insert(cChar)
          Else
             ::rejected := False
 
-            If ::lClear .AND. ::nPos == ::FirstEditable()
+            If ::lClear .And. ::nPos == ::FirstEditable()
                ::DeleteAll()
                ::lClear := False
             EndIf
@@ -651,7 +651,7 @@ METHOD Get:insert(cChar)
                ::pos := 1
             EndIf
 
-            Do While !::IsEditable(::nPos) .AND. ::nPos <= ::nMaxEdit .AND. !::typeOut
+            Do While !::IsEditable(::nPos) .And. ::nPos <= ::nMaxEdit .And. !::typeOut
                ::pos++
             EndDo
 
@@ -685,7 +685,7 @@ METHOD Get:insert(cChar)
 
 METHOD Get:right()
 
-   If ::hasFocus .AND. ::rightLow()
+   If ::hasFocus .And. ::rightLow()
 
       ::lSuppDisplay := True
       ::display()
@@ -695,7 +695,7 @@ METHOD Get:right()
 
 METHOD Get:left()
 
-   If ::hasFocus .AND. ::leftLow()
+   If ::hasFocus .And. ::leftLow()
 
       ::lSuppDisplay := True
       ::display()
@@ -718,10 +718,10 @@ METHOD Get:wordLeft()
 
          nPos := IIf(SubStr(::cBuffer, ::nPos, 1) == " ", ::nPos, ::nPos - 1)
 
-         Do While nPos > 1 .AND. SubStr(::cBuffer, nPos, 1) == " "
+         Do While nPos > 1 .And. SubStr(::cBuffer, nPos, 1) == " "
             nPos--
          EndDo
-         Do While nPos > 1 .AND. !(SubStr(::cBuffer, nPos, 1) == " ")
+         Do While nPos > 1 .And. !(SubStr(::cBuffer, nPos, 1) == " ")
             nPos--
          EndDo
 
@@ -749,10 +749,10 @@ METHOD Get:wordRight()
 
          nPos := ::nPos
 
-         Do While nPos < ::nMaxEdit .AND. !(SubStr(::cBuffer, nPos, 1) == " ")
+         Do While nPos < ::nMaxEdit .And. !(SubStr(::cBuffer, nPos, 1) == " ")
             nPos++
          EndDo
-         Do While nPos < ::nMaxEdit .AND. SubStr(::cBuffer, nPos, 1) == " "
+         Do While nPos < ::nMaxEdit .And. SubStr(::cBuffer, nPos, 1) == " "
             nPos++
          EndDo
 
@@ -777,7 +777,7 @@ METHOD Get:toDecPos()
       ::pos := ::decPos
       ::lChanged := True
 
-      If ::type == "N" .AND. ::lMinus .AND. ::unTransform() == 0
+      If ::type == "N" .And. ::lMinus .And. ::unTransform() == 0
          ::backSpace()
          ::overStrike("-")
       EndIf
@@ -789,7 +789,7 @@ METHOD Get:toDecPos()
 
 METHOD Get:backSpace()
 
-   If ::hasFocus .AND. ::backSpaceLow()
+   If ::hasFocus .And. ::backSpaceLow()
 
       ::display()
    EndIf
@@ -860,7 +860,7 @@ METHOD Get:delWordLeft()
          ::deleteLow()
       EndIf
 
-      Do While ::nPos > 1 .AND. !(SubStr(::cBuffer, ::nPos - 1, 1) == " ")
+      Do While ::nPos > 1 .And. !(SubStr(::cBuffer, ::nPos - 1, 1) == " ")
          ::backSpaceLow()
       EndDo
 
@@ -880,7 +880,7 @@ METHOD Get:delWordRight()
       Else
          ::typeOut := False
 
-         Do While ::nPos <= ::nMaxEdit .AND. !(SubStr(::cBuffer, ::nPos, 1) == " ")
+         Do While ::nPos <= ::nMaxEdit .And. !(SubStr(::cBuffer, ::nPos, 1) == " ")
             ::deleteLow()
          EndDo
 
@@ -1072,14 +1072,14 @@ METHOD Get:picture(cPicture)
 
                If ::cPicFunc == "@"
                   ::cPicFunc := ""
-               ElseIf "R" $ ::cPicFunc .AND. "E" $ ::cPicFunc
+               ElseIf "R" $ ::cPicFunc .And. "E" $ ::cPicFunc
                   ::cPicFunc := StrTran(::cPicFunc, "R")
                EndIf
             Else
                ::cPicMask := cPicture
             EndIf
 
-            If ::cType == "D" .OR. ::cType == "T"
+            If ::cType == "D" .Or. ::cType == "T"
                ::cPicMask := LTrim(::cPicMask)
             EndIf
          EndIf
@@ -1087,7 +1087,7 @@ METHOD Get:picture(cPicture)
 
       /* Generate default picture mask if not specified. */
 
-      If ::cType != Nil .AND. (Empty(::cPicMask) .OR. ::cPicture == Nil .OR. ::cType == "D")
+      If ::cType != Nil .And. (Empty(::cPicMask) .Or. ::cPicture == Nil .Or. ::cType == "D")
 
          Switch ::cType
          Case "D"
@@ -1168,24 +1168,24 @@ METHOD Get:PutMask(xValue, lEdit)
          cPicFunc := ""
       EndIf
    EndIf
-   If lEdit .AND. ::lEdit
-      If "*" $ cPicMask .OR. "$" $ cPicMask
+   If lEdit .And. ::lEdit
+      If "*" $ cPicMask .Or. "$" $ cPicMask
          cPicMask := hb_StrReplace(cPicMask, "*$", "99")
       EndIf
    EndIf
 
    cBuffer := Transform(xValue, ;
                         IIf(Empty(cPicFunc), ;
-                            IIf(::lPicBlankZero .AND. !::hasFocus, "@Z ", ""), ;
-                            cPicFunc + IIf(::lPicBlankZero .AND. !::hasFocus, "Z", "") + " ") + ;
+                            IIf(::lPicBlankZero .And. !::hasFocus, "@Z ", ""), ;
+                            cPicFunc + IIf(::lPicBlankZero .And. !::hasFocus, "Z", "") + " ") + ;
                         cPicMask)
 
    If ::cType == "N"
-      If ("(" $ cPicFunc .OR. ")" $ cPicFunc) .AND. xValue >= 0
+      If ("(" $ cPicFunc .Or. ")" $ cPicFunc) .And. xValue >= 0
          cBuffer += " "
       EndIf
 
-      If (("C" $ cPicFunc .AND. xValue < 0) .OR. ("X" $ cPicFunc .AND. xValue >= 0)) .AND. !("X" $ cPicFunc .AND. "C" $ cPicFunc)
+      If (("C" $ cPicFunc .And. xValue < 0) .Or. ("X" $ cPicFunc .And. xValue >= 0)) .And. !("X" $ cPicFunc .And. "C" $ cPicFunc)
          cBuffer += "   "
       EndIf
 
@@ -1195,31 +1195,31 @@ METHOD Get:PutMask(xValue, lEdit)
    ::nMaxLen  := Len(cBuffer)
    ::nMaxEdit := ::nMaxLen
 
-   If lEdit .AND. ::cType == "N" .AND. !Empty(cPicMask)
+   If lEdit .And. ::cType == "N" .And. !Empty(cPicMask)
       For nFor := 1 To ::nMaxLen
          cChar := SubStr(cPicMask, nFor, 1)
-         If cChar $ ",." .AND. SubStr(cBuffer, nFor, 1) $ ",." // " " FIXME
+         If cChar $ ",." .And. SubStr(cBuffer, nFor, 1) $ ",." // " " FIXME
             If "E" $ cPicFunc
                cChar := IIf(cChar == ",", ".", ",")
             EndIf
             cBuffer := Stuff(cBuffer, nFor, 1, cChar)
          EndIf
       Next
-      If ::lEdit .AND. Empty(xValue)
+      If ::lEdit .And. Empty(xValue)
          cBuffer := StrTran(cBuffer, "0", " ")
       EndIf
    EndIf
 
    If ::cType == "N"
-      If "(" $ ::cPicFunc .OR. ")" $ ::cPicFunc
+      If "(" $ ::cPicFunc .Or. ")" $ ::cPicFunc
          ::nMaxEdit--
       EndIf
-      If "C" $ ::cPicFunc .OR. "X" $ ::cPicFunc
+      If "C" $ ::cPicFunc .Or. "X" $ ::cPicFunc
          ::nMaxEdit -= 3
       EndIf
    EndIf
 
-   If (::cType == "D" .OR. ::cType == "T") .AND. ::badDate
+   If (::cType == "D" .Or. ::cType == "T") .And. ::badDate
       cBuffer := ::cBuffer
    EndIf
 
@@ -1239,7 +1239,7 @@ METHOD Get:unTransform()
 
       cBuffer := ::cBuffer
 
-      If hb_IsString(cBuffer) .AND. ::cType != Nil
+      If hb_IsString(cBuffer) .And. ::cType != Nil
 
          Switch ::cType
          Case "C"
@@ -1259,15 +1259,15 @@ METHOD Get:unTransform()
          Case "N"
 
             lMinus := False
-            If "X" $ ::cPicFunc .AND. Right(cBuffer, 2) == "DB"
+            If "X" $ ::cPicFunc .And. Right(cBuffer, 2) == "DB"
                lMinus := True
             EndIf
             If !lMinus
                For nFor := 1 To ::nMaxLen
-                  If ::IsEditable(nFor) .AND. IsDigit(SubStr(cBuffer, nFor, 1))
+                  If ::IsEditable(nFor) .And. IsDigit(SubStr(cBuffer, nFor, 1))
                      Exit
                   EndIf
-                  If SubStr(cBuffer, nFor, 1) $ "-(" .AND. !(SubStr(cBuffer, nFor, 1) == SubStr(::cPicMask, nFor, 1))
+                  If SubStr(cBuffer, nFor, 1) $ "-(" .And. !(SubStr(cBuffer, nFor, 1) == SubStr(::cPicMask, nFor, 1))
                      lMinus := True
                      Exit
                   EndIf
@@ -1280,7 +1280,7 @@ METHOD Get:unTransform()
                cBuffer := Left(cBuffer, ::decPos - 1) + "." + SubStr(cBuffer, ::decPos + 1)
             EndIf
 
-            If "D" $ ::cPicFunc .OR. "T" $ ::cPicFunc
+            If "D" $ ::cPicFunc .Or. "T" $ ::cPicFunc
                For nFor := ::FirstEditable() To ::LastEditable()
                   If !::IsEditable(nFor)
                      cBuffer := Left(cBuffer, nFor - 1) + Chr(1) + SubStr(cBuffer, nFor + 1)
@@ -1300,7 +1300,7 @@ METHOD Get:unTransform()
                lHasDec := False
                For nFor := ::FirstEditable() To ::LastEditable()
                   If ::IsEditable(nFor)
-                     If lHasDec .AND. SubStr(cBuffer, nFor, 1) == " "
+                     If lHasDec .And. SubStr(cBuffer, nFor, 1) == " "
                         cBuffer := Left(cBuffer, nFor - 1) + "0" + SubStr(cBuffer, nFor + 1)
                      EndIf
                   Else
@@ -1321,7 +1321,7 @@ METHOD Get:unTransform()
 
             If lMinus
                For nFor := 1 To Len(cBuffer)
-                  If IsDigit(SubStr(cBuffer, nFor, 1)) .OR. SubStr(cBuffer, nFor, 1) == "."
+                  If IsDigit(SubStr(cBuffer, nFor, 1)) .Or. SubStr(cBuffer, nFor, 1) == "."
                      Exit
                   EndIf
                Next
@@ -1340,7 +1340,7 @@ METHOD Get:unTransform()
          Case "L"
 
             cBuffer := Upper(cBuffer)
-            xValue := "T" $ cBuffer .OR. "Y" $ cBuffer .OR. hb_langMessage(HB_LANG_ITEM_BASE_TEXT + 1) $ cBuffer
+            xValue := "T" $ cBuffer .Or. "Y" $ cBuffer .Or. hb_langMessage(HB_LANG_ITEM_BASE_TEXT + 1) $ cBuffer
             Exit
 
          Case "D"
@@ -1382,7 +1382,7 @@ METHOD Get:type()
 
 METHOD Get:block(bBlock)
 
-   If PCount() == 0 .OR. bBlock == Nil
+   If PCount() == 0 .Or. bBlock == Nil
       Return ::bBlock
    EndIf
 
@@ -1433,9 +1433,9 @@ METHOD Get:badDate()
    If ::hasFocus
       Switch ::type
       Case "D"
-         Return (xValue := ::unTransform()) == hb_SToD() .AND. !(::cBuffer == Transform(xValue, ::cPicture))
+         Return (xValue := ::unTransform()) == hb_SToD() .And. !(::cBuffer == Transform(xValue, ::cPicture))
       Case "T"
-         Return (xValue := ::unTransform()) == hb_SToT() .AND. !(::cBuffer == Transform(xValue, ::cPicture))
+         Return (xValue := ::unTransform()) == hb_SToT() .And. !(::cBuffer == Transform(xValue, ::cPicture))
       EndSwitch
    EndIf
 
@@ -1462,9 +1462,9 @@ METHOD Get:hitTest(nMRow, nMCol)
       Return ::oControl:hitTest(nMRow, nMCol)
    Else
       Do Case
-      Case nMRow == ::nRow .AND. nMCol >= ::nCol .AND. nMCol < ::nCol + IIf(::nDispLen == Nil, 0, ::nDispLen)
+      Case nMRow == ::nRow .And. nMCol >= ::nCol .And. nMCol < ::nCol + IIf(::nDispLen == Nil, 0, ::nDispLen)
          Return HTCLIENT
-      Case nMRow == ::nCapRow .AND. nMCol >= ::nCapCol .AND. nMCol < ::nCapCol + Len(::cCaption) /* NOTE: C5.3 doesn't care about the shortcut key. */
+      Case nMRow == ::nCapRow .And. nMCol >= ::nCapCol .And. nMCol < ::nCapCol + Len(::cCaption) /* NOTE: C5.3 doesn't care about the shortcut key. */
          Return HTCAPTION
       EndCase
    EndIf
@@ -1473,7 +1473,7 @@ METHOD Get:hitTest(nMRow, nMCol)
 
 METHOD Get:control(oControl)
 
-   If PCount() == 1 .AND. (oControl == Nil .OR. hb_IsObject(oControl))
+   If PCount() == 1 .And. (oControl == Nil .Or. hb_IsObject(oControl))
       ::oControl := oControl
    EndIf
 
@@ -1529,7 +1529,7 @@ METHOD Get:rightLow()
 
    nPos := ::nPos + 1
 
-   Do While !::IsEditable(nPos) .AND. nPos <= ::nMaxEdit
+   Do While !::IsEditable(nPos) .And. nPos <= ::nMaxEdit
       nPos++
    EndDo
 
@@ -1555,7 +1555,7 @@ METHOD Get:leftLow()
 
    nPos := ::nPos - 1
 
-   Do While !::IsEditable(nPos) .AND. nPos > 0
+   Do While !::IsEditable(nPos) .And. nPos > 0
       nPos--
    EndDo
 
@@ -1572,11 +1572,11 @@ METHOD Get:backSpaceLow()
    Local nMinus
    Local nPos := ::nPos
 
-   If nPos > 1 .AND. nPos == ::FirstEditable() .AND. ::lMinus2
+   If nPos > 1 .And. nPos == ::FirstEditable() .And. ::lMinus2
 
       /* To delete the parenthesis (negative indicator) in a non editable position */
 
-      If (nMinus := At("(", Left(::cBuffer, nPos - 1))) > 0 .AND. !(SubStr(::cPicMask, nMinus, 1) == "(")
+      If (nMinus := At("(", Left(::cBuffer, nPos - 1))) > 0 .And. !(SubStr(::cPicMask, nMinus, 1) == "(")
 
          ::cBuffer := Stuff(::cBuffer, nMinus, 1, " ")
 
@@ -1614,7 +1614,7 @@ METHOD Get:deleteLow()
       nMaxLen := n - 1
    EndIf
 
-   If ::cType == "N" .AND. SubStr(::cBuffer, ::nPos, 1) $ "(-"
+   If ::cType == "N" .And. SubStr(::cBuffer, ::nPos, 1) $ "(-"
       ::lMinus2 := False
    EndIf
 
@@ -1669,7 +1669,7 @@ METHOD Get:IsEditable(nPos)
       xVar := 98 ; o := _GET_(xVar, "xVar") ; o:SetFocus() ; o:picture := "99999" ; o:UnTransform() -> result
       We're still not 100% compatible in slighly different situations because the CA-Cl*pper
       behaviour is pretty much undefined here. [vszakats] */
-   If nPos > Len(::cPicMask) .AND. nPos <= ::nMaxLen
+   If nPos > Len(::cPicMask) .And. nPos <= ::nMaxLen
       Return True
    EndIf
 
@@ -1751,26 +1751,26 @@ METHOD Get:Input(cChar)
          EndIf
 
       Case cPic == "N"
-         If !IsAlpha(cChar) .AND. !IsDigit(cChar)
+         If !IsAlpha(cChar) .And. !IsDigit(cChar)
             cChar := ""
          EndIf
 
       Case cPic == "9"
-         If !IsDigit(cChar) .AND. !cChar $ "-+"
+         If !IsDigit(cChar) .And. !cChar $ "-+"
             cChar := ""
          EndIf
-         If !(::cType == "N") .AND. cChar $ "-+"
+         If !(::cType == "N") .And. cChar $ "-+"
             cChar := ""
          EndIf
 
       /* Clipper 5.2 undocumented: # allow T,F,Y,N for Logical [ckedem] */
-      Case cPic == "L" .OR. (cPic == "#" .AND. ::cType == "L")
+      Case cPic == "L" .Or. (cPic == "#" .And. ::cType == "L")
          If !(Upper(cChar) $ "YNTF" + hb_langMessage(HB_LANG_ITEM_BASE_TEXT + 1) + hb_langMessage(HB_LANG_ITEM_BASE_TEXT + 2))
             cChar := ""
          EndIf
 
       Case cPic == "#"
-         If !IsDigit(cChar) .AND. !(cChar == " ") .AND. !(cChar $ ".+-")
+         If !IsDigit(cChar) .And. !(cChar == " ") .And. !(cChar $ ".+-")
             cChar := ""
          EndIf
 
@@ -1780,8 +1780,8 @@ METHOD Get:Input(cChar)
             cChar := ""
          EndIf
 
-      Case (cPic == "$" .OR. cPic == "*") .AND. ::cType == "N"
-         If !IsDigit(cChar) .AND. !(cChar == "-")
+      Case (cPic == "$" .Or. cPic == "*") .And. ::cType == "N"
+         If !IsDigit(cChar) .And. !(cChar == "-")
             cChar := ""
          EndIf
       Otherwise
@@ -1854,7 +1854,7 @@ METHOD Get:setCol(nCol)
 
 METHOD Get:name(cName)
 
-   If PCount() > 0 .AND. cName != Nil
+   If PCount() > 0 .And. cName != Nil
       ::cName := cName
    EndIf
 

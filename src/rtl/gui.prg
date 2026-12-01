@@ -50,7 +50,7 @@
 #define LLG_VIDEO_TXT   3
 
 Function _IsGraphic()
-   Return Set(_SET_VIDEOMODE) != Nil .AND. Set(_SET_VIDEOMODE) != 0 .AND. Set(_SET_VIDEOMODE) != LLG_VIDEO_TXT
+   Return Set(_SET_VIDEOMODE) != Nil .And. Set(_SET_VIDEOMODE) != 0 .And. Set(_SET_VIDEOMODE) != LLG_VIDEO_TXT
 
 Function _SetVideoMode(nMode)
 
@@ -93,7 +93,7 @@ Function __CapLength(cCaption)
    Local nCaptionLen := Len(cCaption)
    Local nPos
 
-   Return IIf((nPos := At("&", cCaption)) > 0 .AND. nPos < nCaptionLen, nCaptionLen - 1, nCaptionLen)
+   Return IIf((nPos := At("&", cCaption)) > 0 .And. nPos < nCaptionLen, nCaptionLen - 1, nCaptionLen)
 
 Function __CapMetrics(o)
    Return __CapLength(o:caption) + IIf(o:isPopup(), 3, 2)

@@ -72,7 +72,7 @@ METHOD Symbol:name()
    Return ::nSym:Name
 
 METHOD Symbol:isEqual(oSymbol)
-   Return ::ClassH == oSymbol:ClassH .AND. ::nSym:Name == oSymbol:nSym:Name
+   Return ::ClassH == oSymbol:ClassH .And. ::nSym:Name == oSymbol:nSym:Name
 
 METHOD Symbol:exec(...)
    Return ::nSym:exec(...)

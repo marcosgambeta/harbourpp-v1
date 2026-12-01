@@ -83,16 +83,16 @@ Function dbEdit(nTop, nLeft, nBottom, nRight, acColumns, xUserFunc, xColumnSayPi
       dbGoBottom()
    EndIf
 
-   If !hb_IsNumeric(nTop) .OR. nTop < 0
+   If !hb_IsNumeric(nTop) .Or. nTop < 0
       nTop := 0
    EndIf
-   If !hb_IsNumeric(nLeft) .OR. nLeft < 0
+   If !hb_IsNumeric(nLeft) .Or. nLeft < 0
       nLeft := 0
    EndIf
-   If !hb_IsNumeric(nBottom) .OR. nBottom > MaxRow() .OR. nBottom < nTop
+   If !hb_IsNumeric(nBottom) .Or. nBottom > MaxRow() .Or. nBottom < nTop
       nBottom := MaxRow()
    EndIf
-   If !hb_IsNumeric(nRight) .OR. nRight > MaxCol() .OR. nRight < nLeft
+   If !hb_IsNumeric(nRight) .Or. nRight > MaxCol() .Or. nRight < nLeft
       nRight := MaxCol()
    EndIf
 
@@ -106,7 +106,7 @@ Function dbEdit(nTop, nLeft, nBottom, nRight, acColumns, xUserFunc, xColumnSayPi
    If hb_IsArray(acColumns)
       nColCount := 0
       For Each aCol In acColumns
-         If hb_IsString(aCol) .AND. !Empty(aCol)
+         If hb_IsString(aCol) .And. !Empty(aCol)
             nColCount++
          Else
             Exit
@@ -148,7 +148,7 @@ Function dbEdit(nTop, nLeft, nBottom, nRight, acColumns, xUserFunc, xColumnSayPi
       bBlock := IIf(Type(cBlock) == "M", {||"  <Memo>  "}, hb_macroBlock(cBlock))
 
       Do Case
-      Case hb_IsArray(xColumnHeaders) .AND. Len(xColumnHeaders) >= nPos .AND. hb_IsString(xColumnHeaders[nPos])
+      Case hb_IsArray(xColumnHeaders) .And. Len(xColumnHeaders) >= nPos .And. hb_IsString(xColumnHeaders[nPos])
          cHeading := xColumnHeaders[nPos]
       Case hb_IsString(xColumnHeaders)
          cHeading := xColumnHeaders
@@ -157,28 +157,28 @@ Function dbEdit(nTop, nLeft, nBottom, nRight, acColumns, xUserFunc, xColumnSayPi
       oColumn := TBColumnNew(cHeading, bBlock)
 
       Do Case
-      Case hb_IsArray(xColumnSayPictures) .AND. nPos <= Len(xColumnSayPictures) .AND. hb_IsString(xColumnSayPictures[nPos]) .AND. !Empty(xColumnSayPictures[nPos])
+      Case hb_IsArray(xColumnSayPictures) .And. nPos <= Len(xColumnSayPictures) .And. hb_IsString(xColumnSayPictures[nPos]) .And. !Empty(xColumnSayPictures[nPos])
          oColumn:picture := xColumnSayPictures[nPos]
-      Case hb_IsString(xColumnSayPictures) .AND. !Empty(xColumnSayPictures)
+      Case hb_IsString(xColumnSayPictures) .And. !Empty(xColumnSayPictures)
          oColumn:picture := xColumnSayPictures
       EndCase
 
       Do Case
-      Case hb_IsArray(xColumnFootings) .AND. nPos <= Len(xColumnFootings) .AND. hb_IsString(xColumnFootings[nPos])
+      Case hb_IsArray(xColumnFootings) .And. nPos <= Len(xColumnFootings) .And. hb_IsString(xColumnFootings[nPos])
          oColumn:footing := xColumnFootings[nPos]
       Case hb_IsString(xColumnFootings)
          oColumn:footing := xColumnFootings
       EndCase
 
-      If hb_IsArray(xHeadingSeparators) .AND. nPos <= Len(xHeadingSeparators) .AND. hb_IsString(xHeadingSeparators[nPos])
+      If hb_IsArray(xHeadingSeparators) .And. nPos <= Len(xHeadingSeparators) .And. hb_IsString(xHeadingSeparators[nPos])
          oColumn:headSep := xHeadingSeparators[nPos]
       EndIf
 
-      If hb_IsArray(xColumnSeparators) .AND. nPos <= Len(xColumnSeparators) .AND. hb_IsString(xColumnSeparators[nPos])
+      If hb_IsArray(xColumnSeparators) .And. nPos <= Len(xColumnSeparators) .And. hb_IsString(xColumnSeparators[nPos])
          oColumn:colSep := xColumnSeparators[nPos]
       EndIf
 
-      If hb_IsArray(xFootingSeparators) .AND. nPos <= Len(xFootingSeparators) .AND. hb_IsString(xFootingSeparators[nPos])
+      If hb_IsArray(xFootingSeparators) .And. nPos <= Len(xFootingSeparators) .And. hb_IsString(xFootingSeparators[nPos])
          oColumn:footSep := xFootingSeparators[nPos]
       EndIf
 
@@ -202,7 +202,7 @@ Function dbEdit(nTop, nLeft, nBottom, nRight, acColumns, xUserFunc, xColumnSayPi
             Exit
          EndIf
 #ifdef HB_COMPAT_C53
-         If nKey != 0 .AND. nKey != K_MOUSEMOVE
+         If nKey != 0 .And. nKey != K_MOUSEMOVE
             Exit
          EndIf
 #else
@@ -217,7 +217,7 @@ Function dbEdit(nTop, nLeft, nBottom, nRight, acColumns, xUserFunc, xColumnSayPi
             lContinue := CallUser(oBrowse, xUserFunc, 0, @lAppend, @lFlag)
             oBrowse:forceStable()
          EndIf
-         If lContinue .AND. lFlag
+         If lContinue .And. lFlag
             oBrowse:hiLite()
 #ifdef HB_COMPAT_C53
             Do While (nKey := Inkey(0)) == K_MOUSEMOVE
@@ -296,7 +296,7 @@ Static Function CallUser(oBrowse, xUserFunc, nKey, lAppend, lFlag)
    Local nAction
    Local nMode := ;
       IIf(nKey != 0,                  DE_EXCEPT,    ;
-      IIf(!lAppend .AND. IsDbEmpty(), DE_EMPTY,     ;
+      IIf(!lAppend .And. IsDbEmpty(), DE_EMPTY,     ;
       IIf(oBrowse:hitBottom,          DE_HITBOTTOM, ;
       IIf(oBrowse:hitTop,             DE_HITTOP, DE_IDLE))))
 
@@ -309,18 +309,18 @@ Static Function CallUser(oBrowse, xUserFunc, nKey, lAppend, lFlag)
    //       replicating this behavior.
    nAction := IIf(hb_IsEvalItem(xUserFunc), ;
                                  Eval(xUserFunc, nMode, oBrowse:colPos), ;
-              IIf(hb_IsString(xUserFunc) .AND. !Empty(xUserFunc), ;
+              IIf(hb_IsString(xUserFunc) .And. !Empty(xUserFunc), ;
                                  &xUserFunc(nMode, oBrowse:colPos), ;  // NOTE: Macro operator!
-              IIf(nKey == K_ENTER .OR. nKey == K_ESC, DE_ABORT, DE_CONT)))
+              IIf(nKey == K_ENTER .Or. nKey == K_ESC, DE_ABORT, DE_CONT)))
 
-   If !lAppend .AND. Eof() .AND. !IsDbEmpty()
+   If !lAppend .And. Eof() .And. !IsDbEmpty()
       dbSkip(-1)
    EndIf
 
 #ifdef HB_CLP_UNDOC
    If nAction == DE_APPEND
 
-      If (lAppend := !(lAppend .AND. Eof()))
+      If (lAppend := !(lAppend .And. Eof()))
          dbGoBottom()
          oBrowse:down()
       Else
@@ -331,13 +331,13 @@ Static Function CallUser(oBrowse, xUserFunc, nKey, lAppend, lFlag)
    EndIf
 #endif
 
-   If nAction == DE_REFRESH .OR. nPrevRecNo != RecNo()
+   If nAction == DE_REFRESH .Or. nPrevRecNo != RecNo()
 
       If nAction != DE_ABORT
 
          lAppend := False
 
-         If (Set(_SET_DELETED) .AND. Deleted()) .OR. (!Empty(dbFilter()) .AND. !Eval(hb_macroBlock(dbFilter())))
+         If (Set(_SET_DELETED) .And. Deleted()) .Or. (!Empty(dbFilter()) .And. !Eval(hb_macroBlock(dbFilter())))
             dbSkip()
          EndIf
          If Eof()
@@ -363,7 +363,7 @@ Static Function CallUser(oBrowse, xUserFunc, nKey, lAppend, lFlag)
 // helper function to detect empty tables. It's not perfect but
 // it functionally uses the same conditions as CA-Cl*pper
 Static Function IsDbEmpty()
-   Return LastRec() == 0 .OR. (Bof() .AND. (Eof() .OR. RecNo() == LastRec() + 1))
+   Return LastRec() == 0 .Or. (Bof() .And. (Eof() .Or. RecNo() == LastRec() + 1))
 
 // Helper function: TBrowse skipBlock
 Static Function Skipped(nRecs, lAppend)
@@ -373,13 +373,13 @@ Static Function Skipped(nRecs, lAppend)
    If LastRec() != 0
       Do Case
       Case nRecs == 0
-         If Eof() .AND. !lAppend
+         If Eof() .And. !lAppend
             dbSkip(-1)
             nSkipped := -1
          Else
             dbSkip(0)
          EndIf
-      Case nRecs > 0 .AND. RecNo() != LastRec() + 1
+      Case nRecs > 0 .And. RecNo() != LastRec() + 1
          Do While nSkipped < nRecs
             dbSkip()
             If Eof()

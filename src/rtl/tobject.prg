@@ -53,11 +53,11 @@
 
 Function HBObject()
 
-   STATIC s_oClass
+   Static s_oClass
 
    Local oClass
 
-   If s_oClass == Nil .AND. __clsLockDef(@s_oClass)
+   If s_oClass == Nil .And. __clsLockDef(@s_oClass)
 
       BEGIN SEQUENCE
 

@@ -74,7 +74,7 @@ Function __dbTotal(cFile, xKey, aFields, xFor, xWhile, nNext, nRec, lRest, cRDD,
    Case hb_IsEvalItem(xWhile)
       bWhileBlock := xWhile
       lRest := True
-   Case hb_IsString(xWhile) .AND. !Empty(xWhile)
+   Case hb_IsString(xWhile) .And. !Empty(xWhile)
       bWhileBlock := hb_macroBlock(xWhile)
       lRest := True
    Otherwise
@@ -84,7 +84,7 @@ Function __dbTotal(cFile, xKey, aFields, xFor, xWhile, nNext, nRec, lRest, cRDD,
    Do Case
    Case hb_IsEvalItem(xFor)
       bForBlock := xFor
-   Case hb_IsString(xFor) .AND. !Empty(xFor)
+   Case hb_IsString(xFor) .And. !Empty(xFor)
       bForBlock := hb_macroBlock(xFor)
    Otherwise
       bForBlock := {|| True }
@@ -120,7 +120,7 @@ Function __dbTotal(cFile, xKey, aFields, xFor, xWhile, nNext, nRec, lRest, cRDD,
          If Empty(xKey)
             xKey := ordKey()
          EndIf
-         If hb_IsString(xKey) .AND. !Empty(xKey)
+         If hb_IsString(xKey) .And. !Empty(xKey)
             bKeyBlock := hb_macroBlock(xKey)
          Else
             bKeyBlock := {|| Nil }
@@ -136,7 +136,7 @@ Function __dbTotal(cFile, xKey, aFields, xFor, xWhile, nNext, nRec, lRest, cRDD,
       nNewArea := Select()
 
       dbSelectArea(nOldArea)
-      Do While !Eof() .AND. nNext != 0 .AND. Eval(bWhileBlock)
+      Do While !Eof() .And. nNext != 0 .And. Eval(bWhileBlock)
 
          lDbTransRecord := False
 
@@ -144,7 +144,7 @@ Function __dbTotal(cFile, xKey, aFields, xFor, xWhile, nNext, nRec, lRest, cRDD,
 
          xCurKey := Eval(bKeyBlock)
 
-         Do While !Eof() .AND. nNext-- != 0 .AND. Eval(bWhileBlock) .AND. ;
+         Do While !Eof() .And. nNext-- != 0 .And. Eval(bWhileBlock) .And. ;
                xCurKey == Eval(bKeyBlock)
 
             If Eval(bForBlock)

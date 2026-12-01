@@ -122,7 +122,7 @@ Static Function s_valToExp(xVal, lRaw, cInd, hRefs, cRefs, cObjs)
          EndIf
       Else
          cVal := "{"
-         If !lRaw .AND. v == "O"
+         If !lRaw .And. v == "O"
             For Each tmp In __objGetIVars(xVal)
                cVal += IIf(tmp:__enumIsFirst(), '{"', ', {"') + ;
                        tmp[1] + '", ' + ;

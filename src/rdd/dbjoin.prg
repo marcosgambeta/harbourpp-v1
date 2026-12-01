@@ -132,7 +132,7 @@ Static Function __FieldTwo(cAlias, aFields)
    AEval(dbStruct(), {|aFld|cField := aFld[DBS_NAME], IIf(AScan(aFields, bFind) == 0, Nil, AAdd(aStruct, aFld))})
 
    dbSelectArea(cAlias)
-   bFind := {| cFld | "->" $ cFld .AND. SubStr(cFld, At("->", cFld) + 2) == cField }
+   bFind := {| cFld | "->" $ cFld .And. SubStr(cFld, At("->", cFld) + 2) == cField }
    AEval(dbStruct(), {|aFld|cField := aFld[DBS_NAME], IIf(AScan(aFields, bFind) == 0, Nil, AAdd(aStruct, aFld))})
 
    Return aStruct

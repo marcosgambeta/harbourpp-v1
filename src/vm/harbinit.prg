@@ -47,7 +47,7 @@
 
 #include "inkey.ch"
 
-ANNOUNCE SYSINIT
+Announce SYSINIT
 
 // NOTE: For complete compatibility
 Procedure CLIPPER520()
@@ -69,7 +69,7 @@ Procedure __HBVMInit()
 
    MEMVAR GetList
 
-   PUBLIC GetList := {}
+   Public GetList := {}
 
    ErrorSys()
 

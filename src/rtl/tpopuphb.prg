@@ -77,7 +77,7 @@ METHOD hb_PopupMenu:setCoors(nRow, nCol, lTop)
 
    ::setMetrics()
 
-   If ::nTop == -1 .OR. ::nLeft == -1
+   If ::nTop == -1 .Or. ::nLeft == -1
       ::nTop    := nRow
       ::nLeft   := nCol
       ::nBottom := ::nTop + ::nItemCount + 1
@@ -131,7 +131,7 @@ METHOD hb_PopupMenu:isShortCut(nKey, /* @ */ nID)
    Do Case
    // Test and assign top menu item shortCut, enabled, and !PopUp:
    // Changed by enclosing assignment before ':Enabled':
-   Case (nShortCut := ::getShortCt(nKey)) > 0 .AND. (oItem := ::getItem(nShortcut)):enabled .AND. !oItem:isPopUp()
+   Case (nShortCut := ::getShortCt(nKey)) > 0 .And. (oItem := ::getItem(nShortcut)):enabled .And. !oItem:isPopUp()
 
       ::select(nShortCut)
       Eval(oItem:data, oItem)
@@ -149,7 +149,7 @@ METHOD hb_PopupMenu:isShortCut(nKey, /* @ */ nID)
 
       // Loop to wrap around through TopMenu from Current Item:
       For i := 1 To nTotal
-         If (oItem := ::getItem(nItem)):enabled .AND. oItem:isPopUp() .AND. oItem:data:isQuick(nKey, @nID)
+         If (oItem := ::getItem(nItem)):enabled .And. oItem:isPopUp() .And. oItem:data:isQuick(nKey, @nID)
             Return True
          EndIf
          If ++nItem > nTotal
@@ -169,7 +169,7 @@ METHOD hb_PopupMenu:isQuick(nKey, /* @ */ nID)
    If (nShortCut := ::getShortCt(nKey)) == 0
 
       For Each oItem In ::aItems
-         If oItem:Enabled .AND. oItem:isPopUp() .AND. oItem:data:isQuick(nKey, @nID)
+         If oItem:Enabled .And. oItem:isPopUp() .And. oItem:data:isQuick(nKey, @nID)
             Return True
          EndIf
       Next

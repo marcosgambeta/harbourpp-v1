@@ -85,7 +85,7 @@ Function IsShortcut(oMenu, nKey, /* @ */ nID)
 
    // Test and assign top menu item shortCut, enabled, and !PopUp:
    // Changed by enclosing assignment before ':Enabled':
-   Case (nShortCut := oMenu:getShortCt(nKey)) > 0 .AND. (oItem := oMenu:getItem(nShortcut)):enabled .AND. !oItem:isPopUp()
+   Case (nShortCut := oMenu:getShortCt(nKey)) > 0 .And. (oItem := oMenu:getItem(nShortcut)):enabled .And. !oItem:isPopUp()
 
       oMenu:select(nShortCut)
       Eval(oItem:data, oItem)
@@ -106,7 +106,7 @@ Function IsShortcut(oMenu, nKey, /* @ */ nID)
       // Loop to wrap around through TopMenu from Current Item:
       For i := 1 To nTotal
 
-         If (oItem := oMenu:getItem(nItem)):enabled .AND. oItem:isPopUp() .AND. IsQuick(oItem:data, nKey, @nID)
+         If (oItem := oMenu:getItem(nItem)):enabled .And. oItem:isPopUp() .And. IsQuick(oItem:data, nKey, @nID)
 
             Return True
          EndIf
@@ -135,13 +135,13 @@ Function IsQuick(oMenu, nKey, /* @ */ nID)
 
       For nItem := 1 To nTotal
 
-         If (oItem := oMenu:getItem(nItem)):enabled .AND. oItem:isPopUp() .AND. IsQuick(oItem:data, nKey, @nID)
+         If (oItem := oMenu:getItem(nItem)):enabled .And. oItem:isPopUp() .And. IsQuick(oItem:data, nKey, @nID)
 
             Return True
          EndIf
       Next
 
-   ElseIf !(oItem := oMenu:getItem(nShortCut)):isPopUp() .AND. oItem:enabled
+   ElseIf !(oItem := oMenu:getItem(nShortCut)):isPopUp() .And. oItem:enabled
 
       oMenu:select(nShortCut)
       Eval(oItem:data, oItem)

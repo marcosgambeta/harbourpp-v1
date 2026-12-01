@@ -222,7 +222,7 @@ Function sx_TagInfo(cIndex)
    Local nFirst
    Local i
 
-   If Used() .AND. (nOrds := ordCount(cIndex)) > 0
+   If Used() .And. (nOrds := ordCount(cIndex)) > 0
       aInfo := Array(nOrds, 6)
       If hb_IsString(cIndex)
          nFirst := dbOrderInfo(DBOI_BAGORDER, cIndex)
@@ -255,7 +255,7 @@ Function sx_TagCount(xIndex)
          If (nOrder := sx_TagOrder(1, xIndex)) != 0
             cIndex := dbOrderInfo(DBOI_FULLPATH, Nil, nOrder)
          EndIf
-      Case hb_IsString(xIndex) .AND. !Empty(xIndex)
+      Case hb_IsString(xIndex) .And. !Empty(xIndex)
          cIndex := xIndex
       Otherwise
          cIndex := dbOrderInfo(DBOI_FULLPATH)
@@ -277,7 +277,7 @@ Function sx_Tags(xIndex)
       Do Case
       Case hb_IsNumeric(xIndex)
          nOrder := sx_TagOrder(1, xIndex)
-      Case hb_IsString(xIndex) .AND. !Empty(xIndex)
+      Case hb_IsString(xIndex) .And. !Empty(xIndex)
          nOrder := dbOrderInfo(DBOI_BAGORDER, xIndex)
       Otherwise
          nOrder := ordNumber()
@@ -299,19 +299,19 @@ Function sx_SetTag(xTag, xIndex)
    Local nOldOrd
    Local cIndex
 
-   If Used() .AND. ValType(xTag) $ "CN"
+   If Used() .And. ValType(xTag) $ "CN"
       If hb_IsNumeric(xTag)
-         If Empty(xIndex) .OR. !ValType(xIndex) $ "CN"
+         If Empty(xIndex) .Or. !ValType(xIndex) $ "CN"
             nOrder := xTag
          ElseIf hb_IsString(xIndex)
-            If xTag >= 1 .AND. xTag <= ordCount(xIndex)
+            If xTag >= 1 .And. xTag <= ordCount(xIndex)
                nOrder := dbOrderInfo(DBOI_BAGORDER, xIndex) + xTag - 1
             EndIf
          Else
             nOrder := sx_TagOrder(xTag, xIndex)
          EndIf
       Else
-         If Empty(xIndex) .OR. !ValType(xIndex) $ "CN"
+         If Empty(xIndex) .Or. !ValType(xIndex) $ "CN"
             nOrder := ordNumber(xTag)
          ElseIf hb_IsString(xIndex)
             nOrder := sx_TagOrder(xTag, xIndex)
@@ -369,10 +369,10 @@ Function sx_KillTag(xTag, xIndex)
       EndIf
    Else
       If hb_IsNumeric(xTag)
-         If Empty(xIndex) .OR. !ValType(xIndex) $ "CN"
+         If Empty(xIndex) .Or. !ValType(xIndex) $ "CN"
             nOrder := xTag
          ElseIf hb_IsString(xIndex)
-            If xTag >= 1 .AND. xTag <= ordCount(xIndex)
+            If xTag >= 1 .And. xTag <= ordCount(xIndex)
                nOrder := dbOrderInfo(DBOI_BAGORDER, xIndex) + xTag - 1
             Else
                nOrder := 0
@@ -381,7 +381,7 @@ Function sx_KillTag(xTag, xIndex)
             nOrder := sx_TagOrder(xTag, xIndex)
          EndIf
       Else
-         If Empty(xIndex) .OR. !ValType(xIndex) $ "CN"
+         If Empty(xIndex) .Or. !ValType(xIndex) $ "CN"
             nOrder := ordNumber(xTag)
          ElseIf hb_IsString(xIndex)
             nOrder := sx_TagOrder(xTag, xIndex)
@@ -416,7 +416,7 @@ Function rdd_Name(nRDD)
 
    Local aRDD
 
-   If hb_IsNumeric(nRDD) .AND. nRDD >= 1
+   If hb_IsNumeric(nRDD) .And. nRDD >= 1
       aRDD := rddList()
       If nRDD <= Len(aRDD)
          Return aRDD[nRDD]
@@ -533,9 +533,9 @@ Function sx_VSigLen(xField)
       Case hb_IsNumeric(xField)
          nField := xField
       EndCase
-      If nField >= 1 .AND. nField <= FCount()
+      If nField >= 1 .And. nField <= FCount()
          nResult := FieldLen(nField)
-         If FieldType(nField) == "V" .AND. nResult >= 6
+         If FieldType(nField) == "V" .And. nResult >= 6
             nResult -= 6
          EndIf
       EndIf
@@ -548,7 +548,7 @@ Function sx_VFGet(cExpr, nLen)
    /* Our RDDs does not use any internal flags to cut V-Fields so
       we can simply evaluate given expression */
 
-   If Used() .AND. PCount() == 2
+   If Used() .And. PCount() == 2
       Return PadR(&cExpr, nLen)  /* NOTE: Macro operator! */
    EndIf
 

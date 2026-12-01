@@ -47,7 +47,7 @@
 
 #include "hbclass.ch"
 
-REQUEST Array
+Request Array
 
 #define _INDENT  3
 
@@ -87,7 +87,7 @@ METHOD HBPersistent:LoadFromText(cObjectText, lIgnoreErrors)
 
          cProp := Nil
 
-         If Empty(cLine) .OR. hb_LeftEq(cLine, "//")
+         If Empty(cLine) .Or. hb_LeftEq(cLine, "//")
             // ignore comments and empty lines
          ElseIf hb_LeftEq(cLine, "::")
 
@@ -104,7 +104,7 @@ METHOD HBPersistent:LoadFromText(cObjectText, lIgnoreErrors)
             Case "OBJECT"
                If lStart
                   lStart := False
-               ElseIf aWords[Len(aWords) - 1] == "AS" .AND. hb_LeftEq(aWords[2], "::")
+               ElseIf aWords[Len(aWords) - 1] == "AS" .And. hb_LeftEq(aWords[2], "::")
                   cProp := SubStr(AllTrim(SubStr(cLine, 7, RAt(" AS ", cLine) - 7)), 3)
                   uValue := &(aTail(aWords))():CreateNew()
                EndIf
@@ -169,7 +169,7 @@ METHOD HBPersistent:SaveToText(cObjectName, nIndent)
       uValue := Self:&cProp
       uNewValue := oNew:&cProp
 
-      If !((cType := ValType(uValue)) == ValType(uNewValue)) .OR. !(uValue == uNewValue)
+      If !((cType := ValType(uValue)) == ValType(uNewValue)) .Or. !(uValue == uNewValue)
 
          Switch cType
          Case "A"

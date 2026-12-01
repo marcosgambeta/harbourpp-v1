@@ -65,7 +65,7 @@ Function __dbSkipper(nRecs)
       Do Case
       Case nRecs == 0
          dbSkip(0)
-      Case nRecs > 0 .AND. RecNo() != LastRec() + 1
+      Case nRecs > 0 .And. RecNo() != LastRec() + 1
          Do While nSkipped < nRecs
             dbSkip()
             If Eof()

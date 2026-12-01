@@ -110,14 +110,14 @@ Function Browse(nTop, nLeft, nBottom, nRight)
 
    Do While lContinue
 
-      Do While !lKeyPressed .AND. !oBrw:Stabilize()
+      Do While !lKeyPressed .And. !oBrw:Stabilize()
          lKeyPressed := (nKey := Inkey()) != 0
       EndDo
 
       If lKeyPressed
          lKeyPressed := False
       Else
-         If oBrw:HitBottom .AND. (!lAppend .OR. RecNo() != LastRec() + 1)
+         If oBrw:HitBottom .And. (!lAppend .Or. RecNo() != LastRec() + 1)
             If lAppend
                oBrw:RefreshCurrent()
                oBrw:ForceStable()
@@ -253,7 +253,7 @@ Function Browse(nTop, nLeft, nBottom, nRight)
          Exit
 
       Case K_ENTER
-         If lAppend .OR. RecNo() != LastRec() + 1
+         If lAppend .Or. RecNo() != LastRec() + 1
             lKeyPressed := (nKey := DoGet(oBrw, lAppend)) != 0
          Else
             nKey := K_DOWN
@@ -295,7 +295,7 @@ Static Procedure StatLine(oBrw, lAppend)
 
    hb_DispOutAt(nTop, nRight - 27, "Record ")
 
-   If nLastRec == 0 .AND. !lAppend
+   If nLastRec == 0 .And. !lAppend
       hb_DispOutAt(nTop, nRight - 20, "<none>               ")
    ElseIf nRecNo == nLastRec + 1
       hb_DispOutAt(nTop, nRight - 40, "         ")
@@ -340,15 +340,15 @@ Static Function DoGet(oBrw, lAppend)
    oGet := GetNew(Row(), Col(), {|xNewVal|IIf(PCount() == 0, xValue, xValue := xNewVal)}, "mGetVar", Nil, oBrw:ColorSpec)
    lSuccess := False
    If ReadModal({oGet})
-      If lAppend .AND. RecNo() == LastRec() + 1
+      If lAppend .And. RecNo() == LastRec() + 1
          dbAppend()
       EndIf
       Eval(oCol:Block, xValue)
 
-      If !lAppend .AND. !Empty(cForExp := ordFor(IndexOrd())) .AND. !Eval(hb_macroBlock(cForExp))
+      If !lAppend .And. !Empty(cForExp := ordFor(IndexOrd())) .And. !Eval(hb_macroBlock(cForExp))
          dbGoTop()
       EndIf
-      If !lAppend .AND. !Empty(bIndexKey) .AND. !xKeyValue == Eval(bIndexKey)
+      If !lAppend .And. !Empty(bIndexKey) .And. !xKeyValue == Eval(bIndexKey)
          lSuccess := True
       EndIf
    EndIf
@@ -386,7 +386,7 @@ Static Function ExitKey(lAppend)
       Return nKey
    EndSwitch
 
-   Return IIf(nKey == K_ENTER .OR. !(hb_keyChar(nKey) == ""), K_RIGHT, 0)
+   Return IIf(nKey == K_ENTER .Or. !(hb_keyChar(nKey) == ""), K_RIGHT, 0)
 
 Static Procedure FreshOrder(oBrw)
 
@@ -396,7 +396,7 @@ Static Procedure FreshOrder(oBrw)
    oBrw:ForceStable()
 
    If nRec != LastRec() + 1
-      Do While RecNo() != nRec .AND. !Bof()
+      Do While RecNo() != nRec .And. !Bof()
          oBrw:Up()
          oBrw:ForceStable()
       EndDo
@@ -412,7 +412,7 @@ Static Function Skipped(nRecs, lAppend)
       Do Case
       Case nRecs == 0
          dbSkip(0)
-      Case nRecs > 0 .AND. RecNo() != LastRec() + 1
+      Case nRecs > 0 .And. RecNo() != LastRec() + 1
          Do While nSkipped < nRecs
             dbSkip()
             If Eof()

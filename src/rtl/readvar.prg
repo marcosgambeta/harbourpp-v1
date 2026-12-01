@@ -47,7 +47,7 @@
 
 Function ReadVar(cVarName)
 
-   THREAD STATIC t_cVarName := ""
+   Thread Static t_cVarName := ""
 
    Local cOldVarName
    Local oGetList

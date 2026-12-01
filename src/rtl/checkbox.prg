@@ -159,17 +159,17 @@ METHOD CheckBox:hitTest(nMRow, nMCol)
    Local nPosAccel
    Local nLenCaption
 
-   If nMRow == ::nRow .AND. nMCol >= ::nCol .AND. nMCol < ::nCol + 3
+   If nMRow == ::nRow .And. nMCol >= ::nCol .And. nMCol < ::nCol + 3
       Return HTCLIENT
    EndIf
 
    nLenCaption := Len(::cCaption)
 
-   If (nPosAccel := At("&", ::cCaption)) > 0 .AND. nPosAccel < nLenCaption
+   If (nPosAccel := At("&", ::cCaption)) > 0 .And. nPosAccel < nLenCaption
       nLenCaption--
    EndIf
 
-   If nMRow == ::nCapRow .AND. nMCol >= ::nCapCol .AND. nMCol < ::nCapCol + nLenCaption
+   If nMRow == ::nCapRow .And. nMCol >= ::nCapCol .And. nMCol < ::nCapCol + nLenCaption
       Return HTCAPTION
    EndIf
 
@@ -205,7 +205,7 @@ METHOD CheckBox:display()
 
       hb_DispOutAt(::nCapRow, ::nCapCol, cCaption, cColor)
 
-      If !::lHasFocus .AND. nPos != 0
+      If !::lHasFocus .And. nPos != 0
          hb_DispOutAt(::nCapRow, ::nCapCol + nPos - 1, SubStr(cCaption, nPos, 1), hb_ColorIndex(::cColorSpec, 3))
       EndIf
    EndIf
@@ -260,7 +260,7 @@ METHOD CheckBox:col(nCol)
 METHOD CheckBox:colorSpec(cColorSpec)
 
    If cColorSpec != Nil
-      ::cColorSpec := __eInstVar53(Self, "COLORSPEC", cColorSpec, "C", 1001, {||!Empty(hb_ColorIndex(cColorSpec, 3)) .AND. Empty(hb_ColorIndex(cColorSpec, 4))})
+      ::cColorSpec := __eInstVar53(Self, "COLORSPEC", cColorSpec, "C", 1001, {||!Empty(hb_ColorIndex(cColorSpec, 3)) .And. Empty(hb_ColorIndex(cColorSpec, 4))})
    EndIf
 
    Return ::cColorSpec
@@ -303,7 +303,7 @@ METHOD CheckBox:sBlock(bSBlock)
 METHOD CheckBox:style(cStyle)
 
    If cStyle != Nil
-      ::cStyle := __eInstVar53(Self, "STYLE", cStyle, "C", 1001, {||Len(cStyle) == 0 .OR. Len(cStyle) == 4})
+      ::cStyle := __eInstVar53(Self, "STYLE", cStyle, "C", 1001, {||Len(cStyle) == 0 .Or. Len(cStyle) == 4})
    EndIf
 
    Return ::cStyle

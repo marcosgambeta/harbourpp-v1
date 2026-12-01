@@ -101,7 +101,7 @@ Static Procedure PutDBF(aDirEntry)
 
       buffer := hb_FReadLen(fhnd, 8)
 
-      If hb_BLen(buffer) == 8 .AND. hb_BAt(hb_BLeft(buffer, 1), _DBF_HEAD_MARK) > 0
+      If hb_BLen(buffer) == 8 .And. hb_BAt(hb_BLeft(buffer, 1), _DBF_HEAD_MARK) > 0
          nRecCount := Bin2L(hb_BSubStr(buffer, 5, 4))
          dLastUpdate := hb_Date(hb_BPeek(buffer, 2) + 1900, hb_BPeek(buffer, 3), hb_BPeek(buffer, 4))
       EndIf

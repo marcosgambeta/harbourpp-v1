@@ -236,7 +236,7 @@ Static Function __CPStdToHb(cCPStd, cCtryStd)
          aCP := hb_cdpList()
          cCtryHb := __LangStdToCPCtryHb(cCtryStd)
          For Each cdp In aCP
-            If hb_LeftEq(cdp, cCtryHb) .AND. cCPStd == hb_cdpUniID(cdp)
+            If hb_LeftEq(cdp, cCtryHb) .And. cCPStd == hb_cdpUniID(cdp)
                Return cdp
             EndIf
          Next

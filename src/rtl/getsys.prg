@@ -117,7 +117,7 @@ Function GetActive(oGet)
    Local oGetList := __GetListActive()
    Local oGetActiveOld
 
-   THREAD STATIC t_oGetActive
+   Thread Static t_oGetActive
 
    If oGetList == Nil
       // NOTE: For complete compatibility we need to make sure this
@@ -306,7 +306,7 @@ Function RangeCheck(oGet, xDummy, xLow, xHigh)
 
    xValue := oGet:varGet()
 
-   If xValue >= xLow .AND. xValue <= xHigh
+   If xValue >= xLow .And. xValue <= xHigh
       Return True
    EndIf
 

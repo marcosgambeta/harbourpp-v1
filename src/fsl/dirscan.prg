@@ -58,10 +58,10 @@ Static Function hb_doScan(cPath, cMask, cAttr, cPathSep)
    For Each aFile In hb_vfDirectory(cPath + hb_osFileMask(), cAttr + "D")
       lMatch := hb_FileMatch(aFile[F_NAME], cMask)
       If "D" $ aFile[F_ATTR]
-         If lMatch .AND. "D" $ cAttr
+         If lMatch .And. "D" $ cAttr
             AAdd(aResult, aFile)
          EndIf
-         If !(aFile[F_NAME] == "." .OR. aFile[F_NAME] == ".." .OR. aFile[F_NAME] == "")
+         If !(aFile[F_NAME] == "." .Or. aFile[F_NAME] == ".." .Or. aFile[F_NAME] == "")
             AEval(hb_DoScan(cPath + aFile[F_NAME] + cPathSep, cMask, cAttr, cPathSep), ;
                {|x|x[F_NAME] := aFile[F_NAME] + cPathSep + x[F_NAME], AAdd(aResult, x)})
          EndIf
@@ -85,22 +85,22 @@ Function hb_DirRemoveAll(cDir)
    Local cFile
    Local nAttr
 
-   If !Empty(cDir) .AND. hb_vfDirExists(cDir)
+   If !Empty(cDir) .And. hb_vfDirExists(cDir)
       cPath := hb_DirSepDel(cDir)
-      If hb_vfAttrGet(cPath, @nAttr) .AND. !hb_bitAnd(nAttr, HB_FA_READONLY) == 0
+      If hb_vfAttrGet(cPath, @nAttr) .And. !hb_bitAnd(nAttr, HB_FA_READONLY) == 0
          hb_vfAttrSet(cPath, hb_bitXor(nAttr, HB_FA_READONLY))
       EndIf
       cPath := hb_DirSepAdd(cPath)
       For Each aFile In hb_vfDirectory(cPath + hb_osFileMask(), "HSDL")
-         If "D" $ aFile[F_ATTR] .AND. !"L" $ aFile[F_ATTR]
-            If !(aFile[F_NAME] == "." .OR. aFile[F_NAME] == ".." .OR. aFile[F_NAME] == "")
+         If "D" $ aFile[F_ATTR] .And. !"L" $ aFile[F_ATTR]
+            If !(aFile[F_NAME] == "." .Or. aFile[F_NAME] == ".." .Or. aFile[F_NAME] == "")
                If !hb_DirRemoveAll(cPath + aFile[F_NAME])
                   Return False
                EndIf
             EndIf
          Else
             cFile := cPath + aFile[F_NAME]
-            If "R" $ aFile[F_ATTR] .AND. hb_vfAttrGet(cFile, @nAttr)
+            If "R" $ aFile[F_ATTR] .And. hb_vfAttrGet(cFile, @nAttr)
                hb_vfAttrSet(cFile, hb_bitAnd(nAttr, hb_bitNot(HB_FA_READONLY)))
             EndIf
             If !hb_vfErase(cFile) == 0
@@ -122,12 +122,12 @@ Function hb_FileDelete(cFileMask, cAttr)
    Local cAttrMask
    Local nAttr
 
-   If hb_IsString(cFileMask) .AND. !Empty(cFileMask) .AND. !hb_vfDirExists(cFileMask)
+   If hb_IsString(cFileMask) .And. !Empty(cFileMask) .And. !hb_vfDirExists(cFileMask)
       cPath := hb_FNameDir(cFileMask)
       cAttrMask := StrTran(hb_defaultValue(cAttr, ""), "D") + "L"
       For Each aFile In hb_vfDirectory(cFileMask, cAttrMask)
          cFile := cPath + aFile[F_NAME]
-         If "R" $ aFile[F_ATTR] .AND. hb_vfAttrGet(cFile, @nAttr)
+         If "R" $ aFile[F_ATTR] .And. hb_vfAttrGet(cFile, @nAttr)
             hb_vfAttrSet(cFile, hb_bitAnd(nAttr, hb_bitNot(HB_FA_READONLY)))
          EndIf
          If hb_vfErase(cFile) == 0

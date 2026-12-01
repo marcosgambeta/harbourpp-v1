@@ -249,7 +249,7 @@ METHOD Init(cFrmName AS STRING, ;
       If lSummary                    // Set the summary only flag
          ::aReportData[RPT_SUMMARY] := lSummary
       EndIf
-      If lBEject != Nil .AND. lBEject
+      If lBEject != Nil .And. lBEject
          ::aReportData[RPT_BEJECT]  := False
       EndIf
       If lPlain                      // Set plain report flag
@@ -589,7 +589,7 @@ METHOD ExecuteReport() CLASS HBReportForm
          EndIf
 
          //  If this (sub)group has changed since the last record
-         If lGroupChanged .OR. MakeAStr(Eval(::aReportData[RPT_GROUPS][nGroup][RGT_EXP]), ;
+         If lGroupChanged .Or. MakeAStr(Eval(::aReportData[RPT_GROUPS][nGroup][RGT_EXP]), ;
             ::aReportData[RPT_GROUPS][nGroup][RGT_TYPE]) != ::aGroupTotals[nGroup]
 
             AAdd(aRecordHeader, __natMsg(IIf(nGroup == 1, _RFRM_SUBTOTAL, _RFRM_SUBSUBTOTAL)))
@@ -615,7 +615,7 @@ METHOD ExecuteReport() CLASS HBReportForm
       Next
    EndIf
 
-   If Len(aRecordHeader) > 0 .AND. lEjectGrp .AND. lGroupChanged
+   If Len(aRecordHeader) > 0 .And. lEjectGrp .And. lGroupChanged
       If Len(aRecordHeader) > ::nLinesLeft
          ::EjectPage()
 
@@ -652,7 +652,7 @@ METHOD ExecuteReport() CLASS HBReportForm
          // page eject after group
 
          // put CRFF after group
-         If nGroup == 1 .AND. !::lFirstPass .AND. !lAnySubTotals
+         If nGroup == 1 .And. !::lFirstPass .And. !lAnySubTotals
             If ::aReportData[RPT_GROUPS][nGroup][RGT_AEJECT]
                ::nLinesLeft := 0
             EndIf
@@ -850,7 +850,7 @@ METHOD LoadReportFile(cFrmFile AS STRING) CLASS HBReportForm
    aReport[RPT_HEADING]   := ""
 
    // Open the report file
-   If (nFrmHandle := FOpen(cFrmFile)) == F_ERROR .AND. Empty(hb_FNameDir(cFrmFile))
+   If (nFrmHandle := FOpen(cFrmFile)) == F_ERROR .And. Empty(hb_FNameDir(cFrmFile))
 
       // Search through default path; attempt to open report file
       For Each cPath In hb_ATokens(StrTran(Set(_SET_DEFAULT), ",", ";"), ";")
@@ -870,9 +870,9 @@ METHOD LoadReportFile(cFrmFile AS STRING) CLASS HBReportForm
       err:filename := cFrmFile
       Eval(ErrorBlock(), err)
    Else
-      If FRead(nFrmHandle, @cFileBuff, SIZE_FILE_BUFF) > 0 .AND. FError() == 0
+      If FRead(nFrmHandle, @cFileBuff, SIZE_FILE_BUFF) > 0 .And. FError() == 0
          // Is this a .frm type file (2 at start and end of file)
-         If Bin2W(hb_BSubStr(cFileBuff, 1, 2)) == 2 .AND. Bin2W(hb_BSubStr(cFileBuff, SIZE_FILE_BUFF - 1, 2)) == 2
+         If Bin2W(hb_BSubStr(cFileBuff, 1, 2)) == 2 .And. Bin2W(hb_BSubStr(cFileBuff, SIZE_FILE_BUFF - 1, 2)) == 2
 
             // Fill processing buffers
             ::cLengthsBuff := hb_BSubStr(cFileBuff, LENGTHS_OFFSET, SIZE_LENGTHS_BUFF)

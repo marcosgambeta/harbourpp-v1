@@ -62,24 +62,24 @@ Static Function DefError(oError)
    Local n
 
    // By default, division by zero results in zero
-   If oError:genCode == EG_ZERODIV .AND. oError:canSubstitute
+   If oError:genCode == EG_ZERODIV .And. oError:canSubstitute
       Return 0
    EndIf
 
    // By default, retry on RDD lock error failure
-   If oError:genCode == EG_LOCK .AND. oError:canRetry
+   If oError:genCode == EG_LOCK .And. oError:canRetry
       // oError:tries++
       Return True
    EndIf
 
    // Set NetErr() of there was a database open error
-   If oError:genCode == EG_OPEN .AND. oError:osCode == 32 .AND. oError:canDefault
+   If oError:genCode == EG_OPEN .And. oError:osCode == 32 .And. oError:canDefault
       NetErr(True)
       Return False
    EndIf
 
    // Set NetErr() if there was a lock error on dbAppend()
-   If oError:genCode == EG_APPENDLOCK .AND. oError:canDefault
+   If oError:genCode == EG_APPENDLOCK .And. oError:canDefault
       NetErr(True)
       Return False
    EndIf

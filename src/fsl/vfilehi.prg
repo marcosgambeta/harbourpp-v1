@@ -61,7 +61,7 @@ Function hb_vfDirBuild(cDir)
 
       cDir := hb_DirSepAdd(cDir)
 
-      If !hb_osDriveSeparator() == "" .AND. ;
+      If !hb_osDriveSeparator() == "" .And. ;
          (tmp := At(hb_osDriveSeparator(), cDir)) > 0
          cDirTemp := Left(cDir, tmp)
          cDir := SubStr(cDir, tmp + 1)
@@ -78,7 +78,7 @@ Function hb_vfDirBuild(cDir)
       EndIf
 
       For Each cDirItem In hb_ATokens(cDir, hb_ps())
-         If !Right(cDirTemp, 1) == hb_ps() .AND. !cDirTemp == ""
+         If !Right(cDirTemp, 1) == hb_ps() .And. !cDirTemp == ""
             cDirTemp += hb_ps()
          EndIf
          If !cDirItem == ""  // Skip root path, if any
@@ -109,7 +109,7 @@ Function hb_vfDirUnbuild(cDir)
       cDir := hb_DirSepDel(cDir)
 
       Do While !cDir == ""
-         If hb_vfDirExists(cDir) .AND. ;
+         If hb_vfDirExists(cDir) .And. ;
             hb_vfDirRemove(cDir) != 0
             Return False
          EndIf
@@ -117,7 +117,7 @@ Function hb_vfDirUnbuild(cDir)
             Exit
          EndIf
          cDir := Left(cDir, tmp - 1)
-         If !hb_osDriveSeparator() == "" .AND. ;
+         If !hb_osDriveSeparator() == "" .And. ;
             Right(cDir, Len(hb_osDriveSeparator())) == hb_osDriveSeparator()
             Exit
          EndIf
@@ -128,5 +128,5 @@ Function hb_vfDirUnbuild(cDir)
 
 Function hb_vfNameExists(cName)
    Return ;
-      hb_vfExists(cName) .OR. ;
+      hb_vfExists(cName) .Or. ;
       hb_vfDirExists(cName)

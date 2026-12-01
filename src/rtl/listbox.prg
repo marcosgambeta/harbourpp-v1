@@ -190,7 +190,7 @@ METHOD ListBox:close()
 
 METHOD ListBox:delItem(nPos)
 
-   If nPos >= 1 .AND. nPos <= ::nItemCount
+   If nPos >= 1 .And. nPos <= ::nItemCount
 
       hb_ADel(::aItems, nPos, True)
       ::nItemCount--
@@ -338,7 +338,7 @@ METHOD ListBox:findText(cText, nPos, lCaseSensitive, lExact)
       EndIf
    EndIf
 
-   If (nPosFound := AScan(::aItems, bSearch, nPos, Len(::aItems) - nPos + 1)) == 0 .AND. nPos > 1
+   If (nPosFound := AScan(::aItems, bSearch, nPos, Len(::aItems) - nPos + 1)) == 0 .And. nPos > 1
       nPosFound := AScan(::aItems, bSearch, 1, nPos - 1)
    EndIf
 
@@ -376,20 +376,20 @@ METHOD ListBox:findData(xData, nPos, lCaseSensitive, lExact)
       EndIf
    EndIf
 
-   If (nPosFound := AScan(::aItems, bSearch, nPos, Len(::aItems) - nPos + 1)) == 0 .AND. nPos > 1
+   If (nPosFound := AScan(::aItems, bSearch, nPos, Len(::aItems) - nPos + 1)) == 0 .And. nPos > 1
       nPosFound := AScan(::aItems, bSearch, 1, nPos - 1)
    EndIf
 
    Return nPosFound
 
 METHOD ListBox:getData(nPos)
-   Return IIf(nPos >= 1 .AND. nPos <= ::nItemCount, ::aItems[nPos][_ITEM_xData], Nil)
+   Return IIf(nPos >= 1 .And. nPos <= ::nItemCount, ::aItems[nPos][_ITEM_xData], Nil)
 
 METHOD ListBox:getItem(nPos)
-   Return IIf(nPos >= 1 .AND. nPos <= ::nItemCount, ::aItems[nPos], Nil)
+   Return IIf(nPos >= 1 .And. nPos <= ::nItemCount, ::aItems[nPos], Nil)
 
 METHOD ListBox:getText(nPos)
-   Return IIf(nPos >= 1 .AND. nPos <= ::nItemCount, ::aItems[nPos][_ITEM_cText], Nil)
+   Return IIf(nPos >= 1 .And. nPos <= ::nItemCount, ::aItems[nPos][_ITEM_cText], Nil)
 
 METHOD ListBox:hitTest(nMRow, nMCol)
 
@@ -398,18 +398,18 @@ METHOD ListBox:hitTest(nMRow, nMCol)
    Local nHit := 0
 
    // Check hit on the scrollbar
-   If ::lIsOpen .AND. ::oVScroll != Nil .AND. (nHit := ::oVScroll:hitTest(nMRow, nMCol)) != 0
+   If ::lIsOpen .And. ::oVScroll != Nil .And. (nHit := ::oVScroll:hitTest(nMRow, nMCol)) != 0
       Return nHit
    EndIf
 
-   If ::lIsOpen .AND. ::lDropDown
+   If ::lIsOpen .And. ::lDropDown
       nTop++
    EndIf
 
    // NOTE: Harbour extension over Cl*pper abilities, CLP5.3
    //       with mouse support will crash, RTE "Argument Error: +"
    //       when a borderless listbox/dropdown is mouse-clicked
-   If ::lIsOpen .AND. !Empty(::cHotBox + ::cColdBox)
+   If ::lIsOpen .And. !Empty(::cHotBox + ::cColdBox)
 
       nOffset := 1
       Do Case
@@ -419,7 +419,7 @@ METHOD ListBox:hitTest(nMRow, nMCol)
             Return HTTOPLEFT
          Case nMCol == ::nRight
             Return HTTOPRIGHT
-         Case nMCol >= ::nLeft .AND. nMCol <= ::nRight
+         Case nMCol >= ::nLeft .And. nMCol <= ::nRight
             Return HTTOP
          EndCase
       Case nMRow == ::nBottom
@@ -428,17 +428,17 @@ METHOD ListBox:hitTest(nMRow, nMCol)
             Return HTBOTTOMLEFT
          Case nMCol == ::nRight
             Return HTBOTTOMRIGHT
-         Case nMCol >= ::nLeft .AND. nMCol <= ::nRight
+         Case nMCol >= ::nLeft .And. nMCol <= ::nRight
             Return HTBOTTOM
          EndCase
       Case nMCol == ::nLeft
-         If nMRow >= nTop .AND. nMRow <= ::nBottom
+         If nMRow >= nTop .And. nMRow <= ::nBottom
             Return HTLEFT
          Else
             Return HTNOWHERE
          EndIf
       Case nMCol == ::nRight
-         If nMRow >= nTop .AND. nMRow <= ::nBottom
+         If nMRow >= nTop .And. nMRow <= ::nBottom
             Return HTRIGHT
          Else
             Return HTNOWHERE
@@ -477,7 +477,7 @@ METHOD ListBox:hitTest(nMRow, nMCol)
 
 METHOD ListBox:insItem(nPos, cText, xData)
 
-   If hb_IsString(cText) .AND. hb_IsNumeric(nPos) .AND. nPos < ::nItemCount
+   If hb_IsString(cText) .And. hb_IsNumeric(nPos) .And. nPos < ::nItemCount
 
       hb_AIns(::aItems, nPos, {cText, xData}, True)
       ::nItemCount++
@@ -507,7 +507,7 @@ METHOD ListBox:killFocus()
       nOldMCur := MSetCursor(False)
       DispBegin()
 
-      If ::lDropDown .AND. ::lIsOpen
+      If ::lDropDown .And. ::lIsOpen
          ::close()
       EndIf
       ::display()
@@ -524,7 +524,7 @@ METHOD ListBox:nextItem()
 
    Local nOldValue
 
-   If ::lHasFocus .AND. ::nItemCount > 0
+   If ::lHasFocus .And. ::nItemCount > 0
       ::changeItem(nOldValue := ::nValue, IIf(nOldValue == ::nItemCount, nOldValue, nOldValue + 1))
    EndIf
 
@@ -546,7 +546,7 @@ METHOD ListBox:prevItem()
 
    Local nOldValue
 
-   If ::lHasFocus .AND. ::nItemCount > 0
+   If ::lHasFocus .And. ::nItemCount > 0
 
       If (nOldValue := ::nValue) == 0
          ::changeItem(nOldValue, 1)
@@ -707,7 +707,7 @@ METHOD ListBox:select(xPos)
       If ::oVScroll != Nil
          ::oVScroll:current := ::scrollbarPos()
       EndIf
-   ElseIf ::nValue != 0 .AND. ::nTopItem > ::nValue
+   ElseIf ::nValue != 0 .And. ::nTopItem > ::nValue
       ::nTopItem := ::nValue
       If ::oVScroll != Nil
          ::oVScroll:current := ::scrollbarPos()
@@ -725,7 +725,7 @@ METHOD ListBox:select(xPos)
 /* NOTE: This function does nothing in Cl*pper, due to a bug. */
 METHOD ListBox:setData(nPos, xData)
 
-   If nPos >= 1 .AND. nPos <= ::nItemCount
+   If nPos >= 1 .And. nPos <= ::nItemCount
       ::aItems[nPos][_ITEM_xData] := xData
    EndIf
 
@@ -749,7 +749,7 @@ METHOD ListBox:setFocus()
 
 METHOD ListBox:setItem(nPos, aItem)
 
-   If nPos >= 1 .AND. nPos <= ::nItemCount .AND. Len(aItem) == _ITEM_xData .AND. hb_IsString(aItem[_ITEM_cText])
+   If nPos >= 1 .And. nPos <= ::nItemCount .And. Len(aItem) == _ITEM_xData .And. hb_IsString(aItem[_ITEM_cText])
 
       ::aItems[nPos] := aItem
    EndIf
@@ -758,7 +758,7 @@ METHOD ListBox:setItem(nPos, aItem)
 
 METHOD ListBox:setText(nPos, cText)
 
-   If nPos >= 1 .AND. nPos <= ::nItemCount
+   If nPos >= 1 .And. nPos <= ::nItemCount
       ::aItems[nPos][_ITEM_cText] := cText
    EndIf
 
@@ -825,7 +825,7 @@ METHOD ListBox:scrollbarPos()
 
 METHOD ListBox:bitmap(cBitmap)
 
-   If cBitmap != Nil .AND. ::lDropDown
+   If cBitmap != Nil .And. ::lDropDown
       ::cBitmap := __eInstVar53(Self, "BITMAP", cBitmap, "C", 1001)
    EndIf
 
@@ -876,7 +876,7 @@ METHOD ListBox:caption(cCaption)
 METHOD ListBox:coldBox(cColdBox)
 
    If cColdBox != Nil
-      ::cColdBox := __eInstVar53(Self, "COLDBOX", cColdBox, "C", 1001, {||Len(cColdBox) == 0 .OR. Len(cColdBox) == 8})
+      ::cColdBox := __eInstVar53(Self, "COLDBOX", cColdBox, "C", 1001, {||Len(cColdBox) == 0 .Or. Len(cColdBox) == 8})
    EndIf
 
    Return ::cColdBox
@@ -886,8 +886,8 @@ METHOD ListBox:colorSpec(cColorSpec)
    If cColorSpec != Nil
       ::cColorSpec := __eInstVar53(Self, "COLORSPEC", cColorSpec, "C", 1001, ;
          IIf(::lDropDown, ;
-            {||!Empty(hb_ColorIndex(cColorSpec, 7)) .AND. Empty(hb_ColorIndex(cColorSpec, 8))}, ;
-            {||!Empty(hb_ColorIndex(cColorSpec, 6)) .AND. Empty(hb_ColorIndex(cColorSpec, 7))}))
+            {||!Empty(hb_ColorIndex(cColorSpec, 7)) .And. Empty(hb_ColorIndex(cColorSpec, 8))}, ;
+            {||!Empty(hb_ColorIndex(cColorSpec, 6)) .And. Empty(hb_ColorIndex(cColorSpec, 7))}))
    EndIf
 
    Return ::cColorSpec
@@ -898,7 +898,7 @@ METHOD ListBox:dropDown(lDropDown)
 
       ::lDropDown := __eInstVar53(Self, "DROPDOWN", lDropDown, "L", 1001)
 
-      If !::lDropDown .AND. !::lIsOpen
+      If !::lDropDown .And. !::lIsOpen
          ::lIsOpen := True
       EndIf
 
@@ -921,7 +921,7 @@ METHOD ListBox:hasFocus()
 METHOD ListBox:hotBox(cHotBox)
 
    If cHotBox != Nil
-      ::cHotBox := __eInstVar53(Self, "HOTBOX", cHotBox, "C", 1001, {||Len(cHotBox) == 0 .OR. Len(cHotBox) == 8})
+      ::cHotBox := __eInstVar53(Self, "HOTBOX", cHotBox, "C", 1001, {||Len(cHotBox) == 0 .Or. Len(cHotBox) == 8})
    EndIf
 
    Return ::cHotBox
@@ -993,7 +993,7 @@ METHOD ListBox:topItem(nTopItem)
 
    If nTopItem != Nil
 
-      __eInstVar53(Self, "TOPITEM", nTopItem, "N", 1001, {||nTopItem > 0 .AND. nTopItem <= ::nItemCount})
+      __eInstVar53(Self, "TOPITEM", nTopItem, "N", 1001, {||nTopItem > 0 .And. nTopItem <= ::nItemCount})
 
       nTopItem := Min(nTopItem, ::nItemCount - (::nBottom - ::nTop - IIf(Empty(::cHotBox + ::cColdBox), 0, 2)))
 
@@ -1022,7 +1022,7 @@ METHOD ListBox:vScroll(oVScroll)
       If oVScroll == Nil
          ::oVScroll := Nil
       Else
-         ::oVScroll := __eInstVar53(Self, "VSCROLL", oVScroll, "O", 1001, {||oVScroll:ClassName() == "SCROLLBAR" .AND. oVScroll:orient == SCROLL_VERTICAL})
+         ::oVScroll := __eInstVar53(Self, "VSCROLL", oVScroll, "O", 1001, {||oVScroll:ClassName() == "SCROLLBAR" .And. oVScroll:orient == SCROLL_VERTICAL})
          ::oVScroll:total := ::nItemCount
       EndIf
    EndIf
@@ -1035,7 +1035,7 @@ METHOD ListBox:Init(nTop, nLeft, nBottom, nRight, lDropDown)
 
    Local cColor
 
-   If !hb_IsNumeric(nTop) .OR. !hb_IsNumeric(nLeft) .OR. !hb_IsNumeric(nBottom) .OR. !hb_IsNumeric(nRight)
+   If !hb_IsNumeric(nTop) .Or. !hb_IsNumeric(nLeft) .Or. !hb_IsNumeric(nBottom) .Or. !hb_IsNumeric(nRight)
       Return Nil
    EndIf
 

@@ -69,8 +69,8 @@
 
 #include "fileio.ch"
 
-STATIC s_cLineComment := ";"
-STATIC s_cHalfLineComment := "#"
+Static s_cLineComment := ";"
+Static s_cHalfLineComment := "#"
 
 Procedure hb_iniSetComment(cLc, cHlc)
 
@@ -127,7 +127,7 @@ Static Function hb_iniFileLow(cFileSpec)
 
    hFile := F_ERROR
    For Each cFile In aFiles
-      If !Empty(cFile) .AND. hb_FileExists(cFile)
+      If !Empty(cFile) .And. hb_FileExists(cFile)
          If (hFile := FOpen(cFile)) != F_ERROR
             Exit
          EndIf
@@ -274,14 +274,14 @@ Function hb_iniWriteStr(hIni, cCommentBegin, cCommentEnd, lAutoMain)
       Return Nil
    EndIf
 
-   If hb_IsString(cCommentBegin) .AND. !Empty(cCommentBegin)
+   If hb_IsString(cCommentBegin) .And. !Empty(cCommentBegin)
       cBuffer += cCommentBegin + cNewLine
    EndIf
 
    hb_default(@lAutoMain, True)
 
    // Fix if lAutoMain is True but I haven't a MAIN section
-   If lAutoMain .AND. !("MAIN" $ hIni)
+   If lAutoMain .And. !("MAIN" $ hIni)
       lAutoMain := False
    EndIf
 
@@ -314,7 +314,7 @@ Function hb_iniWriteStr(hIni, cCommentBegin, cCommentEnd, lAutoMain)
       hb_HEval(cSection, {|cKey, xVal|cBuffer += hb_CStr(cKey) + "=" + hb_CStr(xVal) + cNewLine})
    Next
 
-   If hb_IsString(cCommentEnd) .AND. !Empty(cCommentEnd)
+   If hb_IsString(cCommentEnd) .And. !Empty(cCommentEnd)
       cBuffer += cCommentEnd + cNewLine
    EndIf
 

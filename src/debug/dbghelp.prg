@@ -73,7 +73,7 @@ Procedure __dbgHelp(cTopic)
    oBrw:GoTopBlock := {|| oBrw:Cargo := 1 }
    oBrw:GoBottomBlock := {|| oBrw:Cargo := Len(aTopics) }
 
-   If hb_IsString(cTopic) .AND. ;
+   If hb_IsString(cTopic) .And. ;
       (nTopic := AScan(aTopics, {| x | hb_LeftEqI(x[1], cTopic) })) > 1
       oBrw:nFirstVisible := nTopic
    EndIf
@@ -191,7 +191,7 @@ Static PROCEDURE ShowTopic(oDlg, aTopics, nTopic, nPageOp)
    nPages := Int((Len(aTopics[nTopic][2]) + nRows - 1) / nRows)
 
    If nPages <= 1
-      If nPageOp == -1 .OR. nPageOp == 1
+      If nPageOp == -1 .Or. nPageOp == 1
          Return
       EndIf
       oDebug:nHelpPage := 1
@@ -243,8 +243,8 @@ Static Function GetTopics()
    For Each cLine In hb_ATokens(help_en(), True)
       If hb_LeftEq(cLine, "--")
          AAdd(aTopics, {PadR(SubStr(cLine, Len("--") + 1), 12), {}})
-      ElseIf !Empty(aTopics) .AND. ;
-         (!Empty(cLine) .OR. !cLine:__enumIsLast()) // skip last EOL
+      ElseIf !Empty(aTopics) .And. ;
+         (!Empty(cLine) .Or. !cLine:__enumIsLast()) // skip last EOL
          AAdd(ATail(aTopics)[2], cLine)
       EndIf
    Next

@@ -124,7 +124,7 @@ METHOD HBMenuSys:Modal(nSelection, nMsgRow, nMsgLeft, nMsgRight, cMsgColor, GetL
    ::nMsgRight  := nMsgRight
    ::cMsgColor  := cMsgColor
 
-   If (::lMsgFlag := hb_IsNumeric(::nMsgRow) .AND. hb_IsNumeric(::nMsgLeft) .AND. hb_IsNumeric(::nMsgRight))
+   If (::lMsgFlag := hb_IsNumeric(::nMsgRow) .And. hb_IsNumeric(::nMsgLeft) .And. hb_IsNumeric(::nMsgRight))
 
       If !hb_IsString(::cMsgColor)
          ::cMsgColor := GetClrPair(SetColor(), 1)
@@ -137,7 +137,7 @@ METHOD HBMenuSys:Modal(nSelection, nMsgRow, nMsgLeft, nMsgRight, cMsgColor, GetL
 
    oTopMenu:select(nSelection)
 
-   If oTopMenu:ClassName() == "TOPBARMENU" .OR. oTopMenu:isOpen
+   If oTopMenu:ClassName() == "TOPBARMENU" .Or. oTopMenu:isOpen
       oTopMenu:display()
    Else
       oTopMenu:open()
@@ -149,7 +149,7 @@ METHOD HBMenuSys:Modal(nSelection, nMsgRow, nMsgLeft, nMsgRight, cMsgColor, GetL
 
          nKey := Inkey(0, hb_bitOr(INKEY_KEYBOARD, INKEY_LDOWN))
 
-         If nKey == K_LBUTTONDOWN .OR. nKey == K_LDBLCLK
+         If nKey == K_LBUTTONDOWN .Or. nKey == K_LDBLCLK
             nSelection := oTopMenu:hitTest(MRow(), MCol())
 
          ElseIf (nSelection := oTopMenu:getAccel(nKey)) != 0
@@ -195,7 +195,7 @@ METHOD HBMenuSys:Modal(nSelection, nMsgRow, nMsgLeft, nMsgRight, cMsgColor, GetL
 
             ElseIf nNewLevel != ::nMenuLevel  // menu level change.
 
-               If nNewItem != oNewMenu:current .AND. oNewMenu:GetItem(nNewItem):enabled
+               If nNewItem != oNewMenu:current .And. oNewMenu:GetItem(nNewItem):enabled
                   ::oMenu := oNewMenu
                   ::PopChild(nNewLevel)
                   ::oMenu:select(nNewItem)
@@ -313,7 +313,7 @@ METHOD HBMenuSys:Modal(nSelection, nMsgRow, nMsgLeft, nMsgRight, cMsgColor, GetL
 
          If !::MHitTest(@oNewMenu, @nNewLevel, @nNewItem)
 
-            If GetList != Nil .AND. HitTest(GetList, MRow(), MCol(), ::GetMsgArray()) != 0
+            If GetList != Nil .And. HitTest(GetList, MRow(), MCol(), ::GetMsgArray()) != 0
                GetActive():ExitState := GE_MOUSEHIT
                ReadStats(SNLASTEXIT, GE_MOUSEHIT) // Reset Get System values
                If IS_IN(::oMenu:ClassName(), "POPUPMENU|HB_POPUPMENU")
@@ -357,7 +357,7 @@ METHOD HBMenuSys:Modal(nSelection, nMsgRow, nMsgLeft, nMsgRight, cMsgColor, GetL
 
          lLeftDown := False
 
-         If ::MHitTest(@oNewMenu, @nNewLevel, @nNewItem) .AND. nNewLevel == ::nMenuLevel
+         If ::MHitTest(@oNewMenu, @nNewLevel, @nNewItem) .And. nNewLevel == ::nMenuLevel
 
             If nNewItem == ::oMenu:current
                ::ShowMsg(False)
@@ -390,7 +390,7 @@ METHOD HBMenuSys:Modal(nSelection, nMsgRow, nMsgLeft, nMsgRight, cMsgColor, GetL
             Exit
          EndIf
 
-      Case GetList != Nil .AND. (nNewItem := Accelerator(GetList, nKey, ::GetMsgArray())) != 0
+      Case GetList != Nil .And. (nNewItem := Accelerator(GetList, nKey, ::GetMsgArray())) != 0
 
          GetActive():ExitState := GE_SHORTCUT
          ReadStats(SNNEXTGET, nNewItem)  // reset get system values
@@ -439,7 +439,7 @@ METHOD HBMenuSys:PushMenu()
 
    Local oNewMenu := ::oMenu:getItem(::oMenu:current)
 
-   If hb_IsObject(oNewMenu) .AND. oNewMenu:IsPopUp
+   If hb_IsObject(oNewMenu) .And. oNewMenu:IsPopUp
 
       ::oMenu := oNewMenu:data
       ::aMenuList[++::nMenuLevel] := ::oMenu
@@ -502,7 +502,7 @@ METHOD HBMenuSys:Execute()
    Local lPas := True
 
    // Execute the Data block if selected MenuItem is !IsPopUp:
-   If hb_IsObject(oNewMenu) .AND. !oNewMenu:IsPopUp
+   If hb_IsObject(oNewMenu) .And. !oNewMenu:IsPopUp
 
       If IS_IN(::oMenu:ClassName(), "TOPBARMENU|POPUPMENU|HB_POPUPMENU")
          SetPos(::nOldRow, ::nOldCol)
@@ -516,7 +516,7 @@ METHOD HBMenuSys:Execute()
       // ::oMenu:select(IIf(::PopMenu(), ::oMenu:current, 0))
 
       // Display newly selected current menu item:
-      If IS_IN(::oMenu:ClassName(), "POPUPMENU|HB_POPUPMENU") .AND. ::nMenuLevel == 1 .AND. !::oMenu:isOpen
+      If IS_IN(::oMenu:ClassName(), "POPUPMENU|HB_POPUPMENU") .And. ::nMenuLevel == 1 .And. !::oMenu:isOpen
 
          ::oMenu:open()
       EndIf
@@ -546,7 +546,7 @@ METHOD HBMenuSys:MHitTest(oNewMenu, nNewLevel, nNewItem)
       Do Case
       Case nNewItem < 0
          Return False  // Test for the mouse on Menu separator or border
-      Case nNewItem > 0 .AND. oNewMenu:getItem(nNewItem):enabled
+      Case nNewItem > 0 .And. oNewMenu:getItem(nNewItem):enabled
          Return True  // Test for the mouse on an enabled item in the menu
       EndCase
    Next
@@ -572,7 +572,7 @@ METHOD HBMenuSys:ShowMsg(lMode)
          ::cMsgColor := GetClrPair(SetColor(), 1)
       EndIf
 
-      If ::lMsgFlag .AND. (nCurrent := ::oMenu:current) != 0 .AND. !Empty(cMsg := ::oMenu:getItem(nCurrent):message)
+      If ::lMsgFlag .And. (nCurrent := ::oMenu:current) != 0 .And. !Empty(cMsg := ::oMenu:getItem(nCurrent):message)
 
          hb_DispOutAt(::nMsgRow, ::nMsgLeft, PadC(cMsg, ::nMsgRight - ::nMsgLeft + 1), ::cMsgColor)
       EndIf

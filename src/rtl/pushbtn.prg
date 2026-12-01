@@ -177,7 +177,7 @@ METHOD PushButton:hitTest(nMRow, nMCol)
    Local nStyleLen
    Local nAccelPos
 
-   If (nAccelPos := At("&", ::cCaption)) > 0 .AND. nAccelPos < nLen
+   If (nAccelPos := At("&", ::cCaption)) > 0 .And. nAccelPos < nLen
       nLen--
    EndIf
 
@@ -188,7 +188,7 @@ METHOD PushButton:hitTest(nMRow, nMCol)
       nLen += 2
    EndIf
 
-   If nMRow >= ::Row .AND. nMCol >= ::Col .AND. nMRow < ::Row + nCurrentPos .AND. nMCol < ::Col + nLen
+   If nMRow >= ::Row .And. nMCol >= ::Col .And. nMRow < ::Row + nCurrentPos .And. nMCol < ::Col + nLen
       Return HTCLIENT
    EndIf
 
@@ -277,7 +277,7 @@ METHOD PushButton:col(nCol)
 METHOD PushButton:colorSpec(cColorSpec)
 
    If cColorSpec != Nil
-      ::cColorSpec := __eInstVar53(Self, "COLORSPEC", cColorSpec, "C", 1001, {||!Empty(hb_ColorIndex(cColorSpec, 3)) .AND. Empty(hb_ColorIndex(cColorSpec, 5))})
+      ::cColorSpec := __eInstVar53(Self, "COLORSPEC", cColorSpec, "C", 1001, {||!Empty(hb_ColorIndex(cColorSpec, 3)) .And. Empty(hb_ColorIndex(cColorSpec, 5))})
    EndIf
 
    Return ::cColorSpec
@@ -323,7 +323,7 @@ METHOD PushButton:typeOut()
 METHOD PushButton:style(cStyle)
 
    If cStyle != Nil
-      ::cStyle := __eInstVar53(Self, "STYLE", cStyle, "C", 1001, {||Len(cStyle) == 0 .OR. Len(cStyle) == 2 .OR. Len(cStyle) == 8})
+      ::cStyle := __eInstVar53(Self, "STYLE", cStyle, "C", 1001, {||Len(cStyle) == 0 .Or. Len(cStyle) == 2 .Or. Len(cStyle) == 8})
    EndIf
 
    Return ::cStyle
@@ -332,7 +332,7 @@ METHOD PushButton:Init(nRow, nCol, cCaption)
 
    Local cColor
 
-   If !hb_IsNumeric(nRow) .OR. !hb_IsNumeric(nCol)
+   If !hb_IsNumeric(nRow) .Or. !hb_IsNumeric(nCol)
       Return Nil
    EndIf
 

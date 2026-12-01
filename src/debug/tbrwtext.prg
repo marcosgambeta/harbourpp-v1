@@ -206,19 +206,19 @@ METHOD HBBrwText:Resize(nTop, nLeft, nBottom, nRight)
 
    Local lResize := False
 
-   If hb_IsNumeric(nTop) .AND. nTop != ::nTop
+   If hb_IsNumeric(nTop) .And. nTop != ::nTop
       ::nTop := nTop
       lResize := True
    EndIf
-   If hb_IsNumeric(nLeft) .AND. nLeft != ::nLeft
+   If hb_IsNumeric(nLeft) .And. nLeft != ::nLeft
       ::nLeft := nLeft
       lResize := True
    EndIf
-   If hb_IsNumeric(nBottom) .AND. nBottom != ::nBottom
+   If hb_IsNumeric(nBottom) .And. nBottom != ::nBottom
       ::nBottom := nBottom
       lResize := True
    EndIf
-   If hb_IsNumeric(nRight) .AND. nRight != ::nRight
+   If hb_IsNumeric(nRight) .And. nRight != ::nRight
       ::nRight := nRight
       lResize := True
    EndIf

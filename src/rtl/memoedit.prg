@@ -80,7 +80,7 @@ METHOD HBMemoEditor:UserFunctionIsValid()
 #ifdef HB_CLP_STRICT
    Return hb_IsString(::xUserFunction)
 #else
-   Return hb_IsString(::xUserFunction) .OR. hb_IsEvalItem(::xUserFunction)
+   Return hb_IsString(::xUserFunction) .Or. hb_IsEvalItem(::xUserFunction)
 #endif
 
 METHOD HBMemoEditor:MemoInit(xUserFunction)
@@ -121,7 +121,7 @@ METHOD HBMemoEditor:Edit()
 
    // If I have an user function I need to trap configurable keys and ask to
    // user function if handle them the standard way or not
-   If ::lEditAllow .AND. ::UserFunctionIsValid()
+   If ::lEditAllow .And. ::UserFunctionIsValid()
 
       Do While !::lExitEdit
 
@@ -162,7 +162,7 @@ METHOD HBMemoEditor:KeyboardHook(nKey)
    Local nRow
    Local nCol
 
-   If ::UserFunctionIsValid() .AND. !::lCallKeyboardHook  // To avoid recursive calls in endless loop. [jarabal]
+   If ::UserFunctionIsValid() .And. !::lCallKeyboardHook  // To avoid recursive calls in endless loop. [jarabal]
 
       ::lCallKeyboardHook := True
       ::HandleUserKey(nKey, ::xDo(IIf(::lDirty, ME_UNKEYX, ME_UNKEY)))
@@ -170,7 +170,7 @@ METHOD HBMemoEditor:KeyboardHook(nKey)
 
    ElseIf hb_keyStd(nKey) == K_ESC
 
-      If ::lDirty .AND. Set(_SET_SCOREBOARD)
+      If ::lDirty .And. Set(_SET_SCOREBOARD)
          cBackScr := SaveScreen(0, MaxCol() - 19, 0, MaxCol())
 
          nRow := Row()
@@ -227,7 +227,7 @@ METHOD HBMemoEditor:HandleUserKey(nKey, nUdfReturn)
 
    Case ME_DATA
       If hb_IsNumeric(nKey)
-         // TODO: convert nKey >=1 .and. nKey <= 31 to key value with unicode character
+         // TODO: convert nKey >=1 .And. nKey <= 31 to key value with unicode character
          If HB_ULen(hb_keyChar(nKey)) > 0
             ::super:Edit(nKey)
          EndIf
@@ -265,7 +265,7 @@ METHOD HBMemoEditor:HandleUserKey(nKey, nUdfReturn)
    Otherwise
 
       // FIXME: Not CA-Cl*pper compatible, see teditor.prg
-      If (nUdfReturn >= 1 .AND. nUdfReturn <= 31) .OR. nUdfReturn == K_ALT_W
+      If (nUdfReturn >= 1 .And. nUdfReturn <= 31) .Or. nUdfReturn == K_ALT_W
          ::super:Edit(nUdfReturn)
       Else
          Return False
@@ -299,7 +299,7 @@ METHOD HBMemoEditor:MoveCursor(nKey)
 
 METHOD HBMemoEditor:InsertState(lInsState)
 
-   If hb_IsLogical(lInsState) .AND. ::lEditAllow
+   If hb_IsLogical(lInsState) .And. ::lEditAllow
       Set(_SET_INSERT, lInsState)
       SetCursor(IIf(lInsState, SC_INSERT, SC_NORMAL))
       If Set(_SET_SCOREBOARD)

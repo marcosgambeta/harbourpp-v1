@@ -132,7 +132,7 @@ METHOD PROCEDURE HBDbWindow:Hide()
 
 METHOD HBDbWindow:IsOver(nRow, nCol)
 
-   Return nRow >= ::nTop .AND. nRow <= ::nBottom .AND. nCol >= ::nLeft .AND. nCol <= ::nRight
+   Return nRow >= ::nTop .And. nRow <= ::nBottom .And. nCol >= ::nLeft .And. nCol <= ::nRight
 
 METHOD PROCEDURE HBDbWindow:ScrollUp(nLines)
 
@@ -156,13 +156,13 @@ METHOD PROCEDURE HBDbWindow:ShowCaption()
 
 METHOD PROCEDURE HBDbWindow:SetFocus(lOnOff)
 
-   If !lOnOff .AND. hb_IsEvalItem(::bLostFocus)
+   If !lOnOff .And. hb_IsEvalItem(::bLostFocus)
       Eval(::bLostFocus, Self)
    EndIf
 
    ::lFocused := lOnOff
 
-   If lOnOff .AND. hb_IsEvalItem(::bGotFocus)
+   If lOnOff .And. hb_IsEvalItem(::bGotFocus)
       Eval(::bGotFocus, Self)
    EndIf
 
@@ -221,7 +221,7 @@ METHOD PROCEDURE HBDbWindow:ShowModal()
          Exit
 
       Case K_LBUTTONDOWN
-         If MRow() == ::nTop .AND. MCol() >= ::nLeft + 1 .AND. ;
+         If MRow() == ::nTop .And. MCol() >= ::nLeft + 1 .And. ;
             MCol() <= ::nLeft + 3
             lExit := True
          EndIf
@@ -305,7 +305,7 @@ METHOD PROCEDURE HBDbWindow:Move()
 
       EndSwitch
 
-      If nKey == K_ESC .OR. nKey == K_ENTER
+      If nKey == K_ESC .Or. nKey == K_ENTER
          Exit
       EndIf
    EndDo
@@ -340,10 +340,10 @@ METHOD HBDbWindow:Resize(nTop, nLeft, nBottom, nRight)
 
    Local lShow
 
-   If (!hb_IsNumeric(nTop) .OR. nTop == ::nTop) .AND. ;
-      (!hb_IsNumeric(nLeft) .OR. nLeft == ::nLeft) .AND. ;
-      (!hb_IsNumeric(nBottom) .OR. nBottom == ::nBottom) .AND. ;
-      (!hb_IsNumeric(nRight) .OR. nRight == ::nRight)
+   If (!hb_IsNumeric(nTop) .Or. nTop == ::nTop) .And. ;
+      (!hb_IsNumeric(nLeft) .Or. nLeft == ::nLeft) .And. ;
+      (!hb_IsNumeric(nBottom) .Or. nBottom == ::nBottom) .And. ;
+      (!hb_IsNumeric(nRight) .Or. nRight == ::nRight)
       Return Self
    EndIf
 

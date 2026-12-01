@@ -54,7 +54,7 @@
 
 #define _HBDOC_ADD_MSG(a, m)  If hb_IsArray(a); AAdd(a, m); EndIf
 
-REQUEST hb_ZCompress
+Request hb_ZCompress
 
 Function __hbdoc_FromSource(cFile, aErrMsg)
 
@@ -81,12 +81,12 @@ Function __hbdoc_DirLastModified(cDir)
       If hb_DirExists(cDir + _HBDOC_SRC_SUBDIR)
 
          For Each aFile In Directory(cDir + _HBDOC_SRC_SUBDIR + hb_ps() + hb_osFileMask(), "D")
-            If "D" $ aFile[F_ATTR] .AND. !(aFile[F_NAME] == ".") .AND. !(aFile[F_NAME] == "..")
+            If "D" $ aFile[F_ATTR] .And. !(aFile[F_NAME] == ".") .And. !(aFile[F_NAME] == "..")
 
                cDocDir := cDir + _HBDOC_SRC_SUBDIR + hb_ps() + aFile[F_NAME]
 
                For Each aDocFile In Directory(cDocDir + hb_ps() + "*" + _HBDOC_SRC_EXT)
-                  If hb_FGetDateTime(cDocDir + hb_ps() + aDocFile[F_NAME], @tDoc) .AND. tLast < tDoc
+                  If hb_FGetDateTime(cDocDir + hb_ps() + aDocFile[F_NAME], @tDoc) .And. tLast < tDoc
                      tLast := tDoc
                   EndIf
                Next
@@ -119,7 +119,7 @@ Function __hbdoc_LoadDir(cDir, cName, aErrMsg)
 
          nCount := 0
          For Each aFile In Directory(cDir + _HBDOC_SRC_SUBDIR + hb_ps() + hb_osFileMask(), "D")
-            If "D" $ aFile[F_ATTR] .AND. !(aFile[F_NAME] == ".") .AND. !(aFile[F_NAME] == "..")
+            If "D" $ aFile[F_ATTR] .And. !(aFile[F_NAME] == ".") .And. !(aFile[F_NAME] == "..")
 
                __hbdoc__read_langdir(aEntry, cDir + _HBDOC_SRC_SUBDIR + hb_ps() + aFile[F_NAME], hMeta, aErrMsg)
                ++nCount
@@ -223,7 +223,7 @@ Static Procedure __hbdoc__read_stream(aEntry, cFile, cFileName, hMeta, aErrMsg)
       Otherwise
          If hEntry == Nil
             // Ignore line outside entry. Don't warn, this is normal.
-         ElseIf Left(LTrim(cLine), 1) == "$" .AND. Right(RTrim(cLine), 1) == "$"
+         ElseIf Left(LTrim(cLine), 1) == "$" .And. Right(RTrim(cLine), 1) == "$"
             cLine := AllTrim(cLine)
             cSection := SubStr(cLine, 2, Len(cLine) - 2)
             If cSection $ hEntry
@@ -266,7 +266,7 @@ Function __hbdoc_ToSource(aEntry)
          cSource += hb_eol()
          cSource += "/* $DOC$" + hb_eol()
          For Each item In hEntry
-            If hb_IsString(item) .AND. !hb_LeftEq(item:__enumKey(), "_")
+            If hb_IsString(item) .And. !hb_LeftEq(item:__enumKey(), "_")
                cSource += "   $" + item:__enumKey() + "$" + hb_eol()
                For Each cLine In hb_ATokens(StrTran(item, Chr(13)), Chr(10))
                   cLineOut := IIf(Len(cLine) == 0, "", Space(4) + cLine)
@@ -344,7 +344,7 @@ Function __hbdoc_SaveHBD(cFileName, aEntry)
 
    Local fhnd
 
-   If hb_IsString(cFileName) .AND. hb_IsArray(aEntry)
+   If hb_IsString(cFileName) .And. hb_IsArray(aEntry)
 
       If Set(_SET_DEFEXTENSIONS)
          cFileName := hb_FNameExtSetDef(cFileName, _HBDOC_EXT)

@@ -52,7 +52,7 @@
 #include "setcurs.ch"
 #include "inkey.ch"
 
-REQUEST FieldGet
+Request FieldGet
 
 Procedure __dbgShowWorkAreas()
 
@@ -126,7 +126,7 @@ Procedure __dbgShowWorkAreas()
 
    aBrw[2]:AddColumn(oCol := HBDbColumnNew("", {|| PadR(aInfo[n2], 40) }))
 
-   oCol:ColorBlock := {|| IIf(aAlias[n1][1] == Select() .AND. n2 == 1, {3, 4}, {1, 2}) }
+   oCol:ColorBlock := {|| IIf(aAlias[n1][1] == Select() .And. n2 == 1, {3, 4}, {1, 2}) }
 
    // Structure browser
 
@@ -203,7 +203,7 @@ Static Procedure DlgWorkAreaKey(nKey, oDlg, aBrw, aAlias, /* @ */ aStruc, /* @ *
    Local oDebug := __dbg()
    Local nAlias
 
-   If nKey == K_TAB .OR. nKey == K_SH_TAB
+   If nKey == K_TAB .Or. nKey == K_SH_TAB
       aBrw[oDebug:nWaFocus]:Dehilite()
       oDebug:nWaFocus += IIf(nKey == K_TAB, 1, -1)
       If oDebug:nWaFocus < 1

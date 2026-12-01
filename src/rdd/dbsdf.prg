@@ -49,7 +49,7 @@
 // If you do not wish that, delete this exception notice.
 // $HB_END_LICENSE$
 
-REQUEST SDF
+Request SDF
 
 Function __dbSDF(lExport, cFile, aFields, bFor, bWhile, nNext, nRecord, lRest, cCodePage)
    Return IIf(lExport, ;

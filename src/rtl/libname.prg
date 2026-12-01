@@ -55,7 +55,7 @@ Function hb_libName(cLibName, cLibDir)
 
       hb_FNameSplit(cLibName, @cDir, @cName, @cExt)
 
-      If Empty(cDir) .AND. hb_IsString(cLibDir)
+      If Empty(cDir) .And. hb_IsString(cLibDir)
          cDir := cLibDir
       EndIf
       If Empty(cExt)

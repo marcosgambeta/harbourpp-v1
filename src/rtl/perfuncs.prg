@@ -45,7 +45,7 @@
 // If you do not wish that, delete this exception notice.
 // $HB_END_LICENSE$
 
-THREAD STATIC t_aObjects
+Thread Static t_aObjects
 
 Function hb_SetObject(oSelf, bConstructor)
 

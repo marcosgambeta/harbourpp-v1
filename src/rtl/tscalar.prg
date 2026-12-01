@@ -249,7 +249,7 @@ METHOD Array:Copy()
 
 METHOD Array:DeleteAt(n)
 
-   If n >= 1 .AND. n <= Len(Self)
+   If n >= 1 .And. n <= Len(Self)
       hb_ADel(Self, n, True)
    EndIf
 

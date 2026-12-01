@@ -85,7 +85,7 @@ Procedure hb_mvSave(cFileName, cMask, lIncludeMask)
          cFileName := hb_FNameExtSetDef(cFileName, _HBMEM_EXT)
       EndIf
 
-      If !hb_IsString(cMask) .OR. Empty(cMask) .OR. hb_LeftEq(cMask, "*")
+      If !hb_IsString(cMask) .Or. Empty(cMask) .Or. hb_LeftEq(cMask, "*")
          cMask := "*"
       EndIf
 
@@ -172,7 +172,7 @@ Function hb_mvRestore(cFileName, lAdditive, cMask, lIncludeMask)
          cFileName := hb_FNameExtSetDef(cFileName, _HBMEM_EXT)
       EndIf
 
-      If !hb_IsString(cFileName) .OR. Empty(cMask) .OR. hb_LeftEq(cMask, "*")
+      If !hb_IsString(cFileName) .Or. Empty(cMask) .Or. hb_LeftEq(cMask, "*")
          cMask := "*"
       EndIf
 
@@ -219,7 +219,7 @@ Function hb_mvRestore(cFileName, lAdditive, cMask, lIncludeMask)
 
          If hb_IsArray(aVars)
             For Each item In aVars
-               If hb_IsArray(item) .AND. Len(item) == 2 .AND. hb_IsString(item[1]) .AND. !Empty(item[1])
+               If hb_IsArray(item) .And. Len(item) == 2 .And. hb_IsString(item[1]) .And. !Empty(item[1])
 
                   cName := item[1]
                   lMatch := hb_WildMatchI(cMask, cName)

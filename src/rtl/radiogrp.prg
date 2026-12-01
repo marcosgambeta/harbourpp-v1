@@ -132,7 +132,7 @@ ENDCLASS
 
 METHOD RadioGroup:addItem(oRadioButton)
 
-   If hb_IsObject(oRadioButton) .AND. oRadioButton:ClassName() == "RADIOBUTTN"
+   If hb_IsObject(oRadioButton) .And. oRadioButton:ClassName() == "RADIOBUTTN"
       AAdd(::aItems, oRadioButton)
       ::nItemCount++
    EndIf
@@ -141,12 +141,12 @@ METHOD RadioGroup:addItem(oRadioButton)
 
 METHOD RadioGroup:delItem(nPos)
 
-   If nPos >= 1 .AND. nPos <= ::nItemCount
+   If nPos >= 1 .And. nPos <= ::nItemCount
       hb_ADel(::aItems, nPos, True)
       ::nItemCount--
    EndIf
 
-   If ::lHasFocus .AND. ::nItemCount < ::nValue
+   If ::lHasFocus .And. ::nItemCount < ::nValue
       ::nValue := ::nItemCount
       ::cTextValue := ::aItems[::nValue]:data
       ::xBuffer := IIf(hb_IsNumeric(::xBuffer), ::nValue, ::cTextValue)
@@ -222,7 +222,7 @@ METHOD RadioGroup:getAccel(xKey)
    Return 0
 
 METHOD RadioGroup:getItem(nPos)
-   Return IIf(nPos >= 1 .AND. nPos <= ::nItemCount, ::aItems[nPos], Nil)
+   Return IIf(nPos >= 1 .And. nPos <= ::nItemCount, ::aItems[nPos], Nil)
 
 METHOD RadioGroup:hitTest(nMRow, nMCol)
 
@@ -238,7 +238,7 @@ METHOD RadioGroup:hitTest(nMRow, nMCol)
          Return HTTOPLEFT
       Case nMCol == ::nRight
          Return HTTOPRIGHT
-      Case nMCol >= ::nLeft .AND. nMCol <= ::nRight
+      Case nMCol >= ::nLeft .And. nMCol <= ::nRight
          Return HTTOP
       EndCase
    Case nMRow == ::nBottom
@@ -247,17 +247,17 @@ METHOD RadioGroup:hitTest(nMRow, nMCol)
          Return HTBOTTOMLEFT
       Case nMCol == ::nRight
          Return HTBOTTOM
-      Case nMCol >= ::nLeft .AND. nMCol <= ::nRight
+      Case nMCol >= ::nLeft .And. nMCol <= ::nRight
          Return HTBOTTOMRIGHT
       EndCase
    Case nMCol == ::nLeft
-      If nMRow >= ::nTop .AND. nMRow <= ::nBottom
+      If nMRow >= ::nTop .And. nMRow <= ::nBottom
          Return HTLEFT
       Else
          Return HTNOWHERE
       EndIf
    Case nMCol == ::nRight
-      If nMRow >= ::nTop .AND. nMRow <= ::nBottom
+      If nMRow >= ::nTop .And. nMRow <= ::nBottom
          Return HTRIGHT
       Else
          Return HTNOWHERE
@@ -266,7 +266,7 @@ METHOD RadioGroup:hitTest(nMRow, nMCol)
 
    nLen := Len(::cCaption)
 
-   If (nPos := At("&", ::cCaption)) > 0 .AND. nPos < nLen
+   If (nPos := At("&", ::cCaption)) > 0 .And. nPos < nLen
       nLen--
    EndIf
 
@@ -295,7 +295,7 @@ METHOD RadioGroup:hitTest(nMRow, nMCol)
 
 METHOD RadioGroup:insItem(nPos, oRadioButton)
 
-   If hb_IsObject(oRadioButton) .AND. oRadioButton:ClassName() == "RADIOBUTTN" .AND. nPos < ::nItemCount
+   If hb_IsObject(oRadioButton) .And. oRadioButton:ClassName() == "RADIOBUTTN" .And. nPos < ::nItemCount
 
       hb_AIns(::aItems, nPos, oRadioButton, True)
       ::nItemCount++
@@ -369,7 +369,7 @@ METHOD RadioGroup:nextItem()
 
    Local nValue
 
-   If ::lHasFocus .AND. ::nItemCount > 0
+   If ::lHasFocus .And. ::nItemCount > 0
       ::changeButton(nValue := ::nValue, IIf(nValue == ::nItemCount, 1, nValue + 1))
    EndIf
 
@@ -380,7 +380,7 @@ METHOD RadioGroup:prevItem()
    Local nValue
    Local nPos
 
-   If ::lHasFocus .AND. ::nItemCount > 0
+   If ::lHasFocus .And. ::nItemCount > 0
 
       nValue := ::nValue
 
@@ -424,7 +424,7 @@ METHOD RadioGroup:select(xValue)
 
    Case "N"
 
-      If xValue >= 1 .AND. xValue <= ::nItemCount
+      If xValue >= 1 .And. xValue <= ::nItemCount
          If ::xBuffer == Nil
             ::xBuffer := 0
          EndIf
@@ -523,7 +523,7 @@ METHOD RadioGroup:caption(cCaption)
 METHOD RadioGroup:coldBox(cColdBox)
 
    If cColdBox != Nil
-      ::cColdBox := __eInstVar53(Self, "COLDBOX", cColdBox, "C", 1001, {||Len(cColdBox) == 0 .OR. Len(cColdBox) == 8})
+      ::cColdBox := __eInstVar53(Self, "COLDBOX", cColdBox, "C", 1001, {||Len(cColdBox) == 0 .Or. Len(cColdBox) == 8})
    EndIf
 
    Return ::cColdBox
@@ -531,7 +531,7 @@ METHOD RadioGroup:coldBox(cColdBox)
 METHOD RadioGroup:colorSpec(cColorSpec)
 
    If cColorSpec != Nil
-      ::cColorSpec := __eInstVar53(Self, "COLORSPEC", cColorSpec, "C", 1001, {||!Empty(hb_ColorIndex(cColorSpec, 2)) .AND. Empty(hb_ColorIndex(cColorSpec, 3))})
+      ::cColorSpec := __eInstVar53(Self, "COLORSPEC", cColorSpec, "C", 1001, {||!Empty(hb_ColorIndex(cColorSpec, 2)) .And. Empty(hb_ColorIndex(cColorSpec, 3))})
    EndIf
 
    Return ::cColorSpec
@@ -550,7 +550,7 @@ METHOD RadioGroup:hasFocus()
 METHOD RadioGroup:hotBox(cHotBox)
 
    If cHotBox != Nil
-      ::cHotBox := __eInstVar53(Self, "HOTBOX", cHotBox, "C", 1001, {||Len(cHotBox) == 0 .OR. Len(cHotBox) == 8})
+      ::cHotBox := __eInstVar53(Self, "HOTBOX", cHotBox, "C", 1001, {||Len(cHotBox) == 0 .Or. Len(cHotBox) == 8})
    EndIf
 
    Return ::cHotBox
@@ -594,7 +594,7 @@ METHOD RadioGroup:top(nTop)
    Return ::nTop
 
 METHOD RadioGroup:typeOut()
-   Return ::nItemCount == 0 .OR. ::nValue > ::nItemCount
+   Return ::nItemCount == 0 .Or. ::nValue > ::nItemCount
 
 METHOD RadioGroup:value()
    Return ::nValue
@@ -603,7 +603,7 @@ METHOD RadioGroup:Init(nTop, nLeft, nBottom, nRight)
 
    Local cColor
 
-   If !hb_IsNumeric(nTop) .OR. !hb_IsNumeric(nLeft) .OR. !hb_IsNumeric(nBottom) .OR. !hb_IsNumeric(nRight)
+   If !hb_IsNumeric(nTop) .Or. !hb_IsNumeric(nLeft) .Or. !hb_IsNumeric(nBottom) .Or. !hb_IsNumeric(nRight)
       Return Nil
    EndIf
 

@@ -64,15 +64,15 @@
 
 #include "hboo.ch"
 
-REQUEST HBObject
+Request HBObject
 
 Function HBClass()
 
-   STATIC s_hClass  /* NOTE: Automatically defaults to Nil */
+   Static s_hClass  /* NOTE: Automatically defaults to Nil */
 
    Local hClass
 
-   If s_hClass == Nil .AND. __clsLockDef(@s_hClass)
+   If s_hClass == Nil .And. __clsLockDef(@s_hClass)
 
       BEGIN SEQUENCE
 
@@ -171,7 +171,7 @@ Static Function New(cClassName, xSuper, sClassFunc, lModuleFriendly)
          Do Case
          Case hb_IsSymbol(i)
             AAdd(::asSuper, i)
-         Case hb_IsString(i) .AND. !Empty(i)
+         Case hb_IsString(i) .And. !Empty(i)
             AAdd(::asSuper, __dynsN2Sym(i))
          EndCase
       Next
@@ -213,7 +213,7 @@ Static Procedure Create(/* MetaClass */)
 
    ::hClass := hClass := __clsNew(::cName, Len(::aDatas), ahSuper, ::sClassFunc, ::lModFriendly)
 
-   If !Empty(ahSuper) .AND. ahSuper[1] != 0
+   If !Empty(ahSuper) .And. ahSuper[1] != 0
       __clsAddMsg(hClass, "SUPER", 0, HB_OO_MSG_SUPER, ahSuper[1], HB_OO_CLSTP_EXPORTED + HB_OO_CLSTP_NONVIRTUAL)
       __clsAddMsg(hClass, "__SUPER", 0, HB_OO_MSG_SUPER, ahSuper[1], HB_OO_CLSTP_EXPORTED + HB_OO_CLSTP_NONVIRTUAL)
    EndIf
@@ -282,7 +282,7 @@ Static Function Instance()
 Static Procedure AddData(cData, xInit, cType, nScope, lNoinit)
 
    /* Default Init for Logical and numeric */
-   If !hb_defaultValue(lNoInit, False) .AND. cType != Nil .AND. xInit == Nil
+   If !hb_defaultValue(lNoInit, False) .And. cType != Nil .And. xInit == Nil
 
       Switch Asc(cType)
       Case Asc("L")   /* Logical */
@@ -325,7 +325,7 @@ Static Procedure AddMultiData(cType, xInit, nScope, aData, lNoInit)
 Static Procedure AddClassData(cData, xInit, cType, nScope, lNoInit)
 
    /* Default Init for Logical and numeric */
-   If !hb_defaultValue(lNoInit, False) .AND. cType != Nil .AND. xInit == Nil
+   If !hb_defaultValue(lNoInit, False) .And. cType != Nil .And. xInit == Nil
 
       Switch Asc(cType)
       Case Asc("L")   /* Logical */

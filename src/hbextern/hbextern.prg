@@ -51,6 +51,6 @@
  *       hbextern.ch file
  */
 
-ANNOUNCE __HB_EXTERN__
+Announce __HB_EXTERN__
 
 #include "hbextern.ch"

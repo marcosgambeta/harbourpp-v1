@@ -102,7 +102,7 @@ ENDCLASS
 
 METHOD TopBarMenu:addItem(oItem)
 
-   If hb_IsObject(oItem) .AND. oItem:ClassName() == "MENUITEM"
+   If hb_IsObject(oItem) .And. oItem:ClassName() == "MENUITEM"
 
       ::nItemCount++
       AAdd(::aItems, oItem)
@@ -118,7 +118,7 @@ METHOD TopBarMenu:delItem(nPos)
    Local nWidth
    Local item
 
-   If nPos >= 1 .AND. nPos <= ::nItemCount
+   If nPos >= 1 .And. nPos <= ::nItemCount
 
       nLen := Len(::aItems[nPos]:caption)
 
@@ -189,14 +189,14 @@ METHOD TopBarMenu:display()
 
       hb_DispOutAt(nRow, nLeft, cCaption, IIf(item:__enumIndex() == nCurrent, cColor2, IIf(item:enabled, cColor1, hb_ColorIndex(::cColorSpec, 4))))
 
-      If item:enabled .AND. nPos > 0
+      If item:enabled .And. nPos > 0
          hb_DispOutAt(nRow, nLeft + nPos - 1, SubStr(cCaption, nPos, 1), IIf(item:__enumIndex() == nCurrent, hb_ColorIndex(::cColorSpec, 3), hb_ColorIndex(::cColorSpec, 2)))
       EndIf
 
       nLeft += nCaptionLen
    Next
 
-   If nCurrent != 0 .AND. ::aItems[nCurrent]:isPopUp() .AND. ::aItems[nCurrent]:data:isOpen
+   If nCurrent != 0 .And. ::aItems[nCurrent]:isPopUp() .And. ::aItems[nCurrent]:data:isOpen
 
       ::aItems[nCurrent]:data:display()
    EndIf
@@ -218,7 +218,7 @@ METHOD TopBarMenu:getFirst()
    Return 0
 
 METHOD TopBarMenu:getItem(nPos)
-   Return IIf(nPos >= 1 .AND. nPos <= ::nItemCount, ::aItems[nPos], Nil)
+   Return IIf(nPos >= 1 .And. nPos <= ::nItemCount, ::aItems[nPos], Nil)
 
 METHOD TopBarMenu:getLast()
 
@@ -314,7 +314,7 @@ METHOD TopBarMenu:hitTest(nMRow, nMCol)
 
          nColumn := item:__col
 
-         If nMCol >= nColumn .AND. nMCol <= nColumn + Len(item:caption)
+         If nMCol >= nColumn .And. nMCol <= nColumn + Len(item:caption)
             Return item:__enumIndex()
          EndIf
       Next
@@ -324,7 +324,7 @@ METHOD TopBarMenu:hitTest(nMRow, nMCol)
 
 METHOD TopBarMenu:insItem(nPos, oItem)
 
-   If nPos >= 1 .AND. nPos <= ::nItemCount .AND. hb_IsObject(oItem) .AND. oItem:ClassName() == "MENUITEM"
+   If nPos >= 1 .And. nPos <= ::nItemCount .And. hb_IsObject(oItem) .And. oItem:ClassName() == "MENUITEM"
 
       hb_AIns(::aItems, nPos, oItem, True)
       ::nItemCount++
@@ -336,10 +336,10 @@ METHOD TopBarMenu:insItem(nPos, oItem)
 
 METHOD TopBarMenu:select(nPos)
 
-   If (nPos >= 1 .AND. nPos <= ::nItemCount .AND. ::nCurrent != nPos .AND. ::aItems[nPos]:enabled) .OR. nPos == 0
+   If (nPos >= 1 .And. nPos <= ::nItemCount .And. ::nCurrent != nPos .And. ::aItems[nPos]:enabled) .Or. nPos == 0
 
 #if 0
-      If ::isOpen() .AND. ::nCurrent > 0 .AND. ::aItems[::nCurrent]:isPopUp()
+      If ::isOpen() .And. ::nCurrent > 0 .And. ::aItems[::nCurrent]:isPopUp()
 
          ::aItems[::nCurrent]:data:close()
       EndIf
@@ -352,7 +352,7 @@ METHOD TopBarMenu:select(nPos)
 
 METHOD TopBarMenu:setItem(nPos, oItem)
 
-   If nPos >= 1 .AND. nPos <= ::nItemCount .AND. hb_IsObject(oItem) .AND. oItem:ClassName() == "MENUITEM"
+   If nPos >= 1 .And. nPos <= ::nItemCount .And. hb_IsObject(oItem) .And. oItem:ClassName() == "MENUITEM"
 
       ::aItems[nPos] := oItem
 
@@ -364,7 +364,7 @@ METHOD TopBarMenu:setItem(nPos, oItem)
 METHOD TopBarMenu:colorSpec(cColorSpec)
 
    If cColorSpec != Nil
-      ::cColorSpec := __eInstVar53(Self, "COLORSPEC", cColorSpec, "C", 1001, {||!Empty(hb_ColorIndex(cColorSpec, 5)) .AND. Empty(hb_ColorIndex(cColorSpec, 6))})
+      ::cColorSpec := __eInstVar53(Self, "COLORSPEC", cColorSpec, "C", 1001, {||!Empty(hb_ColorIndex(cColorSpec, 5)) .And. Empty(hb_ColorIndex(cColorSpec, 6))})
 
    EndIf
 
@@ -407,7 +407,7 @@ METHOD TopBarMenu:Init(nRow, nLeft, nRight)
 
    Local cColor
 
-   If !hb_IsNumeric(nRow) .OR. !hb_IsNumeric(nLeft) .OR. !hb_IsNumeric(nRight)
+   If !hb_IsNumeric(nRow) .Or. !hb_IsNumeric(nLeft) .Or. !hb_IsNumeric(nRight)
       Return Nil
    EndIf
 

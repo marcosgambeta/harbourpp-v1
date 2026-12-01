@@ -47,7 +47,7 @@
 
 // NOTE: Harbour internal function to set and get the active GetList
 
-THREAD STATIC t_oGetListActive
+Thread Static t_oGetListActive
 
 Procedure __GetListSetActive(oGetList)
 
@@ -70,7 +70,7 @@ Function __GetListActive()
 
 Function __GetListLast(oGetListLast)
 
-   THREAD STATIC t_oGetListLast
+   Thread Static t_oGetListLast
 
    If oGetListLast != Nil
       t_oGetListLast := oGetListLast

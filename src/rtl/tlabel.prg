@@ -147,7 +147,7 @@ METHOD HBLabelForm:Init(cLBLName, lPrinter, cAltFile, lNoConsole, bFor, bWhile, 
    EndIf
 
    lConsoleOn := Set(_SET_CONSOLE)
-   Set(_SET_CONSOLE, !lNoConsole .AND. lConsoleOn)
+   Set(_SET_CONSOLE, !lNoConsole .And. lConsoleOn)
 
    If !Empty(cAltFile)         // To file
       lExtraState := Set(_SET_EXTRA, True)
@@ -345,7 +345,7 @@ METHOD HBLabelForm:LoadLabel(cLblFile)
    aLabel[LBL_FIELDS]  := {}           // Array of label fields
 
    // Open the label file
-   If (nHandle := FOpen(cLblFile)) == F_ERROR .AND. Empty(hb_FNameDir(cLblFile))
+   If (nHandle := FOpen(cLblFile)) == F_ERROR .And. Empty(hb_FNameDir(cLblFile))
 
       // Search through default path; attempt to open label file
       For Each cPath In hb_ATokens(StrTran(Set(_SET_DEFAULT), ",", ";"), ";")
@@ -365,7 +365,7 @@ METHOD HBLabelForm:LoadLabel(cLblFile)
       err:filename := cLblFile
       Eval(ErrorBlock(), err)
    Else
-      If FRead(nHandle, @cBuff, BUFFSIZE) > 0 .AND. FError() == 0
+      If FRead(nHandle, @cBuff, BUFFSIZE) > 0 .And. FError() == 0
          // Load label dimension into aLabel
          aLabel[LBL_REMARK]  := hb_BSubStr(cBuff, REMARKOFFSET, REMARKSIZE)
          aLabel[LBL_HEIGHT]  := Bin2W(hb_BSubStr(cBuff, HEIGHTOFFSET, HEIGHTSIZE))

@@ -210,7 +210,7 @@ METHOD HBDbHash:SetsKeyPressed(nKey, oBrwSets, oWnd, cName, hHash)
                ::nCurwindow--
             EndIf
          EndIf
-      ElseIf hb_IsPointer(uValue) .OR. !::lEditable
+      ElseIf hb_IsPointer(uValue) .Or. !::lEditable
          __dbgAlert("Value cannot be edited")
       Else
          oBrwSets:RefreshCurrent()
