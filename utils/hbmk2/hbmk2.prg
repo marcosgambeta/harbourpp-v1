@@ -659,7 +659,7 @@ STATIC PROCEDURE hbmk_local_entry(...)
    LOCAL tmp, tmp1
 
    LOCAL lPause := hb_gtInfo(HB_GTI_ISGRAPHIC)
-   LOCAL lExitStr := .F.
+   LOCAL lExitStr := False
 
    LOCAL aArgsTarget
    LOCAL nTarget
@@ -699,13 +699,13 @@ STATIC PROCEDURE hbmk_local_entry(...)
    FOR EACH tmp IN hb_AParams()
       DO CASE
       CASE !Left(tmp, 1) $ "-@" .AND. Lower(hb_FNameExt(tmp)) == ".hbp"
-         FOR EACH tmp1 IN FN_Expand(tmp, .T.)
+         FOR EACH tmp1 IN FN_Expand(tmp, True)
             AAdd(aArgsProc, tmp1)
          NEXT
       CASE Empty(hb_FNameExt(tmp)) .AND. hb_FileExists(hb_FNameExtSet(tmp, ".hbp"))
          AAdd(aArgsProc, hb_FNameExtSet(tmp, ".hbp"))
       CASE Lower(Left(tmp, Len("-target="))) == "-target="
-         FOR EACH tmp1 IN FN_Expand(SubStr(tmp, Len("-target=") + 1), .F.)
+         FOR EACH tmp1 IN FN_Expand(SubStr(tmp, Len("-target=") + 1), False)
             AAdd(aArgsProc, "-target=" + tmp1)
          NEXT
       OTHERWISE
@@ -726,26 +726,26 @@ STATIC PROCEDURE hbmk_local_entry(...)
       DO CASE
       CASE Left(tmp, 1) == "x"
          tmp := SubStr(tmp, 2)
-         hb_AIns(aArgsProc, 1, "-xhb", .T.)
+         hb_AIns(aArgsProc, 1, "-xhb", True)
       CASE Right(tmp, 2) == "10"
-         hb_AIns(aArgsProc, 1, "-hb10", .T.)
+         hb_AIns(aArgsProc, 1, "-hb10", True)
       CASE Right(tmp, 2) == "20"
-         hb_AIns(aArgsProc, 1, "-hb20", .T.)
+         hb_AIns(aArgsProc, 1, "-hb20", True)
       CASE Right(tmp, 2) == "30"
-         hb_AIns(aArgsProc, 1, "-hb30", .T.)
+         hb_AIns(aArgsProc, 1, "-hb30", True)
       ENDCASE
 
       DO CASE
       CASE tmp == "harbour"
-         hb_AIns(aArgsProc, 1, "-hbraw", .T.)
+         hb_AIns(aArgsProc, 1, "-hbraw", True)
       CASE Right(tmp, 5) == "hbcmp" .OR. Left(tmp, 5) == "hbcmp" .OR. tmp == "clipper"
-         hb_AIns(aArgsProc, 1, "-hbcmp", .T.)
+         hb_AIns(aArgsProc, 1, "-hbcmp", True)
       CASE Right(tmp, 4) == "hbcc" .OR. Left(tmp, 4) == "hbcc"
-         hb_AIns(aArgsProc, 1, "-hbcc", .T.)
+         hb_AIns(aArgsProc, 1, "-hbcc", True)
       CASE Right(tmp, 5) == "hblnk" .OR. Left(tmp, 5) == "hblnk"
-         hb_AIns(aArgsProc, 1, "-hblnk", .T.)
+         hb_AIns(aArgsProc, 1, "-hblnk", True)
       CASE tmp == "rtlink" .OR. tmp == "exospace" .OR. tmp == "blinker"
-         hb_AIns(aArgsProc, 1, "-rtlink", .T.)
+         hb_AIns(aArgsProc, 1, "-rtlink", True)
       CASE Right(tmp, 5) == "hbexe" .OR. Left(tmp, 5) == "hbexe"
          AAdd(aArgsProc, "-hbexe")
       CASE Right(tmp, 5) == "hblib" .OR. Left(tmp, 5) == "hblib"
@@ -758,12 +758,12 @@ STATIC PROCEDURE hbmk_local_entry(...)
    // Handle multi-target command-lines
 
    nTargetTO_DO := 1
-   WHILE .T.
+   WHILE True
 
       aArgsTarget := {}
       nTarget := 0
       nTargetPos := 0
-      lHadTarget := .F.
+      lHadTarget := False
       cTargetName := ""
 
       FOR EACH tmp IN aArgsProc
@@ -857,80 +857,80 @@ STATIC FUNCTION hbmk_new(lShellMode)
 
    hbmk[_HBMK_cBUILD] := ""
 
-   hbmk[_HBMK_lStopAfterInit] := .F.
-   hbmk[_HBMK_lStopAfterHarbour] := .F.
+   hbmk[_HBMK_lStopAfterInit] := False
+   hbmk[_HBMK_lStopAfterHarbour] := False
 
    hbmk[_HBMK_nExitCode] := _EXIT_OK
 
    hbmk[_HBMK_cWorkDir] := NIL
 
-   hbmk[_HBMK_lCreateLib] := .F.
-   Set_lCreateDyn(hbmk, .F.)
-   hbmk[_HBMK_lCreateImpLib] := .F.
-   hbmk[_HBMK_lCreatePPO] := .F.
-   hbmk[_HBMK_lCreateHRB] := .F.
+   hbmk[_HBMK_lCreateLib] := False
+   Set_lCreateDyn(hbmk, False)
+   hbmk[_HBMK_lCreateImpLib] := False
+   hbmk[_HBMK_lCreatePPO] := False
+   hbmk[_HBMK_lCreateHRB] := False
 
-   hbmk[_HBMK_lDynVM] := .F.
+   hbmk[_HBMK_lDynVM] := False
 
-   hbmk[_HBMK_lQuiet] := .F.
-   hbmk[_HBMK_lInfo] := .F.
+   hbmk[_HBMK_lQuiet] := False
+   hbmk[_HBMK_lInfo] := False
    hbmk[_HBMK_nMaxCol] := MaxCol()
 
    hbmk[_HBMK_cPLAT] := ""
    hbmk[_HBMK_cCOMP] := ""
 
-   hbmk[_HBMK_lCPP] := .T.
-   hbmk[_HBMK_lGUI] := .F.
-   hbmk[_HBMK_lMT] := .F.
-   hbmk[_HBMK_lPIC] := .F.
-   hbmk[_HBMK_lDEBUG] := .F.
+   hbmk[_HBMK_lCPP] := True
+   hbmk[_HBMK_lGUI] := False
+   hbmk[_HBMK_lMT] := False
+   hbmk[_HBMK_lPIC] := False
+   hbmk[_HBMK_lDEBUG] := False
    hbmk[_HBMK_nHEAD] := _HEAD_FULL
-   hbmk[_HBMK_lREBUILD] := .F.
-   hbmk[_HBMK_lCLEAN] := .F.
-   hbmk[_HBMK_lTRACE] := .F.
-   hbmk[_HBMK_lDONTEXEC] := .F.
+   hbmk[_HBMK_lREBUILD] := False
+   hbmk[_HBMK_lCLEAN] := False
+   hbmk[_HBMK_lTRACE] := False
+   hbmk[_HBMK_lDONTEXEC] := False
    hbmk[_HBMK_nHBMODE] := _HBMODE_NATIVE
    hbmk[_HBMK_lSHAREDDIST] := NIL
-   hbmk[_HBMK_lNULRDD] := .F.
-   hbmk[_HBMK_lMAP] := .F.
-   hbmk[_HBMK_lBEEP] := .F.
-   hbmk[_HBMK_lSTRIP] := .F.
-   hbmk[_HBMK_lOPTIM] := .T.
+   hbmk[_HBMK_lNULRDD] := False
+   hbmk[_HBMK_lMAP] := False
+   hbmk[_HBMK_lBEEP] := False
+   hbmk[_HBMK_lSTRIP] := False
+   hbmk[_HBMK_lOPTIM] := True
    hbmk[_HBMK_nWARN] := _WARN_YES
    hbmk[_HBMK_nCOMPR] := _COMPR_OFF
-   hbmk[_HBMK_lRUN] := .F.
-   hbmk[_HBMK_lINC] := .F.
-   hbmk[_HBMK_lREBUILDPO] := .F.
-   hbmk[_HBMK_lMINIPO] := .F.
+   hbmk[_HBMK_lRUN] := False
+   hbmk[_HBMK_lINC] := False
+   hbmk[_HBMK_lREBUILDPO] := False
+   hbmk[_HBMK_lMINIPO] := False
    hbmk[_HBMK_nCONF] := _CONF_RELEASE
-   hbmk[_HBMK_lIGNOREERROR] := .F.
-   hbmk[_HBMK_lIMPLIB] := .F.
-   hbmk[_HBMK_lHBCPPMM] := .F.
+   hbmk[_HBMK_lIGNOREERROR] := False
+   hbmk[_HBMK_lIMPLIB] := False
+   hbmk[_HBMK_lHBCPPMM] := False
    hbmk[_HBMK_hDEP] := {=>}
    hbmk[_HBMK_hAUTOHBC] := {=>}
    hbmk[_HBMK_hAUTOHBCFOUND] := {=>}
    hbmk[_HBMK_aDEPTHBC] := {}
-   hbmk[_HBMK_lDEPIMPLIB] := .T.
+   hbmk[_HBMK_lDEPIMPLIB] := True
 
-   hb_HCaseMatch(hbmk[_HBMK_hDEP], .F.)
+   hb_HCaseMatch(hbmk[_HBMK_hDEP], False)
 
-   hbmk[_HBMK_lBLDFLGP] := .F.
-   hbmk[_HBMK_lBLDFLGC] := .F.
-   hbmk[_HBMK_lBLDFLGL] := .F.
+   hbmk[_HBMK_lBLDFLGP] := False
+   hbmk[_HBMK_lBLDFLGC] := False
+   hbmk[_HBMK_lBLDFLGL] := False
 
    hbmk[_HBMK_hPLUGINHRB] := {=>}
    hbmk[_HBMK_hPLUGINVars] := {=>}
    hbmk[_HBMK_aPLUGINPars] := {}
    hbmk[_HBMK_hPLUGINExt] := {=>}
 
-   hb_HCaseMatch(hbmk[_HBMK_hPLUGINExt], .F.)
+   hb_HCaseMatch(hbmk[_HBMK_hPLUGINExt], False)
 
-   hbmk[_HBMK_lDEBUGTIME] := .F.
-   hbmk[_HBMK_lDEBUGINC] := .F.
-   hbmk[_HBMK_lDEBUGSTUB] := .F.
-   hbmk[_HBMK_lDEBUGI18N] := .F.
-   hbmk[_HBMK_lDEBUGDEPD] := .F.
-   hbmk[_HBMK_lDEBUGPARS] := .F.
+   hbmk[_HBMK_lDEBUGTIME] := False
+   hbmk[_HBMK_lDEBUGINC] := False
+   hbmk[_HBMK_lDEBUGSTUB] := False
+   hbmk[_HBMK_lDEBUGI18N] := False
+   hbmk[_HBMK_lDEBUGDEPD] := False
+   hbmk[_HBMK_lDEBUGPARS] := False
 
    hbmk[_HBMK_nCmd_Esc] := NIL
    hbmk[_HBMK_nScr_Esc] := NIL
@@ -939,10 +939,10 @@ STATIC FUNCTION hbmk_new(lShellMode)
    hbmk[_HBMK_hDEPTSDIR] := {=>}
    hbmk[_HBMK_hDEPTMACRO] := {=>}
 
-   hbmk[_HBMK_lInstForce] := .F.
-   hbmk[_HBMK_lAutoHBM] := .T.
-   hbmk[_HBMK_lContainer] := .F.
-   hbmk[_HBMK_lShowLevel] := .F.
+   hbmk[_HBMK_lInstForce] := False
+   hbmk[_HBMK_lAutoHBM] := True
+   hbmk[_HBMK_lContainer] := False
+   hbmk[_HBMK_lShowLevel] := False
 
    hbmk[_HBMK_aLINK] := {}
 
@@ -952,9 +952,9 @@ STATIC FUNCTION hbmk_new(lShellMode)
    hbmk[_HBMK_aINCPATH] := {}
    hbmk[_HBMK_aLIBPATH] := {}
 
-   hbmk[_HBMK_lSysLoc] := .F.
-   hbmk[_HBMK_lDumpInfo] := .F.
-   hbmk[_HBMK_lMarkdown] := .F.
+   hbmk[_HBMK_lSysLoc] := False
+   hbmk[_HBMK_lDumpInfo] := False
+   hbmk[_HBMK_lMarkdown] := False
    hbmk[_HBMK_bOut] := @OutStd()
 
    RETURN hbmk
@@ -1004,7 +1004,7 @@ STATIC PROCEDURE hbmk_init_stage2(hbmk)
    hbmk[_HBMK_cPO] := NIL
    hbmk[_HBMK_aLNG] := {}
    hbmk[_HBMK_aINSTPATH] := {}
-   hbmk[_HBMK_lWINUNI] := .F.
+   hbmk[_HBMK_lWINUNI] := False
    hbmk[_HBMK_cHBX] := NIL
 
    RETURN
@@ -1062,10 +1062,10 @@ STATIC FUNCTION hbmk_harbour_dirlayout_detect(hbmk, lIgnoreEnvVar)
          hbmk[_HBMK_cHB_INSTALL_INC] := hb_PathNormalize(hb_DirSepAdd(hbmk[_HBMK_cHB_INSTALL_PFX]) + "include" + hb_ps() + iif(_HBMODE_IS_XHB(hbmk[_HBMK_nHBMODE]), "xharbour", "harbour"))
       ENDIF
    CASE !hb_FileExists(hb_DirSepAdd(hbmk[_HBMK_cHB_INSTALL_PFX]) + hb_ps() + "include" + hb_ps() + "hbvm.h")
-      RETURN .F.
+      RETURN False
    ENDCASE
 
-   RETURN .T.
+   RETURN True
 
 // This stage needs COMP and PLAT to be filled
 STATIC PROCEDURE hbmk_harbour_dirlayout_init(hbmk)
@@ -1138,7 +1138,7 @@ STATIC PROCEDURE hbmk_harbour_dirlayout_init(hbmk)
    // Add custom search paths for .hbc files
    IF !Empty(hbmk[_HBMK_cHB_INSTALL_ADD] := GetEnv("HB_INSTALL_ADDONS"))
       #if defined(__PLATFORM__WINDOWS)
-         lDOSWinTokens := .T.
+         lDOSWinTokens := True
       #else
          lDOSWinTokens := NIL
       #endif
@@ -1262,7 +1262,7 @@ STATIC FUNCTION __hbmk(aArgs, nArgTarget, nLevel, /* @ */ lPause, /* @ */ lExitS
    LOCAL l_cLIBSELF
    LOCAL l_cIMPLIBDIR
    LOCAL l_cIMPLIBNAME
-   LOCAL l_lIMPLIBToProcess := .F.
+   LOCAL l_lIMPLIBToProcess := False
    LOCAL l_aOBJ
    LOCAL l_aOBJA
    LOCAL l_aCLEAN
@@ -1271,10 +1271,10 @@ STATIC FUNCTION __hbmk(aArgs, nArgTarget, nLevel, /* @ */ lPause, /* @ */ lExitS
    LOCAL l_cVCSHEAD
    LOCAL l_cTSHEAD
    LOCAL l_cHBSUFFIX := ""
-   LOCAL l_lNOHBLIB := .F.
-   LOCAL l_lLIBSYSMISC := .T.
+   LOCAL l_lNOHBLIB := False
+   LOCAL l_lLIBSYSMISC := True
    LOCAL l_cCMAIN := NIL
-   LOCAL l_lTargetSelected := .F.
+   LOCAL l_lTargetSelected := False
    LOCAL l_cDynLibDir
 
    /* lib ordering tries to satisfy linkers which require this
@@ -1284,7 +1284,7 @@ STATIC FUNCTION __hbmk(aArgs, nArgTarget, nLevel, /* @ */ lPause, /* @ */ lExitS
       So I decided to readd this feature until we find a solution which
       does not have such bad side-effect.
       [vszakats] */
-   LOCAL l_lLIBGROUPING := .T.
+   LOCAL l_lLIBGROUPING := True
 
    LOCAL l_nJOBS := 1
 
@@ -1317,7 +1317,7 @@ STATIC FUNCTION __hbmk(aArgs, nArgTarget, nLevel, /* @ */ lPause, /* @ */ lExitS
    LOCAL cOpt_Post
    LOCAL nOpt_Esc
    LOCAL nOpt_FNF
-   LOCAL lCHD_Comp := .F.
+   LOCAL lCHD_Comp := False
    LOCAL cCHD_DirOld
    LOCAL cBin_Sign
    LOCAL cOpt_Sign
@@ -1357,14 +1357,14 @@ STATIC FUNCTION __hbmk(aArgs, nArgTarget, nLevel, /* @ */ lPause, /* @ */ lExitS
    LOCAL cHarbourDyn
    LOCAL hReplace
 
-   LOCAL lSkipBuild := .F.
-   LOCAL lStopAfterCComp := .F.
-   LOCAL lAcceptCFlag := .F.
-   LOCAL lAcceptLDFlag := .F.
-   LOCAL lAcceptLDClipper := .F.
-   LOCAL lAcceptIFlag := .F.
-   LOCAL lHarbourInfo := .F.
-   LOCAL lDumpInfoNested := .F.
+   LOCAL lSkipBuild := False
+   LOCAL lStopAfterCComp := False
+   LOCAL lAcceptCFlag := False
+   LOCAL lAcceptLDFlag := False
+   LOCAL lAcceptLDClipper := False
+   LOCAL lAcceptIFlag := False
+   LOCAL lHarbourInfo := False
+   LOCAL lDumpInfoNested := False
 
    LOCAL nHarbourPPO := 0
    LOCAL cHarbourOutputExt
@@ -1390,14 +1390,14 @@ STATIC FUNCTION __hbmk(aArgs, nArgTarget, nLevel, /* @ */ lPause, /* @ */ lExitS
    LOCAL thread
 
    LOCAL lDoSupportDetection
-   LOCAL lDeleteWorkDir := .F.
+   LOCAL lDeleteWorkDir := False
 
    LOCAL lHBMAINDLLP
 
    LOCAL cStdOutErr
    LOCAL aParamINC
 
-   hbmk := hbmk_new(.F.)
+   hbmk := hbmk_new(False)
 
    hbmk[_HBMK_aArgs] := aArgs
    hbmk[_HBMK_nArgTarget] := nArgTarget
@@ -1456,11 +1456,11 @@ STATIC FUNCTION __hbmk(aArgs, nArgTarget, nLevel, /* @ */ lPause, /* @ */ lExitS
            cParamL == "--hbdirinc" .OR. ;
            Left(cParamL, Len("--hbinfo")) == "--hbinfo"
 
-         hbmk[_HBMK_lQuiet] := .T.
-         hbmk[_HBMK_lInfo] := .F.
-         hbmk[_HBMK_lTRACE] := .F.
+         hbmk[_HBMK_lQuiet] := True
+         hbmk[_HBMK_lInfo] := False
+         hbmk[_HBMK_lTRACE] := False
 
-      CASE cParamL             == "-quiet-"    ; hbmk[_HBMK_lQuiet] := .F.
+      CASE cParamL             == "-quiet-"    ; hbmk[_HBMK_lQuiet] := False
       CASE Left(cParamL, 6)    == "-comp="     ; ParseCOMPPLATCPU(hbmk, SubStr(cParam, 7), _TARG_COMP)
       CASE Left(cParamL, 6)    == "-plat="     ; ParseCOMPPLATCPU(hbmk, SubStr(cParam, 7), _TARG_PLAT)
 #ifdef HB_LEGACY_LEVEL4
@@ -1469,10 +1469,10 @@ STATIC FUNCTION __hbmk(aArgs, nArgTarget, nLevel, /* @ */ lPause, /* @ */ lExitS
 #endif
       CASE Left(cParamL, 5)    == "-cpu="      ; ParseCOMPPLATCPU(hbmk, SubStr(cParam, 6), _TARG_CPU)
       CASE Left(cParamL, 7)    == "-build="    ; hbmk[_HBMK_cBUILD] := StrTran(hb_DirSepToOS(SubStr(cParam, 8)), hb_ps())
-      CASE Left(cParamL, 6)    == "-build"     ; hbmk[_HBMK_lStopAfterHarbour] := .T.
-      CASE Left(cParamL, 8)    == "-credits"   ; hbmk[_HBMK_lStopAfterHarbour] := .T.
+      CASE Left(cParamL, 6)    == "-build"     ; hbmk[_HBMK_lStopAfterHarbour] := True
+      CASE Left(cParamL, 8)    == "-credits"   ; hbmk[_HBMK_lStopAfterHarbour] := True
       CASE Left(cParamL, 6)    == "-lang="     ; SetUILang(hbmk, SubStr(cParam, 7))
-      CASE Left(cParamL, 4)    == "-shl"       ; hbmk[_HBMK_lShowLevel] := .T.
+      CASE Left(cParamL, 4)    == "-shl"       ; hbmk[_HBMK_lShowLevel] := True
       CASE Left(cParamL, 7)    == "-width="
 
          tmp := Val(SubStr(cParam, 7 + 1))
@@ -1482,23 +1482,23 @@ STATIC FUNCTION __hbmk(aArgs, nArgTarget, nLevel, /* @ */ lPause, /* @ */ lExitS
             hbmk[_HBMK_nMaxCol] := 32767
          ENDIF
 
-      CASE cParamL             == "-hbrun"     ; lSkipBuild := .T. ; hbmk[_HBMK_lRUN] := .T.
-      CASE cParamL             == "-hbraw"     ; hbmk[_HBMK_lInfo] := .F. ; hbmk[_HBMK_lStopAfterHarbour] := .T. ; lStopAfterCComp := .T. ; hbmk[_HBMK_lCreateLib] := .F. ; Set_lCreateDyn(hbmk, .F.) ; lAcceptCFlag := .F. ; lAcceptLDFlag := .F.
+      CASE cParamL             == "-hbrun"     ; lSkipBuild := True ; hbmk[_HBMK_lRUN] := True
+      CASE cParamL             == "-hbraw"     ; hbmk[_HBMK_lInfo] := False ; hbmk[_HBMK_lStopAfterHarbour] := True ; lStopAfterCComp := True ; hbmk[_HBMK_lCreateLib] := False ; Set_lCreateDyn(hbmk, False) ; lAcceptCFlag := False ; lAcceptLDFlag := False
       CASE cParamL             == "-hbcmp" .OR. ;
-           cParamL             == "-clipper"   ; hbmk[_HBMK_lInfo] := .F. ; hbmk[_HBMK_lStopAfterHarbour] := .F. ; lStopAfterCComp := .T. ; hbmk[_HBMK_lCreateLib] := .F. ; Set_lCreateDyn(hbmk, .F.) ; lAcceptCFlag := .F. ; lAcceptLDFlag := .F.
-      CASE cParamL             == "-hbcc"      ; hbmk[_HBMK_lInfo] := .F. ; hbmk[_HBMK_lStopAfterHarbour] := .F. ; lStopAfterCComp := .F. ; lAcceptCFlag := .T.
-      CASE cParamL             == "-hblnk"     ; hbmk[_HBMK_lInfo] := .F. ; hbmk[_HBMK_lStopAfterHarbour] := .F. ; lStopAfterCComp := .F. ; lAcceptLDFlag := .T.
+           cParamL             == "-clipper"   ; hbmk[_HBMK_lInfo] := False ; hbmk[_HBMK_lStopAfterHarbour] := False ; lStopAfterCComp := True ; hbmk[_HBMK_lCreateLib] := False ; Set_lCreateDyn(hbmk, False) ; lAcceptCFlag := False ; lAcceptLDFlag := False
+      CASE cParamL             == "-hbcc"      ; hbmk[_HBMK_lInfo] := False ; hbmk[_HBMK_lStopAfterHarbour] := False ; lStopAfterCComp := False ; lAcceptCFlag := True
+      CASE cParamL             == "-hblnk"     ; hbmk[_HBMK_lInfo] := False ; hbmk[_HBMK_lStopAfterHarbour] := False ; lStopAfterCComp := False ; lAcceptLDFlag := True
       CASE cParamL             == "-rtlink" .OR. ;
            cParamL             == "-exospace" .OR. ;
-           cParamL             == "-blinker"   ; hbmk[_HBMK_lInfo] := .F. ; hbmk[_HBMK_lStopAfterHarbour] := .F. ; lStopAfterCComp := .F. ; lAcceptLDClipper := .T.
-      CASE cParamL             == "-info"      ; hbmk[_HBMK_lInfo] := .T.
-      CASE cParamL             == "-autohbm"   ; hbmk[_HBMK_lAutoHBM] := .T.
-      CASE cParamL             == "-autohbm-"  ; hbmk[_HBMK_lAutoHBM] := .F.
+           cParamL             == "-blinker"   ; hbmk[_HBMK_lInfo] := False ; hbmk[_HBMK_lStopAfterHarbour] := False ; lStopAfterCComp := False ; lAcceptLDClipper := True
+      CASE cParamL             == "-info"      ; hbmk[_HBMK_lInfo] := True
+      CASE cParamL             == "-autohbm"   ; hbmk[_HBMK_lAutoHBM] := True
+      CASE cParamL             == "-autohbm-"  ; hbmk[_HBMK_lAutoHBM] := False
       CASE cParamL             == "-xhb"       ; hbmk[_HBMK_nHBMODE] := _HBMODE_XHB
       CASE cParamL             == "-hb10"      ; hbmk[_HBMK_nHBMODE] := _HBMODE_HB10
       CASE cParamL             == "-hb20"      ; hbmk[_HBMK_nHBMODE] := _HBMODE_HB20
       CASE cParamL             == "-hb30"      ; hbmk[_HBMK_nHBMODE] := _HBMODE_HB30
-      CASE cParamL             == "-hbc"       ; hbmk[_HBMK_nHBMODE] := _HBMODE_RAW_C ; lAcceptCFlag := .T.
+      CASE cParamL             == "-hbc"       ; hbmk[_HBMK_nHBMODE] := _HBMODE_RAW_C ; lAcceptCFlag := True
 
       // -env options used on command-line, process only once (=do not process again for sub-projects)
       CASE Left(cParamL, 5)  == "-env:" .AND. hbmk[_HBMK_nLevel] == 1
@@ -1508,13 +1508,13 @@ STATIC FUNCTION __hbmk(aArgs, nArgTarget, nLevel, /* @ */ lPause, /* @ */ lExitS
       CASE cParamL == "-help" .OR. cParamL == "--help" .OR. cParamL == "-h" .OR. cParamL == "-?"
 
          ShowHeader(hbmk)
-         ShowHelp(hbmk, .T.)
+         ShowHelp(hbmk, True)
          RETURN _EXIT_HELP
 
       CASE cParamL == "-longhelp" .OR. cParamL == "--longhelp" .OR. cParamL == "-hh" .OR. cParamL == "-??"
 
          ShowHeader(hbmk)
-         ShowHelp(hbmk, .T., .T.)
+         ShowHelp(hbmk, True, True)
          RETURN _EXIT_HELP
 
       CASE cParamL == "-viewhelp" .OR. cParamL == "--viewhelp" .OR. cParamL == "-hhh" .OR. cParamL == "-???"
@@ -1523,7 +1523,7 @@ STATIC FUNCTION __hbmk(aArgs, nArgTarget, nLevel, /* @ */ lPause, /* @ */ lExitS
          hbmk[_HBMK_bOut] := {|cText|FWrite(tmp, StrTran(cText, e"\n", hb_eol()))}
 
          ShowHeader(hbmk)
-         ShowHelp(hbmk, .T., .T.)
+         ShowHelp(hbmk, True, True)
 
          FClose(tmp)
          hb_run(LaunchCommand(tmp1))
@@ -1534,19 +1534,19 @@ STATIC FUNCTION __hbmk(aArgs, nArgTarget, nLevel, /* @ */ lPause, /* @ */ lExitS
 
       CASE cParamL == "-longhelpmd" .OR. cParamL == "--longhelpmd"
 
-         hbmk[_HBMK_lMarkdown] := .T.
+         hbmk[_HBMK_lMarkdown] := True
 
          ShowHeader(hbmk)
-         ShowHelp(hbmk, .T., .T.)
+         ShowHelp(hbmk, True, True)
          RETURN _EXIT_HELP
 
       CASE cParamL == "-longhelpmdsh" .OR. cParamL == "--longhelpmdsh"
 
-         hbmk[_HBMK_lMarkdown] := .T.
-         hbmk[_HBMK_lShellMode] := .T.
+         hbmk[_HBMK_lMarkdown] := True
+         hbmk[_HBMK_lShellMode] := True
 
          ShowHeader(hbmk)
-         ShowHelp(hbmk, .T., .T.)
+         ShowHelp(hbmk, True, True)
          RETURN _EXIT_HELP
 
       CASE Left(cParamL, 8) == "-find"
@@ -1573,7 +1573,7 @@ STATIC FUNCTION __hbmk(aArgs, nArgTarget, nLevel, /* @ */ lPause, /* @ */ lExitS
 
       CASE Left(cParamL, 6) == "-hbreg"
 
-         IF __hbshell_win_reg_self(.T., SubStr(cParamL, 6 + 1) == "=global")
+         IF __hbshell_win_reg_self(True, SubStr(cParamL, 6 + 1) == "=global")
             _hbmk_OutStd(hbmk, "Harbour Script (.hb) registered")
          ELSE
             _hbmk_OutErr(hbmk, "Error: Registering Harbour Script (.hb)")
@@ -1583,7 +1583,7 @@ STATIC FUNCTION __hbmk(aArgs, nArgTarget, nLevel, /* @ */ lPause, /* @ */ lExitS
 
       CASE Left(cParamL, 8) == "-hbunreg"
 
-         IF __hbshell_win_reg_self(.F., SubStr(cParamL, 8 + 1) == "=global")
+         IF __hbshell_win_reg_self(False, SubStr(cParamL, 8 + 1) == "=global")
             _hbmk_OutStd(hbmk, "Harbour Script (.hb) unregistered")
          ELSE
             _hbmk_OutErr(hbmk, "Error: Unregistering Harbour Script (.hb)")
@@ -1634,7 +1634,7 @@ STATIC FUNCTION __hbmk(aArgs, nArgTarget, nLevel, /* @ */ lPause, /* @ */ lExitS
 
       aLIB_BASE_EXTERN  := { "hbextern" }
       aLIB_BASE_DEBUG   := { "hbdebug" }
-      IF .T. .OR. (hbmk[_HBMK_nHBMODE] >= _HBMODE_HB10 .AND. hbmk[_HBMK_nHBMODE] <= _HBMODE_HB30)
+      IF True .OR. (hbmk[_HBMK_nHBMODE] >= _HBMODE_HB10 .AND. hbmk[_HBMK_nHBMODE] <= _HBMODE_HB30)
          aLIB_BASE_1    := { "hbvm", "hbfsl", "hbgtl", "hbrtl", "hblang", "hbcpage" }
          aLIB_BASE_1_MT    := iif(hbmk[_HBMK_nHBMODE] != _HBMODE_HB10, { "hbvmmt", "hbfsl", "hbgtl", "hbrtl", "hblang", "hbcpage" }, aLIB_BASE_1)
       ELSE
@@ -1855,7 +1855,7 @@ STATIC FUNCTION __hbmk(aArgs, nArgTarget, nLevel, /* @ */ lPause, /* @ */ lExitS
 
    IF hbmk[_HBMK_nHBMODE] != _HBMODE_RAW_C
 
-      IF !hbmk_harbour_dirlayout_detect(hbmk, .F.)
+      IF !hbmk_harbour_dirlayout_detect(hbmk, False)
          hbmk_OutErr(hbmk, hb_StrFormat(I_(e"Error: %1$s not set, failed to auto-detect.\nRun this tool from its original location inside the Harbour installation or set %1$s environment variable to Harbour's root directory."), _HBMK_ENV_INSTALL_PFX))
          RETURN _EXIT_FAILHBDETECT
       ENDIF
@@ -2022,7 +2022,7 @@ STATIC FUNCTION __hbmk(aArgs, nArgTarget, nLevel, /* @ */ lPause, /* @ */ lExitS
          /* NOTE: Automatically configure bcc installation with missing configuration. [vszakats]
                   Permanently enabled. Apparently this is still top problem for bcc users. It is
                   also in sync this way with Harbour core build system. */
-         IF .T. .OR. ;
+         IF True .OR. ;
             !hb_FileExists(hb_FNameDir(cPath_CompC) + ".." + hb_ps() + "Bin" + hb_ps() + "bcc32c.cfg") .OR. ;
             !hb_FileExists(hb_FNameDir(cPath_CompC) + ".." + hb_ps() + "Bin" + hb_ps() + "ilink32.cfg")
             // NOTE: BCC 5.8 has different casing: 'include', 'lib', 'psdk' respectively.
@@ -2167,11 +2167,11 @@ STATIC FUNCTION __hbmk(aArgs, nArgTarget, nLevel, /* @ */ lPause, /* @ */ lExitS
    // Build with shared libs by default, if we're installed to default system locations.
 
    IF hbmk[_HBMK_lSysLoc] .AND. HBMK_ISPLAT("darwin|bsd|hpux|sunos|beos|qnx|android|vxworks|linux|cygwin|aix")
-      hbmk[_HBMK_lSHARED] := .T.
-      hbmk[_HBMK_lSTATICFULL] := .F.
+      hbmk[_HBMK_lSHARED] := True
+      hbmk[_HBMK_lSTATICFULL] := False
    ELSE
-      hbmk[_HBMK_lSHARED] := .F.
-      hbmk[_HBMK_lSTATICFULL] := .F.
+      hbmk[_HBMK_lSHARED] := False
+      hbmk[_HBMK_lSTATICFULL] := False
    ENDIF
 
    // Process command-line
@@ -2195,7 +2195,7 @@ STATIC FUNCTION __hbmk(aArgs, nArgTarget, nLevel, /* @ */ lPause, /* @ */ lExitS
       IF !hbmk[_HBMK_lQuiet]
          _hbmk_OutStd(hbmk, hb_StrFormat(I_("Processing local make script: %1$s"), _HBMK_AUTOHBM_NAME))
       ENDIF
-      HBM_Load(hbmk, aParams, _HBMK_AUTOHBM_NAME, 1, .F., _HBMK_AUTOHBM_NAME) // Do not allow sub-projects in automatic make file
+      HBM_Load(hbmk, aParams, _HBMK_AUTOHBM_NAME, 1, False, _HBMK_AUTOHBM_NAME) // Do not allow sub-projects in automatic make file
    ENDIF
 
    // Collect all command-line parameters
@@ -2213,7 +2213,7 @@ STATIC FUNCTION __hbmk(aArgs, nArgTarget, nLevel, /* @ */ lPause, /* @ */ lExitS
                hb_default(@hbmk[_HBMK_cFIRST], hbmk[_HBMK_aOBJUSER][1])
             ENDIF
          ELSE
-            tmp := HBM_Load(hbmk, aParams, hb_DirSepToOS(cParam), 1, .T., hb_DirSepToOS(cParam)) // Load parameters from script file
+            tmp := HBM_Load(hbmk, aParams, hb_DirSepToOS(cParam), 1, True, hb_DirSepToOS(cParam)) // Load parameters from script file
             IF tmp != _EXIT_OK .AND. ;
                tmp != _EXIT_STOP
                RETURN tmp
@@ -2238,7 +2238,7 @@ STATIC FUNCTION __hbmk(aArgs, nArgTarget, nLevel, /* @ */ lPause, /* @ */ lExitS
             NEXT
          ENDIF
 
-         tmp := HBM_Load(hbmk, aParams, cParam, 1, .T., cParam) // Load parameters from script file
+         tmp := HBM_Load(hbmk, aParams, cParam, 1, True, cParam) // Load parameters from script file
          IF tmp != _EXIT_OK .AND. tmp != _EXIT_STOP
             RETURN tmp
          ENDIF
@@ -2298,204 +2298,204 @@ STATIC FUNCTION __hbmk(aArgs, nArgTarget, nLevel, /* @ */ lPause, /* @ */ lExitS
             ProcEnvOption(SubStr(cParam, 5 + 1))
          ENDIF
 
-      CASE cParamL == "-quiet"           ; hbmk[_HBMK_lQuiet] := .T. ; hbmk[_HBMK_lInfo] := .F.
+      CASE cParamL == "-quiet"           ; hbmk[_HBMK_lQuiet] := True ; hbmk[_HBMK_lInfo] := False
       CASE cParamL == "-quiet-"
 
          IF !hbmk[_HBMK_lDumpInfo]
-            hbmk[_HBMK_lQuiet] := .F.
+            hbmk[_HBMK_lQuiet] := False
          ENDIF
 
       CASE cParamL == "-info"
 
          IF !hbmk[_HBMK_lDumpInfo]
-            hbmk[_HBMK_lInfo] := .T.
+            hbmk[_HBMK_lInfo] := True
          ENDIF
 
-      CASE cParamL == "-pause"           ; lPause := .T.
-      CASE cParamL == "-exitstr"         ; lExitStr := .T.
+      CASE cParamL == "-pause"           ; lPause := True
+      CASE cParamL == "-exitstr"         ; lExitStr := True
 
       CASE cParamL == "-hbexe"
 
          IF !l_lTargetSelected
-            l_lTargetSelected := .T.
-            hbmk[_HBMK_lStopAfterHarbour] := .F.
-            lStopAfterCComp := .F.
-            hbmk[_HBMK_lCreateLib] := .F.
-            Set_lCreateDyn(hbmk, .F.)
-            hbmk[_HBMK_lCreateImpLib] := .F.
+            l_lTargetSelected := True
+            hbmk[_HBMK_lStopAfterHarbour] := False
+            lStopAfterCComp := False
+            hbmk[_HBMK_lCreateLib] := False
+            Set_lCreateDyn(hbmk, False)
+            hbmk[_HBMK_lCreateImpLib] := False
          ENDIF
 
       CASE cParamL == "-hblib"
 
          IF !l_lTargetSelected
-            l_lTargetSelected := .T.
-            hbmk[_HBMK_lStopAfterHarbour] := .F.
-            lStopAfterCComp := .T.
-            hbmk[_HBMK_lCreateLib] := .T.
-            Set_lCreateDyn(hbmk, .F.)
-            hbmk[_HBMK_lCreateImpLib] := .F.
+            l_lTargetSelected := True
+            hbmk[_HBMK_lStopAfterHarbour] := False
+            lStopAfterCComp := True
+            hbmk[_HBMK_lCreateLib] := True
+            Set_lCreateDyn(hbmk, False)
+            hbmk[_HBMK_lCreateImpLib] := False
          ENDIF
 
       CASE cParamL == "-hbdyn"
 
          IF !l_lTargetSelected
-            l_lTargetSelected := .T.
-            hbmk[_HBMK_lStopAfterHarbour] := .F.
-            lStopAfterCComp := .T.
-            hbmk[_HBMK_lCreateLib] := .F.
-            Set_lCreateDyn(hbmk, .T.)
-            hbmk[_HBMK_lCreateImpLib] := .F.
-            hbmk[_HBMK_lDynVM] := .F.
-            l_lNOHBLIB := .T.
+            l_lTargetSelected := True
+            hbmk[_HBMK_lStopAfterHarbour] := False
+            lStopAfterCComp := True
+            hbmk[_HBMK_lCreateLib] := False
+            Set_lCreateDyn(hbmk, True)
+            hbmk[_HBMK_lCreateImpLib] := False
+            hbmk[_HBMK_lDynVM] := False
+            l_lNOHBLIB := True
          ENDIF
 
       CASE cParamL == "-hbdynvm"
 
          IF !l_lTargetSelected
-            l_lTargetSelected := .T.
-            hbmk[_HBMK_lStopAfterHarbour] := .F.
-            lStopAfterCComp := .T.
-            hbmk[_HBMK_lCreateLib] := .F.
-            Set_lCreateDyn(hbmk, .T.)
-            hbmk[_HBMK_lCreateImpLib] := .F.
-            hbmk[_HBMK_lDynVM] := .T.
-            l_lNOHBLIB := .F.
+            l_lTargetSelected := True
+            hbmk[_HBMK_lStopAfterHarbour] := False
+            lStopAfterCComp := True
+            hbmk[_HBMK_lCreateLib] := False
+            Set_lCreateDyn(hbmk, True)
+            hbmk[_HBMK_lCreateImpLib] := False
+            hbmk[_HBMK_lDynVM] := True
+            l_lNOHBLIB := False
          ENDIF
 
       CASE cParamL == "-hbcontainer"
 
          IF !l_lTargetSelected
-            l_lTargetSelected := .T.
-            hbmk[_HBMK_lContainer] := .T.
-            hbmk[_HBMK_lStopAfterInit] := .T.
-            hbmk[_HBMK_lCreateLib] := .F.
-            Set_lCreateDyn(hbmk, .F.)
-            hbmk[_HBMK_lCreateImpLib] := .F.
+            l_lTargetSelected := True
+            hbmk[_HBMK_lContainer] := True
+            hbmk[_HBMK_lStopAfterInit] := True
+            hbmk[_HBMK_lCreateLib] := False
+            Set_lCreateDyn(hbmk, False)
+            hbmk[_HBMK_lCreateImpLib] := False
          ENDIF
 
       CASE cParamL == "-hbimplib"
 
          IF !l_lTargetSelected
-            l_lTargetSelected := .T.
-            hbmk[_HBMK_lCreateImpLib] := .T.
-            lAcceptIFlag := .T.
+            l_lTargetSelected := True
+            hbmk[_HBMK_lCreateImpLib] := True
+            lAcceptIFlag := True
          ENDIF
 
-      CASE cParamL == "-gui"             ; hbmk[_HBMK_lGUI]       := .T.
-      CASE cParamL == "-std"             ; hbmk[_HBMK_lGUI]       := .F.
+      CASE cParamL == "-gui"             ; hbmk[_HBMK_lGUI]       := True
+      CASE cParamL == "-std"             ; hbmk[_HBMK_lGUI]       := False
 #ifdef HB_LEGACY_LEVEL4
-      CASE cParamL == "-mwindows"        ; hbmk[_HBMK_lGUI]       := .T. ; LegacyWarning(hbmk, aParam, "-gui")
-      CASE cParamL == "-mconsole"        ; hbmk[_HBMK_lGUI]       := .F. ; LegacyWarning(hbmk, aParam, "-std")
+      CASE cParamL == "-mwindows"        ; hbmk[_HBMK_lGUI]       := True ; LegacyWarning(hbmk, aParam, "-gui")
+      CASE cParamL == "-mconsole"        ; hbmk[_HBMK_lGUI]       := False ; LegacyWarning(hbmk, aParam, "-std")
 #endif
-      CASE cParamL == "-mt"              ; hbmk[_HBMK_lMT]        := .T.
-      CASE cParamL == "-st"              ; hbmk[_HBMK_lMT]        := .F.
-      CASE cParamL == "-shared"          ; hbmk[_HBMK_lSHARED]    := .T. ; hbmk[_HBMK_lSTATICFULL] := .F. ; hbmk[_HBMK_lSHAREDDIST] := NIL
-      CASE cParamL == "-fullshared"      ; hbmk[_HBMK_lSHARED]    := .T. ; hbmk[_HBMK_lSTATICFULL] := .F. ; hbmk[_HBMK_lSHAREDDIST] := .T.
-      CASE cParamL == "-fixshared"       ; hbmk[_HBMK_lSHARED]    := .T. ; hbmk[_HBMK_lSTATICFULL] := .F. ; hbmk[_HBMK_lSHAREDDIST] := .F.
-      CASE cParamL == "-static"          ; hbmk[_HBMK_lSHARED]    := .F. ; hbmk[_HBMK_lSTATICFULL] := .F. ; hbmk[_HBMK_lSHAREDDIST] := NIL
-      CASE cParamL == "-fullstatic"      ; hbmk[_HBMK_lSHARED]    := .F. ; hbmk[_HBMK_lSTATICFULL] := .T. ; hbmk[_HBMK_lSHAREDDIST] := NIL
-      CASE cParamL == "-pic"             ; hbmk[_HBMK_lPIC]       := .T.
-      CASE cParamL == "-pic-"            ; hbmk[_HBMK_lPIC]       := .F.
-      CASE cParamL == "-nohblib"         ; l_lNOHBLIB := .T.
-      CASE cParamL == "-nohblib-"        ; l_lNOHBLIB := .F.
-      CASE cParamL == "-nomiscsyslib"    ; l_lLIBSYSMISC := .F.
-      CASE cParamL == "-nomiscsyslib-"   ; l_lLIBSYSMISC := .T.
-      CASE cParamL == "-nolibgrouping"   ; l_lLIBGROUPING := .F.
-      CASE cParamL == "-nolibgrouping-"  ; l_lLIBGROUPING := .T.
-      CASE cParamL == "-bldf"            ; hbmk[_HBMK_lBLDFLGP] := hbmk[_HBMK_lBLDFLGC] := hbmk[_HBMK_lBLDFLGL] := .T.
-      CASE cParamL == "-bldf-"           ; hbmk[_HBMK_lBLDFLGP] := hbmk[_HBMK_lBLDFLGC] := hbmk[_HBMK_lBLDFLGL] := .F.
+      CASE cParamL == "-mt"              ; hbmk[_HBMK_lMT]        := True
+      CASE cParamL == "-st"              ; hbmk[_HBMK_lMT]        := False
+      CASE cParamL == "-shared"          ; hbmk[_HBMK_lSHARED]    := True ; hbmk[_HBMK_lSTATICFULL] := False ; hbmk[_HBMK_lSHAREDDIST] := NIL
+      CASE cParamL == "-fullshared"      ; hbmk[_HBMK_lSHARED]    := True ; hbmk[_HBMK_lSTATICFULL] := False ; hbmk[_HBMK_lSHAREDDIST] := True
+      CASE cParamL == "-fixshared"       ; hbmk[_HBMK_lSHARED]    := True ; hbmk[_HBMK_lSTATICFULL] := False ; hbmk[_HBMK_lSHAREDDIST] := False
+      CASE cParamL == "-static"          ; hbmk[_HBMK_lSHARED]    := False ; hbmk[_HBMK_lSTATICFULL] := False ; hbmk[_HBMK_lSHAREDDIST] := NIL
+      CASE cParamL == "-fullstatic"      ; hbmk[_HBMK_lSHARED]    := False ; hbmk[_HBMK_lSTATICFULL] := True ; hbmk[_HBMK_lSHAREDDIST] := NIL
+      CASE cParamL == "-pic"             ; hbmk[_HBMK_lPIC]       := True
+      CASE cParamL == "-pic-"            ; hbmk[_HBMK_lPIC]       := False
+      CASE cParamL == "-nohblib"         ; l_lNOHBLIB := True
+      CASE cParamL == "-nohblib-"        ; l_lNOHBLIB := False
+      CASE cParamL == "-nomiscsyslib"    ; l_lLIBSYSMISC := False
+      CASE cParamL == "-nomiscsyslib-"   ; l_lLIBSYSMISC := True
+      CASE cParamL == "-nolibgrouping"   ; l_lLIBGROUPING := False
+      CASE cParamL == "-nolibgrouping-"  ; l_lLIBGROUPING := True
+      CASE cParamL == "-bldf"            ; hbmk[_HBMK_lBLDFLGP] := hbmk[_HBMK_lBLDFLGC] := hbmk[_HBMK_lBLDFLGL] := True
+      CASE cParamL == "-bldf-"           ; hbmk[_HBMK_lBLDFLGP] := hbmk[_HBMK_lBLDFLGC] := hbmk[_HBMK_lBLDFLGL] := False
       CASE Left(cParamL, 6) == "-bldf="
          cParam := SubStr(cParam, 6 + 1)
          hbmk[_HBMK_lBLDFLGP] := "p" $ cParam
          hbmk[_HBMK_lBLDFLGC] := "c" $ cParam
          hbmk[_HBMK_lBLDFLGL] := "l" $ cParam
-      CASE cParamL == "-debug"           ; hbmk[_HBMK_lDEBUG]       := .T.
-      CASE cParamL == "-debug-"          ; hbmk[_HBMK_lDEBUG]       := .F.
+      CASE cParamL == "-debug"           ; hbmk[_HBMK_lDEBUG]       := True
+      CASE cParamL == "-debug-"          ; hbmk[_HBMK_lDEBUG]       := False
 #ifdef HB_LEGACY_LEVEL4
-      CASE cParamL == "-nodebug"         ; hbmk[_HBMK_lDEBUG]       := .F. ; LegacyWarning(hbmk, aParam, "-debug-")
+      CASE cParamL == "-nodebug"         ; hbmk[_HBMK_lDEBUG]       := False ; LegacyWarning(hbmk, aParam, "-debug-")
 #endif
-      CASE cParamL == "-optim"           ; hbmk[_HBMK_lOPTIM]       := .T.
-      CASE cParamL == "-optim-"          ; hbmk[_HBMK_lOPTIM]       := .F.
+      CASE cParamL == "-optim"           ; hbmk[_HBMK_lOPTIM]       := True
+      CASE cParamL == "-optim-"          ; hbmk[_HBMK_lOPTIM]       := False
 #ifdef HB_LEGACY_LEVEL4
-      CASE cParamL == "-nooptim"         ; hbmk[_HBMK_lOPTIM]       := .F. ; LegacyWarning(hbmk, aParam, "-optim-")
+      CASE cParamL == "-nooptim"         ; hbmk[_HBMK_lOPTIM]       := False ; LegacyWarning(hbmk, aParam, "-optim-")
 #endif
-      CASE cParamL == "-debugtime"       ; hbmk[_HBMK_lDEBUGTIME]   := .T.
-      CASE cParamL == "-debuginc"        ; hbmk[_HBMK_lDEBUGINC]    := .T.
-      CASE cParamL == "-debugstub"       ; hbmk[_HBMK_lDEBUGSTUB]   := .T.
-      CASE cParamL == "-debugi18n"       ; hbmk[_HBMK_lDEBUGI18N]   := .T.
-      CASE cParamL == "-debugdepd"       ; hbmk[_HBMK_lDEBUGDEPD]   := .T.
-      CASE cParamL == "-debugpars"       ; hbmk[_HBMK_lDEBUGPARS]   := .T.
+      CASE cParamL == "-debugtime"       ; hbmk[_HBMK_lDEBUGTIME]   := True
+      CASE cParamL == "-debuginc"        ; hbmk[_HBMK_lDEBUGINC]    := True
+      CASE cParamL == "-debugstub"       ; hbmk[_HBMK_lDEBUGSTUB]   := True
+      CASE cParamL == "-debugi18n"       ; hbmk[_HBMK_lDEBUGI18N]   := True
+      CASE cParamL == "-debugdepd"       ; hbmk[_HBMK_lDEBUGDEPD]   := True
+      CASE cParamL == "-debugpars"       ; hbmk[_HBMK_lDEBUGPARS]   := True
       CASE cParamL == "-debugrte"        ; nLevel += cParamL // invalid code to trigger RTE
-      CASE cParamL == "-nulrdd"          ; hbmk[_HBMK_lNULRDD]      := .T.
-      CASE cParamL == "-nulrdd-"         ; hbmk[_HBMK_lNULRDD]      := .F.
+      CASE cParamL == "-nulrdd"          ; hbmk[_HBMK_lNULRDD]      := True
+      CASE cParamL == "-nulrdd-"         ; hbmk[_HBMK_lNULRDD]      := False
       CASE cParamL == "-nodefgt"         ; hbmk[_HBMK_aLIBCOREGT]   := {}
       CASE cParamL == "-nodefgt-"        ; hbmk[_HBMK_aLIBCOREGT]   := hbmk[_HBMK_aLIBCOREGTDEF]
-      CASE cParamL == "-map"             ; hbmk[_HBMK_lMAP]         := .T.
-      CASE cParamL == "-map-"            ; hbmk[_HBMK_lMAP]         := .F.
+      CASE cParamL == "-map"             ; hbmk[_HBMK_lMAP]         := True
+      CASE cParamL == "-map-"            ; hbmk[_HBMK_lMAP]         := False
 #ifdef HB_LEGACY_LEVEL4
-      CASE cParamL == "-nomap"           ; hbmk[_HBMK_lMAP]         := .F. ; LegacyWarning(hbmk, aParam, "-map-")
+      CASE cParamL == "-nomap"           ; hbmk[_HBMK_lMAP]         := False ; LegacyWarning(hbmk, aParam, "-map-")
 #endif
-      CASE cParamL == "-implib"          ; hbmk[_HBMK_lIMPLIB]      := .T.
-      CASE cParamL == "-implib-"         ; hbmk[_HBMK_lIMPLIB]      := .F.
+      CASE cParamL == "-implib"          ; hbmk[_HBMK_lIMPLIB]      := True
+      CASE cParamL == "-implib-"         ; hbmk[_HBMK_lIMPLIB]      := False
 #ifdef HB_LEGACY_LEVEL4
-      CASE cParamL == "-noimplib"        ; hbmk[_HBMK_lIMPLIB]      := .F. ; LegacyWarning(hbmk, aParam, "-implib-")
+      CASE cParamL == "-noimplib"        ; hbmk[_HBMK_lIMPLIB]      := False ; LegacyWarning(hbmk, aParam, "-implib-")
 #endif
-      CASE cParamL == "-winuni"          ; hbmk[_HBMK_lWINUNI]      := .T.
-      CASE cParamL == "-winuni-"         ; hbmk[_HBMK_lWINUNI]      := .F.
-      CASE cParamL == "-beep"            ; hbmk[_HBMK_lBEEP]        := .T.
-      CASE cParamL == "-beep-"           ; hbmk[_HBMK_lBEEP]        := .F.
+      CASE cParamL == "-winuni"          ; hbmk[_HBMK_lWINUNI]      := True
+      CASE cParamL == "-winuni-"         ; hbmk[_HBMK_lWINUNI]      := False
+      CASE cParamL == "-beep"            ; hbmk[_HBMK_lBEEP]        := True
+      CASE cParamL == "-beep-"           ; hbmk[_HBMK_lBEEP]        := False
 #ifdef HB_LEGACY_LEVEL4
-      CASE cParamL == "-nobeep"          ; hbmk[_HBMK_lBEEP]        := .F. ; LegacyWarning(hbmk, aParam, "-beep-")
+      CASE cParamL == "-nobeep"          ; hbmk[_HBMK_lBEEP]        := False ; LegacyWarning(hbmk, aParam, "-beep-")
 #endif
       CASE cParamL == "-rebuild"
 
-         hbmk[_HBMK_lINC] := .T.
+         hbmk[_HBMK_lINC] := True
          IF nLevel == 1
-            hbmk[_HBMK_lREBUILD] := .T.
+            hbmk[_HBMK_lREBUILD] := True
             PointlessPairWarning(hbmk, @aParamINC, aParam, cParamL, "-rebuild")
          ENDIF
 
       CASE cParamL == "-rebuildall"
 
-         hbmk[_HBMK_lINC] := .T.
-         hbmk[_HBMK_lREBUILD] := .T.
+         hbmk[_HBMK_lINC] := True
+         hbmk[_HBMK_lREBUILD] := True
 
-      CASE cParamL == "-rebuildpo"       ; hbmk[_HBMK_lREBUILDPO]   := .T.
-      CASE cParamL == "-minipo"          ; hbmk[_HBMK_lMINIPO]      := .T.
-      CASE cParamL == "-minipo-"         ; hbmk[_HBMK_lMINIPO]      := .F.
+      CASE cParamL == "-rebuildpo"       ; hbmk[_HBMK_lREBUILDPO]   := True
+      CASE cParamL == "-minipo"          ; hbmk[_HBMK_lMINIPO]      := True
+      CASE cParamL == "-minipo-"         ; hbmk[_HBMK_lMINIPO]      := False
 #ifdef HB_LEGACY_LEVEL4
-      CASE cParamL == "-nominipo"        ; hbmk[_HBMK_lMINIPO]      := .F. ; LegacyWarning(hbmk, aParam, "-minipo-")
+      CASE cParamL == "-nominipo"        ; hbmk[_HBMK_lMINIPO]      := False ; LegacyWarning(hbmk, aParam, "-minipo-")
 #endif
-      CASE cParamL == "-clean"           ; hbmk[_HBMK_lINC]         := .T. ; hbmk[_HBMK_lCLEAN] := .T.
-      CASE cParamL == "-inc"             ; hbmk[_HBMK_lINC]         := .T. ; PointlessPairWarning(hbmk, @aParamINC, aParam, cParamL, "-inc")
-      CASE cParamL == "-inc-"            ; hbmk[_HBMK_lINC]         := .F. ; aParamINC := NIL
+      CASE cParamL == "-clean"           ; hbmk[_HBMK_lINC]         := True ; hbmk[_HBMK_lCLEAN] := True
+      CASE cParamL == "-inc"             ; hbmk[_HBMK_lINC]         := True ; PointlessPairWarning(hbmk, @aParamINC, aParam, cParamL, "-inc")
+      CASE cParamL == "-inc-"            ; hbmk[_HBMK_lINC]         := False ; aParamINC := NIL
 #ifdef HB_LEGACY_LEVEL4
-      CASE cParamL == "-noinc"           ; hbmk[_HBMK_lINC]         := .F. ; LegacyWarning(hbmk, aParam, "-inc-")
+      CASE cParamL == "-noinc"           ; hbmk[_HBMK_lINC]         := False ; LegacyWarning(hbmk, aParam, "-inc-")
 #endif
-      CASE cParamL == "-ignore"          ; hbmk[_HBMK_lIGNOREERROR] := .T.
-      CASE cParamL == "-ignore-"         ; hbmk[_HBMK_lIGNOREERROR] := .F.
+      CASE cParamL == "-ignore"          ; hbmk[_HBMK_lIGNOREERROR] := True
+      CASE cParamL == "-ignore-"         ; hbmk[_HBMK_lIGNOREERROR] := False
 #ifdef HB_LEGACY_LEVEL4
-      CASE cParamL == "-noignore"        ; hbmk[_HBMK_lIGNOREERROR] := .F. ; LegacyWarning(hbmk, aParam, "-ignore-")
+      CASE cParamL == "-noignore"        ; hbmk[_HBMK_lIGNOREERROR] := False ; LegacyWarning(hbmk, aParam, "-ignore-")
 #endif
-      CASE cParamL == "-hbcppmm"         ; hbmk[_HBMK_lHBCPPMM]     := .T.
-      CASE cParamL == "-hbcppmm-"        ; hbmk[_HBMK_lHBCPPMM]     := .F.
+      CASE cParamL == "-hbcppmm"         ; hbmk[_HBMK_lHBCPPMM]     := True
+      CASE cParamL == "-hbcppmm-"        ; hbmk[_HBMK_lHBCPPMM]     := False
 #ifdef HB_LEGACY_LEVEL4
-      CASE cParamL == "-nohbcppmm"       ; hbmk[_HBMK_lHBCPPMM]     := .F. ; LegacyWarning(hbmk, aParam, "-hbcppmm-")
+      CASE cParamL == "-nohbcppmm"       ; hbmk[_HBMK_lHBCPPMM]     := False ; LegacyWarning(hbmk, aParam, "-hbcppmm-")
 #endif
-      CASE cParamL == "-strip"           ; hbmk[_HBMK_lSTRIP]       := .T.
-      CASE cParamL == "-strip-"          ; hbmk[_HBMK_lSTRIP]       := .F.
+      CASE cParamL == "-strip"           ; hbmk[_HBMK_lSTRIP]       := True
+      CASE cParamL == "-strip-"          ; hbmk[_HBMK_lSTRIP]       := False
 #ifdef HB_LEGACY_LEVEL4
-      CASE cParamL == "-nostrip"         ; hbmk[_HBMK_lSTRIP]       := .F. ; LegacyWarning(hbmk, aParam, "-strip-")
+      CASE cParamL == "-nostrip"         ; hbmk[_HBMK_lSTRIP]       := False ; LegacyWarning(hbmk, aParam, "-strip-")
 #endif
-      CASE cParamL == "-depimplib"       ; hbmk[_HBMK_lDEPIMPLIB]   := .T.
-      CASE cParamL == "-depimplib-"      ; hbmk[_HBMK_lDEPIMPLIB]   := .F.
-      CASE cParamL == "-instforce"       ; hbmk[_HBMK_lInstForce]   := .T.
-      CASE cParamL == "-instforce-"      ; hbmk[_HBMK_lInstForce]   := .F.
+      CASE cParamL == "-depimplib"       ; hbmk[_HBMK_lDEPIMPLIB]   := True
+      CASE cParamL == "-depimplib-"      ; hbmk[_HBMK_lDEPIMPLIB]   := False
+      CASE cParamL == "-instforce"       ; hbmk[_HBMK_lInstForce]   := True
+      CASE cParamL == "-instforce-"      ; hbmk[_HBMK_lInstForce]   := False
 
-      CASE cParamL == "--harbourhelp"    ; AAdd(hbmk[_HBMK_aOPTPRG], "--help") ; lHarbourInfo := .T.
-      CASE cParamL == "-harbourhelp"     ; AAdd(hbmk[_HBMK_aOPTPRG], "--help") ; lHarbourInfo := .T.
-      CASE cParamL == "-build"           ; AAdd(hbmk[_HBMK_aOPTPRG], "-build") ; lHarbourInfo := .T.
-      CASE cParamL == "-credits"         ; AAdd(hbmk[_HBMK_aOPTPRG], "-credits") ; lHarbourInfo := .T.
+      CASE cParamL == "--harbourhelp"    ; AAdd(hbmk[_HBMK_aOPTPRG], "--help") ; lHarbourInfo := True
+      CASE cParamL == "-harbourhelp"     ; AAdd(hbmk[_HBMK_aOPTPRG], "--help") ; lHarbourInfo := True
+      CASE cParamL == "-build"           ; AAdd(hbmk[_HBMK_aOPTPRG], "-build") ; lHarbourInfo := True
+      CASE cParamL == "-credits"         ; AAdd(hbmk[_HBMK_aOPTPRG], "-credits") ; lHarbourInfo := True
 
       CASE cParamL == "-warn"               ; hbmk[_HBMK_nWARN] := _WARN_YES // synonym to -warn=yes
       CASE cParamL == "-warn-"              ; hbmk[_HBMK_nWARN] := _WARN_NO // synonym to -warn=no
@@ -2519,8 +2519,8 @@ STATIC FUNCTION __hbmk(aArgs, nArgTarget, nLevel, /* @ */ lPause, /* @ */ lExitS
       CASE cParamL == "-nowarn"             ; hbmk[_HBMK_nWARN] := _WARN_NO ; LegacyWarning(hbmk, aParam, "-warn=no")
 #endif
 
-      CASE cParamL == "-safe"               ; hbmk[_HBMK_lHARDEN] := .T.
-      CASE cParamL == "-safe-"              ; hbmk[_HBMK_lHARDEN] := .F.
+      CASE cParamL == "-safe"               ; hbmk[_HBMK_lHARDEN] := True
+      CASE cParamL == "-safe-"              ; hbmk[_HBMK_lHARDEN] := False
 
       CASE cParamL == "-compr"              ; hbmk[_HBMK_nCOMPR] := _COMPR_DEF // synonym to -compr=yes
       CASE cParamL == "-compr-"             ; hbmk[_HBMK_nCOMPR] := _COMPR_OFF // synonym to -compr=no
@@ -2568,9 +2568,9 @@ STATIC FUNCTION __hbmk(aArgs, nArgTarget, nLevel, /* @ */ lPause, /* @ */ lExitS
       CASE hb_LeftEq(cParamL, "-cpp=")
 
          DO CASE
-         CASE SubStr(cParamL, 5 + 1) == "def"   ; hbmk[_HBMK_lCPP] := .T.
-         CASE SubStr(cParamL, 5 + 1) == "yes"   ; hbmk[_HBMK_lCPP] := .T.
-         CASE SubStr(cParamL, 5 + 1) == "no"    ; hbmk[_HBMK_lCPP] := .F.
+         CASE SubStr(cParamL, 5 + 1) == "def"   ; hbmk[_HBMK_lCPP] := True
+         CASE SubStr(cParamL, 5 + 1) == "yes"   ; hbmk[_HBMK_lCPP] := True
+         CASE SubStr(cParamL, 5 + 1) == "no"    ; hbmk[_HBMK_lCPP] := False
          CASE SubStr(cParamL, 5 + 1) == "iso98" ; hbmk[_HBMK_cCPP] := "iso98"
          CASE SubStr(cParamL, 5 + 1) == "iso03" ; hbmk[_HBMK_cCPP] := "iso03"
          CASE SubStr(cParamL, 5 + 1) == "iso0x" ; hbmk[_HBMK_cCPP] := "iso0x"
@@ -2605,58 +2605,58 @@ STATIC FUNCTION __hbmk(aArgs, nArgTarget, nLevel, /* @ */ lPause, /* @ */ lExitS
          OTHERWISE                                ; InvalidOptionValue(hbmk, aParam)
          ENDCASE
 
-      CASE cParamL == "-cpp"             ; hbmk[_HBMK_lCPP]       := .T. // synonym to -cpp=yes
-      CASE cParamL == "-cpp-"            ; hbmk[_HBMK_lCPP]       := .F. // synonym to -cpp=no
+      CASE cParamL == "-cpp"             ; hbmk[_HBMK_lCPP]       := True // synonym to -cpp=yes
+      CASE cParamL == "-cpp-"            ; hbmk[_HBMK_lCPP]       := False // synonym to -cpp=no
 #ifdef HB_LEGACY_LEVEL4
-      CASE cParamL == "-nocpp"           ; hbmk[_HBMK_lCPP]       := .F. ; LegacyWarning(hbmk, aParam, "-cpp-")
+      CASE cParamL == "-nocpp"           ; hbmk[_HBMK_lCPP]       := False ; LegacyWarning(hbmk, aParam, "-cpp-")
 #endif
 
       CASE cParamL == "-run"
 
          IF hbmk[_HBMK_nLevel] == 1
-            hbmk[_HBMK_lRUN] := .T.
+            hbmk[_HBMK_lRUN] := True
          ENDIF
 
-      CASE cParamL == "-run-"            ; hbmk[_HBMK_lRUN]       := .F.
+      CASE cParamL == "-run-"            ; hbmk[_HBMK_lRUN]       := False
 #ifdef HB_LEGACY_LEVEL4
-      CASE cParamL == "-norun"           ; hbmk[_HBMK_lRUN]       := .F. ; LegacyWarning(hbmk, aParam, "-run-")
+      CASE cParamL == "-norun"           ; hbmk[_HBMK_lRUN]       := False ; LegacyWarning(hbmk, aParam, "-run-")
 #endif
 
       CASE cParamL == "-trace"
 
          IF !hbmk[_HBMK_lDumpInfo]
-            hbmk[_HBMK_lTRACE]     := .T.
+            hbmk[_HBMK_lTRACE]     := True
          ENDIF
 
-      CASE cParamL == "-trace-"          ; hbmk[_HBMK_lTRACE]     := .F.
+      CASE cParamL == "-trace-"          ; hbmk[_HBMK_lTRACE]     := False
 #ifdef HB_LEGACY_LEVEL4
-      CASE cParamL == "-notrace"         ; hbmk[_HBMK_lTRACE]     := .F. ; LegacyWarning(hbmk, aParam, "-trace-")
+      CASE cParamL == "-notrace"         ; hbmk[_HBMK_lTRACE]     := False ; LegacyWarning(hbmk, aParam, "-trace-")
 #endif
-      CASE cParamL == "-traceonly"       ; hbmk[_HBMK_lTRACE]     := .T. ; hbmk[_HBMK_lDONTEXEC] := .T.
+      CASE cParamL == "-traceonly"       ; hbmk[_HBMK_lTRACE]     := True ; hbmk[_HBMK_lDONTEXEC] := True
 
-      CASE cParamL == "--hbdirbin"       ; hbmk[_HBMK_lStopAfterInit] := .T.
+      CASE cParamL == "--hbdirbin"       ; hbmk[_HBMK_lStopAfterInit] := True
 
          OutStd(hbmk[_HBMK_cHB_INSTALL_BIN])
 
-      CASE cParamL == "--hbdirdyn"       ; hbmk[_HBMK_lStopAfterInit] := .T.
+      CASE cParamL == "--hbdirdyn"       ; hbmk[_HBMK_lStopAfterInit] := True
 
          OutStd(hbmk[_HBMK_cHB_INSTALL_DYN])
 
-      CASE cParamL == "--hbdirlib"       ; hbmk[_HBMK_lStopAfterInit] := .T.
+      CASE cParamL == "--hbdirlib"       ; hbmk[_HBMK_lStopAfterInit] := True
 
          OutStd(hbmk[_HBMK_cHB_INSTALL_LIB])
 
-      CASE cParamL == "--hbdirinc"       ; hbmk[_HBMK_lStopAfterInit] := .T.
+      CASE cParamL == "--hbdirinc"       ; hbmk[_HBMK_lStopAfterInit] := True
 
          OutStd(hbmk[_HBMK_cHB_INSTALL_INC])
 
       CASE Left(cParamL, Len("--hbinfo")) == "--hbinfo"
 
-         hbmk[_HBMK_lDumpInfo] := .T.
+         hbmk[_HBMK_lDumpInfo] := True
          lDumpInfoNested := ( SubStr(cParamL, Len("--hbinfo") + 1) == "=nested" )
 
-         hbmk[_HBMK_lQuiet] := .T.
-         hbmk[_HBMK_lInfo] := .F.
+         hbmk[_HBMK_lQuiet] := True
+         hbmk[_HBMK_lInfo] := False
          hbmk[_HBMK_lTRACE] := .F.
 
       CASE Left(cParamL, Len("-jobs=")) == "-jobs="
@@ -2796,7 +2796,7 @@ STATIC FUNCTION __hbmk(aArgs, nArgTarget, nLevel, /* @ */ lPause, /* @ */ lExitS
 
       CASE Left(cParamL, Len("-implib=")) == "-implib="
 
-         hbmk[_HBMK_lIMPLIB] := .T.
+         hbmk[_HBMK_lIMPLIB] := True
 
          tmp := SubStr(cParam, Len("-implib=") + 1)
 
@@ -2910,7 +2910,7 @@ STATIC FUNCTION __hbmk(aArgs, nArgTarget, nLevel, /* @ */ lPause, /* @ */ lExitS
             // -instfile=[<group>:] will delete all previous files added to that group
             FOR EACH tmp1 IN hbmk[_HBMK_aINSTFILE] DESCEND
                IF tmp1[1] == tmp
-                  hb_ADel(hbmk[_HBMK_aINSTFILE], tmp1:__enumIndex(), .T.)
+                  hb_ADel(hbmk[_HBMK_aINSTFILE], tmp1:__enumIndex(), True)
                ENDIF
             NEXT
          ENDIF
@@ -2982,8 +2982,8 @@ STATIC FUNCTION __hbmk(aArgs, nArgTarget, nLevel, /* @ */ lPause, /* @ */ lExitS
 
       CASE Left(cParamL, Len("-stop")) == "-stop"
 
-         hbmk[_HBMK_lStopAfterInit] := .T.
-         hbmk[_HBMK_lRUN] := .F.
+         hbmk[_HBMK_lStopAfterInit] := True
+         hbmk[_HBMK_lRUN] := False
          hbmk[_HBMK_nExitCode] := _EXIT_STOP
 
          IF Left(cParamL, Len("-stop=")) == "-stop="
@@ -3006,8 +3006,8 @@ STATIC FUNCTION __hbmk(aArgs, nArgTarget, nLevel, /* @ */ lPause, /* @ */ lExitS
          cParam := MacroProc(hbmk, SubStr(cParam, Len("-prgflag=") + 1), aParam[_PAR_cFileName])
          IF Left(cParam, 1) $ cOptPrefix
             IF SubStr(cParamL, 2) == "gh"
-               hbmk[_HBMK_lStopAfterHarbour] := .T.
-               hbmk[_HBMK_lCreateHRB] := .T.
+               hbmk[_HBMK_lStopAfterHarbour] := True
+               hbmk[_HBMK_lCreateHRB] := True
             ENDIF
             IF !( SubStr(cParamL, 2, 1) == "o" )
                AAddNewNotEmpty(hbmk[_HBMK_aOPTPRG], hbmk_hb_DirSepToOS(cParam, 2))
@@ -3039,28 +3039,28 @@ STATIC FUNCTION __hbmk(aArgs, nArgTarget, nLevel, /* @ */ lPause, /* @ */ lExitS
 
          cParam := MacroProc(hbmk, SubStr(cParam, Len("-ldflag=") + 1), aParam[_PAR_cFileName])
          IF !Empty(cParam)
-            AAddWithWarning(hbmk, hbmk[_HBMK_aOPTL], hbmk_hb_DirSepToOS(cParam, 2), aParam, .F.)
+            AAddWithWarning(hbmk, hbmk[_HBMK_aOPTL], hbmk_hb_DirSepToOS(cParam, 2), aParam, False)
          ENDIF
 
       CASE Left(cParamL, Len("-ldflag+=")) == "-ldflag+="
 
          cParam := MacroProc(hbmk, SubStr(cParam, Len("-ldflag+=") + 1), aParam[_PAR_cFileName])
          IF !Empty(cParam)
-            AAddWithWarning(hbmk, hbmk[_HBMK_aOPTLPOST], hbmk_hb_DirSepToOS(cParam, 2), aParam, .F.)
+            AAddWithWarning(hbmk, hbmk[_HBMK_aOPTLPOST], hbmk_hb_DirSepToOS(cParam, 2), aParam, False)
          ENDIF
 
       CASE Left(cParamL, Len("-dflag=")) == "-dflag="
 
          cParam := MacroProc(hbmk, SubStr(cParam, Len("-dflag=") + 1), aParam[_PAR_cFileName])
          IF !Empty(cParam)
-            AAddWithWarning(hbmk, hbmk[_HBMK_aOPTD], hbmk_hb_DirSepToOS(cParam, 2), aParam, .F.)
+            AAddWithWarning(hbmk, hbmk[_HBMK_aOPTD], hbmk_hb_DirSepToOS(cParam, 2), aParam, False)
          ENDIF
 
       CASE Left(cParamL, Len("-dflag+=")) == "-dflag+="
 
          cParam := MacroProc(hbmk, SubStr(cParam, Len("-dflag+=") + 1), aParam[_PAR_cFileName])
          IF !Empty(cParam)
-            AAddWithWarning(hbmk, hbmk[_HBMK_aOPTDPOST], hbmk_hb_DirSepToOS(cParam, 2), aParam, .F.)
+            AAddWithWarning(hbmk, hbmk[_HBMK_aOPTDPOST], hbmk_hb_DirSepToOS(cParam, 2), aParam, False)
          ENDIF
 
       CASE Left(cParamL, Len("-aflag=")) == "-aflag="
@@ -3133,11 +3133,11 @@ STATIC FUNCTION __hbmk(aArgs, nArgTarget, nLevel, /* @ */ lPause, /* @ */ lExitS
          IF !Empty(cParam)
             cParam := hb_DirSepToOS(cParam)
             IF Left(cParam, 1) == "-"
-               IF CheckParamLib(hbmk, SubStr(cParam, 2), .F., aParam)
+               IF CheckParamLib(hbmk, SubStr(cParam, 2), False, aParam)
                   AAdd(hbmk[_HBMK_aLIBFILTEROUT], SubStr(cParam, 2))
                ENDIF
             ELSE
-               IF CheckParamLib(hbmk, cParam, .F., aParam)
+               IF CheckParamLib(hbmk, cParam, False, aParam)
                   IF _IS_AUTOLIBSYSPRE(cParam)
                      AAdd(hbmk[_HBMK_aLIBUSERSYSPRE], cParam)
                   ELSE
@@ -3199,8 +3199,8 @@ STATIC FUNCTION __hbmk(aArgs, nArgTarget, nLevel, /* @ */ lPause, /* @ */ lExitS
          cParam := MacroProc(hbmk, SubStr(cParam, Len("-depoptional=") + 1), aParam[_PAR_cFileName])
          IF dep_split_arg(hbmk, cParam, @cParam, @tmp)
             DO CASE
-            CASE Lower(tmp) == "yes" ; hbmk[_HBMK_hDEP][cParam][_HBMKDEP_lOptional] := .T.
-            CASE Lower(tmp) == "no"  ; hbmk[_HBMK_hDEP][cParam][_HBMKDEP_lOptional] := .F.
+            CASE Lower(tmp) == "yes" ; hbmk[_HBMK_hDEP][cParam][_HBMKDEP_lOptional] := True
+            CASE Lower(tmp) == "no"  ; hbmk[_HBMK_hDEP][cParam][_HBMKDEP_lOptional] := False
             ENDCASE
          ENDIF
 
@@ -3266,10 +3266,10 @@ STATIC FUNCTION __hbmk(aArgs, nArgTarget, nLevel, /* @ */ lPause, /* @ */ lExitS
 
          DO CASE
          CASE lAcceptLDFlag
-            AAddWithWarning(hbmk, hbmk[_HBMK_aOPTL], hbmk_hb_DirSepToOS(cParam, 2), aParam, .F.)
+            AAddWithWarning(hbmk, hbmk[_HBMK_aOPTL], hbmk_hb_DirSepToOS(cParam, 2), aParam, False)
          CASE lAcceptCFlag
             IF SubStr(cParamL, 2) == "c"
-               lStopAfterCComp := .T.
+               lStopAfterCComp := True
             ELSE
                AAddNotEmpty(hbmk[_HBMK_aOPTC], hbmk_hb_DirSepToOS(cParam, 2))
             ENDIF
@@ -3277,8 +3277,8 @@ STATIC FUNCTION __hbmk(aArgs, nArgTarget, nLevel, /* @ */ lPause, /* @ */ lExitS
             AAddNotEmpty(hbmk[_HBMK_aOPTI], hbmk_hb_DirSepToOS(cParam, 2))
          OTHERWISE
             IF SubStr(cParamL, 2) == "gh"
-               hbmk[_HBMK_lStopAfterHarbour] := .T.
-               hbmk[_HBMK_lCreateHRB] := .T.
+               hbmk[_HBMK_lStopAfterHarbour] := True
+               hbmk[_HBMK_lCreateHRB] := True
 
             // Detect if Harbour is only used as preprocessor (-p + -s options)
             ELSEIF SubStr(cParamL, 2) == "p"
@@ -3290,11 +3290,11 @@ STATIC FUNCTION __hbmk(aArgs, nArgTarget, nLevel, /* @ */ lPause, /* @ */ lExitS
                   cHarbourPPODir := cDir
                ENDIF
             ELSEIF SubStr(cParamL, 2) == "s"
-               hbmk[_HBMK_lStopAfterHarbour] := .T.
+               hbmk[_HBMK_lStopAfterHarbour] := True
                ++nHarbourPPO
             ENDIF
             IF nHarbourPPO >= 2
-               hbmk[_HBMK_lCreatePPO] := .T.
+               hbmk[_HBMK_lCreatePPO] := True
             ENDIF
             AAddNewNotEmpty(hbmk[_HBMK_aOPTPRG], hbmk_hb_DirSepToOS(MacroProc(hbmk, cParam, aParam[_PAR_cFileName]), 2))
          ENDCASE
@@ -3310,7 +3310,7 @@ STATIC FUNCTION __hbmk(aArgs, nArgTarget, nLevel, /* @ */ lPause, /* @ */ lExitS
            ( !Empty(hbmk[_HBMK_cDynLibExt]) .AND. hb_FNameExt(cParamL) == hbmk[_HBMK_cDynLibExt] )
 
          cParam := hb_DirSepToOS(cParam)
-         IF CheckParamLib(hbmk, cParam, .F., aParam)
+         IF CheckParamLib(hbmk, cParam, False, aParam)
             IF _IS_AUTOLIBSYSPRE(cParam)
                AAdd(hbmk[_HBMK_aLIBUSERSYSPRE], cParam)
             ELSE
@@ -3489,18 +3489,18 @@ STATIC FUNCTION __hbmk(aArgs, nArgTarget, nLevel, /* @ */ lPause, /* @ */ lExitS
    ENDIF
 
    IF hbmk[_HBMK_lCreateDyn]
-      hbmk[_HBMK_lPIC] := .T.
+      hbmk[_HBMK_lPIC] := True
    ENDIF
 
 #if 0 // Disabled to experiment with '-hbdyn -shared' combination.
    IF hbmk[_HBMK_lCreateDyn] .AND. hbmk[_HBMK_lSHARED]
-      hbmk[_HBMK_lSHARED] := .F.
+      hbmk[_HBMK_lSHARED] := False
    ENDIF
 #endif
 
    // Force MT mode off in 1.0.x compatibility mode.
    IF hbmk[_HBMK_nHBMODE] == _HBMODE_HB10
-      hbmk[_HBMK_lMT] := .F.
+      hbmk[_HBMK_lMT] := False
    ENDIF
 
    // Start doing the make process.
@@ -3545,7 +3545,7 @@ STATIC FUNCTION __hbmk(aArgs, nArgTarget, nLevel, /* @ */ lPause, /* @ */ lExitS
             IF !hb_DirBuild(hbmk[_HBMK_cWorkDir])
                _hbmk_OutErr(hbmk, hb_StrFormat(I_("Error: Working directory cannot be created: %1$s"), hbmk[_HBMK_cWorkDir]))
                IF hbmk[_HBMK_lBEEP]
-                  DoBeep(.F.)
+                  DoBeep(False)
                ENDIF
                RETURN _EXIT_WORKDIRCREATE
             ENDIF
@@ -3569,11 +3569,11 @@ STATIC FUNCTION __hbmk(aArgs, nArgTarget, nLevel, /* @ */ lPause, /* @ */ lExitS
                IF hb_DirCreate(hbmk[_HBMK_cWorkDir]) != 0
                   _hbmk_OutErr(hbmk, hb_StrFormat(I_("Error: Temporary Working directory cannot be created: %1$s"), hbmk[_HBMK_cWorkDir]))
                   IF hbmk[_HBMK_lBEEP]
-                     DoBeep(.F.)
+                     DoBeep(False)
                   ENDIF
                   RETURN _EXIT_WORKDIRCREATE
                ENDIF
-               lDeleteWorkDir := .T.
+               lDeleteWorkDir := True
             ENDIF
          ENDIF
       ENDIF
@@ -3859,7 +3859,7 @@ STATIC FUNCTION __hbmk(aArgs, nArgTarget, nLevel, /* @ */ lPause, /* @ */ lExitS
          IF !Empty(hbmk[_HBMK_cWorkDir])
             // Symbian gcc cross-compiler (on Windows) crashes if compiling multiple files at once
             IF !hbmk[_HBMK_cPLAT] == "symbian"  // EXPERIMENTAL
-               lCHD_Comp := .T.
+               lCHD_Comp := True
                cOpt_CompC += " {LC}"
             ELSE
                IF HBMK_ISPLAT("linux|bsd") .AND. hbmk[_HBMK_cCOMP] == "clang"
@@ -4179,8 +4179,8 @@ STATIC FUNCTION __hbmk(aArgs, nArgTarget, nLevel, /* @ */ lPause, /* @ */ lExitS
          cOpt_CompC += " {FC}"
          cOptIncMask := "-I{DI}"
          IF !Empty(hbmk[_HBMK_cWorkDir])
-            IF .T. // EXPERIMENTAL
-               lCHD_Comp := .T.
+            IF True // EXPERIMENTAL
+               lCHD_Comp := True
                cOpt_CompC += " {LC}"
             ELSE
                cOpt_CompC += " {IC} -o {OO}"
@@ -4507,7 +4507,7 @@ STATIC FUNCTION __hbmk(aArgs, nArgTarget, nLevel, /* @ */ lPause, /* @ */ lExitS
             much slower compilation process. [vszakats] */
 #if 0
          IF hbmk[_HBMK_lCPP] == NIL
-            hbmk[_HBMK_lCPP] := .T.
+            hbmk[_HBMK_lCPP] := True
          ENDIF
 #endif
          IF hbmk[_HBMK_lDEBUG]
@@ -4941,7 +4941,7 @@ STATIC FUNCTION __hbmk(aArgs, nArgTarget, nLevel, /* @ */ lPause, /* @ */ lExitS
 
    IF !PlugIn_Execute_All(hbmk, "pre_all")
       IF hbmk[_HBMK_lBEEP]
-         DoBeep(.F.)
+         DoBeep(False)
       ENDIF
       RETURN _EXIT_PLUGINPREALL
    ENDIF
@@ -4953,7 +4953,7 @@ STATIC FUNCTION __hbmk(aArgs, nArgTarget, nLevel, /* @ */ lPause, /* @ */ lExitS
       IF DoIMPLIB(hbmk, bBlk_ImpLib, cLibLibPrefix, cLibLibExt, hbmk[_HBMK_aIMPLIBSRC], hbmk[_HBMK_cPROGNAME], "")
          DoInstCopy(hbmk)
       ENDIF
-      hbmk[_HBMK_lStopAfterInit] := .T.
+      hbmk[_HBMK_lStopAfterInit] := True
    ENDIF
 
    hb_default(@hbmk[_HBMK_nScr_Esc], hbmk[_HBMK_nCmd_Esc])
@@ -5070,7 +5070,7 @@ STATIC FUNCTION __hbmk(aArgs, nArgTarget, nLevel, /* @ */ lPause, /* @ */ lExitS
             IF !hb_FGetDateTime(FNameDirExtSet(tmp, hbmk[_HBMK_cWorkDir], cObjExt), @tmp2) .OR. ;
                !hb_FGetDateTime(tmp, @tmp1) .OR. ;
                tmp1 > tmp2 .OR. ;
-               (hbmk[_HBMK_nHEAD] != _HEAD_OFF .AND. FindNewerHeaders(hbmk, tmp, tmp2, .T., cBin_CompC)) .OR. ;
+               (hbmk[_HBMK_nHEAD] != _HEAD_OFF .AND. FindNewerHeaders(hbmk, tmp, tmp2, True, cBin_CompC)) .OR. ;
                hb_FSize(FNameDirExtSet(tmp, hbmk[_HBMK_cWorkDir], cObjExt)) == 0
                AAdd(l_aC_TO_DO, tmp)
             ENDIF
@@ -5093,7 +5093,7 @@ STATIC FUNCTION __hbmk(aArgs, nArgTarget, nLevel, /* @ */ lPause, /* @ */ lExitS
             IF !hb_FGetDateTime(FNameDirExtSet(tmp, hbmk[_HBMK_cWorkDir], cObjExt), @tmp2 ) .OR. ;
                !hb_FGetDateTime(tmp, @tmp1) .OR. ;
                tmp1 > tmp2 .OR. ;
-               ( hbmk[_HBMK_nHEAD] != _HEAD_OFF .AND. FindNewerHeaders(hbmk, tmp, tmp2, .T., cBin_CompCPP) ) .OR. ;
+               ( hbmk[_HBMK_nHEAD] != _HEAD_OFF .AND. FindNewerHeaders(hbmk, tmp, tmp2, True, cBin_CompCPP) ) .OR. ;
                hb_FSize(FNameDirExtSet(tmp, hbmk[_HBMK_cWorkDir], cObjExt) ) == 0
                AAdd(l_aCPP_TO_DO, tmp)
             ENDIF
@@ -5142,7 +5142,7 @@ STATIC FUNCTION __hbmk(aArgs, nArgTarget, nLevel, /* @ */ lPause, /* @ */ lExitS
             IF !hb_FGetDateTime(tmp4, @tmp2) .OR. ;
                !hb_FGetDateTime(tmp3, @tmp1) .OR. ;
                tmp1 > tmp2 .OR. ;
-               ( hbmk[_HBMK_nHEAD] != _HEAD_OFF .AND. FindNewerHeaders(hbmk, tmp, tmp2, .F., cBin_CompC) ) .OR. ;
+               ( hbmk[_HBMK_nHEAD] != _HEAD_OFF .AND. FindNewerHeaders(hbmk, tmp, tmp2, False, cBin_CompC) ) .OR. ;
                checkDepTime(hbmk, tmp4, tmp2)
                AAdd(l_aPRG_TO_DO, tmp)
             ENDIF
@@ -5150,7 +5150,7 @@ STATIC FUNCTION __hbmk(aArgs, nArgTarget, nLevel, /* @ */ lPause, /* @ */ lExitS
       ELSE
          IF !Empty(hbmk[_HBMK_hAUTOHBC])
             FOR EACH tmp IN hbmk[_HBMK_aPRG]
-               FindNewerHeaders(hbmk, tmp, NIL, .F., cBin_CompC)
+               FindNewerHeaders(hbmk, tmp, NIL, False, cBin_CompC)
             NEXT
          ENDIF
 
@@ -5181,7 +5181,7 @@ STATIC FUNCTION __hbmk(aArgs, nArgTarget, nLevel, /* @ */ lPause, /* @ */ lExitS
    // Delete all lib paths which contain late-evaluation macros.
    FOR EACH tmp IN hbmk[_HBMK_aLIBPATH] DESCEND
       IF ( _MACRO_LATE_PREFIX + _MACRO_OPEN ) $ tmp
-         hb_ADel(hbmk[_HBMK_aLIBPATH], tmp:__enumIndex(), .T.)
+         hb_ADel(hbmk[_HBMK_aLIBPATH], tmp:__enumIndex(), True)
       ENDIF
    NEXT
 
@@ -5223,7 +5223,7 @@ STATIC FUNCTION __hbmk(aArgs, nArgTarget, nLevel, /* @ */ lPause, /* @ */ lExitS
    IF !lSkipBuild .AND. !hbmk[_HBMK_lStopAfterInit] .AND. !hbmk[_HBMK_lStopAfterHarbour]
       IF !dep_evaluate(hbmk)
          IF hbmk[_HBMK_lBEEP]
-            DoBeep(.F.)
+            DoBeep(False)
          ENDIF
          RETURN _EXIT_MISSDEPT
       ENDIF
@@ -5306,7 +5306,7 @@ STATIC FUNCTION __hbmk(aArgs, nArgTarget, nLevel, /* @ */ lPause, /* @ */ lExitS
                            hb_DirDelete(hbmk[_HBMK_cWorkDir])
                         ENDIF
                         IF hbmk[_HBMK_lBEEP]
-                           DoBeep(.F.)
+                           DoBeep(False)
                         ENDIF
                         RETURN _EXIT_COMPPRG
                      ENDIF
@@ -5331,7 +5331,7 @@ STATIC FUNCTION __hbmk(aArgs, nArgTarget, nLevel, /* @ */ lPause, /* @ */ lExitS
                      hb_DirDelete(hbmk[_HBMK_cWorkDir])
                   ENDIF
                   IF hbmk[_HBMK_lBEEP]
-                     DoBeep(.F.)
+                     DoBeep(False)
                   ENDIF
                   RETURN _EXIT_COMPPRG
                ENDIF
@@ -5375,7 +5375,7 @@ STATIC FUNCTION __hbmk(aArgs, nArgTarget, nLevel, /* @ */ lPause, /* @ */ lExitS
                      hb_DirDelete(hbmk[_HBMK_cWorkDir])
                   ENDIF
                   IF hbmk[_HBMK_lBEEP]
-                     DoBeep(.F.)
+                     DoBeep(False)
                   ENDIF
                   RETURN _EXIT_COMPPRG
                ENDIF
@@ -5489,7 +5489,7 @@ STATIC FUNCTION __hbmk(aArgs, nArgTarget, nLevel, /* @ */ lPause, /* @ */ lExitS
                   cFile += ""                                                                     + _FIL_EOL
                ENDIF
 
-               IF lHBMAINDLLP .AND. .F.
+               IF lHBMAINDLLP .AND. False
                   cFile += ;
                      "HB_EXPORT_ATTR PHB_FUNC dll_hb_vmProcAddress(const char * szFuncName)"   + _FIL_EOL + ;
                      "{"                                                                       + _FIL_EOL + ;
@@ -5566,13 +5566,13 @@ STATIC FUNCTION __hbmk(aArgs, nArgTarget, nLevel, /* @ */ lPause, /* @ */ lExitS
                ELSE
                   _hbmk_OutErr(hbmk, I_("Warning: Stub helper .cpp program could not be created."))
                   IF !hbmk[_HBMK_lINC]
-                     AEval(ListDirExt(hbmk[_HBMK_aPRG], hbmk[_HBMK_cWorkDir], ".cpp", .T.), {|tmp|FErase(tmp)})
+                     AEval(ListDirExt(hbmk[_HBMK_aPRG], hbmk[_HBMK_cWorkDir], ".cpp", True), {|tmp|FErase(tmp)})
                   ENDIF
                   IF lDeleteWorkDir
                      hb_DirDelete(hbmk[_HBMK_cWorkDir])
                   ENDIF
                   IF hbmk[_HBMK_lBEEP]
-                     DoBeep(.F.)
+                     DoBeep(False)
                   ENDIF
                   RETURN _EXIT_STUBCREATE
                ENDIF
@@ -5669,13 +5669,13 @@ STATIC FUNCTION __hbmk(aArgs, nArgTarget, nLevel, /* @ */ lPause, /* @ */ lExitS
                ELSE
                   _hbmk_OutErr(hbmk, I_("Warning: Stub helper .cpp program could not be created."))
                   IF !hbmk[_HBMK_lINC]
-                     AEval(ListDirExt(hbmk[_HBMK_aPRG], hbmk[_HBMK_cWorkDir], ".cpp", .T.), {|tmp|FErase(tmp)})
+                     AEval(ListDirExt(hbmk[_HBMK_aPRG], hbmk[_HBMK_cWorkDir], ".cpp", True), {|tmp|FErase(tmp)})
                   ENDIF
                   IF lDeleteWorkDir
                      hb_DirDelete(hbmk[_HBMK_cWorkDir])
                   ENDIF
                   IF hbmk[_HBMK_lBEEP]
-                     DoBeep(.F.)
+                     DoBeep(False)
                   ENDIF
                   RETURN _EXIT_STUBCREATE
                ENDIF
@@ -5724,7 +5724,7 @@ STATIC FUNCTION __hbmk(aArgs, nArgTarget, nLevel, /* @ */ lPause, /* @ */ lExitS
                l_aLIBSTATICPOST })
          ENDIF
       ELSE
-         lHBMAINDLLP := .F.
+         lHBMAINDLLP := False
          l_aLIBHB := {}
          l_aLIBSHARED := {}
          hbmk[_HBMK_aPRG] := {}
@@ -5741,7 +5741,7 @@ STATIC FUNCTION __hbmk(aArgs, nArgTarget, nLevel, /* @ */ lPause, /* @ */ lExitS
          tmp1 := FNameNameGetNoExt(l_cLIBSELF)
          FOR EACH tmp IN hbmk[_HBMK_aLIBUSER] DESCEND
             IF hb_FileMatch(hb_FNameName(tmp), tmp1)
-               hb_ADel(hbmk[_HBMK_aLIBUSER], tmp:__enumIndex(), .T.)
+               hb_ADel(hbmk[_HBMK_aLIBUSER], tmp:__enumIndex(), True)
             ENDIF
          NEXT
       ENDIF
@@ -5751,7 +5751,7 @@ STATIC FUNCTION __hbmk(aArgs, nArgTarget, nLevel, /* @ */ lPause, /* @ */ lExitS
          FOR EACH tmp1 IN { hbmk[_HBMK_aLIBUSER], l_aLIB3RD, hbmk[_HBMK_aLIBUSERSYSPRE], l_aLIBSYS, hbmk[_HBMK_aLIBUSERSYS] }
             FOR EACH tmp IN tmp1 DESCEND
                IF hb_FileMatch(tmp, tmp2)
-                  hb_ADel(tmp1, tmp:__enumIndex(), .T.)
+                  hb_ADel(tmp1, tmp:__enumIndex(), True)
                ENDIF
             NEXT
          NEXT
@@ -5802,7 +5802,7 @@ STATIC FUNCTION __hbmk(aArgs, nArgTarget, nLevel, /* @ */ lPause, /* @ */ lExitS
                   [vszakats] */
          l_aOBJ := {}
       ELSE
-         l_aOBJ := ListDirExt(ArrayAJoin({ hbmk[_HBMK_aPRG], hbmk[_HBMK_aC], hbmk[_HBMK_aCPP]} ), hbmk[_HBMK_cWorkDir], cObjExt, .T.)
+         l_aOBJ := ListDirExt(ArrayAJoin({ hbmk[_HBMK_aPRG], hbmk[_HBMK_aC], hbmk[_HBMK_aCPP]} ), hbmk[_HBMK_cWorkDir], cObjExt, True)
       ENDIF
       hbmk[_HBMK_aOBJUSER] := ListCook(hbmk[_HBMK_aOBJUSER], cObjExt)
 
@@ -5815,7 +5815,7 @@ STATIC FUNCTION __hbmk(aArgs, nArgTarget, nLevel, /* @ */ lPause, /* @ */ lExitS
             IF !hb_FGetDateTime(FNameDirExtSet(tmp, hbmk[_HBMK_cWorkDir], cResExt), @tmp2) .OR. ;
                !hb_FGetDateTime(tmp, @tmp1) .OR. ;
                tmp1 > tmp2 .OR. ;
-               ( hbmk[_HBMK_nHEAD] != _HEAD_OFF .AND. FindNewerHeaders(hbmk, tmp, tmp2, .T., cBin_CompC) ) .OR. ;
+               ( hbmk[_HBMK_nHEAD] != _HEAD_OFF .AND. FindNewerHeaders(hbmk, tmp, tmp2, True, cBin_CompC) ) .OR. ;
                hb_FSize(FNameDirExtSet(tmp, hbmk[_HBMK_cWorkDir], cResExt)) == 0
                AAdd(l_aRESSRC_TO_DO, tmp)
             ENDIF
@@ -5827,11 +5827,11 @@ STATIC FUNCTION __hbmk(aArgs, nArgTarget, nLevel, /* @ */ lPause, /* @ */ lExitS
       IF hbmk[_HBMK_nHBMODE] != _HBMODE_RAW_C .AND. !hbmk[_HBMK_lCLEAN]
          IF hbmk[_HBMK_lREBUILDPO]
             IF !Empty(hbmk[_HBMK_cPO]) .AND. !Empty(hbmk[_HBMK_aPRG])
-               RebuildPO(hbmk, ListDirExt(hbmk[_HBMK_aPRG], hbmk[_HBMK_cWorkDir], ".pot", .T.))
+               RebuildPO(hbmk, ListDirExt(hbmk[_HBMK_aPRG], hbmk[_HBMK_cWorkDir], ".pot", True))
             ENDIF
          ELSE
             IF !Empty(hbmk[_HBMK_cPO]) .AND. Len(l_aPRG_TO_DO) > 0
-               UpdatePO(hbmk, ListDirExt(l_aPRG_TO_DO, hbmk[_HBMK_cWorkDir], ".pot", .T.))
+               UpdatePO(hbmk, ListDirExt(l_aPRG_TO_DO, hbmk[_HBMK_cWorkDir], ".pot", True))
             ENDIF
          ENDIF
 
@@ -5886,7 +5886,7 @@ STATIC FUNCTION __hbmk(aArgs, nArgTarget, nLevel, /* @ */ lPause, /* @ */ lExitS
                fhnd := hb_FTempCreateEx(@l_cRESSTUB,, "hbmk_", ".rc")
             ENDIF
             IF fhnd == NIL
-               hb_AIns(hbmk[_HBMK_aRESSRC], 1, l_cRESSTUB, .T.)
+               hb_AIns(hbmk[_HBMK_aRESSRC], 1, l_cRESSTUB, True)
             ELSEIF fhnd != F_ERROR
                FWrite(fhnd, cFile)
                FClose(fhnd)
@@ -5895,7 +5895,7 @@ STATIC FUNCTION __hbmk(aArgs, nArgTarget, nLevel, /* @ */ lPause, /* @ */ lExitS
                   OutStd(".rc stub dump:" + _OUT_EOL)
                   OutStd(cFile)
                ENDIF
-               hb_AIns(hbmk[_HBMK_aRESSRC], 1, l_cRESSTUB, .T.)
+               hb_AIns(hbmk[_HBMK_aRESSRC], 1, l_cRESSTUB, True)
                AAdd(l_aRESSRC_TO_DO, l_cRESSTUB)
             ELSE
                _hbmk_OutErr(hbmk, I_("Warning: Stub helper .rc file could not be created."))
@@ -6040,12 +6040,12 @@ STATIC FUNCTION __hbmk(aArgs, nArgTarget, nLevel, /* @ */ lPause, /* @ */ lExitS
          FOR EACH tmp3 IN { _CCOMP_PASS_C, _CCOMP_PASS_CPP }
 
             IF tmp3 == _CCOMP_PASS_C
-               //l_aCGEN_TO_DO := ArrayJoin(ListDirExt(l_aPRG_TO_DO, hbmk[_HBMK_cWorkDir], ".c", .T.), l_aC_TO_DO)
+               //l_aCGEN_TO_DO := ArrayJoin(ListDirExt(l_aPRG_TO_DO, hbmk[_HBMK_cWorkDir], ".c", True), l_aC_TO_DO)
                l_aCGEN_TO_DO := l_aC_TO_DO
                cBin_CompCGEN := cBin_CompC
             ELSE
                //l_aCGEN_TO_DO := AClone(l_aCPP_TO_DO)
-               l_aCGEN_TO_DO := ArrayJoin(ListDirExt(l_aPRG_TO_DO, hbmk[_HBMK_cWorkDir], ".cpp", .T.), l_aCPP_TO_DO)
+               l_aCGEN_TO_DO := ArrayJoin(ListDirExt(l_aPRG_TO_DO, hbmk[_HBMK_cWorkDir], ".cpp", True), l_aCPP_TO_DO)
                cBin_CompCGEN := cBin_CompCPP
             ENDIF
 
@@ -6109,7 +6109,7 @@ STATIC FUNCTION __hbmk(aArgs, nArgTarget, nLevel, /* @ */ lPause, /* @ */ lExitS
                      hReplace["{OW}"] := FNameEscape(hbmk[_HBMK_cWorkDir], nOpt_Esc, nOpt_FNF)
 
                      IF lCHD_Comp
-                        tmp2 := hb_DirSepAdd(hb_PathRelativize(hb_PathNormalize(PathMakeAbsolute(hbmk[_HBMK_cWorkDir], hb_cwd())), hb_cwd(), .T.))
+                        tmp2 := hb_DirSepAdd(hb_PathRelativize(hb_PathNormalize(PathMakeAbsolute(hbmk[_HBMK_cWorkDir], hb_cwd())), hb_cwd(), True))
                         IF hbmk[_HBMK_lDONTEXEC]
                            cCHD_DirOld := NIL
                         ELSE
@@ -6220,7 +6220,7 @@ STATIC FUNCTION __hbmk(aArgs, nArgTarget, nLevel, /* @ */ lPause, /* @ */ lExitS
 
       IF hbmk[_HBMK_nExitCode] == _EXIT_OK
 
-         lTargetUpToDate := .F.
+         lTargetUpToDate := False
 
          IF hbmk[_HBMK_lINC] .AND. !hbmk[_HBMK_lREBUILD]
 
@@ -6230,14 +6230,14 @@ STATIC FUNCTION __hbmk(aArgs, nArgTarget, nLevel, /* @ */ lPause, /* @ */ lExitS
 
             IF hb_FGetDateTime(hbmk[_HBMK_cPROGNAME], @tTarget)
 
-               lTargetUpToDate := .T.
+               lTargetUpToDate := True
                IF lTargetUpToDate
-                  FOR EACH tmp IN ArrayAJoin({ l_aOBJ, hbmk[_HBMK_aOBJUSER], l_aOBJA, ListDirExt(ArrayAJoin({ hbmk[_HBMK_aRESSRC], hbmk[_HBMK_aRESCMP] }), hbmk[_HBMK_cWorkDir], cResExt, .F.) })
+                  FOR EACH tmp IN ArrayAJoin({ l_aOBJ, hbmk[_HBMK_aOBJUSER], l_aOBJA, ListDirExt(ArrayAJoin({ hbmk[_HBMK_aRESSRC], hbmk[_HBMK_aRESCMP] }), hbmk[_HBMK_cWorkDir], cResExt, False) })
                      IF hbmk[_HBMK_lDEBUGINC]
                         _hbmk_OutStd(hbmk, hb_StrFormat("debuginc: EXEDEP %1$s", tmp))
                      ENDIF
                      IF !hb_FGetDateTime(tmp, @tmp1) .OR. tmp1 > tTarget
-                        lTargetUpToDate := .F.
+                        lTargetUpToDate := False
                         EXIT
                      ENDIF
                   NEXT
@@ -6250,7 +6250,7 @@ STATIC FUNCTION __hbmk(aArgs, nArgTarget, nLevel, /* @ */ lPause, /* @ */ lExitS
                            _hbmk_OutStd(hbmk, hb_StrFormat("debuginc: EXEDEPLIB %1$s", tmp2))
                         ENDIF
                         IF !hb_FGetDateTime(tmp2, @tmp1) .OR. tmp1 > tTarget
-                           lTargetUpToDate := .F.
+                           lTargetUpToDate := False
                            EXIT
                         ENDIF
                      ENDIF
@@ -6270,9 +6270,9 @@ STATIC FUNCTION __hbmk(aArgs, nArgTarget, nLevel, /* @ */ lPause, /* @ */ lExitS
 
             DO CASE
             CASE !lStopAfterCComp .AND. !Empty(cBin_Link)
-               l_lIMPLIBToProcess := .T.
+               l_lIMPLIBToProcess := True
             CASE lStopAfterCComp .AND. hbmk[_HBMK_lCreateDyn] .AND. !Empty(cBin_Dyn)
-               l_lIMPLIBToProcess := .T.
+               l_lIMPLIBToProcess := True
             ENDCASE
          ELSE
             IF !hb_DirBuild(hb_FNameDir(hbmk[_HBMK_cPROGNAME]))
@@ -6364,7 +6364,7 @@ STATIC FUNCTION __hbmk(aArgs, nArgTarget, nLevel, /* @ */ lPause, /* @ */ lExitS
                   /* Run failed linker command again to
                      analyze its output and present hints */
                   IF !hbmk[_HBMK_lQuiet]
-                     ShowFunctionProviders(hbmk, ExtractHarbourSymbols(cStdOutErr), .F.)
+                     ShowFunctionProviders(hbmk, ExtractHarbourSymbols(cStdOutErr), False)
                   ENDIF
                ENDIF
 
@@ -6373,7 +6373,7 @@ STATIC FUNCTION __hbmk(aArgs, nArgTarget, nLevel, /* @ */ lPause, /* @ */ lExitS
                ENDIF
 
                IF hbmk[_HBMK_nExitCode] == _EXIT_OK
-                  l_lIMPLIBToProcess := .T.
+                  l_lIMPLIBToProcess := True
                ENDIF
 
                IF hbmk[_HBMK_nExitCode] == _EXIT_OK .AND. hbmk[_HBMK_lGUI] .AND. hbmk[_HBMK_cPLAT] == "darwin"
@@ -6484,7 +6484,7 @@ STATIC FUNCTION __hbmk(aArgs, nArgTarget, nLevel, /* @ */ lPause, /* @ */ lExitS
                   /* Run failed linker command again to
                      analyze its output and present hints */
                   IF !hbmk[_HBMK_lQuiet]
-                     ShowFunctionProviders(hbmk, ExtractHarbourSymbols( cStdOutErr ), .F.)
+                     ShowFunctionProviders(hbmk, ExtractHarbourSymbols( cStdOutErr ), False)
                   ENDIF
                ENDIF
 
@@ -6493,7 +6493,7 @@ STATIC FUNCTION __hbmk(aArgs, nArgTarget, nLevel, /* @ */ lPause, /* @ */ lExitS
                ENDIF
 
                IF hbmk[_HBMK_nExitCode] == _EXIT_OK
-                  l_lIMPLIBToProcess := .T.
+                  l_lIMPLIBToProcess := True
                ENDIF
 
             CASE lStopAfterCComp .AND. hbmk[_HBMK_lCreateLib] .AND. !Empty(cBin_Lib)
@@ -6577,7 +6577,7 @@ STATIC FUNCTION __hbmk(aArgs, nArgTarget, nLevel, /* @ */ lPause, /* @ */ lExitS
             DoLink(hbmk)
             IF !lTargetUpToDate .OR. hbmk[_HBMK_lInstForce]
                FOR EACH tmp IN hbmk[_HBMK_aLINK]
-                  hb_AIns(hbmk[_HBMK_aINSTFILE], 1, { "", tmp }, .T.)
+                  hb_AIns(hbmk[_HBMK_aINSTFILE], 1, { "", tmp }, True)
                NEXT
             ENDIF
          ENDIF
@@ -6587,9 +6587,9 @@ STATIC FUNCTION __hbmk(aArgs, nArgTarget, nLevel, /* @ */ lPause, /* @ */ lExitS
                so there will be a copy failure in case the implib generation
                fails at the post-processing phase. */
             IF hbmk[_HBMK_lIMPLIB] .AND. HBMK_ISPLAT("win") .AND. l_lIMPLIBToProcess
-               hb_AIns(hbmk[_HBMK_aINSTFILE], 1, { "implib", l_cIMPLIBNAME }, .T.)
+               hb_AIns(hbmk[_HBMK_aINSTFILE], 1, { "implib", l_cIMPLIBNAME }, True)
             ENDIF
-            hb_AIns(hbmk[_HBMK_aINSTFILE], 1, { "", hbmk[_HBMK_cPROGNAME] }, .T.)
+            hb_AIns(hbmk[_HBMK_aINSTFILE], 1, { "", hbmk[_HBMK_cPROGNAME] }, True)
          ENDIF
       ENDIF
    ENDIF
@@ -6628,17 +6628,17 @@ STATIC FUNCTION __hbmk(aArgs, nArgTarget, nLevel, /* @ */ lPause, /* @ */ lExitS
          FErase(FNameDirExtSet(l_cRESSTUB, hbmk[_HBMK_cWorkDir], cResExt))
       ENDIF
       IF !hbmk[_HBMK_lINC] .OR. hbmk[_HBMK_lCLEAN]
-         AEval(ListDirExt(hbmk[_HBMK_aPRG], hbmk[_HBMK_cWorkDir], ".cpp", .T.), {|tmp|FErase(tmp)})
+         AEval(ListDirExt(hbmk[_HBMK_aPRG], hbmk[_HBMK_cWorkDir], ".cpp", True), {|tmp|FErase(tmp)})
       ENDIF
       IF hbmk[_HBMK_lCLEAN]
          IF hbmk[_HBMK_lINC]
-            AEval(ListDirExt(hbmk[_HBMK_aPRG], hbmk[_HBMK_cWorkDir], ".ppo", .T.), {|tmp|FErase(tmp)})
-            AEval(ListDirExt(hbmk[_HBMK_aPRG], hbmk[_HBMK_cWorkDir], ".ppt", .T.), {|tmp|FErase(tmp)})
-            AEval(ListDirExt(hbmk[_HBMK_aPRG], hbmk[_HBMK_cWorkDir], ".pot", .T.), {|tmp|FErase(tmp)})
-            AEval(ListDirExt(hbmk[_HBMK_aPRG], hbmk[_HBMK_cWorkDir], ".d", .T.), {|tmp|FErase(tmp)})
+            AEval(ListDirExt(hbmk[_HBMK_aPRG], hbmk[_HBMK_cWorkDir], ".ppo", True), {|tmp|FErase(tmp)})
+            AEval(ListDirExt(hbmk[_HBMK_aPRG], hbmk[_HBMK_cWorkDir], ".ppt", True), {|tmp|FErase(tmp)})
+            AEval(ListDirExt(hbmk[_HBMK_aPRG], hbmk[_HBMK_cWorkDir], ".pot", True), {|tmp|FErase(tmp)})
+            AEval(ListDirExt(hbmk[_HBMK_aPRG], hbmk[_HBMK_cWorkDir], ".d", True), {|tmp|FErase(tmp)})
          ENDIF
          IF hbmk[_HBMK_lCreateHRB] .AND. hbmk[_HBMK_lStopAfterHarbour]
-            AEval(ListDirExt(hbmk[_HBMK_aPRG], hbmk[_HBMK_cWorkDir], ".hrb", .T.), {|tmp|FErase(tmp)})
+            AEval(ListDirExt(hbmk[_HBMK_aPRG], hbmk[_HBMK_cWorkDir], ".hrb", True), {|tmp|FErase(tmp)})
          ENDIF
       ENDIF
       IF !lStopAfterCComp .OR. hbmk[_HBMK_lCreateLib] .OR. hbmk[_HBMK_lCreateDyn]
@@ -6960,18 +6960,18 @@ STATIC FUNCTION CheckParamInc(hbmk, cPath)
 
    // check against Harbour core header directory
    IF hb_FileMatch(cPath, hbmk[_HBMK_cHB_INSTALL_INC])
-      RETURN .F.
+      RETURN False
    ENDIF
 
 #if !defined(__PLATFORM__UNIX)
    // check against any directory under embedded compiler directory
    cComp := hb_DirSepDel(hb_PathNormalize(hb_DirSepAdd(hbmk[_HBMK_cHB_INSTALL_PFX]) + _HBMK_SPECDIR_COMP))
    IF hb_FileMatch(Left(cPath, Len(cComp)), cComp)
-      RETURN .F.
+      RETURN False
    ENDIF
 #endif
 
-   RETURN .T.
+   RETURN True
 
 STATIC FUNCTION CheckParamLibPath(hbmk, cPath)
 
@@ -6983,7 +6983,7 @@ STATIC FUNCTION CheckParamLibPath(hbmk, cPath)
 
    // check against Harbour core lib directory
    IF hb_FileMatch(cPath, hbmk[_HBMK_cHB_INSTALL_LIB])
-      RETURN .F.
+      RETURN False
    ENDIF
 
    /* check against Harbour core lib directory in its legacy
@@ -6991,18 +6991,18 @@ STATIC FUNCTION CheckParamLibPath(hbmk, cPath)
       dangerous than above. */
    IF !hbmk[_HBMK_lSysLoc] .AND. ;
       hb_FileMatch(cPath, hb_PathNormalize(hb_DirSepAdd(hbmk[_HBMK_cHB_INSTALL_PFX]) + "lib"))
-      RETURN .F.
+      RETURN False
    ENDIF
 
 #if !defined(__PLATFORM__UNIX)
    // check against any directory under embedded compiler directory
    cComp := hb_DirSepDel(hb_PathNormalize(hb_DirSepAdd(hbmk[_HBMK_cHB_INSTALL_PFX]) + _HBMK_SPECDIR_COMP))
    IF hb_FileMatch(Left(cPath, Len(cComp)), cComp)
-      RETURN .F.
+      RETURN False
    ENDIF
 #endif
 
-   RETURN .T.
+   RETURN True
 
 STATIC FUNCTION CheckParamLib(hbmk, cLibName, lHBC, aParam)
 
@@ -7058,7 +7058,7 @@ STATIC FUNCTION CheckParamLib(hbmk, cLibName, lHBC, aParam)
       ELSE
          _hbmk_OutErr(hbmk, hb_StrFormat(I_("Warning: Ignoring non-portable parameter: %1$s. Use '%2$s' option(s) instead."), ParamToString(aParam), cSuggestion))
       ENDIF
-      RETURN .F.
+      RETURN False
 #endif
    ENDIF
 
@@ -7066,10 +7066,10 @@ STATIC FUNCTION CheckParamLib(hbmk, cLibName, lHBC, aParam)
 
    IF AScan(hbmk[_HBMK_aLIB_BASE_WARN], {|tmp|Lower(tmp) == cLibName}) > 0
       _hbmk_OutErr(hbmk, hb_StrFormat(I_("Warning: Ignoring explicitly specified core library: %1$s (in option %2$s)"), cLibName, ParamToString(aParam)))
-      RETURN .F.
+      RETURN False
    ENDIF
 
-   RETURN .T.
+   RETURN True
 
 STATIC PROCEDURE convert_incpaths_to_options(hbmk, cOptIncMask, lCHD_Comp)
 
@@ -7077,7 +7077,7 @@ STATIC PROCEDURE convert_incpaths_to_options(hbmk, cOptIncMask, lCHD_Comp)
    LOCAL cINCPATH
 
    IF lCHD_Comp
-      cBaseDir := hb_DirSepAdd(hb_PathRelativize(hb_PathNormalize(PathMakeAbsolute(hbmk[_HBMK_cWorkDir], hb_cwd())), hb_cwd(), .T.))
+      cBaseDir := hb_DirSepAdd(hb_PathRelativize(hb_PathNormalize(PathMakeAbsolute(hbmk[_HBMK_cWorkDir], hb_cwd())), hb_cwd(), True))
    ENDIF
 
    FOR EACH cINCPATH IN hbmk[_HBMK_aINCPATH]
@@ -7222,7 +7222,7 @@ STATIC PROCEDURE DoLinkCalc(hbmk)
 
    FOR EACH tmp IN hbmk[_HBMK_aLINK]
 
-      cDir := hb_PathRelativize(hb_FNameDir(PathMakeAbsolute(tmp, hb_FNameDir(hbmk[_HBMK_cPROGNAME]))), hb_FNameDir(hbmk[_HBMK_cPROGNAME]), .T.)
+      cDir := hb_PathRelativize(hb_FNameDir(PathMakeAbsolute(tmp, hb_FNameDir(hbmk[_HBMK_cPROGNAME]))), hb_FNameDir(hbmk[_HBMK_cPROGNAME]), True)
       // Cheap hack
       IF cDir == "." + hb_ps() .OR. ;
          cDir == hb_ps()
@@ -7245,7 +7245,7 @@ STATIC FUNCTION DoLinkDelete(hbmk)
       FErase(tmp[1])
    NEXT
 
-   RETURN .T.
+   RETURN True
 
 STATIC FUNCTION DoLink(hbmk)
 
@@ -7259,7 +7259,7 @@ STATIC FUNCTION DoLink(hbmk)
       ENDIF
    NEXT
 
-   RETURN .T.
+   RETURN True
 
 STATIC FUNCTION DoIMPLIB(hbmk, bBlk_ImpLib, cLibLibPrefix, cLibLibExt, aIMPLIBSRC, cPROGNAME, cInstCat, lDoSrc)
 
@@ -7268,11 +7268,11 @@ STATIC FUNCTION DoIMPLIB(hbmk, bBlk_ImpLib, cLibLibPrefix, cLibLibExt, aIMPLIBSR
    LOCAL nNotFound
 
    LOCAL aToDelete
-   LOCAL lRetVal := .F.
+   LOCAL lRetVal := False
 
    IF HB_ISBLOCK(bBlk_ImpLib)
       IF !Empty(aIMPLIBSRC)
-         hb_default(@lDoSrc, .F.)
+         hb_default(@lDoSrc, False)
          aToDelete := {}
          nNotFound := 0
          FOR EACH cMakeImpLibDLL IN aIMPLIBSRC
@@ -7283,7 +7283,7 @@ STATIC FUNCTION DoIMPLIB(hbmk, bBlk_ImpLib, cLibLibPrefix, cLibLibExt, aIMPLIBSR
                IF hb_FileExists(cMakeImpLibDLL)
                   /* Keep a list of found dynamic library sources, allowing this
                      list to be used to install those dynamic libs */
-                  AAddNewINST(hbmk[_HBMK_aINSTFILE], { "depimplibsrc", cMakeImpLibDLL }, .T.)
+                  AAddNewINST(hbmk[_HBMK_aINSTFILE], { "depimplibsrc", cMakeImpLibDLL }, True)
                ENDIF
             ELSE
                tmp1 := cPROGNAME
@@ -7296,7 +7296,7 @@ STATIC FUNCTION DoIMPLIB(hbmk, bBlk_ImpLib, cLibLibPrefix, cLibLibExt, aIMPLIBSR
                   SWITCH Eval(bBlk_ImpLib, cMakeImpLibDLL, tmp, ArrayToList(hbmk[_HBMK_aOPTI]))
                   CASE _HBMK_IMPLIB_OK
                      _hbmk_OutStd(hbmk, hb_StrFormat(I_("Created import library: %1$s <= %2$s"), tmp, cMakeImpLibDLL))
-                     AAddNewINST(hbmk[_HBMK_aINSTFILE], { cInstCat, tmp }, .T.)
+                     AAddNewINST(hbmk[_HBMK_aINSTFILE], { cInstCat, tmp }, True)
                      EXIT
                   CASE _HBMK_IMPLIB_FAILED
                      _hbmk_OutErr(hbmk, hb_StrFormat(I_("Error: Failed creating import library %1$s from %2$s."), tmp, cMakeImpLibDLL))
@@ -7316,7 +7316,7 @@ STATIC FUNCTION DoIMPLIB(hbmk, bBlk_ImpLib, cLibLibPrefix, cLibLibExt, aIMPLIBSR
                IF hbmk[_HBMK_lCLEAN]
                   AEval(aToDelete, {|tmp|FErase(tmp)})
                ELSE
-                  lRetVal := .T.
+                  lRetVal := True
                ENDIF
             ENDIF
          ENDIF
@@ -7478,7 +7478,7 @@ STATIC FUNCTION hbmk_hb_compileBuf(hbmk, ...)
 
 STATIC FUNCTION CompileCLoop(hbmk, aTO_DO, cBin_CompC, cOpt_CompC, hReplace, cObjExt, nOpt_Esc, nOpt_FNF, nJob, nJobs)
 
-   LOCAL lResult := .T.
+   LOCAL lResult := True
    LOCAL cCommand
    LOCAL tmp, tmp1
 
@@ -7524,7 +7524,7 @@ STATIC FUNCTION CompileCLoop(hbmk, aTO_DO, cBin_CompC, cOpt_CompC, hReplace, cOb
          IF lOutputSpecified
             FErase(cOutputFile)
          ENDIF
-         lResult := .F.
+         lResult := False
          EXIT
       ENDIF
    NEXT
@@ -7547,21 +7547,21 @@ STATIC FUNCTION SetupForGT(cGT_New, /* @ */ cGT, /* @ */ lGUI)
       CASE "gtstd"
       CASE "gttrm"
       CASE "gtwin"
-         lGUI := .F.
+         lGUI := False
          EXIT
 
       CASE "gtgui"
       CASE "gtwvt"
       CASE "gtxwc"
-         lGUI := .T.
+         lGUI := True
          EXIT
 
       ENDSWITCH
 
-      RETURN .T.
+      RETURN True
    ENDIF
 
-   RETURN .F.
+   RETURN False
 
 /* This function will scan and detect header dependencies newer than
    root file. It will not attempt to parse all possible #include syntaxes
@@ -7586,15 +7586,15 @@ STATIC FUNCTION FindNewerHeaders(hbmk, cFileName, tTimeParent, lCMode, cBin_Comp
    THREAD STATIC t_hExclStd := NIL
 
    IF hbmk[_HBMK_nHEAD] == _HEAD_OFF
-      RETURN .F.
+      RETURN False
    ENDIF
 
    IF tTimeParent != NIL
       IF hb_FGetDateTime(cFileName, @tTimeSelf) .AND. tTimeSelf > tTimeParent
-         RETURN .T.
+         RETURN True
       ENDIF
       IF checkDepTime(hbmk, cFileName, tTimeParent)
-         RETURN .T.
+         RETURN True
       ENDIF
    ENDIF
 
@@ -7602,14 +7602,14 @@ STATIC FUNCTION FindNewerHeaders(hbmk, cFileName, tTimeParent, lCMode, cBin_Comp
 
    // Filter out non-source format inputs for MinGW / windres
    IF HBMK_ISCOMP("gcc|mingw|mingw64|mingwarm|clang|clang64") .AND. HBMK_ISPLAT("win") .AND. cExt == ".res"
-      RETURN .F.
+      RETURN False
    ENDIF
 
    IF !lCMode .AND. hbmk[_HBMK_nHEAD] == _HEAD_DEP
       cDependency := FNameDirExtSet(cFileName, hbmk[_HBMK_cWorkDir], ".d")
       IF !hb_FGetDateTime(cDependency, @tTimeDependency) .OR. ;
          tTimeDependency > tTimeParent
-         RETURN .T.
+         RETURN True
       ENDIF
       deplst_read(hbmk, hbmk[_HBMK_hDEPTS], cDependency)
 
@@ -7627,7 +7627,7 @@ STATIC FUNCTION FindNewerHeaders(hbmk, cFileName, tTimeParent, lCMode, cBin_Comp
                                hbmk[_HBMK_aOPTPRG] })
 
       IF !HB_ISSTRING(tmp := hbmk_hb_compileBuf(hbmk, "harbour", aCommand))
-         RETURN .F.
+         RETURN False
       ENDIF
 
       // TODO: Module handling.
@@ -7642,7 +7642,7 @@ STATIC FUNCTION FindNewerHeaders(hbmk, cFileName, tTimeParent, lCMode, cBin_Comp
                   ENDIF
                   IF hb_FGetDateTime(cDependency, @tTimeDependency) .AND. tTimeDependency > tTimeParent
                      IF Empty(hbmk[_HBMK_hAUTOHBC])
-                        RETURN .T.
+                        RETURN True
                      ENDIF
                   ENDIF
                   IF cDependency $ hbmk[_HBMK_hAUTOHBC]
@@ -7681,7 +7681,7 @@ STATIC FUNCTION FindNewerHeaders(hbmk, cFileName, tTimeParent, lCMode, cBin_Comp
                      _hbmk_OutStd(hbmk, hb_StrFormat("debuginc: C HEADER (NATIVE) %1$s", cDependency))
                   ENDIF
                   IF hb_FGetDateTime(cDependency, @tTimeDependency) .AND. tTimeDependency > tTimeParent
-                     RETURN .T.
+                     RETURN True
                   ENDIF
                ENDIF
             NEXT
@@ -7695,19 +7695,19 @@ STATIC FUNCTION FindNewerHeaders(hbmk, cFileName, tTimeParent, lCMode, cBin_Comp
                   _hbmk_OutStd(hbmk, hb_StrFormat("debuginc: HEADER (CLP) %1$s", cDependency))
                ENDIF
                IF getNewestTime(hbmk, cDependency, @hbmk[_HBMK_hFiles], lCMode) > tTimeParent
-                  RETURN .T.
+                  RETURN True
                ENDIF
             ENDIF
          NEXT
       ELSEIF tTimeParent == NIL // Header detection for autohbc feature
          getNewestTime(hbmk, cFileName, @hbmk[_HBMK_hFiles], lCMode)
-         RETURN .T.
+         RETURN True
       ELSEIF getNewestTime(hbmk, cFileName, @hbmk[_HBMK_hFiles], lCMode) > tTimeParent
-         RETURN .T.
+         RETURN True
       ENDIF
    ENDIF
 
-   RETURN .F.
+   RETURN False
 
 #define _HBMK_HEADER_cHeader        1
 #define _HBMK_HEADER_lSystemHeader  2
@@ -7736,11 +7736,11 @@ STATIC FUNCTION s_getIncludedFiles(hbmk, cFile, cParentDir, lCMode)
        * not need UTF-8 or any other fixed encoding.
        */
       tmp := hb_cdpSelect("EN")
-      t_pRegexInclude := hb_regexComp(_HBMK_REGEX_INCLUDE, .F. /* lCaseSensitive */, .T. /* lNewLine */)
+      t_pRegexInclude := hb_regexComp(_HBMK_REGEX_INCLUDE, False /* lCaseSensitive */, True /* lNewLine */)
       /* FIXME: Checking for #require should ideally be done
                 by the compiler after PP phase. The same
                 applies to SET PROCEDURE. [vszakats] */
-      t_pRegexRequire := hb_regexComp(_HBMK_REGEX_REQUIRE, .F. /* lCaseSensitive */, .T. /* lNewLine */)
+      t_pRegexRequire := hb_regexComp(_HBMK_REGEX_REQUIRE, False /* lCaseSensitive */, True /* lNewLine */)
       hb_cdpSelect(tmp)
       IF Empty(t_pRegexInclude)
          _hbmk_OutErr(hbmk, I_("Internal Error: Regular expression engine missing or unsupported. Check your Harbour build settings."))
@@ -7758,7 +7758,7 @@ STATIC FUNCTION s_getIncludedFiles(hbmk, cFile, cParentDir, lCMode)
                                      /* lCaseSensitive */, ;
                                      /* lNewLine */, NIL, ;
                                      /* nGetMatch */, ;
-                                     .T. /* lOnlyMatch */)
+                                     True /* lOnlyMatch */)
             cHeader := tmp[2]
             lSystemHeader := ( Left(cHeader, 1) == "<" )
             cHeader := SubStr(cHeader, 2, Len(cHeader) - 2)
@@ -7889,7 +7889,7 @@ STATIC FUNCTION s_getIncludedFiles(hbmk, cFile, cParentDir, lCMode)
                                         /* lCaseSensitive */, ;
                                         /* lNewLine */, NIL, ;
                                         /* nGetMatch */, ;
-                                        .T. /* lOnlyMatch */)
+                                        True /* lOnlyMatch */)
                cHeader := tmp[2]
                cHeader := SubStr(cHeader, 2, Len(cHeader) - 2)
                hbmk[_HBMK_hAUTOHBCFOUND]["." + cHeader] := hb_FNameExtSet(cHeader, ".hbc")
@@ -7929,7 +7929,7 @@ STATIC PROCEDURE s_getFilesDep(hbmk, cFile, hFiles, cParentDir, lSystemHeader, l
       aFile[_HBMK_FILEDEF_aINCFILES]   := aDeps
       aFile[_HBMK_FILEDEF_tFILETIME]   := tTime
       aFile[_HBMK_FILEDEF_tNEWESTTIME] := NIL
-      aFile[_HBMK_FILEDEF_lCANSCAN]    := .T.
+      aFile[_HBMK_FILEDEF_lCANSCAN]    := True
       hFiles[cFile] := aFile
 
       FOR EACH aDep IN aDeps
@@ -7958,8 +7958,8 @@ STATIC FUNCTION s_getNewestTime(cFile, hFiles, lFileReq)
           */
          tTime := aFile[_HBMK_FILEDEF_tNEWESTTIME]
       ELSEIF aFile[_HBMK_FILEDEF_lCANSCAN]
-         lReq := .F.
-         aFile[_HBMK_FILEDEF_lCANSCAN] := .F.
+         lReq := False
+         aFile[_HBMK_FILEDEF_lCANSCAN] := False
          tTime := aFile[_HBMK_FILEDEF_tFILETIME]
          FOR EACH aDep IN aFile[_HBMK_FILEDEF_aINCFILES]
             tDep := s_getNewestTime(aDep[_HBMK_HEADER_cHeader], hFiles, @lReq)
@@ -7975,18 +7975,18 @@ STATIC FUNCTION s_getNewestTime(cFile, hFiles, lFileReq)
              * levels) so we cannot store calculated time as the final
              * newest time of this file
              */
-            lFileReq := .T.
+            lFileReq := True
          ELSE
             /* we do not have any circular references to files with
              * undefined yet time so we can safely set the time of the
              * newest included file to not repeat the scan when this
              * file is reused
              */
-            aFile[_HBMK_FILEDEF_lCANSCAN] := .T.
+            aFile[_HBMK_FILEDEF_lCANSCAN] := True
             aFile[_HBMK_FILEDEF_tNEWESTTIME] := tTime
          ENDIF
       ELSE
-         lFileReq := .T.
+         lFileReq := True
       ENDIF
    ENDIF
 
@@ -7999,7 +7999,7 @@ STATIC FUNCTION getNewestTime(hbmk, cFile, hFiles, lCMode)
    IF hFiles == NIL
       hFiles := {=>}
    ENDIF
-   s_getFilesDep(hbmk, cFile, hFiles, hb_FNameDir(cFile), .F., lCMode)
+   s_getFilesDep(hbmk, cFile, hFiles, hb_FNameDir(cFile), False, lCMode)
    tTime := s_getNewestTime(cFile, hFiles)
    /* we calculated the newest time of this file and all included files
     * so we can set it for future reuse if this file included also by
@@ -8010,7 +8010,7 @@ STATIC FUNCTION getNewestTime(hbmk, cFile, hFiles, lCMode)
     * repeat the scan process for other files
     */
    FOR EACH aFile IN hFiles
-      aFile[_HBMK_FILEDEF_lCANSCAN] := .T.
+      aFile[_HBMK_FILEDEF_lCANSCAN] := True
    NEXT
 
    RETURN tTime
@@ -8033,7 +8033,7 @@ STATIC FUNCTION checkDepTime(hbmk, cFile, tTime)
             IF hbmk[_HBMK_lDEBUGINC]
                _hbmk_OutStd(hbmk, hb_StrFormat("debuginc: CHECK DepTime=%s !!! (%s>%s)", cDepFile, hb_TSToStr(tDepTime), hb_TSToStr(tTime)))
             ENDIF
-            RETURN .T.
+            RETURN True
          ENDIF
          IF hbmk[_HBMK_lDEBUGINC]
             _hbmk_OutStd(hbmk, hb_StrFormat("debuginc: CHECK DepTime=%s (%s)", cDepFile, hb_TSToStr(tDepTime)))
@@ -8041,7 +8041,7 @@ STATIC FUNCTION checkDepTime(hbmk, cFile, tTime)
       NEXT
    ENDIF
 
-   RETURN .F.
+   RETURN False
 
 STATIC FUNCTION clpfile_read(cFileName)
 
@@ -8053,7 +8053,7 @@ STATIC FUNCTION clpfile_read(cFileName)
    cFileBody := StrTran(cFileBody, Chr(10), " ")
    cFileBody := StrTran(cFileBody, Chr(9), " ")
 
-   aFiles := hb_ATokens(cFileBody,, .T.)
+   aFiles := hb_ATokens(cFileBody,, True)
    FOR EACH cFile IN aFiles
       cFile := hb_FNameExtSetDef(StrTran(cFile, Chr(34)), ".prg")
    NEXT
@@ -8108,11 +8108,11 @@ STATIC FUNCTION deplst_add(hDeps, cList)
             hDeps[cFile] := aList
          ENDIF
       ELSE
-         RETURN .F.
+         RETURN False
       ENDIF
    ENDIF
 
-   RETURN .T.
+   RETURN True
 
 STATIC FUNCTION inst_split_arg(cParam, /* @ */ cName, /* @ */ cData)
 
@@ -8174,24 +8174,24 @@ STATIC FUNCTION dep_split_arg(hbmk, cParam, /* @ */ cName, /* @ */ cData)
          dep[_HBMKDEP_aPKG] := {}
          dep[_HBMKDEP_aKeyHeader] := {}
          dep[_HBMKDEP_cControl] := NIL
-         dep[_HBMKDEP_lOptional] := .F.
+         dep[_HBMKDEP_lOptional] := False
          dep[_HBMKDEP_cINCROOT] := ""
          dep[_HBMKDEP_aINCPATH] := {}
          dep[_HBMKDEP_aINCPATHLOCAL] := {}
          dep[_HBMKDEP_aIMPLIBSRC] := {}
          dep[_HBMKDEP_cIMPLIBDST] := NIL
          dep[_HBMKDEP_cFound] := NIL
-         dep[_HBMKDEP_lFound] := .F.
-         dep[_HBMKDEP_lFoundLOCAL] := .F.
+         dep[_HBMKDEP_lFound] := False
+         dep[_HBMKDEP_lFoundLOCAL] := False
          dep[_HBMKDEP_cVersion] := ""
-         dep[_HBMKDEP_lForced] := .F.
-         dep[_HBMKDEP_lDetected] := .F.
+         dep[_HBMKDEP_lForced] := False
+         dep[_HBMKDEP_lDetected] := False
          hbmk[_HBMK_hDEP][cName] := dep
       ENDIF
-      RETURN .T.
+      RETURN True
    ENDIF
 
-   RETURN .F.
+   RETURN False
 
 STATIC PROCEDURE dep_postprocess_one(hbmk, dep)
 
@@ -8221,7 +8221,7 @@ STATIC PROCEDURE dep_postprocess_one(hbmk, dep)
       dep[_HBMKDEP_aINCPATHLOCAL] := {}
       dep[_HBMKDEP_aIMPLIBSRC] := {}
       dep[_HBMKDEP_cIMPLIBDST] := NIL
-      dep[_HBMKDEP_lForced] := .T.
+      dep[_HBMKDEP_lForced] := True
    CASE cControlL == "local"
       dep[_HBMKDEP_cControl] := cControlL
       dep[_HBMKDEP_cINCROOT] := ""
@@ -8242,9 +8242,9 @@ STATIC PROCEDURE dep_postprocess_one(hbmk, dep)
       dep[_HBMKDEP_aINCPATH] := {}
       dep[_HBMKDEP_aINCPATHLOCAL] := {}
       dep[_HBMKDEP_cFound] := "."
-      dep[_HBMKDEP_lFound] := .T.
-      dep[_HBMKDEP_lFoundLOCAL] := .F.
-      dep[_HBMKDEP_lForced] := .T.
+      dep[_HBMKDEP_lFound] := True
+      dep[_HBMKDEP_lFoundLOCAL] := False
+      dep[_HBMKDEP_lForced] := True
       AAdd(hbmk[_HBMK_aOPTC], "-D" + hb_StrFormat(_HBMK_HAS_TPL, StrToDefine(dep[_HBMKDEP_cName])))
       hbmk[_HBMK_hDEPTMACRO][hb_StrFormat(_HBMK_HAS_TPL, StrToDefine(dep[_HBMKDEP_cName]))] := NIL
    OTHERWISE
@@ -8268,7 +8268,7 @@ STATIC FUNCTION dep_evaluate(hbmk)
    LOCAL aREQ := {}
    LOCAL aOPT := {}
    LOCAL aWRN := {}
-   LOCAL lAnyForcedOut := .F.
+   LOCAL lAnyForcedOut := False
 
    FOR EACH dep IN hbmk[_HBMK_hDEP]
       IF dep[_HBMKDEP_lFound]
@@ -8285,7 +8285,7 @@ STATIC FUNCTION dep_evaluate(hbmk)
             IF hbmk[_HBMK_lInfo]
                _hbmk_OutStd(hbmk, hb_StrFormat(I_("Dependency '%1$s' forcibly disabled"), dep[_HBMKDEP_cName]))
             ENDIF
-            lAnyForcedOut := .T.
+            lAnyForcedOut := True
             LOOP
          ELSE
             IF hbmk[_HBMK_lDEBUGDEPD]
@@ -8346,7 +8346,7 @@ STATIC PROCEDURE dep_try_detection(hbmk, dep)
          !dep_try_pkg_detection(hbmk, dep)
          dep_try_header_detection(hbmk, dep)
       ENDIF
-      dep[_HBMKDEP_lDetected] := .T.
+      dep[_HBMKDEP_lDetected] := True
    ENDIF
 
    RETURN
@@ -8365,7 +8365,7 @@ STATIC FUNCTION dep_try_pkg_detection(hbmk, dep)
    LOCAL cVersion
 
    IF !Empty(dep[_HBMKDEP_cINCROOT])
-      RETURN .F.
+      RETURN False
    ENDIF
 
    FOR EACH cName IN dep[_HBMKDEP_aPKG]
@@ -8418,16 +8418,16 @@ STATIC FUNCTION dep_try_pkg_detection(hbmk, dep)
 
                cStdOut := StrTran(StrTran(cStdOut, Chr(13)), Chr(10), " ")
 
-               FOR EACH cItem IN hb_ATokens(cStdOut,, .T.)
+               FOR EACH cItem IN hb_ATokens(cStdOut,, True)
                   IF hb_LeftEq(cItem, "-I")
-                     dep[_HBMKDEP_lFound] := .T.
+                     dep[_HBMKDEP_lFound] := True
                      EXIT
                   ENDIF
                NEXT
 
                IF dep[_HBMKDEP_lFound]
 
-                  FOR EACH cItem IN hb_ATokens(cStdOut,, .T.)
+                  FOR EACH cItem IN hb_ATokens(cStdOut,, True)
                      DO CASE
                      CASE hb_LeftEq(cItem, "-l")
                         cItem := SubStr(cItem, Len("-l") + 1)
@@ -8463,14 +8463,14 @@ STATIC FUNCTION dep_try_pkg_detection(hbmk, dep)
                   ENDIF
                   AAdd(hbmk[_HBMK_aOPTC], "-D" + hb_StrFormat(_HBMK_HAS_TPL, StrToDefine(cName)))
                   hbmk[_HBMK_hDEPTMACRO][hb_StrFormat(_HBMK_HAS_TPL, StrToDefine(cName))] := NIL
-                  RETURN .T.
+                  RETURN True
                ENDIF
             ENDIF
          ENDIF
       ENDIF
    NEXT
 
-   RETURN .F.
+   RETURN False
 
 // Try detection by header
 STATIC FUNCTION dep_try_header_detection(hbmk, dep)
@@ -8497,7 +8497,7 @@ STATIC FUNCTION dep_try_header_detection(hbmk, dep)
                   FOR EACH tmp IN dep[_HBMKDEP_aIMPLIBSRC]
                      tmp := hb_PathNormalize(PathMakeAbsolute(tmp, hb_DirSepAdd(dep[_HBMKDEP_cFound])))
                   NEXT
-                  dep[_HBMKDEP_lFound] := .T.
+                  dep[_HBMKDEP_lFound] := True
                   dep[_HBMKDEP_lFoundLOCAL] := ( aINCPATH:__enumIndex() == 2 )
                   IF hbmk[_HBMK_lDEBUGDEPD]
                      _hbmk_OutStd(hbmk, hb_StrFormat("debugdepd: REQ %1$s: found by %2$s header at %3$s %4$s", dep[_HBMKDEP_cName], hb_DirSepToOS(cFileName), dep[_HBMKDEP_cFound], iif(dep[_HBMKDEP_lFoundLOCAL], "(local)", "")))
@@ -8509,14 +8509,14 @@ STATIC FUNCTION dep_try_header_detection(hbmk, dep)
                   IF dep[_HBMKDEP_lFoundLOCAL]
                      hbmk[_HBMK_hDEPTMACRO][hb_StrFormat(_HBMK_HAS_TPL_LOCAL, StrToDefine(dep[_HBMKDEP_cName]))] := NIL
                   ENDIF
-                  RETURN .T.
+                  RETURN True
                ENDIF
             NEXT
          NEXT
       NEXT
    ENDIF
 
-   RETURN .F.
+   RETURN False
 
 STATIC FUNCTION StrToDefine(cString)
 
@@ -8538,7 +8538,7 @@ STATIC FUNCTION AMerge(aDst, aSrc)
    LOCAL item
 
    FOR EACH item IN aSrc
-      IF hb_AScan(aDst, item,,, .T.) == 0
+      IF hb_AScan(aDst, item,,, True) == 0
          AAdd(aDst, item)
       ENDIF
    NEXT
@@ -8635,7 +8635,7 @@ STATIC FUNCTION FindLib(hbmk, cLib, aLIBPATH, cLibPrefix, cLibExt)
 #if 0
    // Check in certain other compiler specific locations.
    IF HBMK_ISCOMP("msvc|msvc64|msvcarm")
-      FOR EACH cDir IN hb_ATokens(GetEnv("LIB"), hb_osPathListSeparator(), .T., .T.)
+      FOR EACH cDir IN hb_ATokens(GetEnv("LIB"), hb_osPathListSeparator(), True, True)
          IF !Empty(cDir)
             IF !Empty(tmp := LibExists(hbmk, cDir, cLib, cLibPrefix, cLibExt))
                RETURN tmp
@@ -8725,13 +8725,13 @@ STATIC PROCEDURE PlugIn_Load(hbmk, cFileName)
       cFile := hb_MemoRead(cFileName)
 
       IF !Empty(cFile)
-         lOK := .F.
+         lOK := False
          // Optimization: Do not try to load it as .hrb if the extension is .prg, .hb (Harbour script)
          IF !Lower(cExt) == ".prg" .AND. !Lower(cExt) == ".hb"
             BEGIN SEQUENCE WITH __BreakBlock()
                hrb := hb_hrbLoad(HB_HRB_BIND_FORCELOCAL, cFile)
                cType := I_("(compiled)")
-               lOK := .T.
+               lOK := True
             END // SEQUENCE
          ENDIF
          IF !lOK .AND. !Lower(cExt) == ".hrb"  // Optimization: Do not try to load it as .prg if the extension is .hrb
@@ -8874,7 +8874,7 @@ FUNCTION hbmk_PathFromWorkdirToCWD(ctx)
    LOCAL hbmk := ctx_to_hbmk(ctx)
 
    IF hbmk != NIL .AND. HB_ISSTRING(hbmk[_HBMK_cWorkDir])
-      RETURN hb_DirSepAdd(hb_PathRelativize(hb_PathNormalize(PathMakeAbsolute(hbmk[_HBMK_cWorkDir], hb_cwd())), hb_cwd(), .T.))
+      RETURN hb_DirSepAdd(hb_PathRelativize(hb_PathNormalize(PathMakeAbsolute(hbmk[_HBMK_cWorkDir], hb_cwd())), hb_cwd(), True))
    ENDIF
 
    RETURN ""
@@ -9046,7 +9046,7 @@ STATIC FUNCTION PlugIn_call_low(hbmk, cName, hrb, ctx)
 
    LOCAL xResult
    LOCAL oError
-   LOCAL lSuccess := .T.
+   LOCAL lSuccess := True
 
    BEGIN SEQUENCE WITH {|oError|oError:cargo := { ProcName(1), ProcLine(1) }, Break(oError)}
       xResult := hb_hrbDo(hrb, ctx)
@@ -9055,7 +9055,7 @@ STATIC FUNCTION PlugIn_call_low(hbmk, cName, hrb, ctx)
             _hbmk_OutStd(hbmk, hb_StrFormat(I_("Plugin %1$s returned at '%2$s': '%3$s'"), cName, PlugIn_ctx_get_state(ctx), hb_CStr(xResult)))
          ENDIF
          IF !hbmk[_HBMK_lIGNOREERROR]
-            lSuccess := .F.
+            lSuccess := False
          ENDIF
       ENDIF
    RECOVER USING oError
@@ -9070,12 +9070,12 @@ STATIC FUNCTION PlugIn_Execute_All(hbmk, cState)
 
    LOCAL hrb
    LOCAL ctx
-   LOCAL lSuccess := .T.
+   LOCAL lSuccess := True
 
    FOR EACH hrb IN hbmk[_HBMK_hPLUGINHRB]
       ctx := PlugIn_make_ctx(hbmk, cState, hbmk[_HBMK_hPLUGINVars][hrb:__enumKey()])
       IF !PlugIn_call_low(hbmk, hrb:__enumKey(), hrb, ctx)
-         lSuccess := .F.
+         lSuccess := False
       ENDIF
    NEXT
 
@@ -9175,7 +9175,7 @@ STATIC FUNCTION FindInPath(cFileName, xPath, aExtDef)
 
          IF HB_ISSTRING(xPath)
             #if defined(__PLATFORM__WINDOWS)
-               xPath := hb_ATokens(xPath, hb_osPathListSeparator(), .T., .T.)
+               xPath := hb_ATokens(xPath, hb_osPathListSeparator(), True, True)
             #else
                xPath := hb_ATokens(xPath, hb_osPathListSeparator())
             #endif
@@ -9277,7 +9277,7 @@ STATIC FUNCTION AAddNewNotEmpty(array, xItem)
 STATIC FUNCTION AAddNewAtTop(array, xItem)
 
    IF AScan(array, {|tmp|tmp == xItem}) == 0
-      hb_AIns(array, 1, xItem, .T.)
+      hb_AIns(array, 1, xItem, True)
    ENDIF
 
    RETURN array
@@ -9295,7 +9295,7 @@ STATIC FUNCTION AAddNewINST(array, xItem, lToTop)
 
    IF AScan(array, {|tmp|tmp[1] == xItem[1] .AND. tmp[2] == xItem[2]}) == 0
       IF lToTop != NIL .AND. lToTop
-         hb_AIns(array, 1, xItem, .T.)
+         hb_AIns(array, 1, xItem, True)
       ELSE
          AAdd(array, xItem)
       ENDIF
@@ -9341,7 +9341,7 @@ STATIC FUNCTION ListDirExt(arraySrc, cDirNew, cExtNew, lStripClpAt)
    LOCAL array := AClone(arraySrc)
    LOCAL cFileName
 
-   hb_default(@lStripClpAt, .F.)
+   hb_default(@lStripClpAt, False)
 
    IF lStripClpAt
       FOR EACH cFileName IN array
@@ -9591,11 +9591,11 @@ STATIC FUNCTION StrHasSpecialChar(cString)
 
    FOR EACH c IN cString
       IF !( hb_asciiIsAlpha(c) .OR. hb_asciiIsDigit(c) .OR. c $ "/." )
-         RETURN .T.
+         RETURN True
       ENDIF
    NEXT
 
-   RETURN .F.
+   RETURN False
 
 // Remove all extensions from name
 STATIC FUNCTION FNameNameGetNoExt(cFileName)
@@ -9679,14 +9679,14 @@ STATIC FUNCTION HBC_Find(hbmk, cFile, nNesting)
 
    hb_default(@nNesting, 1)
 
-   lFound := .F.
+   lFound := False
    IF hb_FileExists(cFile)
-      lFound := .T.
+      lFound := True
    ELSE
       FOR EACH cLibPath IN hbmk[_HBMK_aLIBPATH]
          IF hb_FileExists(hb_DirSepAdd(hb_DirSepToOS(MacroProc(hbmk, cLibPath, cFile, _MACRO_LATE_PREFIX))) + hb_FNameNameExt(cFile))
             cFile := hb_DirSepAdd(hb_DirSepToOS(MacroProc(hbmk, cLibPath, cFile, _MACRO_LATE_PREFIX))) + hb_FNameNameExt(cFile)
-            lFound := .T.
+            lFound := True
             EXIT
          ENDIF
       NEXT
@@ -9702,7 +9702,7 @@ STATIC FUNCTION HBC_Find(hbmk, cFile, nNesting)
                   hb_FileExists(tmp := hb_DirSepAdd(cDir) + aFile[F_NAME] + hb_ps() + hb_FNameNameExt(cFile))
 
                   cFile := tmp
-                  lFound := .T.
+                  lFound := True
                   EXIT
                ENDIF
             NEXT
@@ -9736,7 +9736,7 @@ STATIC FUNCTION AutoConfPathList(hbmk, lCWD, lForDocOutput)
    /* It will form the output so that it does not contain
       configuration specific (potentially sensitive)
       information by using generic term. */
-   hb_default(@lForDocOutput, .F.)
+   hb_default(@lForDocOutput, False)
 
    IF lCWD
       AAdd(aPath, "." + hb_ps())
@@ -9775,7 +9775,7 @@ STATIC PROCEDURE HBC_ProcessAuto(hbmk)
    LOCAL cDir
    LOCAL cFileName
 
-   FOR EACH cDir IN AutoConfPathList(hbmk, .F.)
+   FOR EACH cDir IN AutoConfPathList(hbmk, False)
       IF hb_FileExists(cFileName := ( hb_PathNormalize(hb_DirSepAdd(cDir)) + _HBMK_AUTOHBC_NAME ))
          IF !hbmk[_HBMK_lQuiet]
             _hbmk_OutStd(hbmk, hb_StrFormat(I_("Processing configuration: %1$s"), cFileName))
@@ -9844,7 +9844,7 @@ STATIC FUNCTION HBC_ProcessOne(hbmk, cFileName, nNestingLevel)
 
       CASE Lower(Left(cLine, Len("sources="))) == "sources="      ; cLine := SubStr(cLine, Len("sources=") + 1)
 
-         FOR EACH cItem IN hb_ATokens(cLine,, .T.)
+         FOR EACH cItem IN hb_ATokens(cLine,, True)
             cItem := MacroProc(hbmk, StrStripQuote(cItem), cFileName)
             IF !Empty(cItem)
                cItem := hb_PathNormalize(PathMakeAbsolute(hb_DirSepToOS(cItem), hb_FNameDir(cFileName)))
@@ -9861,11 +9861,11 @@ STATIC FUNCTION HBC_ProcessOne(hbmk, cFileName, nNestingLevel)
                CASE hb_FNameExt(cItemL) == ".po" .OR. hb_FNameExt(cItemL) == ".pot"
                   AAddNew(hbmk[_HBMK_aPO], cItem)
                CASE hb_FNameExt(cItemL) == ".rc"
-                  FOR EACH tmp IN FN_Expand(cItem, .F.)
+                  FOR EACH tmp IN FN_Expand(cItem, False)
                      AAddNew(hbmk[_HBMK_aRESSRC], tmp)
                   NEXT
                CASE hb_FNameExt(cItemL) == ".def"
-                  FOR EACH tmp IN FN_Expand(cItem, .F.)
+                  FOR EACH tmp IN FN_Expand(cItem, False)
                      AAddNew(hbmk[_HBMK_aDEF], tmp)
                   NEXT
                CASE hb_FNameExt(cItemL) == ".res"
@@ -9873,20 +9873,20 @@ STATIC FUNCTION HBC_ProcessOne(hbmk, cFileName, nNestingLevel)
                      /* For MinGW/EMX GCC family add .res files as source input, as they
                         will need to be converted to coff format with windres (just
                         like plain .rc files) before feeding them to gcc. */
-                     FOR EACH tmp IN FN_Expand(cItem, .F.)
+                     FOR EACH tmp IN FN_Expand(cItem, False)
                         AAddNew(hbmk[_HBMK_aRESSRC], tmp)
                      NEXT
                   ELSE
-                     FOR EACH tmp IN FN_Expand(cItem, .F.)
+                     FOR EACH tmp IN FN_Expand(cItem, False)
                         AAddNew(hbmk[_HBMK_aRESCMP], tmp)
                      NEXT
                   ENDIF
                CASE hb_FNameExt(cItemL) $ hbmk[_HBMK_hPLUGINExt]
-                  FOR EACH tmp IN FN_Expand(cItem, .F.)
+                  FOR EACH tmp IN FN_Expand(cItem, False)
                      AAddNew(hbmk[_HBMK_aPLUGINPars], tmp)
                   NEXT
                CASE hb_FNameExt(cItemL) == ".ch"
-                  FOR EACH tmp IN FN_Expand(cItem, .F.)
+                  FOR EACH tmp IN FN_Expand(cItem, False)
                      AAddNew(hbmk[_HBMK_aCH], tmp)
                   NEXT
                OTHERWISE // .prg
@@ -9900,10 +9900,10 @@ STATIC FUNCTION HBC_ProcessOne(hbmk, cFileName, nNestingLevel)
 
       CASE Lower(Left(cLine, Len("headers="))) == "headers="      ; cLine := SubStr(cLine, Len("headers=") + 1)
 
-         FOR EACH cItem IN hb_ATokens(cLine,, .T.)
+         FOR EACH cItem IN hb_ATokens(cLine,, True)
             cItem := MacroProc(hbmk, StrStripQuote(cItem), cFileName)
             IF !Empty(cItem)
-               FOR EACH tmp IN FN_Expand(hb_PathNormalize(PathMakeAbsolute(hb_DirSepToOS(cItem), hb_FNameDir(cFileName))), .F.)
+               FOR EACH tmp IN FN_Expand(hb_PathNormalize(PathMakeAbsolute(hb_DirSepToOS(cItem), hb_FNameDir(cFileName))), False)
                   cItemL := Lower(cItem)
                   DO CASE
                   CASE hb_FNameExt(cItemL) == ".h" .OR. ;
@@ -9920,7 +9920,7 @@ STATIC FUNCTION HBC_ProcessOne(hbmk, cFileName, nNestingLevel)
          NEXT
 
       CASE Lower(Left(cLine, Len("libs="))) == "libs="         ; cLine := SubStr(cLine, Len("libs=") + 1)
-         FOR EACH cItem IN hb_ATokens(cLine,, .T.)
+         FOR EACH cItem IN hb_ATokens(cLine,, True)
             cItem := tmp1 := MacroProc(hbmk, StrStripQuote(cItem), cFileName)
             IF hb_FNameExt(cItem) == ".hbc"
                cItem := PathMakeAbsolute(hb_DirSepToOS(cItem), hb_FNameDir(cFileName))
@@ -9934,11 +9934,11 @@ STATIC FUNCTION HBC_ProcessOne(hbmk, cFileName, nNestingLevel)
             ELSE
                cItem := hb_DirSepToOS(cItem)
                IF Left(cItem, 1) == "-"
-                  IF CheckParamLib(hbmk, SubStr(cItem, 2), .T., _PAR_NEW_HBC())
+                  IF CheckParamLib(hbmk, SubStr(cItem, 2), True, _PAR_NEW_HBC())
                      AAddNewNotEmpty(hbmk[_HBMK_aLIBFILTEROUT], SubStr(cItem, 2))
                   ENDIF
                ELSE
-                  IF CheckParamLib(hbmk, cItem, .T., _PAR_NEW_HBC())
+                  IF CheckParamLib(hbmk, cItem, True, _PAR_NEW_HBC())
                      IF _IS_AUTOLIBSYSPRE(cItem)
                         AAddNewNotEmpty(hbmk[_HBMK_aLIBUSERSYSPRE], cItem)
                      ELSE
@@ -9950,12 +9950,12 @@ STATIC FUNCTION HBC_ProcessOne(hbmk, cFileName, nNestingLevel)
          NEXT
 
       CASE Lower(Left(cLine, Len("frameworks="))) == "frameworks="   ; cLine := SubStr(cLine, Len("frameworks=") + 1)
-         FOR EACH cItem IN hb_ATokens(cLine,, .T.)
+         FOR EACH cItem IN hb_ATokens(cLine,, True)
             AAddNewNotEmpty(hbmk[_HBMK_aLIBUSERFWK], hb_FNameExtSet(hb_DirSepToOS(MacroProc(hbmk, StrStripQuote(cItem), cFileName))))
          NEXT
 
       CASE Lower(Left(cLine, Len("requests="))) == "requests="     ; cLine := SubStr(cLine, Len("requests=") + 1)
-         FOR EACH cItem IN hb_ATokens(cLine,, .T.)
+         FOR EACH cItem IN hb_ATokens(cLine,, True)
             cItem := MacroProc(hbmk, StrStripQuote(cItem), cFileName)
             IF IsValidHarbourID(cItem)
                AAddNew(hbmk[_HBMK_aREQUEST], cItem)
@@ -9963,12 +9963,12 @@ STATIC FUNCTION HBC_ProcessOne(hbmk, cFileName, nNestingLevel)
          NEXT
 
       CASE Lower(Left(cLine, Len("syslibs="))) == "syslibs="      ; cLine := SubStr(cLine, Len("syslibs=") + 1)
-         FOR EACH cItem IN hb_ATokens(cLine,, .T.)
+         FOR EACH cItem IN hb_ATokens(cLine,, True)
             AAddNewNotEmpty(hbmk[_HBMK_aLIBUSERSYS], MacroProc(hbmk, StrStripQuote(cItem), cFileName))
          NEXT
 
       CASE Lower(Left(cLine, Len("hbcs="))) == "hbcs="         ; cLine := SubStr(cLine, Len("hbcs=") + 1)
-         FOR EACH cItem IN hb_ATokens(cLine,, .T.)
+         FOR EACH cItem IN hb_ATokens(cLine,, True)
             IF nNestingLevel < _HBMK_NEST_MAX
 
                cItem := tmp1 := MacroProc(hbmk, StrStripQuote(cItem), cFileName)
@@ -9987,7 +9987,7 @@ STATIC FUNCTION HBC_ProcessOne(hbmk, cFileName, nNestingLevel)
          NEXT
 
       CASE Lower(Left(cLine, Len("autohbcs="))) == "autohbcs="     ; cLine := SubStr(cLine, Len("autohbcs=") + 1)
-         FOR EACH cItem IN hb_ATokens(cLine,, .T.)
+         FOR EACH cItem IN hb_ATokens(cLine,, True)
             cItem := MacroProc(hbmk, StrStripQuote(cItem), cFileName)
             IF autohbc_split_arg(cItem, @cName, @cItem)
 
@@ -10001,14 +10001,14 @@ STATIC FUNCTION HBC_ProcessOne(hbmk, cFileName, nNestingLevel)
                   cItem := hb_FNameExtSet(cItem, ".hbc")
                ENDIF
 
-               lFound := .F.
+               lFound := False
                IF hb_FileExists(cItem)
-                  lFound := .T.
+                  lFound := True
                ELSE
                   FOR EACH tmp IN hbmk[_HBMK_aLIBPATH]
                      IF hb_FileExists(hb_DirSepAdd(hb_DirSepToOS(MacroProc(hbmk, tmp, cItem, _MACRO_LATE_PREFIX))) + hb_FNameNameExt(cItem))
                         cItem := hb_DirSepAdd(hb_DirSepToOS(MacroProc(hbmk, tmp, cItem, _MACRO_LATE_PREFIX))) + hb_FNameNameExt(cItem)
-                        lFound := .T.
+                        lFound := True
                         EXIT
                      ENDIF
                   NEXT
@@ -10023,7 +10023,7 @@ STATIC FUNCTION HBC_ProcessOne(hbmk, cFileName, nNestingLevel)
          NEXT
 
       CASE Lower(Left(cLine, Len("libpaths="))) == "libpaths="     ; cLine := SubStr(cLine, Len("libpaths=") + 1)
-         FOR EACH cItem IN hb_ATokens(cLine,, .T.)
+         FOR EACH cItem IN hb_ATokens(cLine,, True)
             cItem := MacroProc(hbmk, StrStripQuote(cItem), cFileName)
             IF !Empty(cItem)
                cItem := hb_DirSepDel(hb_PathNormalize(PathMakeAbsolute(hb_DirSepToOS(cItem), hb_FNameDir(cFileName))))
@@ -10038,7 +10038,7 @@ STATIC FUNCTION HBC_ProcessOne(hbmk, cFileName, nNestingLevel)
          NEXT
 
       CASE Lower(Left(cLine, Len("incpaths="))) == "incpaths="     ; cLine := SubStr(cLine, Len("incpaths=") + 1)
-         FOR EACH cItem IN hb_ATokens(cLine,, .T.)
+         FOR EACH cItem IN hb_ATokens(cLine,, True)
             cItem := MacroProc(hbmk, StrStripQuote(cItem), cFileName)
             IF !Empty(cItem)
                IF CheckParamInc(hbmk, cItem)
@@ -10050,18 +10050,18 @@ STATIC FUNCTION HBC_ProcessOne(hbmk, cFileName, nNestingLevel)
          NEXT
 
       CASE Lower(Left(cLine, Len("instfiles="))) == "instfiles="    ; cLine := SubStr(cLine, Len("instfiles=") + 1)
-         FOR EACH cItem IN hb_ATokens(cLine,, .T.)
+         FOR EACH cItem IN hb_ATokens(cLine,, True)
             cItem := MacroProc(hbmk, StrStripQuote(cItem), cFileName)
             IF inst_split_arg(cItem, @cName, @cItem)
                cItem := hb_PathNormalize(PathMakeAbsolute(cItem, hb_FNameDir(cFileName)))
-               FOR EACH tmp IN FN_Expand(cItem, .F.)
+               FOR EACH tmp IN FN_Expand(cItem, False)
                   AAddNewINST(hbmk[_HBMK_aINSTFILE], { cName, tmp })
                NEXT
             ENDIF
          NEXT
 
       CASE Lower(Left(cLine, Len("instpaths="))) == "instpaths="    ; cLine := SubStr(cLine, Len("instpaths=") + 1)
-         FOR EACH cItem IN hb_ATokens(cLine,, .T.)
+         FOR EACH cItem IN hb_ATokens(cLine,, True)
             cItem := MacroProc(hbmk, StrStripQuote(cItem), cFileName)
             IF inst_split_arg(cItem, @cName, @cItem)
                AAddNewINST(hbmk[_HBMK_aINSTPATH], {cName, hb_PathNormalize(PathMakeAbsolute(hb_DirSepToOS(cItem), hb_FNameDir(cFileName)))})
@@ -10081,53 +10081,53 @@ STATIC FUNCTION HBC_ProcessOne(hbmk, cFileName, nNestingLevel)
             OutStd(hb_StrFormat(I_("%1$s"), cLine) + _OUT_EOL)
          ENDIF
 
-         hbmk[_HBMK_lStopAfterInit] := .T.
-         hbmk[_HBMK_lRUN] := .F.
+         hbmk[_HBMK_lStopAfterInit] := True
+         hbmk[_HBMK_lRUN] := False
          hbmk[_HBMK_nExitCode] := _EXIT_STOP
          EXIT
 
       CASE Lower(Left(cLine, Len("prgflags="))) == "prgflags="     ; cLine := SubStr(cLine, Len("prgflags=") + 1)
-         FOR EACH cItem IN hb_ATokens(cLine,, .T.)
+         FOR EACH cItem IN hb_ATokens(cLine,, True)
             AAddNewNotEmpty(hbmk[_HBMK_aOPTPRG], MacroProc(hbmk, StrStripQuote(cItem), cFileName))
          NEXT
 
       CASE Lower(Left(cLine, Len("cflags="))) == "cflags="       ; cLine := SubStr(cLine, Len("cflags=") + 1)
-         FOR EACH cItem IN hb_ATokens(cLine,, .T.)
+         FOR EACH cItem IN hb_ATokens(cLine,, True)
             AAddNewNotEmpty(hbmk[_HBMK_aOPTC], MacroProc(hbmk, StrStripQuote(cItem), cFileName))
          NEXT
 
       CASE Lower(Left(cLine, Len("resflags="))) == "resflags="     ; cLine := SubStr(cLine, Len("resflags=") + 1)
-         FOR EACH cItem IN hb_ATokens(cLine,, .T.)
+         FOR EACH cItem IN hb_ATokens(cLine,, True)
             AAddNewNotEmpty(hbmk[_HBMK_aOPTRES], MacroProc(hbmk, StrStripQuote(cItem), cFileName))
          NEXT
 
       CASE Lower(Left(cLine, Len("ldflags="))) == "ldflags="      ; cLine := SubStr(cLine, Len("ldflags=") + 1)
-         FOR EACH cItem IN hb_ATokens(cLine,, .T.)
-            AAddWithWarning(hbmk, hbmk[_HBMK_aOPTL], MacroProc(hbmk, StrStripQuote(cItem), cFileName), _PAR_NEW_HBC(), .T.)
+         FOR EACH cItem IN hb_ATokens(cLine,, True)
+            AAddWithWarning(hbmk, hbmk[_HBMK_aOPTL], MacroProc(hbmk, StrStripQuote(cItem), cFileName), _PAR_NEW_HBC(), True)
          NEXT
 
       CASE Lower(Left(cLine, Len("ldflags+="))) == "ldflags+="     ; cLine := SubStr(cLine, Len("ldflags+=") + 1)
-         FOR EACH cItem IN hb_ATokens(cLine,, .T.)
-            AAddWithWarning(hbmk, hbmk[_HBMK_aOPTLPOST], MacroProc(hbmk, StrStripQuote(cItem), cFileName), _PAR_NEW_HBC(), .T.)
+         FOR EACH cItem IN hb_ATokens(cLine,, True)
+            AAddWithWarning(hbmk, hbmk[_HBMK_aOPTLPOST], MacroProc(hbmk, StrStripQuote(cItem), cFileName), _PAR_NEW_HBC(), True)
          NEXT
 
       CASE Lower(Left(cLine, Len("dflags="))) == "dflags="       ; cLine := SubStr(cLine, Len("dflags=") + 1)
-         FOR EACH cItem IN hb_ATokens(cLine,, .T.)
-            AAddWithWarning(hbmk, hbmk[_HBMK_aOPTD], MacroProc(hbmk, StrStripQuote(cItem), cFileName), _PAR_NEW_HBC(), .T.)
+         FOR EACH cItem IN hb_ATokens(cLine,, True)
+            AAddWithWarning(hbmk, hbmk[_HBMK_aOPTD], MacroProc(hbmk, StrStripQuote(cItem), cFileName), _PAR_NEW_HBC(), True)
          NEXT
 
       CASE Lower(Left(cLine, Len("dflags+="))) == "dflags+="      ; cLine := SubStr(cLine, Len("dflags+=") + 1)
-         FOR EACH cItem IN hb_ATokens(cLine,, .T.)
-            AAddWithWarning(hbmk, hbmk[_HBMK_aOPTDPOST], MacroProc(hbmk, StrStripQuote(cItem), cFileName), _PAR_NEW_HBC(), .T.)
+         FOR EACH cItem IN hb_ATokens(cLine,, True)
+            AAddWithWarning(hbmk, hbmk[_HBMK_aOPTDPOST], MacroProc(hbmk, StrStripQuote(cItem), cFileName), _PAR_NEW_HBC(), True)
          NEXT
 
       CASE Lower(Left(cLine, Len("pflags="))) == "pflags="       ; cLine := SubStr(cLine, Len("pflags=") + 1)
-         FOR EACH cItem IN hb_ATokens(cLine,, .T.)
+         FOR EACH cItem IN hb_ATokens(cLine,, True)
             AAddNewNotEmpty(hbmk[_HBMK_aPLUGINPars], MacroProc(hbmk, StrStripQuote(cItem), cFileName))
          NEXT
 
       CASE Lower(Left(cLine, Len("psources="))) == "psources="     ; cLine := SubStr(cLine, Len("psources=") + 1)
-         FOR EACH cItem IN hb_ATokens(cLine,, .T.)
+         FOR EACH cItem IN hb_ATokens(cLine,, True)
             cItem := MacroProc(hbmk, StrStripQuote(cItem), cFileName)
             IF !Empty(cItem)
                AAddNew(hbmk[_HBMK_aPLUGINPars], hb_PathNormalize(PathMakeAbsolute(hb_DirSepToOS(cItem), hb_FNameDir(cFileName))))
@@ -10136,66 +10136,66 @@ STATIC FUNCTION HBC_ProcessOne(hbmk, cFileName, nNestingLevel)
 
       CASE Lower(Left(cLine, Len("gui="))) == "gui="          ; cLine := SubStr(cLine, Len("gui=") + 1)
          DO CASE
-         CASE ValueIsT(cLine) ; hbmk[_HBMK_lGUI] := .T.
-         CASE ValueIsF(cLine) ; hbmk[_HBMK_lGUI] := .F.
+         CASE ValueIsT(cLine) ; hbmk[_HBMK_lGUI] := True
+         CASE ValueIsF(cLine) ; hbmk[_HBMK_lGUI] := False
          OTHERWISE ; InvalidOptionValue(hbmk, _PAR_NEW_HBC())
          ENDCASE
 
       CASE Lower(Left(cLine, Len("mt="))) == "mt="           ; cLine := SubStr(cLine, Len("mt=") + 1)
          DO CASE
-         CASE ValueIsT(cLine) ; hbmk[_HBMK_lMT] := .T.
-         CASE ValueIsF(cLine) ; hbmk[_HBMK_lMT] := .F.
+         CASE ValueIsT(cLine) ; hbmk[_HBMK_lMT] := True
+         CASE ValueIsF(cLine) ; hbmk[_HBMK_lMT] := False
          OTHERWISE ; InvalidOptionValue(hbmk, _PAR_NEW_HBC())
          ENDCASE
 
       CASE Lower(Left(cLine, Len("pic="))) == "pic="          ; cLine := SubStr(cLine, Len("pic=") + 1)
          DO CASE
-         CASE ValueIsT(cLine) ; hbmk[_HBMK_lPIC] := .T.
-         CASE ValueIsF(cLine) ; hbmk[_HBMK_lPIC] := .F.
+         CASE ValueIsT(cLine) ; hbmk[_HBMK_lPIC] := True
+         CASE ValueIsF(cLine) ; hbmk[_HBMK_lPIC] := False
          OTHERWISE ; InvalidOptionValue(hbmk, _PAR_NEW_HBC())
          ENDCASE
 
       CASE Lower(Left(cLine, Len("shareddef="))) == "shareddef="    ; cLine := SubStr(cLine, Len("shareddef=") + 1)
          IF hbmk[_HBMK_lSHARED] == NIL
             DO CASE
-            CASE ValueIsT(cLine) ; hbmk[_HBMK_lSHARED] := .T. ; hbmk[_HBMK_lSTATICFULL] := .F.
-            CASE ValueIsF(cLine) ; hbmk[_HBMK_lSHARED] := .F. ; hbmk[_HBMK_lSTATICFULL] := .F.
+            CASE ValueIsT(cLine) ; hbmk[_HBMK_lSHARED] := True ; hbmk[_HBMK_lSTATICFULL] := False
+            CASE ValueIsF(cLine) ; hbmk[_HBMK_lSHARED] := False ; hbmk[_HBMK_lSTATICFULL] := False
             OTHERWISE ; InvalidOptionValue(hbmk, _PAR_NEW_HBC())
             ENDCASE
          ENDIF
 
       CASE Lower(Left(cLine, Len("shared="))) == "shared="       ; cLine := SubStr(cLine, Len("shared=") + 1)
          DO CASE
-         CASE ValueIsT(cLine) ; hbmk[_HBMK_lSHARED] := .T. ; hbmk[_HBMK_lSTATICFULL] := .F.
-         CASE ValueIsF(cLine) ; hbmk[_HBMK_lSHARED] := .F. ; hbmk[_HBMK_lSTATICFULL] := .F.
+         CASE ValueIsT(cLine) ; hbmk[_HBMK_lSHARED] := True ; hbmk[_HBMK_lSTATICFULL] := False
+         CASE ValueIsF(cLine) ; hbmk[_HBMK_lSHARED] := False ; hbmk[_HBMK_lSTATICFULL] := False
          OTHERWISE ; InvalidOptionValue(hbmk, _PAR_NEW_HBC())
          ENDCASE
 
       CASE Lower(Left(cLine, Len("fullstatic="))) == "fullstatic="   ; cLine := SubStr(cLine, Len("fullstatic=") + 1)
          DO CASE
-         CASE ValueIsT(cLine) ; hbmk[_HBMK_lSHARED] := .F. ; hbmk[_HBMK_lSTATICFULL] := .T.
-         CASE ValueIsF(cLine) ; hbmk[_HBMK_lSHARED] := .F. ; hbmk[_HBMK_lSTATICFULL] := .F.
+         CASE ValueIsT(cLine) ; hbmk[_HBMK_lSHARED] := False ; hbmk[_HBMK_lSTATICFULL] := True
+         CASE ValueIsF(cLine) ; hbmk[_HBMK_lSHARED] := False ; hbmk[_HBMK_lSTATICFULL] := False
          OTHERWISE ; InvalidOptionValue(hbmk, _PAR_NEW_HBC())
          ENDCASE
 
       CASE Lower(Left(cLine, Len("debug="))) == "debug="        ; cLine := SubStr(cLine, Len("debug=") + 1)
          DO CASE
-         CASE ValueIsT(cLine) ; hbmk[_HBMK_lDEBUG] := .T.
-         CASE ValueIsF(cLine) ; hbmk[_HBMK_lDEBUG] := .F.
+         CASE ValueIsT(cLine) ; hbmk[_HBMK_lDEBUG] := True
+         CASE ValueIsF(cLine) ; hbmk[_HBMK_lDEBUG] := False
          OTHERWISE ; InvalidOptionValue(hbmk, _PAR_NEW_HBC())
          ENDCASE
 
       CASE Lower(Left(cLine, Len("optim="))) == "optim="        ; cLine := SubStr(cLine, Len("optim=") + 1)
          DO CASE
-         CASE ValueIsT(cLine) ; hbmk[_HBMK_lOPTIM] := .T.
-         CASE ValueIsF(cLine) ; hbmk[_HBMK_lOPTIM] := .F.
+         CASE ValueIsT(cLine) ; hbmk[_HBMK_lOPTIM] := True
+         CASE ValueIsF(cLine) ; hbmk[_HBMK_lOPTIM] := False
          OTHERWISE ; InvalidOptionValue(hbmk, _PAR_NEW_HBC())
          ENDCASE
 
       CASE Lower(Left(cLine, Len("nulrdd="))) == "nulrdd="       ; cLine := SubStr(cLine, Len("nulrdd=") + 1)
          DO CASE
-         CASE ValueIsT(cLine) ; hbmk[_HBMK_lNULRDD] := .T.
-         CASE ValueIsF(cLine) ; hbmk[_HBMK_lNULRDD] := .F.
+         CASE ValueIsT(cLine) ; hbmk[_HBMK_lNULRDD] := True
+         CASE ValueIsF(cLine) ; hbmk[_HBMK_lNULRDD] := False
          OTHERWISE ; InvalidOptionValue(hbmk, _PAR_NEW_HBC())
          ENDCASE
 
@@ -10208,43 +10208,43 @@ STATIC FUNCTION HBC_ProcessOne(hbmk, cFileName, nNestingLevel)
 
       CASE Lower(Left(cLine, Len("map="))) == "map="          ; cLine := SubStr(cLine, Len("map=") + 1)
          DO CASE
-         CASE ValueIsT(cLine) ; hbmk[_HBMK_lMAP] := .T.
-         CASE ValueIsF(cLine) ; hbmk[_HBMK_lMAP] := .F.
+         CASE ValueIsT(cLine) ; hbmk[_HBMK_lMAP] := True
+         CASE ValueIsF(cLine) ; hbmk[_HBMK_lMAP] := False
          OTHERWISE ; InvalidOptionValue(hbmk, _PAR_NEW_HBC())
          ENDCASE
 
       CASE Lower(Left(cLine, Len("hbcppmm="))) == "hbcppmm="      ; cLine := SubStr(cLine, Len("hbcppmm=") + 1)
          DO CASE
-         CASE ValueIsT(cLine) ; hbmk[_HBMK_lHBCPPMM] := .T.
-         CASE ValueIsF(cLine) ; hbmk[_HBMK_lHBCPPMM] := .F.
+         CASE ValueIsT(cLine) ; hbmk[_HBMK_lHBCPPMM] := True
+         CASE ValueIsF(cLine) ; hbmk[_HBMK_lHBCPPMM] := False
          OTHERWISE ; InvalidOptionValue(hbmk, _PAR_NEW_HBC())
          ENDCASE
 
       CASE Lower(Left(cLine, Len("implib="))) == "implib="       ; cLine := SubStr(cLine, Len("implib=") + 1)
          DO CASE
-         CASE ValueIsT(cLine) ; hbmk[_HBMK_lIMPLIB] := .T.
-         CASE ValueIsF(cLine) ; hbmk[_HBMK_lIMPLIB] := .F.
+         CASE ValueIsT(cLine) ; hbmk[_HBMK_lIMPLIB] := True
+         CASE ValueIsF(cLine) ; hbmk[_HBMK_lIMPLIB] := False
          OTHERWISE ; InvalidOptionValue(hbmk, _PAR_NEW_HBC())
          ENDCASE
 
       CASE Lower(Left(cLine, Len("winuni="))) == "winuni="       ; cLine := SubStr(cLine, Len("winuni=") + 1)
          DO CASE
-         CASE ValueIsT(cLine) ; hbmk[_HBMK_lWINUNI] := .T.
-         CASE ValueIsF(cLine) ; hbmk[_HBMK_lWINUNI] := .F.
+         CASE ValueIsT(cLine) ; hbmk[_HBMK_lWINUNI] := True
+         CASE ValueIsF(cLine) ; hbmk[_HBMK_lWINUNI] := False
          OTHERWISE ; InvalidOptionValue(hbmk, _PAR_NEW_HBC())
          ENDCASE
 
       CASE Lower(Left(cLine, Len("strip="))) == "strip="        ; cLine := SubStr(cLine, Len("strip=") + 1)
          DO CASE
-         CASE ValueIsT(cLine) ; hbmk[_HBMK_lSTRIP] := .T.
-         CASE ValueIsF(cLine) ; hbmk[_HBMK_lSTRIP] := .F.
+         CASE ValueIsT(cLine) ; hbmk[_HBMK_lSTRIP] := True
+         CASE ValueIsF(cLine) ; hbmk[_HBMK_lSTRIP] := False
          OTHERWISE ; InvalidOptionValue(hbmk, _PAR_NEW_HBC())
          ENDCASE
 
       CASE Lower(Left(cLine, Len("cpp="))) == "cpp="          ; cLine := SubStr(cLine, Len("cpp=") + 1)
          DO CASE
-         CASE ValueIsT(cLine)       ; hbmk[_HBMK_lCPP] := .T.
-         CASE ValueIsF(cLine)       ; hbmk[_HBMK_lCPP] := .F.
+         CASE ValueIsT(cLine)       ; hbmk[_HBMK_lCPP] := True
+         CASE ValueIsF(cLine)       ; hbmk[_HBMK_lCPP] := False
          CASE Lower(cLine) == "def" ; hbmk[_HBMK_lCPP] := NIL
          OTHERWISE ; InvalidOptionValue(hbmk, _PAR_NEW_HBC())
          ENDCASE
@@ -10261,8 +10261,8 @@ STATIC FUNCTION HBC_ProcessOne(hbmk, cFileName, nNestingLevel)
 
       CASE Lower(Left(cLine, Len("safe="))) == "safe="         ; cLine := SubStr(cLine, Len("safe=") + 1)
          DO CASE
-         CASE ValueIsT(cLine)        ; hbmk[_HBMK_lHARDEN] := .T.
-         CASE ValueIsF(cLine)        ; hbmk[_HBMK_lHARDEN] := .F.
+         CASE ValueIsT(cLine)        ; hbmk[_HBMK_lHARDEN] := True
+         CASE ValueIsF(cLine)        ; hbmk[_HBMK_lHARDEN] := False
          OTHERWISE ; InvalidOptionValue(hbmk, _PAR_NEW_HBC())
          ENDCASE
 
@@ -10289,15 +10289,15 @@ STATIC FUNCTION HBC_ProcessOne(hbmk, cFileName, nNestingLevel)
 
       CASE Lower(Left(cLine, Len("run="))) == "run="          ; cLine := SubStr(cLine, Len("run=") + 1)
          DO CASE
-         CASE ValueIsT(cLine) ; hbmk[_HBMK_lRUN] := .T.
-         CASE ValueIsF(cLine) ; hbmk[_HBMK_lRUN] := .F.
+         CASE ValueIsT(cLine) ; hbmk[_HBMK_lRUN] := True
+         CASE ValueIsF(cLine) ; hbmk[_HBMK_lRUN] := False
          OTHERWISE ; InvalidOptionValue(hbmk, _PAR_NEW_HBC())
          ENDCASE
 
       CASE Lower(Left(cLine, Len("inc="))) == "inc="          ; cLine := SubStr(cLine, Len("inc=") + 1)
          DO CASE
-         CASE ValueIsT(cLine) ; hbmk[_HBMK_lINC] := .T.
-         CASE ValueIsF(cLine) ; hbmk[_HBMK_lINC] := .F.
+         CASE ValueIsT(cLine) ; hbmk[_HBMK_lINC] := True
+         CASE ValueIsF(cLine) ; hbmk[_HBMK_lINC] := False
          OTHERWISE ; InvalidOptionValue(hbmk, _PAR_NEW_HBC())
          ENDCASE
 
@@ -10365,7 +10365,7 @@ STATIC FUNCTION HBC_ProcessOne(hbmk, cFileName, nNestingLevel)
       CASE Lower(Left(cLine, Len("depkeyhead="))) == "depkeyhead="   ; cLine := SubStr(cLine, Len("depkeyhead=") + 1)
 
          IF dep_split_arg(hbmk, cLine, @cName, @cLine)
-            FOR EACH cItem IN hb_ATokens(cLine,, .T.)
+            FOR EACH cItem IN hb_ATokens(cLine,, True)
                AAddNewNotEmpty(hbmk[_HBMK_hDEP][cName][_HBMKDEP_aKeyHeader], AllTrim(StrTran(MacroProc(hbmk, cItem, cFileName), "\", "/")))
             NEXT
          ENDIF
@@ -10375,8 +10375,8 @@ STATIC FUNCTION HBC_ProcessOne(hbmk, cFileName, nNestingLevel)
          IF dep_split_arg(hbmk, cLine, @cName, @cLine)
             cLine := MacroProc(hbmk, cLine, cFileName)
             DO CASE
-            CASE Lower(cLine) == "yes" ; hbmk[_HBMK_hDEP][cName][_HBMKDEP_lOptional] := .T.
-            CASE Lower(cLine) == "no"  ; hbmk[_HBMK_hDEP][cName][_HBMKDEP_lOptional] := .F.
+            CASE Lower(cLine) == "yes" ; hbmk[_HBMK_hDEP][cName][_HBMKDEP_lOptional] := True
+            CASE Lower(cLine) == "no"  ; hbmk[_HBMK_hDEP][cName][_HBMKDEP_lOptional] := False
             ENDCASE
          ENDIF
 
@@ -10396,7 +10396,7 @@ STATIC FUNCTION HBC_ProcessOne(hbmk, cFileName, nNestingLevel)
       CASE Lower(Left(cLine, Len("depincpath="))) == "depincpath="   ; cLine := SubStr(cLine, Len("depincpath=") + 1)
 
          IF dep_split_arg(hbmk, cLine, @cName, @cLine)
-            FOR EACH cItem IN hb_ATokens(cLine,, .T.)
+            FOR EACH cItem IN hb_ATokens(cLine,, True)
                AAddNewNotEmpty(hbmk[_HBMK_hDEP][cName][_HBMKDEP_aINCPATH], hb_PathNormalize(PathMakeAbsolute(hb_DirSepToOS(MacroProc(hbmk, cItem, cFileName)), hb_FNameDir(cFileName))))
             NEXT
          ENDIF
@@ -10404,7 +10404,7 @@ STATIC FUNCTION HBC_ProcessOne(hbmk, cFileName, nNestingLevel)
       CASE Lower(Left(cLine, Len("depincpathlocal="))) == "depincpathlocal=" ; cLine := SubStr(cLine, Len("depincpathlocal=") + 1)
 
          IF dep_split_arg(hbmk, cLine, @cName, @cLine)
-            FOR EACH cItem IN hb_ATokens(cLine,, .T.)
+            FOR EACH cItem IN hb_ATokens(cLine,, True)
                AAddNewNotEmpty(hbmk[_HBMK_hDEP][cName][_HBMKDEP_aINCPATHLOCAL], hb_PathNormalize(PathMakeAbsolute(hb_DirSepToOS(MacroProc(hbmk, cItem, cFileName)), hb_FNameDir(cFileName))))
             NEXT
          ENDIF
@@ -10412,7 +10412,7 @@ STATIC FUNCTION HBC_ProcessOne(hbmk, cFileName, nNestingLevel)
       CASE Lower(Left(cLine, Len("depimplibs="))) == "depimplibs="   ; cLine := SubStr(cLine, Len("depimplibs=") + 1)
 
          IF dep_split_arg(hbmk, cLine, @cName, @cLine)
-            FOR EACH cItem IN hb_ATokens(cLine,, .T.)
+            FOR EACH cItem IN hb_ATokens(cLine,, True)
                AAddNewNotEmpty(hbmk[_HBMK_hDEP][cName][_HBMKDEP_aIMPLIBSRC], hb_DirSepToOS(MacroProc(hbmk, cItem, cFileName)))
             NEXT
          ENDIF
@@ -10500,7 +10500,7 @@ STATIC FUNCTION ValueIsT(cString)
 
 #ifdef HB_LEGACY_LEVEL4 // cleanup surrounding code after removing this
    IF cString == "1"
-      RETURN .T.
+      RETURN True
    ENDIF
 #endif
 
@@ -10512,7 +10512,7 @@ STATIC FUNCTION ValueIsF(cString)
 
 #ifdef HB_LEGACY_LEVEL4 // cleanup surrounding code after removing this
    IF cString == "0"
-      RETURN .T.
+      RETURN True
    ENDIF
 #endif
 
@@ -10586,7 +10586,7 @@ STATIC FUNCTION HBM_Load(hbmk, aParams, cFileName, nNestingLevel, lProcHBP, cPar
 
       FOR EACH cLine IN hb_ATokens(cFile, _CHR_EOL)
          IF !( Left(cLine, 1) == "#" )
-            FOR EACH cParam IN hb_ATokens(cLine,, .T.)
+            FOR EACH cParam IN hb_ATokens(cLine,, True)
                cParam := StrStripQuote(cParam)
 
                IF !Empty(cParam)
@@ -10601,7 +10601,7 @@ STATIC FUNCTION HBM_Load(hbmk, aParams, cFileName, nNestingLevel, lProcHBP, cPar
                            cParam := hb_FNameExtSet(cParam, ".hbm")
                         ENDIF
                         // TODO: Modify '@script.ext' (@ prefixes) inclusion to not inherit path from parent
-                        nResult := HBM_Load(hbmk, aParams, PathMakeAbsolute(hb_DirSepToOS(cParam), cFileName), nNestingLevel + 1, .T., cFileName) // Load parameters from script file
+                        nResult := HBM_Load(hbmk, aParams, PathMakeAbsolute(hb_DirSepToOS(cParam), cFileName), nNestingLevel + 1, True, cFileName) // Load parameters from script file
                         IF nResult != _EXIT_OK .AND. ;
                            nResult != _EXIT_STOP
                            RETURN nResult
@@ -10612,7 +10612,7 @@ STATIC FUNCTION HBM_Load(hbmk, aParams, cFileName, nNestingLevel, lProcHBP, cPar
                   CASE !Left(cParam, 1) == "-" .AND. ;
                        Lower(hb_FNameExt(cParam)) == ".hbm"
                      IF nNestingLevel < _HBMK_NEST_MAX
-                        nResult := HBM_Load(hbmk, aParams, PathMakeAbsolute(hb_DirSepToOS(cParam), cFileName), nNestingLevel + 1, .T., cFileName) // Load parameters from script file
+                        nResult := HBM_Load(hbmk, aParams, PathMakeAbsolute(hb_DirSepToOS(cParam), cFileName), nNestingLevel + 1, True, cFileName) // Load parameters from script file
                         IF nResult != _EXIT_OK .AND. ;
                            nResult != _EXIT_STOP
                            RETURN nResult
@@ -10628,16 +10628,16 @@ STATIC FUNCTION HBM_Load(hbmk, aParams, cFileName, nNestingLevel, lProcHBP, cPar
 
                            // search for .hbp files in macro libpaths
                            IF hbmk_hb_FileExists(cHBP)
-                              lFound := .T.
+                              lFound := True
                            ELSE
-                              lFound := .F.
+                              lFound := False
                               FOR EACH tmp IN hbmk[_HBMK_aLIBPATH]
                                  IF ( _MACRO_LATE_PREFIX + _MACRO_OPEN ) $ tmp .AND. hbmk_hb_FileExists(hb_DirSepAdd(hb_DirSepToOS(MacroProc(hbmk, tmp, cHBP, _MACRO_LATE_PREFIX))) + hb_FNameNameExt(cHBP))
                                     cHBP := hb_DirSepAdd(hb_DirSepToOS(MacroProc(hbmk, tmp, cHBP, _MACRO_LATE_PREFIX))) + hb_FNameNameExt(cHBP)
                                     IF hbmk[_HBMK_lInfo]
                                        _hbmk_OutStd(hbmk, hb_StrFormat(I_("Found project reference on library search path: %1$s" ), cHBP))
                                     ENDIF
-                                    lFound := .T.
+                                    lFound := True
                                     EXIT
                                  ENDIF
                               NEXT
@@ -10697,7 +10697,7 @@ STATIC FUNCTION ArchCompFilter(hbmk, cItem, cFileName)
    LOCAL tmp
 
    nEnd := 1
-   WHILE .T.
+   WHILE True
       IF ( nStart := hb_At(_MACRO_OPEN, cItem, nEnd) ) == 0
          EXIT
       ENDIF
@@ -10723,7 +10723,7 @@ STATIC FUNCTION ArchCompFilter(hbmk, cItem, cFileName)
          cKeyword := ""
          cValue := NIL
          cOperator := ""
-         lSkipQuote := .F.
+         lSkipQuote := False
 
          FOR nPos := 1 TO Len(cFilterSrc) // USE_FOREACH_ON_STRINGS
             cChar := SubStr(cFilterSrc, nPos, 1)
@@ -10734,7 +10734,7 @@ STATIC FUNCTION ArchCompFilter(hbmk, cItem, cFileName)
                ELSEIF cChar $ "=<>" .AND. SubStr(cFilterSrc, nPos + 1, 1) == "'"
                   cOperator := cChar
                   cValue := ""
-                  lSkipQuote := .T.
+                  lSkipQuote := True
                ELSE
                   IF !Empty(cKeyword)
                      cFilterHarb += StrTran(cExpr, "%1", cKeyword) + cChar
@@ -10746,7 +10746,7 @@ STATIC FUNCTION ArchCompFilter(hbmk, cItem, cFileName)
             ELSE
                IF !cChar == "'" .OR. lSkipQuote
                   IF lSkipQuote
-                     lSkipQuote := .F.
+                     lSkipQuote := False
                   ELSE
                      cValue += cChar
                   ENDIF
@@ -10977,13 +10977,13 @@ STATIC FUNCTION IsValidHarbourID(cName)
    IF HB_ISFIRSTIDCHAR(Left(cName, 1))
       FOR EACH c IN SubStr(cName, 2)
          IF !HB_ISNEXTIDCHAR(c)
-            RETURN .F.
+            RETURN False
          ENDIF
       NEXT
-      RETURN .T.
+      RETURN True
    ENDIF
 
-   RETURN .F.
+   RETURN False
 
 STATIC FUNCTION FuncNameEncode(cName)
 
@@ -11198,8 +11198,8 @@ STATIC PROCEDURE PlatformPRGFlags(hbmk, aOPTPRG)
       // Delete macros present in both lists
       FOR EACH cMacro IN aUn DESCEND
          IF ( nPos := AScan(aDf, {|tmp|tmp == cMacro}) ) > 0
-            hb_ADel(aUn, cMacro:__enumIndex(), .T.)
-            hb_ADel(aDf, nPos, .T.)
+            hb_ADel(aUn, cMacro:__enumIndex(), True)
+            hb_ADel(aDf, nPos, True)
          ENDIF
       NEXT
 
@@ -11260,7 +11260,7 @@ STATIC PROCEDURE rtlnk_libtrans(aLibList)
       IF Upper(cLib) $ s_hTrans
          cLib := s_hTrans[Upper(cLib)]
          IF cLib == NIL
-            hb_ADel(aLibList, cLib:__enumIndex(), .T.)
+            hb_ADel(aLibList, cLib:__enumIndex(), True)
          ENDIF
       ENDIF
    NEXT
@@ -11300,7 +11300,7 @@ STATIC PROCEDURE rtlnk_filetrans(aFileList)
       IF Upper(cFile) $ s_hTrans
          cFile := s_hTrans[Upper(cFile)]
          IF cFile == NIL
-            hb_ADel(aFileList, cFile:__enumIndex(), .T.)
+            hb_ADel(aFileList, cFile:__enumIndex(), True)
          ENDIF
       ENDIF
    NEXT
@@ -11421,10 +11421,10 @@ STATIC FUNCTION rtlnk_process(hbmk, cCommands, cFileOut, aFileList, aLibList, aL
                cCommands := rtlnk_read(@cWord, aPrevFiles)
                IF cCommands == NIL
                   _hbmk_OutErr(hbmk, hb_StrFormat(I_("Error: Cannot open file: %1$s"), cWord))
-                  RETURN .F.
+                  RETURN False
                ENDIF
                IF !rtlnk_process(hbmk, cCommands, @cFileOut, @aFileList, @aLibList, @aLibPath, aPrevFiles)
-                  RETURN .F.
+                  RETURN False
                ENDIF
             OTHERWISE
                cWord := Upper(cWord)
@@ -11449,10 +11449,10 @@ STATIC FUNCTION rtlnk_process(hbmk, cCommands, cFileOut, aFileList, aLibList, aL
                      _hbmk_OutStd(hbmk, hb_StrFormat(I_("Blinker ECHO: %1$s"), SubStr(cLine, 6)))
                      EXIT
                   CASE LEFTEQUAL("MAP", cWord)
-                     hbmk[_HBMK_lMAP] := .T.
+                     hbmk[_HBMK_lMAP] := True
                      EXIT
                   CASE LEFTEQUAL("NOBELL", cWord)
-                     hbmk[_HBMK_lBEEP] := .F.
+                     hbmk[_HBMK_lBEEP] := False
                      EXIT
                   OTHERWISE // TODO: add other Blinker commands
                   ENDCASE
@@ -11462,7 +11462,7 @@ STATIC FUNCTION rtlnk_process(hbmk, cCommands, cFileOut, aFileList, aLibList, aL
       ENDIF
    NEXT
 
-   RETURN .T.
+   RETURN True
 
 // .po generation
 
@@ -11583,11 +11583,11 @@ STATIC PROCEDURE MakeHBL(hbmk, cHBL)
       FOR EACH cLNG IN iif(Empty(hbmk[_HBMK_aLNG]) .OR. !( _LNG_MARKER $ cHBL ), { _LNG_MARKER }, hbmk[_HBMK_aLNG])
          tLNG := NIL
          hb_FGetDateTime(StrTran(cHBL, _LNG_MARKER, cLNG), @tLNG)
-         lUpdateNeeded := .F.
+         lUpdateNeeded := False
          aPO_TO_DO := {}
          FOR EACH cPO IN hbmk[_HBMK_aPO]
             IF tLNG == NIL .OR. (hb_FGetDateTime(StrTran(cPO, _LNG_MARKER, cLNG), @tPO) .AND. tPO > tLNG)
-               lUpdateNeeded := .T.
+               lUpdateNeeded := True
             ENDIF
             AAdd(aPO_TO_DO, StrTran(cPO, _LNG_MARKER, cLNG))
          NEXT
@@ -11671,7 +11671,7 @@ STATIC FUNCTION LoadPOTFilesAsHash(hbmk, aFiles)
 STATIC PROCEDURE POTMerge(hbmk, aFiles, cFileBase, cFileOut)
 
    LOCAL cErrorMsg
-   LOCAL aTrans := LoadPOTFiles(hbmk, aFiles, cFileBase, .T.)
+   LOCAL aTrans := LoadPOTFiles(hbmk, aFiles, cFileBase, True)
 
    IF aTrans != NIL
       IF !__i18n_potArraySave(cFileOut, aTrans, @cErrorMsg, !hbmk[_HBMK_lMINIPO], !hbmk[_HBMK_lMINIPO])
@@ -11688,7 +11688,7 @@ STATIC PROCEDURE AutoTrans(hbmk, cFileIn, aFiles, cFileOut)
 
    IF hTrans != NIL
       IF !__i18n_potArraySave(cFileOut, ;
-             __i18n_potArrayTrans(LoadPOTFiles(hbmk, {}, cFileIn, .F.), ;
+             __i18n_potArrayTrans(LoadPOTFiles(hbmk, {}, cFileIn, False), ;
                                   hTrans), @cErrorMsg, !hbmk[_HBMK_lMINIPO], !hbmk[_HBMK_lMINIPO])
          _hbmk_OutErr(hbmk, hb_StrFormat(I_("Error: %1$s"), cErrorMsg))
       ENDIF
@@ -11700,14 +11700,14 @@ STATIC FUNCTION GenHBL(hbmk, aFiles, cFileOut, lEmpty)
 
    LOCAL cHBLBody
    LOCAL pI18N
-   LOCAL aTrans := LoadPOTFiles(hbmk, aFiles, NIL, .F.)
-   LOCAL lRetVal := .F.
+   LOCAL aTrans := LoadPOTFiles(hbmk, aFiles, NIL, False)
+   LOCAL lRetVal := False
 
    IF HB_ISARRAY(aTrans)
       pI18N := __i18n_hashTable(__i18n_potArrayToHash(aTrans, lEmpty))
       cHBLBody := hb_i18n_SaveTable(pI18N)
       IF hb_MemoWrit(cFileOut, cHBLBody)
-         lRetVal := .T.
+         lRetVal := True
       ELSE
          _hbmk_OutErr(hbmk, hb_StrFormat(I_("Error: Cannot create file: %1$s"), cFileOut))
       ENDIF
@@ -11752,11 +11752,11 @@ STATIC FUNCTION IsCOFFLib(cFileName)
       FRead(fhnd, @cBuffer, hb_BLen(cBuffer))
       FClose(fhnd)
       IF cBuffer == _COFF_LIB_SIGNATURE
-         RETURN .T.
+         RETURN True
       ENDIF
    ENDIF
 
-   RETURN .F.
+   RETURN False
 
 #define _OMF_LIB_SIGNATURE hb_BChar(0xF0)
 
@@ -11770,11 +11770,11 @@ STATIC FUNCTION IsOMFLib(cFileName)
       FRead(fhnd, @cBuffer, hb_BLen(cBuffer))
       FClose(fhnd)
       IF cBuffer == _OMF_LIB_SIGNATURE
-         RETURN .T.
+         RETURN True
       ENDIF
    ENDIF
 
-   RETURN .F.
+   RETURN False
 
 STATIC FUNCTION win_implib_coff(hbmk, cSourceDLL, cTargetLib)
 
@@ -12201,7 +12201,7 @@ FUNCTION hbmk_KEYW(hbmk, cFileName, cKeyword, cValue, cOperator)
 
    IF cKeyword == hbmk[_HBMK_cPLAT] .OR. ;
       cKeyword == hbmk[_HBMK_cCOMP]
-      RETURN .T.
+      RETURN True
    ENDIF
 
    SWITCH cKeyword
@@ -12231,11 +12231,11 @@ FUNCTION hbmk_KEYW(hbmk, cFileName, cKeyword, cValue, cOperator)
    ENDSWITCH
 
    IF cKeyword == hbmk_CPU(hbmk)
-      RETURN .T.
+      RETURN True
    ENDIF
 
    IF cKeyword == hbmk_TARGETTYPE(hbmk)
-      RETURN .T.
+      RETURN True
    ENDIF
 
    IF !HBMK_IS_IN(cKeyword, ;
@@ -12266,15 +12266,15 @@ FUNCTION hbmk_KEYW(hbmk, cFileName, cKeyword, cValue, cOperator)
          CASE "<" ; RETURN Lower(tmp) < Lower(cValue)
          ENDSWITCH
       ELSEIF !Empty(tmp) .AND. !tmp == "0" .AND. !Lower(tmp) == "no"
-         RETURN .T.
+         RETURN True
       ENDIF
    ENDIF
 
-   RETURN .F.
+   RETURN False
 
 STATIC PROCEDURE ParseCOMPPLATCPU(hbmk, cString, nMainTarget)
 
-   LOCAL aToken := hb_ATokens(Lower(cString), "/", .T., .T.)
+   LOCAL aToken := hb_ATokens(Lower(cString), "/", True, True)
    LOCAL cToken
 
    IF Len(aToken) == 1
@@ -12390,8 +12390,8 @@ STATIC FUNCTION hbmk_hb_processRunCatch(cCommand, /* @ */ cStdOutErr)
 
    RETURN nExitCode
 
-/* lGenericFind == .F.: advise missing libs
-   lGenericFind == .T.: generic function finder (supports core functions and partial matches, different output) */
+/* lGenericFind == False: advise missing libs
+   lGenericFind == True: generic function finder (supports core functions and partial matches, different output) */
 STATIC PROCEDURE ShowFunctionProviders(hbmk, aFunction, lGenericFind)
 
    LOCAL hAll := GetListOfFunctionsKnown(hbmk, lGenericFind)
@@ -12415,21 +12415,21 @@ STATIC PROCEDURE ShowFunctionProviders(hbmk, aFunction, lGenericFind)
       }
 
    FOR EACH cFunction IN aFunction DESCEND
-      lFound := .F.
+      lFound := False
       IF ( tmp := hb_HPos(hAll, cFunction) ) > 0
          Eval(bAdd, hb_HKeyAt(hAll, tmp)  /* Get the function name in original .hbx casing */)
-         lFound := .T.
+         lFound := True
       ENDIF
       IF lGenericFind
          FOR EACH tmp1 IN hAll
             IF hb_WildMatchI("*" + cFunction + "*", tmp1:__enumKey())
                Eval(bAdd, tmp1:__enumKey())
-               lFound := .T.
+               lFound := True
             ENDIF
          NEXT
       ENDIF
       IF lFound
-         hb_ADel(aFunction, cFunction:__enumIndex(), .T.)
+         hb_ADel(aFunction, cFunction:__enumIndex(), True)
       ENDIF
    NEXT
 
@@ -12478,10 +12478,10 @@ STATIC FUNCTION LibReferenceToOption(hbmk, cLib)
    DO CASE
    CASE cLib == "(hbcore)"
       cLib := I_("Harbour core")
-      lInstalled := .T.
+      lInstalled := True
    CASE Left(cLib, 1) == "("
       cLib := "-l" + SubStr(cLib, 2, Len(cLib) - 2)
-      lInstalled := .T.
+      lInstalled := True
    OTHERWISE
       lInstalled := hb_FileExists(hb_DirSepAdd(hbmk[_HBMK_cHB_INSTALL_PFX]) + hb_FNameExtSet(hb_DirSepToOS(cLib), ".hbc"))
       // detect autofind libs
@@ -12512,10 +12512,10 @@ STATIC FUNCTION ExtractHarbourSymbols(cString)
 
    LOCAL cOldCP := hb_cdpSelect("EN")
 
-   IF !Empty(pRegex := hb_regexComp(R_( "HB_FUN_([A-Z_][A-Z_0-9]*)" ), .T., .T.))
+   IF !Empty(pRegex := hb_regexComp(R_( "HB_FUN_([A-Z_][A-Z_0-9]*)" ), True, True))
       FOR EACH cLine IN hb_ATokens(StrTran(cString, Chr(13), Chr(10)), Chr(10))
          IF AScan(sc_aException, {|tmp|tmp $ Lower(cLine)}) == 0
-            FOR EACH tmp IN hb_regexAll(pRegex, cLine,,,,, .T.)
+            FOR EACH tmp IN hb_regexAll(pRegex, cLine,,,,, True)
                AAddNew(aList, tmp[2])
             NEXT
          ENDIF
@@ -12531,7 +12531,7 @@ STATIC FUNCTION GetListOfFunctionsKnown(hbmk, lIncludeCore)
    LOCAL hAll := {=>}
    LOCAL aFile
 
-   hb_HCaseMatch(hAll, .F.)
+   hb_HCaseMatch(hAll, False)
 
    FOR EACH aFile IN Directory(hb_DirBase() + "*.hbr")
       // FIXME: To handle function names present in multiple containers
@@ -12580,8 +12580,8 @@ STATIC PROCEDURE GetListOfFunctionsKnownLoadHBX(cFileName, cRoot, hAll, cName)
          R_( "^DYNAMIC ([a-zA-Z0-9_]*)$" ), ;
          R_( "ANNOUNCE ([a-zA-Z0-9_]*)$" ) }
 
-         IF !Empty(pRegex := hb_regexComp(cFilter, .T., .T.))
-            FOR EACH tmp IN hb_regexAll(pRegex, StrTran(cFile, Chr(13)),,,,, .T.)
+         IF !Empty(pRegex := hb_regexComp(cFilter, True, True))
+            FOR EACH tmp IN hb_regexAll(pRegex, StrTran(cFile, Chr(13)),,,,, True)
                IF tmp[2] $ hAll
                   hAll[tmp[2]] += "," + cName
                ELSE
@@ -12600,10 +12600,10 @@ STATIC FUNCTION mk_extern(hbmk, cInputName, cBin_LibHBX, cOpt_LibHBX, cLibHBX_Re
 
    IF ( aExtern := __hb_extern_get_list(hbmk, cInputName, cBin_LibHBX, cOpt_LibHBX, cLibHBX_Regex) ) != NIL
       __hb_extern_gen(hbmk, aExtern, cOutputName)
-      RETURN .T.
+      RETURN True
    ENDIF
 
-   RETURN .F.
+   RETURN False
 
 STATIC FUNCTION __hb_extern_get_list(hbmk, cInputName, cBin_LibHBX, cOpt_LibHBX, cLibHBX_Regex)
 
@@ -12635,8 +12635,8 @@ STATIC FUNCTION __hb_extern_get_list(hbmk, cInputName, cBin_LibHBX, cOpt_LibHBX,
             IF !Empty(cTempFile)
                cStdOut := MemoRead(cTempFile)
             ENDIF
-            IF !Empty(pRegex := hb_regexComp(cLibHBX_Regex, .T., .T.))
-               aResult := hb_regexAll(pRegex, StrTran(cStdOut, Chr(13)),,,,, .T.)
+            IF !Empty(pRegex := hb_regexComp(cLibHBX_Regex, True, True))
+               aResult := hb_regexAll(pRegex, StrTran(cStdOut, Chr(13)),,,,, True)
                aExtern := {}
                hExtern := {=>}
                FOR EACH tmp IN aResult
@@ -12677,18 +12677,18 @@ STATIC PROCEDURE __hb_extern_get_exception_list(cInputName, /* @ */ aInclude, /*
    hDynamic := {=>}
 
    IF !Empty(cFile := MemoRead(cInputName))
-      IF !Empty(pRegex := hb_regexComp(R_( "[\s]" + _HB_FUNC_INCLUDE_ + "[\s]([a-zA-Z0-9_].[^ \t\n\r]*)" ), .T., .T.))
-         FOR EACH tmp IN hb_regexAll(pRegex, StrTran(cFile, Chr(13)),,,,, .T.)
+      IF !Empty(pRegex := hb_regexComp(R_( "[\s]" + _HB_FUNC_INCLUDE_ + "[\s]([a-zA-Z0-9_].[^ \t\n\r]*)" ), True, True))
+         FOR EACH tmp IN hb_regexAll(pRegex, StrTran(cFile, Chr(13)),,,,, True)
             AAdd(aInclude, tmp[2])
          NEXT
       ENDIF
-      IF !Empty(pRegex := hb_regexComp(R_( "[\s]" + _HB_FUNC_EXCLUDE_ + "[\s]([a-zA-Z0-9_].[^ \t\n\r]*)" ), .T., .T.))
-         FOR EACH tmp IN hb_regexAll(pRegex, StrTran(cFile, Chr(13)),,,,, .T.)
+      IF !Empty(pRegex := hb_regexComp(R_( "[\s]" + _HB_FUNC_EXCLUDE_ + "[\s]([a-zA-Z0-9_].[^ \t\n\r]*)" ), True, True))
+         FOR EACH tmp IN hb_regexAll(pRegex, StrTran(cFile, Chr(13)),,,,, True)
             AAdd(aExclude, tmp[2])
          NEXT
       ENDIF
-      IF !Empty(pRegex := hb_regexComp(R_( "^DYNAMIC ([a-zA-Z0-9_]*)$" ), .T., .T.))
-         FOR EACH tmp IN hb_regexAll(pRegex, StrTran(cFile, Chr(13)),,,,, .T.)
+      IF !Empty(pRegex := hb_regexComp(R_( "^DYNAMIC ([a-zA-Z0-9_]*)$" ), True, True))
+         FOR EACH tmp IN hb_regexAll(pRegex, StrTran(cFile, Chr(13)),,,,, True)
             hDynamic[Upper(tmp[2])] := tmp[2]
          NEXT
       ENDIF
@@ -12771,15 +12771,15 @@ STATIC FUNCTION __hb_extern_gen(hbmk, aFuncList, cOutputName)
    ELSE
       aExtern := {}
       FOR EACH tmp IN aFuncList
-         IF AScan(aInclude, {|flt|hb_WildMatchI(flt, tmp, .T.)}) > 0
+         IF AScan(aInclude, {|flt|hb_WildMatchI(flt, tmp, True)}) > 0
             AAdd(aExtern, tmp)
          ENDIF
       NEXT
    ENDIF
    FOR EACH tmp IN aExtern
-      IF !hb_WildMatch("HB_GT_*_DEFAULT", tmp, .T.) .AND. ;
-         !hb_WildMatch(_HB_SELF_PREFIX + "*" + _HB_SELF_SUFFIX, tmp, .T.) .AND. ;
-         AScan(aExclude, {|flt|hb_WildMatchI(flt, tmp, .T.)}) == 0
+      IF !hb_WildMatch("HB_GT_*_DEFAULT", tmp, True) .AND. ;
+         !hb_WildMatch(_HB_SELF_PREFIX + "*" + _HB_SELF_SUFFIX, tmp, True) .AND. ;
+         AScan(aExclude, {|flt|hb_WildMatchI(flt, tmp, True)}) == 0
          cExtern += "DYNAMIC " + hb_HGetDef(hDynamic, tmp, tmp) + hb_eol()
       ENDIF
    NEXT
@@ -12794,7 +12794,7 @@ STATIC FUNCTION __hb_extern_gen(hbmk, aFuncList, cOutputName)
 
    // Do not touch the file if the content is unchanged
    IF hb_MemoRead(cOutputName) == cExtern
-      RETURN .T.
+      RETURN True
    ENDIF
 
    IF hbmk[_HBMK_lInfo]
@@ -12802,12 +12802,12 @@ STATIC FUNCTION __hb_extern_gen(hbmk, aFuncList, cOutputName)
    ENDIF
 
    IF hb_MemoWrit(cOutputName, cExtern)
-      RETURN .T.
+      RETURN True
    ENDIF
 
    _hbmk_OutErr(hbmk, I_("Error: Updating extern header."))
 
-   RETURN .F.
+   RETURN False
 
 /* TODO: Consider dropping all embedded headers, now that the runner
          "knows" where Harbour headers reside on disk. */
@@ -12906,7 +12906,7 @@ STATIC FUNCTION hbmk_CoreHeaderFiles()
       ADD HEADER TO t_hHeaders FILE "simpleio.ch"
 #endif
 
-      hb_HCaseMatch(t_hHeaders, .T.)
+      hb_HCaseMatch(t_hHeaders, True)
    ENDIF
 
 #endif
@@ -12938,10 +12938,10 @@ STATIC FUNCTION hbsh()
       t_hbsh[_HBSH_hCHCORE]          := {=>}
       t_hbsh[_HBSH_nCol]             := 0
       t_hbsh[_HBSH_aHistory]         := {}
-      t_hbsh[_HBSH_lPreserveHistory] := .T.
-      t_hbsh[_HBSH_lWasLoad]         := .F.
-      t_hbsh[_HBSH_lInteractive]     := .T.
-      t_hbsh[_HBSH_lClipperComp]     := .F.
+      t_hbsh[_HBSH_lPreserveHistory] := True
+      t_hbsh[_HBSH_lWasLoad]         := False
+      t_hbsh[_HBSH_lInteractive]     := True
+      t_hbsh[_HBSH_lClipperComp]     := False
    ENDIF
 
    RETURN t_hbsh
@@ -12976,7 +12976,7 @@ STATIC PROCEDURE __hbshell(cFile, ...)
 
    // Init
 
-   hbmk := hbsh[_HBSH_hbmk] := hbmk_new(.T.)
+   hbmk := hbsh[_HBSH_hbmk] := hbmk_new(True)
 
    // Set CP and language
 
@@ -12994,7 +12994,7 @@ STATIC PROCEDURE __hbshell(cFile, ...)
 
          SetUILang(hbmk, GetUILang())
          ShowHeader(hbmk)
-         ShowHelp(hbmk, .T.)
+         ShowHelp(hbmk, True)
          RETURN
 
       CASE cParamL == "-longhelp" .OR. cParamL == "--longhelp" .OR. ;
@@ -13002,7 +13002,7 @@ STATIC PROCEDURE __hbshell(cFile, ...)
 
          SetUILang(hbmk, GetUILang())
          ShowHeader(hbmk)
-         ShowHelp(hbmk, .T., .T.)
+         ShowHelp(hbmk, True, True)
          RETURN
 
       CASE cParamL == "-viewhelp" .OR. cParamL == "--viewhelp" .OR. ;
@@ -13012,7 +13012,7 @@ STATIC PROCEDURE __hbshell(cFile, ...)
          hbmk[_HBMK_bOut] := {|cText|FWrite(tmp, StrTran(cText, e"\n", hb_eol()))}
 
          ShowHeader(hbmk)
-         ShowHelp(hbmk, .T., .T.)
+         ShowHelp(hbmk, True, True)
 
          FClose(tmp)
          hb_run(LaunchCommand(tmp1))
@@ -13023,11 +13023,11 @@ STATIC PROCEDURE __hbshell(cFile, ...)
 
       CASE cParamL == "-longhelpmd" .OR. cParamL == "--longhelpmd"
 
-         hbmk[_HBMK_lMarkdown] := .T.
+         hbmk[_HBMK_lMarkdown] := True
 
          SetUILang(hbmk, GetUILang())
          ShowHeader(hbmk)
-         ShowHelp(hbmk, .T., .T.)
+         ShowHelp(hbmk, True, True)
          RETURN
 
       ENDCASE
@@ -13036,7 +13036,7 @@ STATIC PROCEDURE __hbshell(cFile, ...)
    // Detect Harbour dir layout
 
    hbmk_init_stage2(hbmk)
-   IF !hbmk_harbour_dirlayout_detect(hbmk, .T.)
+   IF !hbmk_harbour_dirlayout_detect(hbmk, True)
       IF __hbshell_CanLoadDyn()
          _hbmk_OutErr(hbmk, I_(e"Warning: Failed to detect Harbour.\nRun this tool from its original location inside the Harbour installation."))
       ENDIF
@@ -13091,7 +13091,7 @@ STATIC PROCEDURE __hbshell(cFile, ...)
       SWITCH cExt
       CASE ".hb"
 
-         hbsh[_HBSH_lInteractive] := .F.
+         hbsh[_HBSH_lInteractive] := False
 
          /* NOTE: Assumptions:
                   - one dynamic lib belongs to one .hbc file (true for dynamic builds in contrib)
@@ -13122,13 +13122,13 @@ STATIC PROCEDURE __hbshell(cFile, ...)
             AAdd(aOPTPRG, "-b")
          ENDIF
 
-         hbmk[_HBMK_lDumpInfo] := .T.  // trick to suppress output from HBC_Find() call
+         hbmk[_HBMK_lDumpInfo] := True  // trick to suppress output from HBC_Find() call
          FOR EACH tmp IN aExtension
             IF !Empty(cVersion := HBC_Find(hbmk, hb_FNameExtSet(tmp, ".hbc")))
                AAddNew(aOPTPRG, "-D" + hb_StrFormat(_HBMK_HAS_TPL_HBC, StrToDefine(tmp)) + "=" + cVersion)
             ENDIF
          NEXT
-         hbmk[_HBMK_lDumpInfo] := .F.
+         hbmk[_HBMK_lDumpInfo] := False
 
          FOR EACH tmp IN hbmk[_HBMK_aINCPATH]
             AAdd(aOPTPRG, "-i" + tmp)
@@ -13157,11 +13157,11 @@ STATIC PROCEDURE __hbshell(cFile, ...)
          ENDIF
 
       CASE ".hrb"
-         hbsh[_HBSH_lInteractive] := .F.
+         hbsh[_HBSH_lInteractive] := False
          __hbshell_ext_init(aExtension)
          hHRB := hb_hrbLoad(cFile)
          hbshell_gtSelect(__hbshell_detect_GT(hHRB))
-         hb_argShift(.T.)
+         hb_argShift(True)
          hb_hrbDo(hHRB, ...)
          EXIT
       CASE ".dbf"
@@ -13201,7 +13201,7 @@ STATIC FUNCTION __hbshell_ConfigDir(lForDocOutput)
    /* It will form the output so that it does not contain
       configuration specific (potentially sensitive)
       information by using generic term. */
-   hb_default(@lForDocOutput, .F.)
+   hb_default(@lForDocOutput, False)
 
    IF Empty(GetEnv(_OSCONFDIR_ENV_))
       IF lForDocOutput
@@ -13239,7 +13239,7 @@ STATIC PROCEDURE __hbshell_LoadExtFromString(aExtension, cString)
 
    LOCAL cItem
 
-   FOR EACH cItem IN hb_ATokens(cString,, .T.)
+   FOR EACH cItem IN hb_ATokens(cString,, True)
       IF !Empty(cItem)
          AAdd(aExtension, cItem)
       ENDIF
@@ -13254,7 +13254,7 @@ STATIC PROCEDURE __hbshell_LoadExtFromSource(aExtension, cFileName)
    LOCAL tmp
 
    tmp := hb_cdpSelect("EN")
-   pRegex := hb_regexComp(_HBMK_REGEX_REQUIRE, .F. /* lCaseSensitive */, .T. /* lNewLine */)
+   pRegex := hb_regexComp(_HBMK_REGEX_REQUIRE, False /* lCaseSensitive */, True /* lNewLine */)
    hb_cdpSelect(tmp)
 
    IF !Empty(pRegex)
@@ -13262,7 +13262,7 @@ STATIC PROCEDURE __hbshell_LoadExtFromSource(aExtension, cFileName)
                                   /* lCaseSensitive */, ;
                                   /* lNewLine */, NIL, ;
                                   /* nGetMatch */, ;
-                                  .T. /* lOnlyMatch */)
+                                  True /* lOnlyMatch */)
          AAdd(aExtension, SubStr(tmp[2], 2, Len(tmp[2]) - 2))
       NEXT
    ENDIF
@@ -13350,7 +13350,7 @@ FUNCTION hbshell_ext_load(cName)
                         _hbmk_OutErr(hbsh[_HBSH_hbmk], hb_StrFormat(I_("Error loading '%1$s' (%2$s)."), cName, cFileName))
                      ELSE
                         hbsh[_HBSH_hLibExt][cName] := hLib
-                        RETURN .T.
+                        RETURN True
                      ENDIF
                   ENDIF
                ENDIF
@@ -13361,7 +13361,7 @@ FUNCTION hbshell_ext_load(cName)
       ENDIF
    ENDIF
 
-   RETURN .F.
+   RETURN False
 
 FUNCTION hbshell_ext_unload(cName)
 
@@ -13372,10 +13372,10 @@ FUNCTION hbshell_ext_unload(cName)
       hb_HDel(hbsh[_HBSH_hCH], cName)
       hb_HDel(hbsh[_HBSH_hOPTPRG], cName)
       hb_HDel(hbsh[_HBSH_hLibExt], cName)
-      RETURN .T.
+      RETURN True
    ENDIF
 
-   RETURN .F.
+   RETURN False
 
 FUNCTION hbshell_ext_get_list()
 
@@ -13424,11 +13424,11 @@ STATIC FUNCTION __command(context, cCommand)
       aCommand := hb_ATokens(cCommand, " ")
       IF !Empty(aCommand) .AND. ( nPos := hb_HPos(context[2], Lower(aCommand[1])) ) > 0
          Eval(hb_HValueAt(context[2], nPos)[3], context, cCommand)
-         RETURN .T.
+         RETURN True
       ENDIF
    ENDIF
 
-   RETURN .F.
+   RETURN False
 
 // Commands
 
@@ -13556,16 +13556,16 @@ STATIC FUNCTION __hbshell_plugins_command(plugins, cCommand, cDomain)
    FOR EACH plugin IN plugins
       IF Left(cCommand, Len(plugin[_PLUGIN_cID]) + 1) == plugin[_PLUGIN_cID] + "."
          IF Eval(plugin[_PLUGIN_hMethods]["cmd"], plugin[_PLUGIN_ctx], SubStr(cCommand, Len(plugin[_PLUGIN_cID]) + 2))
-            RETURN .T.
+            RETURN True
          ENDIF
       ELSEIF cDomain == plugin[_PLUGIN_cID]
          IF Eval(plugin[_PLUGIN_hMethods]["cmd"], plugin[_PLUGIN_ctx], cCommand)
-            RETURN .T.
+            RETURN True
          ENDIF
       ENDIF
    NEXT
 
-   RETURN .F.
+   RETURN False
 
 STATIC FUNCTION __hbshell_plugins_valid_id(plugins, cID)
 
@@ -13573,11 +13573,11 @@ STATIC FUNCTION __hbshell_plugins_valid_id(plugins, cID)
 
    FOR EACH plugin IN plugins
       IF plugin[_PLUGIN_cID] == cID
-         RETURN .T.
+         RETURN True
       ENDIF
    NEXT
 
-   RETURN .F.
+   RETURN False
 
 STATIC FUNCTION __hbshell_plugins_valid_id_list(plugins)
 
@@ -13611,7 +13611,7 @@ STATIC PROCEDURE __hbshell_ProcessStart(hbmk)
    LOCAL cDir
    LOCAL cFileName
 
-   FOR EACH cDir IN AutoConfPathList(hbmk, .T.)
+   FOR EACH cDir IN AutoConfPathList(hbmk, True)
       IF hb_FileExists(cFileName := ( hb_PathNormalize(hb_DirSepAdd(cDir)) + _HBMK_AUTOSHELL_NAME ))
          __hbshell_Exec(hb_MemoRead(cFileName))
          EXIT
@@ -13630,7 +13630,7 @@ STATIC PROCEDURE __hbshell_prompt(aParams, aCommand)
    LOCAL nMaxRow, nMaxCol
    LOCAL nHistIndex
    LOCAL bKeyUP, bKeyDown, bKeyIns, bKeyResize
-   LOCAL lResize := .F.
+   LOCAL lResize := False
    LOCAL plugins
    LOCAL cCommand
 
@@ -13648,7 +13648,7 @@ STATIC PROCEDURE __hbshell_prompt(aParams, aCommand)
    hb_gtInfo(HB_GTI_ICONRES, 1)
 
    hb_Scroll()
-   Set(_SET_SCOREBOARD, .F.)
+   Set(_SET_SCOREBOARD, False)
 
    __hbshell_HistoryLoad()
 
@@ -13657,7 +13657,7 @@ STATIC PROCEDURE __hbshell_prompt(aParams, aCommand)
 
    hb_gtInfo(HB_GTI_RESIZEMODE, HB_GTI_RESIZEMODE_ROWS)
 
-   SetKey(K_ALT_V, {||hb_gtInfo(HB_GTI_CLIPBOARDPASTE, .T.)})
+   SetKey(K_ALT_V, {||hb_gtInfo(HB_GTI_CLIPBOARDPASTE, True)})
 
    Set(_SET_EVENTMASK, hb_bitOr(INKEY_KEYBOARD, HB_INKEY_GTEVENT))
 
@@ -13681,7 +13681,7 @@ STATIC PROCEDURE __hbshell_prompt(aParams, aCommand)
 
    plugins := __hbshell_plugins_load(__hbshell_plugins(), aParams)
 
-   WHILE .T.
+   WHILE True
 
       IF cLine == NIL
          cLine := Space(HB_LINE_LEN)
@@ -13709,7 +13709,7 @@ STATIC PROCEDURE __hbshell_prompt(aParams, aCommand)
              hbsh[_HBSH_aHistory][++nHistIndex], ;
              ( nHistIndex := Len(hbsh[_HBSH_aHistory]) + 1, Space(HB_LINE_LEN) ))})
       bKeyResize := SetKey(HB_K_RESIZE, ;
-         {||lResize := .T., hb_keyPut(K_ENTER)})
+         {||lResize := True, hb_keyPut(K_ENTER)})
 
       ReadModal(GetList)
 
@@ -13720,7 +13720,7 @@ STATIC PROCEDURE __hbshell_prompt(aParams, aCommand)
 
       IF LastKey() == K_ESC .OR. Empty(cLine) .OR. ( lResize .AND. LastKey() == K_ENTER )
          IF lResize
-            lResize := .F.
+            lResize := False
          ELSE
             cLine := NIL
          ENDIF
@@ -13792,12 +13792,12 @@ STATIC FUNCTION __hbshell_GetHidden()
    nSavedRow := Row()
 
    AAdd(GetList, hb_Get():New(Row(), Col(), {|v|iif(PCount() == 0, cPassword, cPassword := v)}, "cPassword", "@S" + hb_ntos(MaxCol() - Col() + 1), hb_ColorIndex(SetColor(), CLR_STANDARD) + "," + hb_ColorIndex(SetColor(), CLR_STANDARD)))
-   ATail(GetList):hideInput(.T.)
+   ATail(GetList):hideInput(True)
    ATail(GetList):postBlock := {||!Empty(cPassword)}
    ATail(GetList):display()
 
    SetCursor(iif(ReadInsert(), SC_INSERT, SC_NORMAL))
-   bKeyPaste := SetKey(K_ALT_V, {||hb_gtInfo(HB_GTI_CLIPBOARDPASTE, .T.)})
+   bKeyPaste := SetKey(K_ALT_V, {||hb_gtInfo(HB_GTI_CLIPBOARDPASTE, True)})
 
    ReadModal(GetList)
 
@@ -13947,12 +13947,12 @@ STATIC PROCEDURE __hbshell_HistoryLoad()
    LOCAL cHistory
    LOCAL cLine
 
-   hbsh[_HBSH_lWasLoad] := .T.
+   hbsh[_HBSH_lWasLoad] := True
 
    IF hbsh[_HBSH_lPreserveHistory]
       cHistory := StrTran(MemoRead(__hbshell_ConfigDir() + _FNAME_HISTORY_), Chr(13))
       IF Left(cHistory, Len(_HISTORY_DISABLE_LINE + Chr(10))) == _HISTORY_DISABLE_LINE + Chr(10)
-         hbsh[_HBSH_lPreserveHistory] := .F.
+         hbsh[_HBSH_lPreserveHistory] := False
       ELSE
          FOR EACH cLine IN hb_ATokens(StrTran(cHistory, Chr(13)), Chr(10))
             IF !Empty(cLine)
@@ -14003,11 +14003,11 @@ STATIC FUNCTION __hbshell_win_reg_self(lRegister, lAllUser)
 
    IF !hb_IsFunction("__HBEXTERN__HBWIN__") .AND. ;
       !hbshell_ext_load("hbwin")
-      RETURN .F.
+      RETURN False
    ENDIF
    IF !hb_IsFunction("win_regWrite") .OR. ;
       !hb_IsFunction("win_regDelete")
-      RETURN .F.
+      RETURN False
    ENDIF
 
    RETURN __hbshell_win_reg_app(lRegister, lAllUser, hb_ProgName())
@@ -14015,7 +14015,7 @@ STATIC FUNCTION __hbshell_win_reg_self(lRegister, lAllUser)
 STATIC FUNCTION __hbshell_win_reg_app(lRegister, lAllUser, cAppPath)
 
    LOCAL cHive := iif(HB_ISLOGICAL(lAllUser) .AND. lAllUser, "HKEY_CLASSES_ROOT", "HKEY_CURRENT_USER\Software\Classes")
-   LOCAL lSuccess := .T.
+   LOCAL lSuccess := True
    LOCAL tmp
 
    LOCAL aEntries := { ;
@@ -14143,12 +14143,12 @@ STATIC FUNCTION __hbshell_TryHeader(cName)
 
    LOCAL hbsh := hbsh()
 
-   LOCAL lRetVal := .F.
+   LOCAL lRetVal := False
 
    BEGIN SEQUENCE WITH __BreakBlock()
 
       IF !Empty(hb_compileFromBuf("", hbmk_CoreHeaderFiles(), hb_ProgName(), "-q2", "-i" + hbsh[_HBSH_hbmk][_HBMK_cHB_INSTALL_INC], "-u+" + cName))
-         lRetVal := .T.
+         lRetVal := True
       ENDIF
 
    END // SEQUENCE
@@ -14166,11 +14166,11 @@ FUNCTION hbshell_include(cName)
 
       IF !cName $ hbsh[_HBSH_hCHCORE] .AND. __hbshell_TryHeader(cName)
          hbsh[_HBSH_hCHCORE][cName] := NIL
-         RETURN .T.
+         RETURN True
       ENDIF
    ENDIF
 
-   RETURN .F.
+   RETURN False
 
 FUNCTION hbshell_uninclude(cName)
 
@@ -14182,11 +14182,11 @@ FUNCTION hbshell_uninclude(cName)
 
       IF cName $ hbsh[_HBSH_hCHCORE]
          hb_HDel(hbsh[_HBSH_hCHCORE], cName)
-         RETURN .T.
+         RETURN True
       ENDIF
    ENDIF
 
-   RETURN .F.
+   RETURN False
 
 PROCEDURE hbshell_include_list()
 
@@ -14213,10 +14213,10 @@ FUNCTION hbshell_Clipper()
 
    LOCAL hbsh := hbsh()
 
-   hbsh[_HBSH_lClipperComp] := .T.
+   hbsh[_HBSH_lClipperComp] := True
 
    hb_cdpSelect("EN")
-   hb_gtInfo(HB_GTI_COMPATBUFFER, .T.)
+   hb_gtInfo(HB_GTI_COMPATBUFFER, True)
    hb_gtInfo(HB_GTI_BOXCP, "EN")
    hb_langSelect("en")
    Set(_SET_DATEFORMAT, "mm/dd/yy")
@@ -14233,7 +14233,7 @@ PROCEDURE hbshell_gtSelect(cGT)
       hb_gtSelect(hb_gtCreate(cGT))
       hb_SetTermCP(hb_cdpTerm())
       IF !hbsh[_HBSH_lClipperComp]
-         hb_gtInfo(HB_GTI_COMPATBUFFER, .F.)
+         hb_gtInfo(HB_GTI_COMPATBUFFER, False)
          hb_gtInfo(HB_GTI_BOXCP, hb_cdpSelect())
       ENDIF
    ENDIF
@@ -14352,8 +14352,8 @@ STATIC PROCEDURE convert_hbmake_to_hbp(hbmk, cSrcName, cDstName)
                IF !cValue == cMAIN
                   tmp := AScan(aDst, {|tmp|tmp == cValue})
                   IF tmp > 0
-                     hb_ADel(aDst, tmp, .T.)
-                     hb_AIns(aDst, 1, cValue, .T.)
+                     hb_ADel(aDst, tmp, True)
+                     hb_AIns(aDst, 1, cValue, True)
                   ENDIF
                ENDIF
                EXIT
@@ -14396,7 +14396,7 @@ STATIC PROCEDURE convert_xbp_to_hbp(hbmk, cSrcName, cDstName)
 
    LOCAL cMAIN := NIL
 
-   LOCAL lGlobalSection := .T.
+   LOCAL lGlobalSection := True
 
    _hbmk_OutStd(hbmk, hb_StrFormat(I_("Loading xbp (xbuild) project file: %1$s"), cSrcName))
 
@@ -14421,7 +14421,7 @@ STATIC PROCEDURE convert_xbp_to_hbp(hbmk, cSrcName, cDstName)
 
    FOR EACH cLine IN hb_ATokens(cSrc, Chr(10))
       IF Left(cLine, 1) == "[" .AND. Right(cLine, 1) == "]"
-         lGlobalSection := .F.
+         lGlobalSection := False
          AAdd(aDst, SubStr(cLine, 2, Len(cLine) - 2))
       ELSEIF lGlobalSection
          tmp := At(" =", cLine)
@@ -14529,7 +14529,7 @@ STATIC PROCEDURE convert_xhp_to_hbp(hbmk, cSrcName, cDstName)
 
    LOCAL cMAIN := NIL
 
-   LOCAL lFileSection := .F.
+   LOCAL lFileSection := False
 
    _hbmk_OutStd(hbmk, hb_StrFormat(I_("Loading xhp (xMate) project file: %1$s"), cSrcName))
 
@@ -14547,7 +14547,7 @@ STATIC PROCEDURE convert_xhp_to_hbp(hbmk, cSrcName, cDstName)
 
    FOR EACH cLine IN hb_ATokens(cSrc, Chr(10))
       IF cLine == "[Files]"
-         lFileSection := .T.
+         lFileSection := True
       ELSEIF lFileSection
          tmp := At("=", cLine)
          IF tmp > 0
@@ -14663,7 +14663,7 @@ STATIC PROCEDURE find_harbour_function(hbmk, aArgs, cSelf)
    LOCAL cArg
 
    hbmk_init_stage2(hbmk)
-   hbmk_harbour_dirlayout_detect(hbmk, .T.)
+   hbmk_harbour_dirlayout_detect(hbmk, True)
    hbmk[_HBMK_cCOMP] := hb_Version(HB_VERSION_BUILD_COMP)
    hbmk[_HBMK_cPLAT] := hb_Version(HB_VERSION_BUILD_PLAT)
    hbmk[_HBMK_cCPU] := hb_Version(HB_VERSION_CPU)
@@ -14671,11 +14671,11 @@ STATIC PROCEDURE find_harbour_function(hbmk, aArgs, cSelf)
 
    FOR EACH cArg IN aArgs DESCEND
       IF cArg == cSelf
-         hb_ADel(aArgs, cArg:__enumIndex(), .T.)
+         hb_ADel(aArgs, cArg:__enumIndex(), True)
       ENDIF
    NEXT
 
-   ShowFunctionProviders(hbmk, aArgs, .T.)
+   ShowFunctionProviders(hbmk, aArgs, True)
 
    RETURN
 
@@ -14699,7 +14699,7 @@ STATIC PROCEDURE SetUILang(hbmk, cUILNG)
 
    // Setup input CP of the translation
    hb_cdpSelect("UTF8EX")
-   hb_gtInfo(HB_GTI_COMPATBUFFER, .F.)
+   hb_gtInfo(HB_GTI_COMPATBUFFER, False)
    hb_gtInfo(HB_GTI_BOXCP, hb_cdpSelect())
 
    // Configure terminal and OS codepage
@@ -15219,7 +15219,7 @@ STATIC PROCEDURE ShowHelp(hbmk, lMore, lLong)
                                    "Use different syntax than command-line and .hbp/.hbm files. Lines beginning " + ;
                                    "with '#' character are ignored, each directive must be placed in separate line.") }, ;
       { "*.ch"               , H_("if passed directly as a source file, it will be used as additional standard header") }, ;
-      { _HBMK_AUTOHBC_NAME   , hb_StrFormat(I_("standard .hbc file that gets automatically processed, if present. Possible location(s) (in order of precedence) [*]: %1$s"), ArrayToList(AutoConfPathList(hbmk, .F., hbmk[_HBMK_lMarkdown]), ", ")) }, ;
+      { _HBMK_AUTOHBC_NAME   , hb_StrFormat(I_("standard .hbc file that gets automatically processed, if present. Possible location(s) (in order of precedence) [*]: %1$s"), ArrayToList(AutoConfPathList(hbmk, False, hbmk[_HBMK_lMarkdown]), ", ")) }, ;
       { _HBMK_AUTOHBM_NAME   , I_("optional .hbm file residing in current working directory, which gets automatically processed before other options") }, ;
       { _HBMK_BUILTIN_FILENAME_MARKER_ + "hb_pkg_dynlib.hbm" , hb_StrFormat(H_("special .hbm file built-in inside %1$s. It manages the details of creating a dynamic library (in the style of Harbour contribs)."), _SELF_NAME_) }, ;
       { _HBMK_BUILTIN_FILENAME_MARKER_ + "hb_pkg_install.hbm", hb_StrFormat(H_("special .hbm file built-in inside %1$s. It manages the details of installing build targets and related package files to standard locations (in the style of Harbour contribs)."), _SELF_NAME_) } }
@@ -15667,12 +15667,12 @@ STATIC PROCEDURE ShowHelp(hbmk, lMore, lLong)
    LOCAL aLst_Config := { ;
       NIL }
 
-   hb_default(@lMore, .F.)
-   hb_default(@lLong, .F.)
+   hb_default(@lMore, False)
+   hb_default(@lLong, False)
 
 #ifndef _HBMK_EMBEDDED_
    AAdd(aLst_EnvVar_Shell, { _EXT_ENV_           , I_("space separated list of extensions to load in interactive Harbour shell") })
-   AAdd(aLst_File_Shell, { _HBMK_AUTOSHELL_NAME, hb_StrFormat(I_("startup Harbour script for interactive Harbour shell. It gets executed automatically on shell startup, if present. Possible locations (in order of precedence) [*]: %1$s" ), ArrayToList(AutoConfPathList(hbmk, .T., hbmk[_HBMK_lMarkdown]), ", ")) })
+   AAdd(aLst_File_Shell, { _HBMK_AUTOSHELL_NAME, hb_StrFormat(I_("startup Harbour script for interactive Harbour shell. It gets executed automatically on shell startup, if present. Possible locations (in order of precedence) [*]: %1$s" ), ArrayToList(AutoConfPathList(hbmk, True, hbmk[_HBMK_lMarkdown]), ", ")) })
    AAdd(aLst_File_Shell, { "shell plugins"     , hb_StrFormat(I_(".hb and .hrb plugins for interactive Harbour shell. They may reside in [*]: %1$s" ), __hbshell_ConfigDir(hbmk[_HBMK_lMarkdown]) ) })
    AAdd(aLst_File_Shell, { _FNAME_HISTORY_     , hb_StrFormat(I_("stores command history for interactive Harbour shell. You can disable history by making the first line '%1$s' (without quotes and with newline). Resides in [*]: %2$s"), _HISTORY_DISABLE_LINE, __hbshell_ConfigDir(hbmk[_HBMK_lMarkdown])) })
    AAdd(aLst_File_Shell, { _EXT_FILE_          , hb_StrFormat(I_("list of extensions to load in interactive Harbour shell. One extension per line, part of line beyond a '#' character is ignored. Alternate filename on %2$s: %1$s. Resides in [*]: %3$s"), _EXT_FILE_ALT, _EXT_FILE_ALT_OS, __hbshell_ConfigDir(hbmk[_HBMK_lMarkdown])) })
