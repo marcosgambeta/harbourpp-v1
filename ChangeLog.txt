@@ -7,6 +7,582 @@
    Entries may not always be in chronological/commit order.
    See license at the end of file. */
 
+/*
+  This file is a mirror of the Harbour changelog. Harbour++ changes
+  are not documented here. If you need some pending change In Harbour++,
+  open a issue requesting the change.
+*/
+
+/*
+  Tags:
+  [PENDING] Not implemented in Harbour++ yet
+  [IGNORED] Change ignored/unnecessary in Harbour++
+*/
+
+2026-12-14 16:43 UTC+0100 Przemyslaw Czerpak (druzus/at/sen.waw.pl) [PENDING]
+  * package/harbour.spec
+    * respect HB_WITH_OPENSSL envvar in RPM build process
+
+2026-12-11 03:04 UTC+0100 Przemyslaw Czerpak (druzus/at/sen.waw.pl) [PENDING]
+  * contrib/gtqtc/gtqtc.h
+  * contrib/gtqtc/gtqtc1.cpp
+    * declare dropText as pointer to QString and allocate it dynamically
+      instead of direct QString item to avoid problems with incompatible
+      ABIs used by Qt compiler and Harbour compiler.
+
+2026-12-10 16:14 UTC+0100 Przemyslaw Czerpak (druzus/at/sen.waw.pl) [PENDING]
+  * contrib/gtqtc/gtqtc.h
+  * contrib/gtqtc/gtqtc1.cpp
+    * do not enable support for drop events by default. To enable it user
+      has to call hb_gtInfo( HB_GTI_DROPPEDTEXT, .t. )
+
+2026-12-09 14:44 UTC+0100 Przemyslaw Czerpak (druzus/at/sen.waw.pl) [PENDING]
+  * contrib/hbssl/bio.c
+    ! fixed typo
+
+2026-12-09 11:48 UTC+0100 Przemyslaw Czerpak (druzus/at/sen.waw.pl) [PENDING]
+  * contrib/hbssl/bio.c
+    ! fixed compilation with OpenSSL < 1.1
+
+2026-12-08 20:33 UTC+0100 Przemyslaw Czerpak (druzus/at/sen.waw.pl) [PENDING]
+  * contrib/gtqtc/gtqtc1.cpp
+    ! fixed Qt < 5.14 builds
+
+  * debian/changelog
+  * package/harbour-wce.spec.in
+  * package/harbour-win.spec.in
+  * package/harbour.spec
+    * updated to 3.2.1
+
+  * src/rtl/errint.c
+    ! fixed declaration
+
+2026-12-08 18:55 UTC+0100 Przemyslaw Czerpak (druzus/at/sen.waw.pl) [PENDING]
+  * include/inkey.ch
+    + added HB_K_DROPPED key code
+
+  * include/hbgtinfo.ch
+    + added new hb_gtInfo() action HB_GTI_DROPPEDTEXT
+
+  * contrib/gtqtc/gtqtc.h
+  * contrib/gtqtc/gtqtc1.cpp
+    + added support for drop events. When drop even occurs HB_K_DROPPED is
+      added to keyboard queue and hb_gtInfo( HB_GTI_DROPPEDTEXT ) can be
+      used to extract array with dropped text lines
+
+  * src/rtl/errint.c
+    * added protection against recursive ERRGPF call.
+
+  * src/vm/extrap.c
+    * enable signal handlers in *nix builds if
+      defined( _POSIX_C_SOURCE ) && _POSIX_C_SOURCE >= 199309L )
+
+  * utils/hbtest/rt_array.prg
+    * disable TADeep() to avoid Harbour compiler warning
+      (static function ???? defined but never used)
+
+  * contrib/hbmisc/hbmisc.hbx
+    + added hb_ntp_GetTimeUTC
+      (regenerated with HB_REBUILD_EXTERN=yes)
+
+  ; contrib/hbzebra/hbzebra.hbx
+  ; contrib/hbtinymt/hbtinymt.hbx
+    ; things like #ifdef __INT64BIT__ are overwritten when new .hbx files
+      are created with HB_REBUILD_EXTERN=yes. We will need other solution.
+      probably (like so far) dummy functions
+
+2026-12-02 16:04 UTC+0200 Aleksander Czajczynski (hb fki.pl) [PENDING]
+  * include/hbver.ch
+    + add new HB_VERSION_INTWIDTH constant
+
+  * src/rtl/version.c
+    + added hb_Version( HB_VERSION_INTWIDTH ) -> 32, 64
+      It is similar to HB_VERSION_BITWIDTH, but returns maxiumum
+      runtime supported integer length in bits, may be wider than
+      *_BITWIDTH.
+
+   * src/pp/hbpp.c
+   * src/pp/ppcore.c
+     + introduced __INT64BIT__ .prg-level macro to mark code that
+       explicitly depends on it (similar to __ARCH64BIT__ but not
+       the same from source code point of view)
+
+   * src/rtl/hbdyn.c
+     ! fix to build on Windows in HB_LONG_LONG_OFF mode, some
+       compilers seem to tolerate more here, please add
+       exceptions for them if you need such uncommon scenario
+
+   * utils/hbmk2/hbmk2.prg
+     + add {int64} filter tag for .hbp files, that can be used
+       to mark or exclude files from build process
+
+     + new cross-build warning
+
+   * contrib/hbtinymt/3rd/tinymt/tinymt.hbp
+   * contrib/hbzebra/hbzebra.hbp
+   * contrib/hbtinymt/hbtinymt.hbp
+     ! fix 32-builds by using {int64} filter
+
+   * contrib/hbtinymt/hbtinymt.hbx
+   * contrib/hbzebra/hbzebra.hbx
+     ! 32-bit dynamic builds fix reusing __INT64BIT__ for non fully
+       portable parts of code
+
+       NOTE: hbmk2 -hbx= does not regenerate these annotations right now
+
+   * utils/hbtest/hbtest.prg
+   * utils/hbtest/rt_hvma.prg
+   * utils/hbtest/rt_math.prg
+   * utils/hbtest/rt_trans.prg
+     * changed #if __HARBOUR__ to __INT64BIT__ in recently added
+       related tests
+
+     + warn about runtime/compiler mismatch
+
+     ; full rebuild with make clean is suggested if you're updating
+       a source tree
+
+   * contrib/hbodbc/odbc.c
+   * contrib/hbwin/wapi_winbase_1.c
+   * contrib/hbwin/win_misc_1.c
+   * contrib/hbwin/win_regc.c
+   * contrib/sddodbc/core.c
+     ! added fallbacks or guards for 32-bit only targets
+
+2026-12-01 21:05 UTC+0200 Aleksander Czajczynski (hb fki.pl) [PENDING]
+  * include/hbdefs.h
+    ! use correct PFLL format specifier when the target is Windows UCRT
+      and GCC compiler is used, it diverged from old MINGW.
+
+2026-12-01 00:45 UTC+0200 Aleksander Czajczynski (hb fki.pl) [PENDING]
+  * .github/workflows/windows-ci.yml
+    * use archived mirror of MINGW32 that is now deprecated by MSYS2
+
+2026-11-27 23:10 UTC+0200 Aleksander Czajczynski (hb fki.pl) [PENDING]
+  + contrib/hbmisc/ntp.prg
+  + contrib/hbmisc/tests/ntp.prg
+    + actual files missing from the commit
+
+2026-11-27 22:58 UTC+0200 Aleksander Czajczynski (hb fki.pl) [PENDING]
+  * src/common/expropt2.c
+    ! readded recent #if lost in merge
+
+  * utils/hbtest/rt_hvm.prg
+  * utils/hbtest/rt_misc.prg
+  * utils/hbtest/rt_str.prg
+  * utils/hbtest/rt_stra.prg
+    * added more tests from Viktor's forked Harbour 3.4 (all passing)
+      sources:
+      https://github.com/vszakats/hb/blob/main/utils/hbtest/rt_hvm.prg
+      https://github.com/vszakats/hb/blob/main/utils/hbtest/rt_misc.prg
+      https://github.com/vszakats/hb/blob/main/utils/hbtest/rt_str.prg
+      https://github.com/vszakats/hb/blob/main/utils/hbtest/rt_stra.prg
+
+  * contrib/hbmisc/hbmisc.hbp
+  + contrib/hbmisc/ntp.prg
+  + contrib/hbmisc/tests/ntp.prg
+    + from Viktor's fork, added function to query to time from an NTP time server:
+      hb_ntp_GetTimeUTC( <cServer>, [<nPort>=123], [<nTimeOut>=10000] ) -> <tTime>
+
+      original commit: 2013-12-24 00:32 UTC+0100 Viktor Szakats
+
+2026-11-27 18:53 UTC+0200 Aleksander Czajczynski (hb fki.pl) [PENDING]
+  * src/vm/hvm.c
+    ! final fix of type
+
+  * src/rtl/gtwin.c
+    % unused static variables wrapped with #if 0
+
+2026-11-27 18:32 UTC+0200 Aleksander Czajczynski (hb fki.pl) [PENDING]
+  * src/vm/hvm.c
+    ! fix hopefully a final typo in the same code
+
+2026-11-27 18:19 UTC+0200 Aleksander Czajczynski (hb fki.pl) [PENDING]
+  * src/vm/hvm.c
+    ! correction to previous commit to use portable macro instead,
+      sizeof() usage was not portable
+
+2026-11-27 17:10 UTC+0200 Aleksander Czajczynski (hb fki.pl) [PENDING]
+  * src/vm/hvm.c
+    * fast-path supplement in C89 branch of new hb_vmIntMult()
+      overflow checking code on platforms with 64-bit int
+
+2026-11-27 16:05 UTC+0200 Aleksander Czajczynski (hb fki.pl) [PENDING]
+  * include/hbdefs.h
+    ! validate and fix HB_LL() macro so newly introduced 64-bit
+      math hbtest's are passed on MSVC 6.0/2003, as large
+      numeric literals without fractional part are not correctly
+      detected as integer there
+
+  * ChangeLog.txt
+    * cleanup
+
+2026-11-26 21:21 UTC+0200 Aleksander Czajczynski (hb fki.pl) [PENDING]
+  * utils/hbtest/rt_array.prg
+  * utils/hbtest/rt_hvma.prg
+  * utils/hbtest/rt_math.prg
+    + new tests contributed by Alexandre Bencz, related to 64-bit maths,
+      also in SWITCH. Plus linked-list like array exercise for GC.
+      Fixes for the issues will follow after they are reviewed.
+      The test will be also modified to do less in HB_LONG_LONG_OFF mode.
+
+2026-11-26 20:53 UTC+0200 Aleksander Czajczynski (hb fki.pl) [PENDING]
+  * src/vm/hvm.c
+    ; comment block joined after merging, slightly reworded too
+
+  * src/common/expropt2.c
+    % don't compile < -HB_VMLONG_MAX code if it can never be true
+
+2026-11-25 14:00 UTC+0200 Aleksander Czajczynski (hb fki.pl) [PENDING]
+  * include/hbdefs.h
+    ! fix the coverage of HB_LONG_LONG_OFF to restore pure 32-bit
+      compilers
+
+  ; Alexandre Bencz works below merged from
+    https://github.com/bencz/harbour/commit/a406d584f1a6602da988382c222542db7920cceb
+    https://github.com/bencz/harbour/commit/7d3d6d734cd321dcc28249873add83690c08b190
+    https://github.com/bencz/harbour/commit/afef8026c087b7a5fb7fe4eaa9e39ed2903bd954
+    https://github.com/bencz/harbour/commit/8f05ed8879d91035e53187b0bcc52c13c8e1da82
+    https://github.com/bencz/harbour/commit/1e0a833e71decce1f596aed612db3eb9a0edc57a
+    https://github.com/bencz/harbour/commit/86cd361134636bb3e691d0d7ad67ba0be1576d05
+    https://github.com/bencz/harbour/commit/3feeeff9fbde55d515c53a3c11acfdc416d216bf
+    https://github.com/bencz/harbour/commit/e16112da0741aa953d5ab38bf8ead46fa2a9dbf2
+    https://github.com/bencz/harbour/commit/5f07adb158cb8d0779b2c6cdd127b82734f1b685
+    with src/rtl/itemseri.c file skipped, xHarbour deserialization will
+    be revalidated separately
+
+2026-11-24 13:24 UTC-0300 Alexandre Bencz [PENDING]
+  * src/rtl/sha2.c
+    ! fixed SHA-224, SHA-256, SHA-384 and SHA-512 digests of messages
+      longer than 512 MiB. Only the low 32 bits of the message length in
+      bits were stored in the padding block. Now the whole length is
+      stored also in builds with 32-bit HB_SIZE.
+
+2026-11-24 12:20 UTC-0300 Alexandre Bencz [PENDING]
+  * include/hbcrypto.h
+  * src/rtl/sha2.c
+    + added SHA-384 and SHA-512 implementation for builds without 64-bit
+      integer type, 64-bit values are emulated by pairs of 32-bit values.
+      Such builds could not be compiled before. Builds with 64-bit integer
+      type use unchanged code.
+
+2026-11-24 11:57 UTC-0300 Alexandre Bencz [PENDING]
+  * include/hbdefs.h
+  * src/common/hbarch.c
+  * src/common/hbdate.c
+  * src/rdd/dbf1.c
+    ! fixed builds without 64-bit integer type (HB_LONG_LONG_OFF on 32-bit
+      platforms). They could not be compiled at all: check for wrongly
+      preprocessed 64-bit constants always failed because LONGLONG_MAX is
+      not defined in such builds, hb_dateDecode() used HB_LONGLONG,
+      hb_dbfPutValue() used variable out of its scope.
+      hb_dateDecode() uses doubles when there is no 64-bit integer type,
+      hb_put_le_uint64() stores negative values correctly and
+      Windows hb_timerGet() does not shift 32-bit value by 32 bits.
+    * HB_LONG_LONG_OFF is disabled on platforms where long is 64-bit,
+      it means that 64-bit integer type is not supported and such type
+      always exists there
+
+2026-11-24 11:34 UTC-0300 Alexandre Bencz [PENDING]
+  * src/vm/hvm.c
+    * use hb_vmMultInt() also in builds with HB_LONG_LONG_OFF macro.
+      It works with any size of HB_MAXINT and HB_LONG_LONG_OFF does not
+      mean that 64-bit integers are not supported, e.g. on 64-bit *nixes
+      HB_MAXINT is long, so exact integer multiplication was disabled
+      there. The old code which multiplied 32-bit integers in HB_MAXINT
+      when it was bigger is covered by hb_vmMultInt().
+
+2026-11-23 21:00 UTC-0300 Alexandre Bencz [PENDING]
+  * src/vm/hvm.c
+    ! fixed crash (SIGFPE) in modulus of minimal integer value by -1,
+      e.g. n := -9223372036854775807 - 1; ? n % -1
+      Modulus of division by -1 is always 0 and it's not calculated now.
+      Fixed in hb_vmModulus() and in hb_xvmModulusByInt() used by -gc3.
+
+  * src/common/expropt2.c
+    ! fixed compiler and macro compiler crash (SIGFPE) in compile time
+      optimization of minimal integer value divided by -1 or modulus of such
+      division, e.g. ( -9223372036854775807 - 1 ) % -1. Division by -1 is
+      not checked using modulus now and the result which does not fit in
+      HB_MAXINT is returned as double.
+
+  * src/pp/ppcore.c
+    ! fixed compiler and __pp_Process() crash (SIGFPE) in #if expressions
+      with minimal integer value divided by -1 or modulus of such division.
+      Division by -1 is calculated as negation using unsigned arithmetic.
+
+  ; these were also reported by Antonio Linares in automatic analysis
+    https://groups.google.com/g/harbour-devel/c/cK6MZy9KsN0/m/8gksWbGFAAAJ
+
+2026-11-23 20:50 UTC-0300 Alexandre Bencz [PENDING]
+  * include/hbdefs.h
+    ! fixed upper limit in HB_DBL_LIM_LONG() and HB_DBL_LIM_INT64() macros.
+      When HB_MAXDBL is double (e.g. MSVC, ARM or HB_LONG_DOUBLE_OFF builds)
+      then maximal 64-bit integer value is converted to 2^63 and such value
+      passed the check and was converted to 64-bit integer (undefined
+      behavior, -2^63 on x86), e.g. (-9223372036854775807 - 1) * -1 gave
+      -9223372036854775808 and 2^63 was stored in DBF integer fields as
+      -2^63. Now upper limit is checked using negated minimal value which
+      is always exactly representable. HB_DBL_LIM_LONG() fix was proposed
+      by Aleksander Czajczynski in harbour/core issue #404.
+
+2026-11-23 20:48 UTC-0300 Alexandre Bencz [PENDING]
+  * src/common/expropt2.c
+    ! fixed integer overflow detection in compile time optimization of
+      +, - and * operators used by compiler and macro compiler. It was
+      detected using floating point numbers which cannot represent exactly
+      all HB_MAXINT values, so when HB_MAXDBL is double (e.g. MSVC or
+      HB_LONG_DOUBLE_OFF builds) results exceeding the limits were
+      calculated with signed integer overflow (undefined behavior) and
+      wrapped, e.g. -9223372036854775807 - 2 gave 9223372036854775807.
+      Now overflow is detected using integer arithmetic.
+
+2026-11-23 20:31 UTC-0300 Alexandre Bencz [PENDING]
+  * src/vm/hvm.c
+    ! fixed precision loss in multiplication of integer numbers. The exact
+      integer result was calculated only when both operands were 32-bit
+      integers, other products were calculated using double numbers and
+      rounded above 2^53, e.g. 18368730161825351 * -1 gave
+      -18368730161825352, and -gc3 code always used double numbers for
+      multiplication by integer constant (hb_xvmMultByInt()) so results
+      were different than in pcode, e.g. 99999999 * 100000001 gave
+      10000000000000000. Now the exact result is used when the product
+      fits in HB_MAXINT, in other case double number is used as before.
+      Based on the fix proposed by Aleksander Czajczynski in harbour/core
+      issue #404 with the same function and macro names: hb_vmMultInt()
+      uses __builtin_mul_overflow() when it's detected by __has_builtin()
+      or GCC >= 5 and portable C89 code otherwise, HB_MUL_OVERFLOW_BUILTIN_OFF
+      macro disables the builtin for all compilers, detection is done at
+      file scope and HB_TRACE() message is fixed.
+
+2026-11-23 20:18 UTC-0300 Alexandre Bencz [PENDING]
+  * src/vm/hvm.c
+    ! fixed SWITCH statement with CASE values which do not fit in 32-bit
+      integer. HB_P_PUSHLONGLONG in SWITCH table was not recognized, pcode
+      pointer was not moved and following case values and jumps were
+      executed as normal pcode, so wrong CASE branch was selected, e.g.
+      SWITCH 7 with CASE 5000000000 entered CASE 5000000000 branch
+
+  * src/compiler/gencc.c
+    ! fixed -gc3 C code generated for SWITCH statement with CASE values
+      which do not fit in 32-bit integer. HB_P_PUSHLONGLONG in SWITCH table
+      was not recognized and harbour generated wrong labels or failed with
+      internal error 9100 (invalid opcode)
+    ! use HB_MAXINT instead of long for SWITCH value in generated code,
+      it was truncated on platforms with 32-bit long, e.g. Win64
+    + added hb_gencc_switchConst() which generates CASE constants as
+      expressions which are safe for C90 rules and compilers without LL
+      suffix support, e.g. -2147483648L is unsigned in C90 when long is
+      32-bit and minimal HB_MAXINT value cannot be negated.
+      For such code it fixes build problems as spurious as:
+      rt_hvma.c:4856:30: warning: missing terminating ' character
+      hb_xvmPushLongLong( HB_LL( -'..--).0-*(+,))+(0( ) );
+
+2026-10-24 23:11 UTC+0200 Aleksander Czajczynski (hb fki.pl) [PENDING]
+  * src/macro/macrolex.c
+  * tests/base2.prg
+    + recognize binary (0b...) in macro compiler expressions
+
+2026-10-24 23:03 UTC+0200 Marcos Antonio Gambeta
+  * src/common/hbstr.c
+  * src/pp/ppcore.c
+  + tests/base2.prg
+    + implement binary numbers (literal prefix 0b...) with the same behaviour
+      of the hexadecimals numbers (0x...)
+
+2026-10-24 10:56 UTC+0200 Przemyslaw Czerpak (druzus/at/sen.waw.pl) [PENDING]
+  * contrib/hbssl/hbssl.hbx
+    * added BIO_set_send_flags to function list
+
+2026-10-22 15:36 UTC+0200 Przemyslaw Czerpak (druzus/at/sen.waw.pl) [PENDING]
+  * src/compiler/hbmain.c
+    ! fixed PCODE optimization when HB_P_LARGEFRAME is used, many
+      thanks to Alex for detail information.
+
+2026-10-17 21:56 UTC+0200 Aleksander Czajczynski (hb fki.pl) [PENDING]
+  * .github/workflows/windows-ci.yml
+    + added MSYS2 UCRT64 to platform matrix
+
+    + readded x64 allegro package under UCRT64,
+      thanks Itamar Lins for notifying about these details
+
+2026-10-16 13:17 UTC+0200 Aleksander Czajczynski (hb fki.pl) [PENDING]
+  * .github/workflows/windows-ci.yml
+    - MSYS has removed x64 allegro package
+
+2026-10-16 12:50 UTC+0200 Aleksander Czajczynski (hb fki.pl) [PENDING]
+  * contrib/hbssl/bio.c
+  * ChangeLog.txt
+    ! fix to use correct (final) BIO_set*() function name
+      in previous commit
+
+  * contrib/hbssl/x509.c
+    * unconst X509_get_subject_name(), X509_get_issuer_name()
+      in OpenSSL 4.0.0+
+
+2026-10-14 10:48 UTC+0200 Aleksander Czajczynski (hb fki.pl) [PENDING]
+  * contrib/hbssl/ssl.c
+  * contrib/hbssl/bio.c
+    * SSL_get_rbio(), SSL_get_wbio() modified to return GC
+      collected BIO pointer for read and write paths respectievly.
+      Their result can be now passed to other functions expecting
+      BIO pointer. Implementations moved from ssl.c to bio.c.
+
+    + added BIO_set_send_flags( <pBIO>, <nFlags> ) that
+      is available in OpenSSL 4.0.0+ - together with
+      SSL_get_wbio( <pSSL> ) -> <pBIO> it can be used to pass
+      additional HB_SOCKET_MSG_* flags to stick to backend
+
+  * src/harbour.def
+  * include/hbsocket.h
+    * C exported hb_socketTransFlags()
+
+  * include/hbsocket.ch
+    + listed more socket message modifiers for translation,
+      up to MSG_NOSIGNAL -> HB_SOCKET_MSG_NOSIGNAL
+
+  * src/rtl/hbsocket.c
+    * updated hb_socketTransFlags() to support additional flags,
+      function is now also used by hbssl contrib
+
+  * src/rtl/gtpca/gtpca.c
+    % unused static variables wrapped with #if 0
+
+2026-10-10 15:24 UTC+0200 Aleksander Czajczynski (hb fki.pl) [PENDING]
+  * contrib/hbunix/sigkill.c
+    ! typo in non Linux branch...
+
+2026-10-10 14:38 UTC+0200 Aleksander Czajczynski (hb fki.pl) [PENDING]
+  * contrib/hbtip/hbtip.hbc
+  * contrib/hbtip/hbtip.hbp
+  * contrib/hbtip/client.prg
+    ! fix order of SSL_shutdown() call, use ERR_clear_error()
+
+    * on Linux, in SSL mode check current state of SIGPIPE handler,
+      toggle to ignore if necessary (hbtip now depends on hbunix contrib
+      when building on Linux)
+
+    * on other Unix systems call hb_socketSetNoSigPipe() before passing
+      socket to OpenSSL
+
+  * contrib/hbssl/err.c
+  * contrib/hbssl/hbssl.hbx
+    + ERR_clear_error() wrapper
+
+  * contrib/hbunix/hbposix.h
+  * contrib/hbunix/hbunix.hbp
+  * contrib/hbunix/hbunix.hbx
+  + contrib/hbunix/sigkill.c
+    + attempt to implement portable interface to reach basic signal
+      handler setup. Many signal numbers vary between UNIX implementations,
+      functions are currently tied to signal name:
+      "SIGINT", "sigint" or "INT" - are accepted forms to <cSignal>
+
+      Added functions:
+      posix_kill( <nPid>[, <cSignal> = "SIGNULL" ] ) -> 0 (success), -1
+      posix_signal( <cSignal>, .T. (ignore signal) / .F. (default action)
+        -> <lWasIgnored> / NIL ( error or custom handler set previously )
+      unix_signalToNum( <cSignal> ) -> <iSignal>
+      unix_numToSignal( <iSignal>[, <lShort> = .F. ] ) -> <cSignal>
+
+      Currently enabled on Linux only:
+      unix_sigactionGet( <cSignal> )
+       -> <lIsIgnored> / NIL ( error or custom handler )
+
+      Function prototypes may not be final. Use posix_errno() in case
+      of failure.
+
+  + contrib/hbunix/tests/sigpipe.prg
+    + self-test SIGPIPE kill attempt
+
+2026-09-29 22:08 UTC+0200 Aleksander Czajczynski (hb fki.pl) [PENDING]
+  * src/compiler/hbcmplib.c
+    ! fix to not create zero-len argv entries from such invocations:
+      hb_compileFromBuf( "harbour", "-n", "-q", "", "test.prg")
+      Before the fix this resulted in "Error F0036  Invalid filename ''".
+      It doesn't mean you should let go with extra empty parameters, but
+      the code either shouldn't pass absolutely non-standard argv array
+      element to hb_compMainExt().
+      #418 - issue reported by Giuliano Puppis - thanks!
+
+2026-09-29 21:51 UTC+0200 Aleksander Czajczynski (hb fki.pl) [PENDING]
+  * contrib/hbssl/hbssl.hbp
+    * added OpenSSL 4 .dll names, platform filtered others
+      that were arch specific.
+
+  * include/hbxvm.h
+    ! c&p typo
+
+2026-09-29 21:37 UTC+0200 Aleksander Czajczynski (hb fki.pl) [PENDING]
+  * contrib/rddsql/hbrddsql.h
+  * contrib/rddsql/sqlbase.c
+    * reshaped SQLBASE RDD for multi-threading. There are
+      now separate connection tables for each thread and also
+      a global one (either for compatibility with old SQLBASE
+      or scenarios that fit for serialized RDBMS access).
+      SQLMIX should inherit these features, as it didn't have
+      non MT-safe elements.
+
+    + RDDI_CONNECT method now supports "THREAD:" and "GLOBAL:"
+      prefixes in the driver specifier, for example:
+      RDDINFO( RDDI_CONNECT, {"THREAD:SQLITE3", "..."} )
+
+      NOTE: "GLOBAL:" mode is the current default when prefix is
+            not specified, still that may change in the future.
+            If you want to keep connections in global state please
+            add explicit "GLOBAL:" prefix.
+
+    * RDDIINFO( RDDI_CONNECTION, <nConnection> ) is now per-thread
+      isolated value. Also after spawning a new thread, to access
+      already established global connection, the value has to be
+      assigned again.
+      [INCOMPATIBLE]
+
+    + added pSDD->EngineFlags bit-flags (SDDNODE struct):
+      SQLDD_EFLAG_CAN_CREATE - driver supports creating (temp)table
+      SQLDD_EFLAG_MT_AWARE   - driver is optimized/safe for MT mode
+
+  * contrib/sddfb/core.c
+  * contrib/sddmy/core.c
+  * contrib/sddoci/core.c
+    * marked as non-MT aware, per driver Mutex will
+      be used for such connections in global scope.
+      To protect SQL Transactions retain .prg mutexes,
+      which you should already have in place if been
+      using SDD in MT.
+
+    ! dbCreate()/dbGoto() GPF is fixed by _not_ declaring
+      SQLDD_EFLAG_CAN_CREATE. DBCreate() now falls back
+      to SDDNULL as parent driver when MYSQL, OCILIB,
+      FIREBIRD are in focus.
+
+  * contrib/sddodbc/core.c
+  * contrib/sddpg/core.c
+    * marked as non-MT aware, can be used in global
+      scope as they have always been. These are the next
+      candidates for MT conversion.
+
+  * contrib/sddsqlt3/core.c
+    * multi-threading is now enabled in SQLite SDD.
+      That is as long as it is version 3.6.4+ and was compiled
+      with SQLITE_THREADSAFE=[1 or 2]. Any other builds are
+      detected as unsafe using runtime sqlite3_threadsafe()
+      call.
+
+    + implemented RDDI_INSERTID: it is mapped to SQLite
+      ROWID of last inserted row, that should also
+      transparently map to PRIMARY KEY if it's defined
+      as single integer column.
+
+    + with SQLite >= 3.6.4 SDD now uses sqlite_open_v2()
+      call to open a connection
+
+  + contrib/sddsqlt3/tests/mttest.prg
+    + small stress-test for SQLite multi-threading, testing
+      both THREAD: and GLOBAL: spaces. On-file multi-threading
+      is quite slow, but the tests can also run in-memory.
+      Specify any parameter to switch this mode: ./mttest mem
+
 2026-09-18 11:37 UTC+0200 Aleksander Czajczynski (hb fki.pl) [PENDING]
   * doc/en/langall.txt
     + list missing codepage DE858 in hb_cdpSelect() doc entry
