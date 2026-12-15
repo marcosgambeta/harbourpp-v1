@@ -61,7 +61,7 @@ CREATE CLASS WvgDialog INHERIT WvgWindow
    VAR oMenu
    VAR aRect
    VAR drawingArea
-   VAR tasklist INIT TRUE
+   VAR tasklist INIT True
 
    METHOD new(oParent, oOwner, aPos, aSize, aPresParams, lVisible)
    METHOD create(oParent, oOwner, aPos, aSize, aPresParams, lVisible)
@@ -71,7 +71,7 @@ CREATE CLASS WvgDialog INHERIT WvgWindow
    METHOD getFrameState()
    METHOD menuBar()
 
-   METHOD showModal() INLINE NIL
+   METHOD showModal() INLINE Nil
    METHOD setTitle(cTitle) INLINE ::title := cTitle, hb_gtInfo(HB_GTI_WINTITLE, cTitle)
    METHOD getTitle() INLINE hb_gtInfo(HB_GTI_WINTITLE)
    METHOD calcClientRect() INLINE ::aRect := wvg_GetClientRect(::hWnd), {0, 0, ::aRect[3], ::aRect[4]}
@@ -90,29 +90,29 @@ METHOD WvgDialog:new(oParent, oOwner, aPos, aSize, aPresParams, lVisible)
 
    ::style := WS_THICKFRAME + WS_OVERLAPPED + WS_CAPTION + WS_SYSMENU + WS_MINIMIZEBOX + WS_MAXIMIZEBOX
 
-   RETURN Self
+   Return Self
 
 METHOD WvgDialog:create(oParent, oOwner, aPos, aSize, aPresParams, lVisible)
 
-   LOCAL oW
+   Local oW
 
    ::WvgWindow:create(oParent, oOwner, aPos, aSize, aPresParams, lVisible)
 
-   IF ::lModal
+   If ::lModal
       ::pGT := hb_gtCreate("WGU")
       ::pGTp := hb_gtSelect(::pGT)
-   ELSE
+   Else
       hb_gtReload("WGU")
       ::pGT := hb_gtSelect()
-   ENDIF
+   EndIf
 
-   hb_gtInfo(HB_GTI_PRESPARAMS, {::exStyle, ::style, ::aPos[1], ::aPos[2], ::aSize[1], ::aSize[2], ::pGTp, FALSE, FALSE, HB_WNDTYPE_DIALOG})
+   hb_gtInfo(HB_GTI_PRESPARAMS, {::exStyle, ::style, ::aPos[1], ::aPos[2], ::aSize[1], ::aSize[2], ::pGTp, False, False, HB_WNDTYPE_DIALOG})
 
-   IF ::visible
+   If ::visible
       hb_gtInfo(HB_GTI_SPEC, HB_GTS_SHOWWINDOW, SW_NORMAL)
-   ELSE
+   Else
       hb_gtInfo(HB_GTI_SPEC, HB_GTS_SHOWWINDOW, SW_HIDE)
-   ENDIF
+   EndIf
 
    ::hWnd := hb_gtInfo(HB_GTI_SPEC, HB_GTS_WINDOWHANDLE)
 
@@ -120,94 +120,94 @@ METHOD WvgDialog:create(oParent, oOwner, aPos, aSize, aPresParams, lVisible)
    hb_gtInfo(HB_GTI_CLOSABLE, ::closable)
    hb_gtInfo(HB_GTI_WINTITLE, ::title)
 
-   IF !Empty(::icon)
-      IF hb_IsNumeric(::icon)
+   If !Empty(::icon)
+      If hb_IsNumeric(::icon)
          hb_gtInfo(HB_GTI_ICONRES, ::icon)
 
-      ELSEIF hb_IsString(::icon)
+      ElseIf hb_IsString(::icon)
          hb_gtInfo(HB_GTI_ICONFILE, ::icon)
 
-      ENDIF
-   ENDIF
+      EndIf
+   EndIf
 
-   IF ::lModal
+   If ::lModal
       hb_gtInfo(HB_GTI_DISABLE, ::pGTp)
-   ENDIF
+   EndIf
 
-   IF ::visible
-      ::lHasInputFocus := TRUE
-   ENDIF
+   If ::visible
+      ::lHasInputFocus := True
+   EndIf
 
-   oW := WvgDrawingArea():new(Self):create(, , {0, 0}, Self:currentSize(), , FALSE)
-   IF !Empty(oW:hWnd)
+   oW := WvgDrawingArea():new(Self):create(, , {0, 0}, Self:currentSize(), , False)
+   If !Empty(oW:hWnd)
       ::drawingArea := oW
-   ELSE
+   Else
       ::drawingArea := Self
-   ENDIF
+   EndIf
 
    hb_gtInfo(HB_GTI_NOTIFIERBLOCK, {|nEvent, ...|::notifier(nEvent, ...)})
 
-   RETURN Self
+   Return Self
 
 METHOD WvgDialog:configure(oParent, oOwner, aPos, aSize, aPresParams, lVisible)
 
    ::WvgWindow:configure(oParent, oOwner, aPos, aSize, aPresParams, lVisible)
 
-   RETURN Self
+   Return Self
 
 METHOD WvgDialog:destroy()
 
-   IF hb_IsObject(::oMenu)
+   If hb_IsObject(::oMenu)
       ::oMenu:destroy()
-   ENDIF
+   EndIf
 
-   IF Len(::aChildren) > 0
+   If Len(::aChildren) > 0
       AEval(::aChildren, {|o|o:destroy()})
-   ENDIF
+   EndIf
 
-   IF !Empty(::hBrushBG)
+   If !Empty(::hBrushBG)
       wvg_DeleteObject(::hBrushBG)
-   ENDIF
+   EndIf
 
-   ::pGT := NIL
-   ::pGTp := NIL
+   ::pGT := Nil
+   ::pGTp := Nil
 
-   RETURN Self
+   Return Self
 
 METHOD WvgDialog:setFrameState(nState)
 
-   LOCAL lSuccess := FALSE
+   Local lSuccess := False
 
-   SWITCH nState
+   Switch nState
 
-   CASE WVGDLG_FRAMESTAT_MINIMIZED
-      RETURN ::sendMessage(WM_SYSCOMMAND, SC_MINIMIZE, 0) != 0
+   Case WVGDLG_FRAMESTAT_MINIMIZED
+      Return ::sendMessage(WM_SYSCOMMAND, SC_MINIMIZE, 0) != 0
 
-   CASE WVGDLG_FRAMESTAT_MAXIMIZED
-      RETURN ::sendMessage(WM_SYSCOMMAND, SC_MAXIMIZE, 0) != 0
+   Case WVGDLG_FRAMESTAT_MAXIMIZED
+      Return ::sendMessage(WM_SYSCOMMAND, SC_MAXIMIZE, 0) != 0
 
-   CASE WVGDLG_FRAMESTAT_NORMALIZED
-      RETURN ::sendMessage(WM_SYSCOMMAND, SC_RESTORE, 0) != 0
+   Case WVGDLG_FRAMESTAT_NORMALIZED
+      Return ::sendMessage(WM_SYSCOMMAND, SC_RESTORE, 0) != 0
 
-   ENDSWITCH
+   EndSwitch
 
-   RETURN lSuccess
+   Return lSuccess
 
 METHOD WvgDialog:getFrameState()
 
-   IF wvg_IsIconic(::hWnd)
-      RETURN WVGDLG_FRAMESTAT_MINIMIZED
-   ENDIF
-   IF wvg_IsZoomed(::hWnd)
-      RETURN WVGDLG_FRAMESTAT_MAXIMIZED
-   ENDIF
+   If wvg_IsIconic(::hWnd)
+      Return WVGDLG_FRAMESTAT_MINIMIZED
+   EndIf
+   If wvg_IsZoomed(::hWnd)
+      Return WVGDLG_FRAMESTAT_MAXIMIZED
+   EndIf
 
-   RETURN WVGDLG_FRAMESTAT_NORMALIZED
+   Return WVGDLG_FRAMESTAT_NORMALIZED
 
 METHOD WvgDialog:menuBar()
 
-   IF !hb_IsObject(::oMenu)
+   If !hb_IsObject(::oMenu)
       ::oMenu := WvgMenuBar():New(Self):create()
-   ENDIF
+   EndIf
 
-   RETURN ::oMenu
+   Return ::oMenu

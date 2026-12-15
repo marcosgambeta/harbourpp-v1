@@ -99,7 +99,7 @@ METHOD WvtPushButton:New(oParent, nID, nTop, nLeft, nBottom, nRight)
 
    ::Super:New(oParent, DLG_OBJ_PUSHBUTTON, nID, nTop, nLeft, nBottom, nRight)
 
-   RETURN Self
+   Return Self
 
 METHOD WvtPushButton:Create()
 
@@ -109,28 +109,28 @@ METHOD WvtPushButton:Create()
 
    ::Super:Create()
 
-   RETURN Self
+   Return Self
 
 METHOD WvtPushButton:PaintButton()
 
-   IF ::cCaption == NIL
+   If ::cCaption == Nil
       wvt_DrawImage(::nTop, ::nLeft, ::nBottom, ::nRight, ::cFileImage, {4, 4, -4, -4})
-   ELSE
+   Else
       wvt_DrawButton(::nTop, ::nLeft, ::nBottom, ::nRight, ::cCaption, , 4)
-   ENDIF
+   EndIf
    wvt_DrawToolButtonState(::nTop, ::nLeft, ::nBottom, ::nRight, {0, 0, 0, 0}, 1)
 
-   RETURN Self
+   Return Self
 
 METHOD WvtPushButton:LeftDown()
 
    wvt_DrawToolButtonState(::nTop, ::nLeft, ::nBottom, ::nRight, {0, 0, 0, 0}, 2)
 
-   RETURN TRUE
+   Return True
 
 METHOD WvtPushButton:LeftUp()
 
    wvt_DrawToolButtonState(::nTop, ::nLeft, ::nBottom, ::nRight, {0, 0, 0, 0}, 1)
    ::Eval(::bOnLeftUp)
 
-   RETURN TRUE
+   Return True

@@ -58,12 +58,12 @@
 
 CREATE CLASS WvgDataRef
 
-   VAR changed INIT FALSE
-   VAR dataLink INIT NIL
-   VAR lastValid INIT TRUE
-   VAR sl_undo INIT NIL
-   VAR undoBuffer INIT NIL
-   VAR sl_validate INIT NIL
+   VAR changed INIT False
+   VAR dataLink INIT Nil
+   VAR lastValid INIT True
+   VAR sl_undo INIT Nil
+   VAR undoBuffer INIT Nil
+   VAR sl_validate INIT Nil
 
    METHOD new()
 
@@ -82,108 +82,108 @@ CREATE CLASS WvgDataRef
 ENDCLASS
 
 METHOD WvgDataRef:new()
-   RETURN Self
+   Return Self
 
 METHOD WvgDataRef:getData()
 
-   DO CASE
-   CASE ::className() == "COMBOBOX"
-      IF hb_IsObject(::XbpListBox) .AND. hb_IsBlock(::XbpListBox:dataLink)
+   Do Case
+   Case ::className() == "COMBOBOX"
+      If hb_IsObject(::XbpListBox) .And. hb_IsBlock(::XbpListBox:dataLink)
          ::sl_editBuffer := ::XbpListBox:getData()
-      ELSEIF hb_IsObject(::XbpSLE) .AND. hb_IsBlock(::XbpSLE:dataLink)
+      ElseIf hb_IsObject(::XbpSLE) .And. hb_IsBlock(::XbpSLE:dataLink)
          ::sl_editBuffer := ::XbpSLE:getData()
-      ELSEIF hb_IsObject(::XbpListBox)
+      ElseIf hb_IsObject(::XbpListBox)
          ::sl_editBuffer := ::XbpListBox:getData()
-      ENDIF
+      EndIf
 
-   CASE ::className() == "EDIT"
+   Case ::className() == "EDIT"
       ::sl_editBuffer := wvg_GetMessageText(::hWnd, WM_GETTEXT, ::bufferLength + 1)
 
-   CASE ::className() == "LISTBOX"
+   Case ::className() == "LISTBOX"
       ::sl_editBuffer := wvg_LBGetCurSel(::hWnd) + 1
 
 #if 0 // This is contrary the documentation of Xbase++
-      IF ::oParent:className() == "COMBOBOX"
+      If ::oParent:className() == "COMBOBOX"
          ::sl_editBuffer := {}
-         FOR i := 1 TO ::numItems()
+         For i := 1 To ::numItems()
             AAdd(::sl_editBuffer, ::getItem(i))
-         NEXT
-      ELSE
+         Next
+      Else
          ::sl_editBuffer := wvg_LBGetCurSel(::hWnd) + 1
-      ENDIF
+      EndIf
 #endif
-   ENDCASE
+   EndCase
 
-   IF hb_IsBlock(::dataLink)
+   If hb_IsBlock(::dataLink)
       Eval(::dataLink, ::sl_editBuffer)
-   ENDIF
+   EndIf
 
-   RETURN ::sl_editBuffer
+   Return ::sl_editBuffer
 
 METHOD WvgDataRef:setData(xValue, mp2)
 
-   LOCAL s
+   Local s
 
    HB_SYMBOL_UNUSED(mp2)
 
-   IF hb_IsBlock(::dataLink)
+   If hb_IsBlock(::dataLink)
       ::sl_editBuffer := Eval(::dataLink)
-   ELSEIF xValue != NIL
+   ElseIf xValue != Nil
       ::sl_editBuffer := xValue
-   ENDIF
+   EndIf
 
-   SWITCH ::className()
+   Switch ::className()
 
-   CASE "BUTTON"     // CheckBox, Radio, 3State
+   Case "BUTTON"     // CheckBox, Radio, 3State
       ::sendMessage(BM_SETCHECK, IIf(::sl_editBuffer, BST_CHECKED, BST_UNCHECKED), 0)
-      EXIT
+      Exit
 
-   CASE "LISTBOX"    // Single Selection
-      IF hb_IsNumeric(::sl_editBuffer)
-         RETURN wvg_lbSetCurSel(::hWnd, ::sl_editBuffer - 1) >= 0
-      ENDIF
-      EXIT
+   Case "LISTBOX"    // Single Selection
+      If hb_IsNumeric(::sl_editBuffer)
+         Return wvg_lbSetCurSel(::hWnd, ::sl_editBuffer - 1) >= 0
+      EndIf
+      Exit
 
-   CASE "SysTreeView32"
-      IF ::sl_editBuffer != NIL .AND. ::sl_editBuffer:hItem != NIL
+   Case "SysTreeView32"
+      If ::sl_editBuffer != Nil .And. ::sl_editBuffer:hItem != Nil
          wvg_TreeView_SelectItem(::hWnd, ::sl_editBuffer:hItem)
-      ENDIF
-      EXIT
+      EndIf
+      Exit
 
-   CASE "EDIT"
-      IF hb_IsString(::sl_editBuffer)
+   Case "EDIT"
+      If hb_IsString(::sl_editBuffer)
          wvg_SendMessageText(::hWnd, WM_SETTEXT, 0, ::sl_editBuffer)
-      ENDIF
-      EXIT
+      EndIf
+      Exit
 
-   CASE "SCROLLBAR"
-      IF ::sl_editBuffer != NIL
-         wapi_SetScrollPos(::pWnd, SB_CTL, ::sl_editBuffer, TRUE)
-      ENDIF
-      EXIT
+   Case "SCROLLBAR"
+      If ::sl_editBuffer != Nil
+         wapi_SetScrollPos(::pWnd, SB_CTL, ::sl_editBuffer, True)
+      EndIf
+      Exit
 
-   CASE "COMBOBOX"
-      IF hb_IsArray(::sl_editBuffer)
+   Case "COMBOBOX"
+      If hb_IsArray(::sl_editBuffer)
          // NOT sure which way it should behave.
          // Xbase++ documentation IN this regard is crappy.
-         FOR EACH s IN ::sl_editBuffer
+         For Each s In ::sl_editBuffer
             ::addItem(s)
-         NEXT
-      ENDIF
+         Next
+      EndIf
 
-   ENDSWITCH
+   EndSwitch
 
-   RETURN ::sl_editBuffer
+   Return ::sl_editBuffer
 
 METHOD WvgDataRef:undo()
-   RETURN FALSE
+   Return False
 
 METHOD WvgDataRef:validate(xParam)
 
-   IF PCount() == 0 .AND. hb_IsBlock(::sl_validate)
-      RETURN Eval(::sl_validate, Self)
-   ELSEIF hb_IsBlock(xParam)
+   If PCount() == 0 .And. hb_IsBlock(::sl_validate)
+      Return Eval(::sl_validate, Self)
+   ElseIf hb_IsBlock(xParam)
       ::sl_validate := xParam
-   ENDIF
+   EndIf
 
-   RETURN TRUE
+   Return True

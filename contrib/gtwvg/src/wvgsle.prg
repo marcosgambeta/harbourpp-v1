@@ -59,13 +59,13 @@
 CREATE CLASS WvgSLE INHERIT WvgWindow, WvgDataRef
 
    VAR align INIT WVGSLE_LEFT
-   VAR autoKeyboard INIT TRUE
-   VAR autoSize INIT FALSE
-   VAR autoTab INIT FALSE
-   VAR border INIT TRUE
+   VAR autoKeyboard INIT True
+   VAR autoSize INIT False
+   VAR autoTab INIT False
+   VAR border INIT True
    VAR bufferLength INIT 32
-   VAR editable INIT TRUE
-   VAR unReadable INIT FALSE
+   VAR editable INIT True
+   VAR unReadable INIT False
 
    METHOD new(oParent, oOwner, aPos, aSize, aPresParams, lVisible)
    METHOD create(oParent, oOwner, aPos, aSize, aPresParams, lVisible)
@@ -109,32 +109,32 @@ METHOD WvgSLE:new(oParent, oOwner, aPos, aSize, aPresParams, lVisible)
    ::className := "EDIT"
    ::objType := objTypeSLE
 
-   RETURN Self
+   Return Self
 
 METHOD WvgSLE:create(oParent, oOwner, aPos, aSize, aPresParams, lVisible)
 
-   LOCAL es_ := {ES_LEFT, ES_RIGHT, ES_CENTER}
+   Local es_ := {ES_LEFT, ES_RIGHT, ES_CENTER}
 
    ::wvgWindow:create(oParent, oOwner, aPos, aSize, aPresParams, lVisible)
 
    ::style += es_[::align]
    ::style += ES_AUTOHSCROLL
 
-   IF ::tabStop
+   If ::tabStop
       ::style += WS_TABSTOP
-   ENDIF
-   IF ::autoSize
+   EndIf
+   If ::autoSize
 
-   ENDIF
-   IF !::editable
+   EndIf
+   If !::editable
       ::style += ES_READONLY
-   ENDIF
-   IF ::unReadable
+   EndIf
+   If ::unReadable
       ::style += ES_PASSWORD
-   ENDIF
-   IF ::border
+   EndIf
+   If ::border
       ::style += WS_BORDER
-   ENDIF
+   EndIf
 
    ::oParent:addChild(Self)
 
@@ -142,162 +142,162 @@ METHOD WvgSLE:create(oParent, oOwner, aPos, aSize, aPresParams, lVisible)
 
    ::SetWindowProcCallback()
 
-   IF ::visible
+   If ::visible
       ::show()
-   ENDIF
+   EndIf
    ::setPosAndSize()
 
-   IF hb_IsObject(::datalink)
+   If hb_IsObject(::datalink)
       Eval(::datalink)
-   ENDIF
+   EndIf
 
    ::sendMessage(EM_SETLIMITTEXT, ::bufferLength)
 
-   RETURN Self
+   Return Self
 
 METHOD WvgSLE:handleEvent(nMessage, aNM)
 
-   SWITCH nMessage
+   Switch nMessage
 
-   CASE HB_GTE_RESIZED
-      IF ::isParentCrt()
+   Case HB_GTE_RESIZED
+      If ::isParentCrt()
          ::oParent:setFocus()
          ::rePosition()
-      ENDIF
+      EndIf
       ::sendMessage(WM_SIZE, 0, 0)
-      EXIT
+      Exit
 
-   CASE HB_GTE_COMMAND
-      SWITCH aNM[NMH_code]
-      CASE EN_CHANGE
-         EXIT
-      CASE EN_UPDATE
-         EXIT
-      CASE EN_MAXTEXT
-         EXIT
-      CASE EN_KILLFOCUS
-         IF hb_IsBlock(::sl_killInputFocus)
+   Case HB_GTE_COMMAND
+      Switch aNM[NMH_code]
+      Case EN_CHANGE
+         Exit
+      Case EN_UPDATE
+         Exit
+      Case EN_MAXTEXT
+         Exit
+      Case EN_KILLFOCUS
+         If hb_IsBlock(::sl_killInputFocus)
             Eval(::sl_killInputFocus, , , Self)
-         ENDIF
-         EXIT
-      CASE EN_SETFOCUS
-         IF hb_IsBlock(::sl_setInputFocus)
+         EndIf
+         Exit
+      Case EN_SETFOCUS
+         If hb_IsBlock(::sl_setInputFocus)
             Eval(::sl_setInputFocus, , , Self)
-         ENDIF
-      ENDSWITCH
-      EXIT
+         EndIf
+      EndSwitch
+      Exit
 
-   CASE HB_GTE_CTLCOLOR
-      IF hb_IsNumeric(::clr_FG)
+   Case HB_GTE_CTLCOLOR
+      If hb_IsNumeric(::clr_FG)
          wvg_SetTextColor(aNM[1], ::clr_FG)
-      ENDIF
-      IF hb_IsNumeric(::hBrushBG)
+      EndIf
+      If hb_IsNumeric(::hBrushBG)
          wvg_SetBkMode(aNM[1], 1)
-         RETURN ::hBrushBG
-      ELSE
-         RETURN wvg_GetCurrentBrush(aNM[1])
-      ENDIF
-      EXIT
+         Return ::hBrushBG
+      Else
+         Return wvg_GetCurrentBrush(aNM[1])
+      EndIf
+      Exit
 
-   CASE HB_GTE_ANY
-      SWITCH aNM[NMH_code]
-      CASE WM_KILLFOCUS
-         IF hb_IsBlock(::sl_killInputFocus)
+   Case HB_GTE_ANY
+      Switch aNM[NMH_code]
+      Case WM_KILLFOCUS
+         If hb_IsBlock(::sl_killInputFocus)
             Eval(::sl_killInputFocus, , , Self)
-         ENDIF
-         EXIT
-      CASE WM_SETFOCUS
-         IF hb_IsBlock(::sl_setInputFocus)
+         EndIf
+         Exit
+      Case WM_SETFOCUS
+         If hb_IsBlock(::sl_setInputFocus)
             Eval(::sl_setInputFocus, , , Self)
-         ENDIF
-         EXIT
-      CASE WM_KEYDOWN
-         DO CASE
-         CASE aNM[2] == K_ENTER
-            IF ::isParentCrt()
+         EndIf
+         Exit
+      Case WM_KEYDOWN
+         Do Case
+         Case aNM[2] == K_ENTER
+            If ::isParentCrt()
                ::oParent:setFocus()
-            ENDIF
-            IF hb_IsBlock(::sl_returnPressed)
+            EndIf
+            If hb_IsBlock(::sl_returnPressed)
                Eval(::sl_returnPressed, , , Self)
-            ENDIF
-         CASE aNM[2] == VK_TAB
-            IF ::isParentCrt()
+            EndIf
+         Case aNM[2] == VK_TAB
+            If ::isParentCrt()
                ::oParent:setFocus()
-               RETURN EVENT_HANDELLED
-            ENDIF
-         CASE aNM[2] == 65
-            // RETURN EVENT_HANDELLED
-         ENDCASE
-      ENDSWITCH
+               Return EVENT_HANDELLED
+            EndIf
+         Case aNM[2] == 65
+            // Return EVENT_HANDELLED
+         EndCase
+      EndSwitch
 
-   ENDSWITCH
+   EndSwitch
 
-   RETURN EVENT_UNHANDELLED
+   Return EVENT_UNHANDELLED
 
 METHOD PROCEDURE WvgSLE:destroy()
 
    ::wvgWindow:destroy()
 
-   RETURN
+   Return
 
 METHOD WvgSLE:changed(lChanged)
 
-   LOCAL lChg := ::sendMessage(EM_GETMODIFY, 0, 0)
+   Local lChg := ::sendMessage(EM_GETMODIFY, 0, 0)
 
-   IF hb_IsLogical(lChanged)
+   If hb_IsLogical(lChanged)
       ::sendMessage(EM_SETMODIFY, IIf(lChanged, 0, 1), 0)
-   ENDIF
+   EndIf
 
-   RETURN lChg
+   Return lChg
 
 METHOD WvgSLE:clear()
 
-   LOCAL cText := ::getData()
+   Local cText := ::getData()
 
    ::setData("")
 
-   RETURN Len(cText)
+   Return Len(cText)
 
 METHOD WvgSLE:copyMarked()
 
-   LOCAL n
-   LOCAL nB
-   LOCAL nE
+   Local n
+   Local nB
+   Local nE
 
    n := ::sendMessage(EM_GETSEL)
    nB := wvg_LOWORD(n)
    nE := wvg_HIWORD(n)
 
-   IF (n := nE - nB) > 0
+   If (n := nE - nB) > 0
       wvt_SetClipboard(SubStr(::getData(), nB, n))
-   ENDIF
+   EndIf
 
-   RETURN n
+   Return n
 
 METHOD WvgSLE:cutMarked()
 
-   LOCAL n
-   LOCAL nB
-   LOCAL nE
-   LOCAL cText
+   Local n
+   Local nB
+   Local nE
+   Local cText
 
    n := ::sendMessage(EM_GETSEL)
    nB := wvg_LOWORD(n)
    nE := wvg_HIWORD(n)
 
-   IF (n := nE - nB) > 0
+   If (n := nE - nB) > 0
       cText := ::getData()
       ::setData(SubStr(cText, 1, nB - 1) + SubStr(cText, nE))
-   ENDIF
+   EndIf
 
-   RETURN n
+   Return n
 
 METHOD WvgSLE:returnPressed(bReturnPressed)
 
-   IF hb_IsBlock(bReturnPressed)
+   If hb_IsBlock(bReturnPressed)
       ::sl_returnPressed := bReturnPressed
-   ELSEIF hb_IsBlock(::sl_returnPressed)
+   ElseIf hb_IsBlock(::sl_returnPressed)
       Eval(::sl_returnPressed, , , Self)
-   ENDIF
+   EndIf
 
-   RETURN Self
+   Return Self

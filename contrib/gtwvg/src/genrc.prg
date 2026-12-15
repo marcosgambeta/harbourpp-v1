@@ -56,32 +56,32 @@
 #include "wvtwin.ch"
 #include "wvgparts.ch"
 
-THREAD STATIC t_oCrt
+Thread Static t_oCrt
 
-EXIT PROCEDURE KillGTChildren()
+Exit Procedure KillGTChildren()
 
-   IF hb_IsObject(t_oCrt) .AND. __objGetClsName(t_oCrt) == "WVGCRT" .AND. t_oCrt:isGT
+   If hb_IsObject(t_oCrt) .And. __objGetClsName(t_oCrt) == "WVGCRT" .And. t_oCrt:isGT
       t_oCrt:destroy()
-      t_oCrt := NIL
-   ENDIF
+      t_oCrt := Nil
+   EndIf
 
-   RETURN
+   Return
 
-FUNCTION WvgSetAppWindow(oCrt)
+Function WvgSetAppWindow(oCrt)
 
-   LOCAL ooCrt := t_oCrt
+   Local ooCrt := t_oCrt
 
-   IF Empty(oCrt)
-      IF Empty(t_oCrt)
+   If Empty(oCrt)
+      If Empty(t_oCrt)
          t_oCrt := WvgCrt():new()
          t_oCrt:hWnd := wvt_GetWindowHandle()
          t_oCrt:pWnd := win_N2P(t_oCrt:hWnd)
          hb_gtInfo(HB_GTI_NOTIFIERBLOCKGUI, {|nEvent, ...|t_oCrt:notifier(nEvent, ...)})
-         t_oCrt:isGT := TRUE
-         RETURN t_oCrt
-      ENDIF
-   ELSE
+         t_oCrt:isGT := True
+         Return t_oCrt
+      EndIf
+   Else
       t_oCrt := oCrt
-   ENDIF
+   EndIf
 
-   RETURN ooCrt
+   Return ooCrt

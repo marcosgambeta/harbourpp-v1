@@ -58,11 +58,11 @@
 
 CREATE CLASS WvgListBox INHERIT WvgWindow, WvgDataRef
 
-   VAR adjustHeight INIT FALSE
-   VAR horizScroll INIT FALSE
+   VAR adjustHeight INIT False
+   VAR horizScroll INIT False
    VAR markMode INIT WVGLISTBOX_MM_SINGLE
-   VAR multiColumn INIT FALSE
-   VAR vertScroll INIT TRUE
+   VAR multiColumn INIT False
+   VAR vertScroll INIT True
    VAR drawMode INIT WVG_DRAW_NORMAL
 
    METHOD new(oParent, oOwner, aPos, aSize, aPresParams, lVisible)
@@ -128,21 +128,21 @@ METHOD WvgListBox:new(oParent, oOwner, aPos, aSize, aPresParams, lVisible)
    ::className := "LISTBOX"
    ::objType := objTypeListBox
 
-   RETURN Self
+   Return Self
 
 METHOD WvgListBox:create(oParent, oOwner, aPos, aSize, aPresParams, lVisible)
 
    ::wvgWindow:create(oParent, oOwner, aPos, aSize, aPresParams, lVisible)
 
-   IF ::horizScroll
+   If ::horizScroll
       ::style += WS_HSCROLL
-   ENDIF
-   IF ::vertScroll
+   EndIf
+   If ::vertScroll
       ::style += WS_VSCROLL
-   ENDIF
-   IF ::multiColumn
+   EndIf
+   If ::multiColumn
       ::style += LBS_MULTICOLUMN
-   ENDIF
+   EndIf
    ::style += LBS_NOTIFY
 
    ::oParent:AddChild(Self)
@@ -151,153 +151,153 @@ METHOD WvgListBox:create(oParent, oOwner, aPos, aSize, aPresParams, lVisible)
 #if 0
    ::SetWindowProcCallback()   // Let parent handle the notifications otherwise remove LBS_NOTIFY bit
 #endif
-   IF ::visible
+   If ::visible
       ::show()
-   ENDIF
+   EndIf
    ::setPosAndSize()
 
-   RETURN Self
+   Return Self
 
 METHOD WvgListBox:handleEvent(nMessage, aNM)
 
-   SWITCH nMessage
+   Switch nMessage
 
-   CASE HB_GTE_RESIZED
-      IF ::isParentCrt()
+   Case HB_GTE_RESIZED
+      If ::isParentCrt()
          ::rePosition()
-      ENDIF
+      EndIf
       ::sendMessage(WM_SIZE, 0, 0)
-      EXIT
+      Exit
 
-   CASE HB_GTE_COMMAND
-      SWITCH aNM[1]
-      CASE LBN_SELCHANGE
+   Case HB_GTE_COMMAND
+      Switch aNM[1]
+      Case LBN_SELCHANGE
          ::nCurSelected := wvg_lbGetCurSel(::hWnd) + 1
-         IF ::isParentCrt()
+         If ::isParentCrt()
             ::oParent:setFocus()
-         ENDIF
-         IF hb_IsBlock(::sl_itemMarked)
+         EndIf
+         If hb_IsBlock(::sl_itemMarked)
             Eval(::sl_itemMarked, , , Self)
-         ENDIF
-         IF ::isParentCrt()
-            IF ::pointerFocus
+         EndIf
+         If ::isParentCrt()
+            If ::pointerFocus
                ::setFocus()
-            ENDIF
-         ENDIF
-         EXIT
-      CASE LBN_DBLCLK
+            EndIf
+         EndIf
+         Exit
+      Case LBN_DBLCLK
          ::editBuffer := ::nCurSelected
-         IF ::isParentCrt()
+         If ::isParentCrt()
             ::oParent:setFocus()
-         ENDIF
-         IF hb_IsBlock(::sl_itemSelected)
+         EndIf
+         If hb_IsBlock(::sl_itemSelected)
             Eval(::sl_itemSelected, , , Self)
-         ENDIF
-         IF ::isParentCrt()
-            IF ::pointerFocus
+         EndIf
+         If ::isParentCrt()
+            If ::pointerFocus
                ::setFocus()
-            ENDIF
-         ENDIF
-         EXIT
-      CASE LBN_KILLFOCUS
+            EndIf
+         EndIf
+         Exit
+      Case LBN_KILLFOCUS
          ::killInputFocus()
-         EXIT
+         Exit
       CASE LBN_SETFOCUS
          ::setInputFocus()
-      ENDSWITCH
-      EXIT
+      EndSwitch
+      Exit
 
-   CASE HB_GTE_KEYTOITEM
-      IF aNM[1] == K_ENTER
-         IF ::isParentCrt()
+   Case HB_GTE_KEYTOITEM
+      If aNM[1] == K_ENTER
+         If ::isParentCrt()
             ::oParent:setFocus()
-         ENDIF
-         IF hb_IsBlock(::sl_itemSelected)
+         EndIf
+         If hb_IsBlock(::sl_itemSelected)
             Eval(::sl_itemSelected, , , Self)
-         ENDIF
-         IF ::isParentCrt()
-            IF ::pointerFocus
+         EndIf
+         If ::isParentCrt()
+            If ::pointerFocus
                ::setFocus()
-            ENDIF
-         ENDIF
-      ENDIF
-      EXIT
+            EndIf
+         EndIf
+      EndIf
+      Exit
 
-   CASE HB_GTE_NOTIFY
-      EXIT
+   Case HB_GTE_NOTIFY
+      Exit
 
-   CASE HB_GTE_CTLCOLOR
-      IF hb_IsNumeric(::clr_FG)
+   Case HB_GTE_CTLCOLOR
+      If hb_IsNumeric(::clr_FG)
          wvg_SetTextColor(aNM[1], ::clr_FG)
-      ENDIF
-      IF hb_IsNumeric(::hBrushBG)
+      EndIf
+      If hb_IsNumeric(::hBrushBG)
          wvg_SetBkMode(aNM[1], 1)
-         RETURN ::hBrushBG
-      ELSE
-         RETURN wvg_GetCurrentBrush(aNM[1])
-      ENDIF
-      EXIT
+         Return ::hBrushBG
+      Else
+         Return wvg_GetCurrentBrush(aNM[1])
+      EndIf
+      Exit
 
-   CASE HB_GTE_ANY               // This will never be reached
-      SWITCH aNM[1]
-      CASE WM_LBUTTONUP
+   Case HB_GTE_ANY               // This will never be reached
+      Switch aNM[1]
+      Case WM_LBUTTONUP
          ::nCurSelected := wvg_lbGetCurSel(::hWnd) + 1
-         IF hb_IsBlock(::sl_itemMarked)
-            IF ::isParentCrt()
+         If hb_IsBlock(::sl_itemMarked)
+            If ::isParentCrt()
                ::oParent:setFocus()
-            ENDIF
+            EndIf
             Eval(::sl_itemMarked, , , Self)
-            IF ::isParentCrt()
+            If ::isParentCrt()
                ::setFocus()
-            ENDIF
-         ENDIF
-         EXIT
-      CASE WM_LBUTTONDBLCLK
+            EndIf
+         EndIf
+         Exit
+      Case WM_LBUTTONDBLCLK
          ::editBuffer := ::nCurSelected
-         IF hb_IsBlock(::sl_itemSelected)
-            IF ::isParentCrt()
+         If hb_IsBlock(::sl_itemSelected)
+            If ::isParentCrt()
                ::oParent:setFocus()
-            ENDIF
+            EndIf
             Eval(::sl_itemSelected, , , Self)
-            IF ::isParentCrt()
+            If ::isParentCrt()
                ::setFocus()
-            ENDIF
-            RETURN EVENT_HANDELLED
-         ENDIF
-         EXIT
-      CASE WM_KEYUP
-         IF ::nCurSelected != wvg_lbGetCurSel(::hWnd) + 1
+            EndIf
+            Return EVENT_HANDELLED
+         EndIf
+         Exit
+      Case WM_KEYUP
+         If ::nCurSelected != wvg_lbGetCurSel(::hWnd) + 1
             ::nCurSelected := wvg_lbGetCurSel(::hWnd) + 1
-            IF hb_IsBlock(::sl_itemMarked)
-               IF ::isParentCrt()
+            If hb_IsBlock(::sl_itemMarked)
+               If ::isParentCrt()
                   ::oParent:setFocus()
-               ENDIF
+               EndIf
                Eval(::sl_itemMarked, , , Self)
-               IF ::isParentCrt()
+               If ::isParentCrt()
                   ::setFocus()
-               ENDIF
-            ENDIF
-         ENDIF
-      ENDSWITCH
+               EndIf
+            EndIf
+         EndIf
+      EndSwitch
 
-   ENDSWITCH
+   EndSwitch
 
-   RETURN EVENT_UNHANDELLED
+   Return EVENT_UNHANDELLED
 
 METHOD WvgListBox:clear()
 
    ::sendMessage(LB_RESETCONTENT, 0, 0)
 
-   RETURN Self
+   Return Self
 
 METHOD WvgListBox:configure(oParent, oOwner, aPos, aSize, aPresParams, lVisible)
 
    ::Initialize(oParent, oOwner, aPos, aSize, aPresParams, lVisible)
 
-   RETURN Self
+   Return Self
 
 METHOD PROCEDURE WvgListBox:destroy()
 
    ::WvgWindow:destroy()
 
-   RETURN
+   Return

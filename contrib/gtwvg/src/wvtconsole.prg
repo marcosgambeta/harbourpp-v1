@@ -91,38 +91,38 @@ METHOD WvtConsole:New(oParent)
 
    ::Super:New(oParent, DLG_OBJ_CONSOLE, , -1, -1, -1, -1)
 
-   RETURN Self
+   Return Self
 
 METHOD WvtConsole:Say(nRow, nCol, xExp, cColor)
 
-   LOCAL nCRow
-   LOCAL nCCol
-   LOCAL nCursor
+   Local nCRow
+   Local nCCol
+   Local nCursor
 
-   IF nRow >= 0 .AND. nCol >= 0 .AND. xExp != NIL
+   If nRow >= 0 .And. nCol >= 0 .And. xExp != Nil
       nCursor := SetCursor(SC_NONE)
       nCRow := Row()
       nCCol := Col()
       hb_DispOutAt(nRow, nCol, xExp, cColor)
       SetPos(nCRow, nCCol)
       SetCursor(nCursor)
-   ENDIF
+   EndIf
 
-   RETURN Self
+   Return Self
 
 METHOD WvtConsole:Box(nRow, nCol, n2Row, n2Col, cBoxChars, cColor)
 
-   LOCAL nCRow
-   LOCAL nCCol
-   LOCAL nCursor
+   Local nCRow
+   Local nCCol
+   Local nCursor
 
-   IF nRow >= 0 .AND. nCol >= 0
+   If nRow >= 0 .And. nCol >= 0
       nCursor := SetCursor(SC_NONE)
       nCRow := Row()
       nCCol := Col()
       hb_DispBox(nRow, nCol, n2Row, n2Col, cBoxChars, cColor)
       SetPos(nCRow, nCCol)
       SetCursor(nCursor)
-   ENDIF
+   EndIf
 
-   RETURN Self
+   Return Self

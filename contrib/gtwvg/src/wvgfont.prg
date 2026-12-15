@@ -68,30 +68,30 @@ CREATE CLASS WvgFont
    VAR nominalPointSize INIT 0
 
    VAR width INIT 0
-   VAR widthClass INIT FALSE
+   VAR widthClass INIT False
 
-   VAR bold INIT FALSE
+   VAR bold INIT False
    VAR weightClass INIT WIN_FW_DONTCARE
 
-   VAR italic INIT FALSE
-   VAR strikeout INIT FALSE
-   VAR underscore INIT FALSE
+   VAR italic INIT False
+   VAR strikeout INIT False
+   VAR underscore INIT False
    VAR codePage INIT WIN_DEFAULT_CHARSET
 
-   VAR fixed INIT FALSE
-   VAR antiAliased INIT FALSE
+   VAR fixed INIT False
+   VAR antiAliased INIT False
 
    VAR compoundName INIT ""
    METHOD setCompoundName(cName) INLINE ::compoundName := cName
 
-   VAR generic INIT TRUE
+   VAR generic INIT True
 
    VAR baseLine INIT 0 READONLY
-   VAR dbcs INIT FALSE
-   VAR kerning INIT FALSE
-   VAR mbcs INIT FALSE
-   VAR vector INIT FALSE
-   VAR outlined INIT FALSE
+   VAR dbcs INIT False
+   VAR kerning INIT False
+   VAR mbcs INIT False
+   VAR vector INIT False
+   VAR outlined INIT False
 
    VAR aFontInfo INIT {}
 
@@ -111,7 +111,7 @@ METHOD WvgFont:new(oPS)
 
    ::oPS := oPS
 
-   RETURN Self
+   Return Self
 
 METHOD WvgFont:create(cFontName)
 
@@ -121,7 +121,7 @@ METHOD WvgFont:create(cFontName)
 
    ::createFont()
 
-   RETURN Self
+   Return Self
 
 METHOD WvgFont:configure(cFontName)
 
@@ -131,31 +131,31 @@ METHOD WvgFont:configure(cFontName)
 
    ::createFont()
 
-   RETURN Self
+   Return Self
 
 METHOD WvgFont:destroy()
 
-   IF ::hFont != NIL
+   If ::hFont != Nil
       wvg_DeleteObject(::hFont)
-   ENDIF
+   EndIf
 
-   RETURN Self
+   Return Self
 
 METHOD WvgFont:list()
-   RETURN {}
+   Return {}
 
 METHOD WvgFont:createFont()
 
-   LOCAL aFont
+   Local aFont
 
-   IF ::hFont != NIL
+   If ::hFont != Nil
       wvg_DeleteObject(::hFont)
-      ::hFont := NIL
-   ENDIF
+      ::hFont := Nil
+   EndIf
 
-   IF ::oPS != NIL
+   If ::oPS != Nil
       ::height := wvg_PointSizeToHeight(::oPS:hdc, ::nominalPointSize)
-   ENDIF
+   EndIf
 
    ::aFontInfo := Array(15)
 
@@ -172,15 +172,15 @@ METHOD WvgFont:createFont()
    ::aFontInfo[11] := 0
    ::aFontInfo[12] := 0
    ::aFontInfo[13] := DEFAULT_QUALITY
-   ::aFontInfo[14] := NIL
+   ::aFontInfo[14] := Nil
 
    aFont := wvg_FontCreate(::aFontInfo)
 
-   IF Empty(aFont[1])
-      RETURN NIL
-   ENDIF
+   If Empty(aFont[1])
+      Return Nil
+   EndIf
 
    ::hFont := aFont[15]
    ::aFontInfo := aFont
 
-   RETURN ::hFont
+   Return ::hFont

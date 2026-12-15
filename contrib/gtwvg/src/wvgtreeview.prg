@@ -58,9 +58,9 @@
 
 CREATE CLASS WvgTreeView INHERIT WvgWindow, WvgDataRef
 
-   VAR alwaysShowSelection INIT FALSE
-   VAR hasButtons INIT FALSE
-   VAR hasLines INIT FALSE
+   VAR alwaysShowSelection INIT False
+   VAR hasButtons INIT False
+   VAR hasLines INIT False
 
    VAR aItems INIT {}
 
@@ -97,7 +97,7 @@ CREATE CLASS WvgTreeView INHERIT WvgWindow, WvgDataRef
    METHOD setColorFG(nRGB) INLINE wvg_TreeView_SetTextColor(::hWnd, IIf(hb_IsString(nRGB), wvt_GetRGBColorByString(nRGB, 0), nRGB))
    METHOD setColorBG(nRGB) INLINE wvg_TreeView_SetBkColor(::hWnd, IIf(hb_IsString(nRGB), wvt_GetRGBColorByString(nRGB, 1), nRGB))
    METHOD setColorLines(nRGB) INLINE wvg_TreeView_SetLineColor(::hWnd, nRGB)
-   METHOD showExpanded(lExpanded, nLevels) INLINE wvg_TreeView_ShowExpanded(::hWnd, IIf(lExpanded == NIL, FALSE, lExpanded), nLevels)
+   METHOD showExpanded(lExpanded, nLevels) INLINE wvg_TreeView_ShowExpanded(::hWnd, IIf(lExpanded == Nil, False, lExpanded), nLevels)
 
 ENDCLASS
 
@@ -111,21 +111,21 @@ METHOD WvgTreeView:new(oParent, oOwner, aPos, aSize, aPresParams, lVisible)
    ::className := "SysTreeView32"
    ::objType := objTypeTreeView
 
-   RETURN Self
+   Return Self
 
 METHOD WvgTreeView:create(oParent, oOwner, aPos, aSize, aPresParams, lVisible)
 
    ::wvgWindow:create(oParent, oOwner, aPos, aSize, aPresParams, lVisible)
 
-   IF ::alwaysShowSelection
+   If ::alwaysShowSelection
       ::style += TVS_SHOWSELALWAYS
-   ENDIF
-   IF ::hasButtons
+   EndIf
+   If ::hasButtons
       ::style += TVS_HASBUTTONS
-   ENDIF
-   IF ::hasLines
+   EndIf
+   If ::hasLines
       ::style += TVS_HASLINES + TVS_LINESATROOT
-   ENDIF
+   EndIf
 
    ::oParent:AddChild(Self)
 
@@ -139,127 +139,127 @@ METHOD WvgTreeView:create(oParent, oOwner, aPos, aSize, aPresParams, lVisible)
    ::oRootItem:hTree := ::hWnd
    ::oRootItem:oWnd := Self
 
-   IF ::visible
+   If ::visible
       ::show()
-   ENDIF
+   EndIf
    ::setPosAndSize(::aPos, ::aSize)
 
-   RETURN Self
+   Return Self
 
 METHOD WvgTreeView:handleEvent(nMessage, aNM)
 
-   LOCAL aHdr
+   Local aHdr
 
-   SWITCH nMessage
+   Switch nMessage
 
-   CASE HB_GTE_RESIZED
-      IF ::isParentCrt()
+   Case HB_GTE_RESIZED
+      If ::isParentCrt()
          ::rePosition()
-      ENDIF
+      EndIf
       ::sendMessage(WM_SIZE, 0, 0)
 
-   CASE HB_GTE_COMMAND
-      IF hb_IsBlock(::sl_lbClick)
+   Case HB_GTE_COMMAND
+      If hb_IsBlock(::sl_lbClick)
          Eval(::sl_lbClick, , , Self)
-         RETURN EVENT_HANDELLED
-      ENDIF
-      EXIT
+         Return EVENT_HANDELLED
+      EndIf
+      Exit
 
-   CASE HB_GTE_NOTIFY
+   Case HB_GTE_NOTIFY
       aHdr := wvg_GetNMTreeViewInfo(aNM[2])
 
-      SWITCH aHdr[NMH_code]
+      Switch aHdr[NMH_code]
 
-      CASE NM_DBLCLK
-      CASE NM_RETURN
+      Case NM_DBLCLK
+      Case NM_RETURN
          ::editBuffer := ::oItemSelected
-         IF ::isParentCrt()
+         If ::isParentCrt()
             ::oParent:setFocus()
-         ENDIF
-         IF hb_IsBlock(::sl_itemSelected)
+         EndIf
+         If hb_IsBlock(::sl_itemSelected)
             Eval(::sl_itemSelected, ::oItemSelected, {0, 0, 0, 0}, Self)
-         ENDIF
-         IF ::isParentCrt()
-            IF ::pointerFocus
+         EndIf
+         If ::isParentCrt()
+            If ::pointerFocus
                ::setFocus()
-            ENDIF
-         ELSE
+            EndIf
+         Else
             ::setFocus()
-         ENDIF
-         RETURN FALSE
+         EndIf
+         Return False
 
-      CASE TVN_SELCHANGED
+      Case TVN_SELCHANGED
          ::getSelectionInfo(aNM[2])
-         IF ::isParentCrt()
+         If ::isParentCrt()
             ::oParent:setFocus()
-         ENDIF
-         IF hb_IsBlock(::sl_itemMarked)
+         EndIf
+         If hb_IsBlock(::sl_itemMarked)
             Eval(::sl_itemMarked, ::oItemSelected, {0, 0, 0, 0}, Self)
-         ENDIF
-         IF ::isParentCrt()
-            IF ::pointerFocus
+         EndIf
+         If ::isParentCrt()
+            If ::pointerFocus
                ::setFocus()
-            ENDIF
-         ELSE
+            EndIf
+         Else
             ::setFocus()
-         ENDIF
-         RETURN TRUE
+         EndIf
+         Return True
 
-      OTHERWISE
-         RETURN FALSE
+      Otherwise
+         Return False
 
-      ENDSWITCH
-      EXIT
+      EndSwitch
+      Exit
 
 #if 0  // It must never reach here
-   CASE HB_GTE_ANY
-      IF aNM[1] == WM_LBUTTONDOWN
+   Case HB_GTE_ANY
+      If aNM[1] == WM_LBUTTONDOWN
          aHdr := wvg_GetNMTreeViewInfo(aNM[3])
          ::getSelectionInfo(aNM[2])
-         IF hb_IsBlock(::sl_lbClick)
-            IF ::isParentCrt()
+         If hb_IsBlock(::sl_lbClick)
+            If ::isParentCrt()
                ::oParent:setFocus()
-            ENDIF
+            EndIf
             Eval(::sl_lbClick, , , Self)
-            IF ::isParentCrt()
+            If ::isParentCrt()
                ::setFocus()
-            ENDIF
-         ENDIF
-         RETURN EVENT_HANDELLED
+            EndIf
+         EndIf
+         Return EVENT_HANDELLED
 
-      ELSEIF aNM[1] == WM_LBUTTONDBLCLK .OR. (aNM[1] == WM_KEYDOWN .AND. aNM[2] == K_ENTER)
+      ElseIf aNM[1] == WM_LBUTTONDBLCLK .Or. (aNM[1] == WM_KEYDOWN .And. aNM[2] == K_ENTER)
          ::editBuffer := ::oItemSelected
-         IF hb_IsBlock(::sl_itemSelected)
-            IF ::isParentCrt()
+         If hb_IsBlock(::sl_itemSelected)
+            If ::isParentCrt()
                ::oParent:setFocus()
-            ENDIF
+            EndIf
             Eval(::sl_itemSelected, ::oItemSelected, {0, 0, 0, 0}, Self)
-            IF ::isParentCrt()
+            If ::isParentCrt()
                ::setFocus()
-            ENDIF
-         ENDIF
-         RETURN FALSE
+            EndIf
+         EndIf
+         Return False
 
-      ENDIF
-      EXIT
+      EndIf
+      Exit
 #endif
-   ENDSWITCH
+   EndSwitch
 
-   RETURN EVENT_UNHANDELLED
+   Return EVENT_UNHANDELLED
 
 METHOD PROCEDURE WvgTreeView:destroy()
 
    ::wvgWindow:destroy()
 
-   RETURN
+   Return
 
 METHOD WvgTreeView:getSelectionInfo(nlParam)
 
-   LOCAL hItemSelected
-   LOCAL hParentOfSelected
-   LOCAL cParent := Space(20)
-   LOCAL cText := Space(20)
-   LOCAL n
+   Local hItemSelected
+   Local hParentOfSelected
+   Local cParent := Space(20)
+   Local cText := Space(20)
+   Local n
 
    wvg_TreeView_GetSelectionInfo(::hWnd, nlParam, @cParent, @cText, @hParentOfSelected, @hItemSelected)
 
@@ -268,56 +268,56 @@ METHOD WvgTreeView:getSelectionInfo(nlParam)
    ::textParentSelected := RTrim(cParent)
    ::textItemSelected := RTrim(cText)
 
-   IF (n := AScan(::aItems, {|o|o:hItem == hItemSelected})) > 0
+   If (n := AScan(::aItems, {|o|o:hItem == hItemSelected})) > 0
       ::oItemSelected := ::aItems[n]
-   ENDIF
+   EndIf
 
-   RETURN Self
+   Return Self
 
 METHOD WvgTreeView:configure(oParent, oOwner, aPos, aSize, aPresParams, lVisible)
 
    ::Initialize(oParent, oOwner, aPos, aSize, aPresParams, lVisible)
 
-   RETURN Self
+   Return Self
 
 METHOD WvgTreeView:itemFromPos(aPos)
 
    HB_SYMBOL_UNUSED(aPos)
 
-   RETURN Self
+   Return Self
 
 METHOD WvgTreeView:itemCollapsed(xParam)
 
-   IF hb_IsBlock(xParam) .OR. xParam == NIL
+   If hb_IsBlock(xParam) .Or. xParam == Nil
       ::sl_paint := xParam
-   ENDIF
+   EndIf
 
-   RETURN Self
+   Return Self
 
 METHOD WvgTreeView:itemExpanded(xParam)
 
-   IF hb_IsBlock(xParam) .OR. xParam == NIL
+   If hb_IsBlock(xParam) .Or. xParam == Nil
       ::sl_itemExpanded := xParam
-   ENDIF
+   EndIf
 
-   RETURN Self
+   Return Self
 
 METHOD WvgTreeView:itemMarked(xParam)
 
-   IF hb_IsBlock(xParam) .OR. xParam == NIL
+   If hb_IsBlock(xParam) .Or. xParam == Nil
       ::sl_itemMarked := xParam
-   ENDIF
+   EndIf
 
-   RETURN Self
+   Return Self
 
 #if 0
 
 METHOD WvgTreeView:itemSelected(xParam)
 
-   IF hb_IsBlock(xParam) .OR. xParam == NIL
+   If hb_IsBlock(xParam) .Or. xParam == Nil
       ::sl_itemSelected := xParam
-   ENDIF
+   EndIf
 
-   RETURN Self
+   Return Self
 
 #endif

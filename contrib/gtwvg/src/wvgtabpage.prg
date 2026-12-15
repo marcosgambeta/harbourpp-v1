@@ -58,9 +58,9 @@
 
 CREATE CLASS WvgTabPage INHERIT WvgWindow
 
-   VAR caption INIT NIL // Character string, Numeric, Object ("")
-   VAR clipChildren INIT TRUE // Determines whether Xbase Parts in the child list are clipped during graphic output.
-   VAR minimized INIT TRUE // Determines whether the XbpTabPage is minimized after it is created (the page is not visible).
+   VAR caption INIT Nil // Character string, Numeric, Object ("")
+   VAR clipChildren INIT True // Determines whether Xbase Parts in the child list are clipped during graphic output.
+   VAR minimized INIT True // Determines whether the XbpTabPage is minimized after it is created (the page is not visible).
    VAR postOffset INIT 80  // Determines the distance between the end of the tab and the end of the page as a percentage of the page width.
    VAR preOffset INIT 0   // Determines the distance between the start of the tab and the start of the page as a percentage of the page width.
    VAR tabHeight INIT -1  // Determines the height of the tab.
@@ -88,18 +88,18 @@ METHOD WvgTabPage:new(oParent, oOwner, aPos, aSize, aPresParams, lVisible)
    ::className := "SysTabControl32"
    ::objType := objTypeTabPage
 
-   RETURN Self
+   Return Self
 
 METHOD WvgTabPage:create(oParent, oOwner, aPos, aSize, aPresParams, lVisible)
 
    ::WvgWindow:create(oParent, oOwner, aPos, aSize, aPresParams, lVisible)
 
-   IF ::type == WVGTABPAGE_TAB_BOTTOM
+   If ::type == WVGTABPAGE_TAB_BOTTOM
       ::style += TCS_BOTTOM
-   ENDIF
-   IF ::clipSiblings
+   EndIf
+   If ::clipSiblings
       ::style += WS_CLIPSIBLINGS
-   ENDIF
+   EndIf
 #if 0
    ::style += WS_DLGFRAME
 #endif
@@ -116,77 +116,77 @@ METHOD WvgTabPage:create(oParent, oOwner, aPos, aSize, aPresParams, lVisible)
 
    wapi_TabCtrl_InsertItem(::pWnd, 0, ::caption)
 
-   IF ::visible
+   If ::visible
       ::show()
-   ENDIF
+   EndIf
 
-   IF ::minimized
+   If ::minimized
       ::hide()
-   ENDIF
+   EndIf
 
-   RETURN Self
+   Return Self
 
 METHOD WvgTabPage:handleEvent(nMessage, aNM)
 
-   LOCAL aHdr
+   Local aHdr
 
-   SWITCH nMessage
+   Switch nMessage
 
-   CASE HB_GTE_SETFOCUS
-      IF hb_IsBlock(::sl_tabActivate)
-         RETURN EVENT_HANDELLED
-      ENDIF
-      EXIT
+   Case HB_GTE_SETFOCUS
+      If hb_IsBlock(::sl_tabActivate)
+         Return EVENT_HANDELLED
+      EndIf
+      Exit
 
-   CASE HB_GTE_COMMAND
-      EXIT
+   Case HB_GTE_COMMAND
+      Exit
 
-   CASE HB_GTE_RESIZED
+   Case HB_GTE_RESIZED
       ::sendMessage(WM_SIZE, 0, 0)
-      RETURN EVENT_HANDELLED
+      Return EVENT_HANDELLED
 
-   CASE HB_GTE_NOTIFY
+   Case HB_GTE_NOTIFY
       aHdr := wvg_GetNMHdrInfo(aNM[2])
-      DO CASE
-      CASE aHdr[NMH_code] == -551 // TCN_SELCHANGE
-      ENDCASE
-      EXIT
+      Do Case
+      Case aHdr[NMH_code] == -551 // TCN_SELCHANGE
+      EndCase
+      Exit
 
-   CASE HB_GTE_CTLCOLOR
-      RETURN wvg_GetStockObject(NULL_BRUSH)
+   Case HB_GTE_CTLCOLOR
+      Return wvg_GetStockObject(NULL_BRUSH)
 
-   ENDSWITCH
+   EndSwitch
 
-   RETURN EVENT_UNHANDELLED
+   Return EVENT_UNHANDELLED
 
 METHOD WvgTabPage:tabActivate(xParam)
 
-   IF hb_IsBlock(xParam)
+   If hb_IsBlock(xParam)
       ::sl_tabActivate := xParam
-   ENDIF
+   EndIf
 
-   RETURN Self
+   Return Self
 
 METHOD WvgTabPage:minimize()
 
    ::hide()
 
-   RETURN FALSE
+   Return False
 
 METHOD WvgTabPage:maximize()
 
    ::show()
 
-   RETURN TRUE
+   Return True
 
 METHOD WvgTabPage:configure(oParent, oOwner, aPos, aSize, aPresParams, lVisible)
 
    ::Initialize(oParent, oOwner, aPos, aSize, aPresParams, lVisible)
 
-   RETURN Self
+   Return Self
 
 METHOD PROCEDURE WvgTabPage:destroy()
 
    ::wvgWindow:destroy()
 
-   RETURN
+   Return

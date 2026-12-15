@@ -58,15 +58,15 @@
 
 CREATE CLASS WvgScrollBar INHERIT WvgWindow, WvgDataRef
 
-   VAR autoTrack INIT TRUE
+   VAR autoTrack INIT True
    VAR range INIT {0, 1}
    VAR scrollBoxSize INIT -1
    VAR type INIT WVGSCROLL_HORIZONTAL
-   VAR excludeScrollBox INIT FALSE
+   VAR excludeScrollBox INIT False
 
    VAR sl_xbeSB_Scroll
 
-   VAR lTracking INIT FALSE
+   VAR lTracking INIT False
 
    METHOD new(oParent, oOwner, aPos, aSize, aPresParams, lVisible)
    METHOD create(oParent, oOwner, aPos, aSize, aPresParams, lVisible)
@@ -89,261 +89,261 @@ METHOD WvgScrollBar:new(oParent, oOwner, aPos, aSize, aPresParams, lVisible)
    ::className := "SCROLLBAR"
    ::objType := objTypeScrollBar
 
-   RETURN Self
+   Return Self
 
 METHOD WvgScrollBar:create(oParent, oOwner, aPos, aSize, aPresParams, lVisible)
 
    ::wvgWindow:create(oParent, oOwner, aPos, aSize, aPresParams, lVisible)
 
-   IF ::type == WVGSCROLL_VERTICAL
+   If ::type == WVGSCROLL_VERTICAL
       ::style += SBS_VERT
-   ELSE
+   Else
       ::style += SBS_HORZ
-   ENDIF
+   EndIf
 
    ::oParent:AddChild(Self)
 
    ::createControl()
 
-   IF ::isParentCrt()
+   If ::isParentCrt()
       ::SetWindowProcCallback()
-   ENDIF
+   EndIf
 
    ::setRange(::range)
 
-   IF ::visible
+   If ::visible
       ::show()
-   ENDIF
+   EndIf
    ::setPosAndSize()
 
 #if 0
    si IS SCROLLINFO
    si:cbSize := si:sizeof
    cSI := si:value
-   IF wapi_GetScrollInfo(::pWnd, SB_CTL, @cSI)
+   If wapi_GetScrollInfo(::pWnd, SB_CTL, @cSI)
       si:buffer(cSI)
-   ENDIF
+   EndIf
 #endif
 
-   RETURN Self
+   Return Self
 
 METHOD WvgScrollBar:handleEvent(nMessage, aNM)
 
-   LOCAL nScrMsg
-   LOCAL nScrPos
-   LOCAL nCommand
+   Local nScrMsg
+   Local nScrPos
+   Local nCommand
 
-   SWITCH nMessage
+   Switch nMessage
 
-   CASE HB_GTE_RESIZED
-      IF ::isParentCrt()
+   Case HB_GTE_RESIZED
+      If ::isParentCrt()
          ::rePosition()
-      ENDIF
+      EndIf
       ::sendMessage(WM_SIZE, 0, 0)
-      EXIT
+      Exit
 
-   CASE HB_GTE_CTLCOLOR
-      IF hb_IsNumeric(::hBrushBG)
+   Case HB_GTE_CTLCOLOR
+      If hb_IsNumeric(::hBrushBG)
          wvg_SetBkMode(aNM[1], 1)
-         RETURN ::hBrushBG
-      ENDIF
-      EXIT
+         Return ::hBrushBG
+      EndIf
+      Exit
 
-   CASE HB_GTE_HSCROLL
-      IF ::isParentCrt()
+   Case HB_GTE_HSCROLL
+      If ::isParentCrt()
          ::oParent:setFocus()
-      ENDIF
+      EndIf
 
-      IF !hb_IsBlock(::sl_xbeSB_Scroll)
-         RETURN EVENT_UNHANDELLED
-      ENDIF
+      If !hb_IsBlock(::sl_xbeSB_Scroll)
+         Return EVENT_UNHANDELLED
+      EndIf
 
       nScrMsg := aNM[1]
-      IF nScrMsg == SB_THUMBPOSITION .OR. nScrMsg == SB_THUMBTRACK
+      If nScrMsg == SB_THUMBPOSITION .Or. nScrMsg == SB_THUMBTRACK
          nScrPos := aNM[2]
-      ELSE
+      Else
          nScrPos := wapi_GetScrollPos(::pWnd, SB_CTL)
-      ENDIF
+      EndIf
 
-      SWITCH nScrMsg
+      Switch nScrMsg
 
-      CASE SB_LEFT
+      Case SB_LEFT
          nCommand := WVGSB_PREVPOS
-         IF nScrPos > ::range[1]
-            wapi_SetScrollPos(::pWnd, SB_CTL, --nScrPos, TRUE)
-         ENDIF
-         EXIT
+         If nScrPos > ::range[1]
+            wapi_SetScrollPos(::pWnd, SB_CTL, --nScrPos, True)
+         EndIf
+         Exit
 
-      CASE SB_RIGHT
+      Case SB_RIGHT
          nCommand := WVGSB_NEXTPOS
-         IF nScrPos < ::range[2]
-            wapi_SetScrollPos(::pWnd, SB_CTL, ++nScrPos, TRUE)
-         ENDIF
-         EXIT
+         If nScrPos < ::range[2]
+            wapi_SetScrollPos(::pWnd, SB_CTL, ++nScrPos, True)
+         EndIf
+         Exit
 
-      CASE SB_LINELEFT
+      Case SB_LINELEFT
          nCommand := WVGSB_PREVPAGE
-         IF nScrPos > ::range[1]
-            wapi_SetScrollPos(::pWnd, SB_CTL, --nScrPos, TRUE)
-         ENDIF
-         EXIT
+         If nScrPos > ::range[1]
+            wapi_SetScrollPos(::pWnd, SB_CTL, --nScrPos, True)
+         EndIf
+         Exit
 
-      CASE SB_LINERIGHT
+      Case SB_LINERIGHT
          nCommand := WVGSB_NEXTPAGE
-         IF nScrPos < ::range[2]
-            wapi_SetScrollPos(::pWnd, SB_CTL, ++nScrPos, TRUE)
-         ENDIF
-         EXIT
+         If nScrPos < ::range[2]
+            wapi_SetScrollPos(::pWnd, SB_CTL, ++nScrPos, True)
+         EndIf
+         Exit
 
-      CASE SB_PAGELEFT
+      Case SB_PAGELEFT
          nCommand := WVGSB_PREVPAGE
-         IF nScrPos > ::range[1]
-            wapi_SetScrollPos(::pWnd, SB_CTL, --nScrPos, TRUE)
-         ENDIF
-         EXIT
+         If nScrPos > ::range[1]
+            wapi_SetScrollPos(::pWnd, SB_CTL, --nScrPos, True)
+         EndIf
+         Exit
 
-      CASE SB_PAGERIGHT
+      Case SB_PAGERIGHT
          nCommand := WVGSB_NEXTPAGE
-         IF nScrPos < ::range[2]
-            wapi_SetScrollPos(::pWnd, SB_CTL, ++nScrPos, TRUE)
-         ENDIF
-         EXIT
+         If nScrPos < ::range[2]
+            wapi_SetScrollPos(::pWnd, SB_CTL, ++nScrPos, True)
+         EndIf
+         Exit
 
-      CASE SB_THUMBPOSITION
+      Case SB_THUMBPOSITION
          nCommand := WVGSB_SLIDERTRACK
-         wapi_SetScrollPos(::pWnd, SB_CTL, nScrPos, TRUE)
-         EXIT
+         wapi_SetScrollPos(::pWnd, SB_CTL, nScrPos, True)
+         Exit
 
-      CASE SB_THUMBTRACK
+      Case SB_THUMBTRACK
          nCommand := WVGSB_ENDTRACK
-         wapi_SetScrollPos(::pWnd, SB_CTL, nScrPos, TRUE)
-         EXIT
+         wapi_SetScrollPos(::pWnd, SB_CTL, nScrPos, True)
+         Exit
 
-      CASE SB_ENDSCROLL
+      Case SB_ENDSCROLL
          nCommand := WVGSB_ENDSCROLL
-         wapi_SetScrollPos(::pWnd, SB_CTL, nScrPos, TRUE)
+         wapi_SetScrollPos(::pWnd, SB_CTL, nScrPos, True)
 
-      ENDSWITCH
+      EndSwitch
 
       ::sl_editBuffer := nScrPos
       Eval(::sl_xbeSB_Scroll, {nScrPos, nCommand}, , Self)
-      RETURN EVENT_HANDELLED
+      Return EVENT_HANDELLED
 
-   CASE HB_GTE_VSCROLL
-      IF ::isParentCrt()
+   Case HB_GTE_VSCROLL
+      If ::isParentCrt()
          ::oParent:setFocus()
-      ENDIF
+      EndIf
 
       nScrMsg := aNM[1]
-      IF nScrMsg == SB_THUMBPOSITION .OR. nScrMsg == SB_THUMBTRACK
+      If nScrMsg == SB_THUMBPOSITION .Or. nScrMsg == SB_THUMBTRACK
          nScrPos := aNM[2]
-      ELSE
+      Else
          nScrPos := wapi_GetScrollPos(::pWnd, SB_CTL)
-      ENDIF
+      EndIf
 
-      IF !hb_IsBlock(::sl_xbeSB_Scroll)
-         RETURN EVENT_UNHANDELLED
-      ENDIF
+      If !hb_IsBlock(::sl_xbeSB_Scroll)
+         Return EVENT_UNHANDELLED
+      EndIf
 
-      SWITCH nScrMsg
+      Switch nScrMsg
 
-      CASE SB_TOP
+      Case SB_TOP
          nCommand := WVGSB_TOP
-         IF nScrPos > ::range[1]
-            wapi_SetScrollPos(::pWnd, SB_CTL, --nScrPos, TRUE)
-         ENDIF
-         EXIT
+         If nScrPos > ::range[1]
+            wapi_SetScrollPos(::pWnd, SB_CTL, --nScrPos, True)
+         EndIf
+         Exit
 
-      CASE SB_BOTTOM
+      Case SB_BOTTOM
          nCommand := WVGSB_BOTTOM
-         IF nScrPos < ::range[2]
-            wapi_SetScrollPos(::pWnd, SB_CTL, ++nScrPos, TRUE)
-         ENDIF
-         EXIT
+         If nScrPos < ::range[2]
+            wapi_SetScrollPos(::pWnd, SB_CTL, ++nScrPos, True)
+         EndIf
+         Exit
 
-      CASE SB_LINEUP
+      Case SB_LINEUP
          nCommand := WVGSB_PREVPOS
-         IF nScrPos > ::range[1]
-            wapi_SetScrollPos(::pWnd, SB_CTL, --nScrPos, TRUE)
-         ENDIF
-         EXIT
+         If nScrPos > ::range[1]
+            wapi_SetScrollPos(::pWnd, SB_CTL, --nScrPos, True)
+         EndIf
+         Exit
 
-      CASE SB_LINEDOWN
+      Case SB_LINEDOWN
          nCommand := WVGSB_NEXTPOS
-         IF nScrPos < ::range[2]
-            wapi_SetScrollPos(::pWnd, SB_CTL, ++nScrPos, TRUE)
-         ENDIF
-         EXIT
+         If nScrPos < ::range[2]
+            wapi_SetScrollPos(::pWnd, SB_CTL, ++nScrPos, True)
+         EndIf
+         Exit
 
-      CASE SB_PAGEUP
+      Case SB_PAGEUP
          nCommand := WVGSB_PREVPAGE
-         IF nScrPos > ::range[1]
-            wapi_SetScrollPos(::pWnd, SB_CTL, --nScrPos, TRUE)
-         ENDIF
-         EXIT
+         If nScrPos > ::range[1]
+            wapi_SetScrollPos(::pWnd, SB_CTL, --nScrPos, True)
+         EndIf
+         Exit
 
-      CASE SB_PAGEDOWN
+      Case SB_PAGEDOWN
          nCommand := WVGSB_NEXTPAGE
-         IF nScrPos < ::range[2]
-            wapi_SetScrollPos(::pWnd, SB_CTL, ++nScrPos, TRUE)
-         ENDIF
-         EXIT
+         If nScrPos < ::range[2]
+            wapi_SetScrollPos(::pWnd, SB_CTL, ++nScrPos, True)
+         EndIf
+         Exit
 
-      CASE SB_THUMBPOSITION
+      Case SB_THUMBPOSITION
          nCommand := WVGSB_SLIDERTRACK
-         wapi_SetScrollPos(::pWnd, SB_CTL, nScrPos, TRUE)
-         EXIT
+         wapi_SetScrollPos(::pWnd, SB_CTL, nScrPos, True)
+         Exit
 
-      CASE SB_THUMBTRACK
+      Case SB_THUMBTRACK
          nCommand := WVGSB_ENDTRACK
-         wapi_SetScrollPos(::pWnd, SB_CTL, nScrPos, TRUE)
-         EXIT
+         wapi_SetScrollPos(::pWnd, SB_CTL, nScrPos, True)
+         Exit
 
-      CASE SB_ENDSCROLL
+      Case SB_ENDSCROLL
          nCommand := WVGSB_ENDSCROLL
-         wapi_SetScrollPos(::pWnd, SB_CTL, nScrPos, TRUE)
+         wapi_SetScrollPos(::pWnd, SB_CTL, nScrPos, True)
 
-      ENDSWITCH
+      EndSwitch
 
       ::sl_editBuffer := nScrPos
       Eval(::sl_xbeSB_Scroll, {nScrPos, nCommand}, , Self)
-      RETURN EVENT_HANDELLED
+      Return EVENT_HANDELLED
 
-   ENDSWITCH
+   EndSwitch
 
-   RETURN EVENT_UNHANDELLED
+   Return EVENT_UNHANDELLED
 
 METHOD PROCEDURE WvgScrollBar:destroy()
 
    ::wvgWindow:destroy()
 
-   RETURN
+   Return
 
 METHOD WvgScrollBar:Scroll(xParam)
 
-   IF hb_IsBlock(xParam)
+   If hb_IsBlock(xParam)
       ::sl_xbeSB_Scroll := xParam
-   ENDIF
+   EndIf
 
-   RETURN Self
+   Return Self
 
 METHOD WvgScrollBar:setRange(aRange)
 
-   LOCAL aOldRange
-   LOCAL nMin
-   LOCAL nMax
+   Local aOldRange
+   Local nMin
+   Local nMax
 
-   IF wapi_GetScrollRange(::pWnd, SB_CTL, @nMin, @nMax)
+   If wapi_GetScrollRange(::pWnd, SB_CTL, @nMin, @nMax)
       aOldRange := {nMin, nMax}
-   ELSE
+   Else
       aOldRange := ::range
-   ENDIF
+   EndIf
 
-   IF wapi_SetScrollRange(::pWnd, SB_CTL, aRange[1], aRange[2], TRUE)
+   If wapi_SetScrollRange(::pWnd, SB_CTL, aRange[1], aRange[2], True)
       ::range := aRange
-   ENDIF
+   EndIf
 
-   RETURN aOldRange
+   Return aOldRange
 
 METHOD WvgScrollBar:setScrollBoxSize(nUnits)
-   RETURN nUnits
+   Return nUnits

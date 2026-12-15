@@ -96,7 +96,7 @@ METHOD WvgPartHandler:new(oParent, oOwner)
    ::oParent := oParent
    ::oOwner := oOwner
 
-   RETURN Self
+   Return Self
 
 METHOD WvgPartHandler:create(oParent, oOwner)
 
@@ -106,7 +106,7 @@ METHOD WvgPartHandler:create(oParent, oOwner)
    ::oParent := oParent
    ::oOwner := oOwner
 
-   RETURN Self
+   Return Self
 
 METHOD WvgPartHandler:configure(oParent, oOwner)
 
@@ -116,16 +116,16 @@ METHOD WvgPartHandler:configure(oParent, oOwner)
    ::oParent := oParent
    ::oOwner := oOwner
 
-   RETURN Self
+   Return Self
 
 METHOD WvgPartHandler:destroy()
 
-   ::hChildren := NIL
-   ::nNameId := NIL
-   ::oParent := NIL
-   ::oOwner := NIL
+   ::hChildren := Nil
+   ::nNameId := Nil
+   ::oParent := Nil
+   ::oOwner := Nil
 
-   RETURN Self
+   Return Self
 
 METHOD WvgPartHandler:handleEvent(hEvent, mp1, mp2)
 
@@ -133,461 +133,461 @@ METHOD WvgPartHandler:handleEvent(hEvent, mp1, mp2)
    HB_SYMBOL_UNUSED(mp1)
    HB_SYMBOL_UNUSED(mp2)
 
-   RETURN Self
+   Return Self
 
 METHOD WvgPartHandler:status()
-   RETURN ::nStatus
+   Return ::nStatus
 
 METHOD WvgPartHandler:addChild(oWvg)
 
    oWvg:nNameID := oWvg:nID
    AAdd(::aChildren, oWvg)
 
-   RETURN Self
+   Return Self
 
 METHOD WvgPartHandler:childFromName(nNameId)
 
-   LOCAL i
-   LOCAL oWvg
+   Local i
+   Local oWvg
 
-   FOR i := 1 TO Len(::aChildren)
-      IF ::aChildren[i]:nNameID != NIL .AND. ::aChildren[i]:nNameID == nNameID
+   For i := 1 To Len(::aChildren)
+      If ::aChildren[i]:nNameID != Nil .And. ::aChildren[i]:nNameID == nNameID
          oWvg := ::aChildren[i]
-      ENDIF
-   NEXT
+      EndIf
+   Next
 
-   RETURN oWvg
+   Return oWvg
 
 METHOD WvgPartHandler:childList()
-   RETURN ::aChildren
+   Return ::aChildren
 
 METHOD WvgPartHandler:removeChild(oChild)
 
-   LOCAL n
+   Local n
 
-   IF (n := AScan(::aChildren, {|o|o == oChild})) > 0
-      hb_ADel(::aChildren, n, TRUE)
-   ENDIF
+   If (n := AScan(::aChildren, {|o|o == oChild})) > 0
+      hb_ADel(::aChildren, n, True)
+   EndIf
 
-   RETURN Self
+   Return Self
 
 METHOD WvgPartHandler:delChild(oWvg)
 
-   LOCAL n
+   Local n
 
    n := AScan(::aChildren, {|o|o == oWvg})
-   IF n > 0
+   If n > 0
       oWvg:destroy()
-      hb_ADel(::aChildren, n, TRUE)
-   ENDIF
+      hb_ADel(::aChildren, n, True)
+   EndIf
 
-   RETURN Self
+   Return Self
 
 METHOD WvgPartHandler:setName(nNameId)
 
-   LOCAL nOldNameId := ::nNameId
+   Local nOldNameId := ::nNameId
 
-   IF hb_IsNumeric(nNameId)
+   If hb_IsNumeric(nNameId)
       ::nNameID := nNameId
-   ENDIF
+   EndIf
 
-   RETURN nOldNameId
+   Return nOldNameId
 
 METHOD WvgPartHandler:setOwner(oWvg)
 
-   LOCAL oOldXbp := ::oOwner
+   Local oOldXbp := ::oOwner
 
-   IF hb_IsObject(oWvg)
+   If hb_IsObject(oWvg)
       ::oOwner := oWvg
-   ENDIF
+   EndIf
 
-   RETURN oOldXbp
+   Return oOldXbp
 
 METHOD WvgPartHandler:setParent(oWvg)
 
-   LOCAL oOldXbp := ::oParent
+   Local oOldXbp := ::oParent
 
-   IF hb_IsObject(oWvg)
+   If hb_IsObject(oWvg)
       ::oParent := oWvg
-   ENDIF
+   EndIf
 
-   RETURN oOldXbp
+   Return oOldXbp
 
 METHOD PROCEDURE WvgPartHandler:notifierBlock(...)
 
-   LOCAL a_ := hb_AParams()
+   Local a_ := hb_AParams()
 
-   IF !Empty(a_) .AND. hb_IsBlock(a_[1])
+   If !Empty(a_) .And. hb_IsBlock(a_[1])
       ::sb_notifier := a_[1]
 
-   ELSEIF !Empty(a_) .AND. hb_IsBlock(::sb_notifier) .AND. hb_IsNumeric(a_[1]) .AND. hb_IsArray(a_[2])
+   ElseIf !Empty(a_) .And. hb_IsBlock(::sb_notifier) .And. hb_IsNumeric(a_[1]) .And. hb_IsArray(a_[2])
       Eval(::sb_notifier, a_[1], a_[2], Self)
 
-   ENDIF
+   EndIf
 
-   RETURN
+   Return
 
 // This will be called by the WvgCrt() console for various events to be propagated to child controls
 METHOD WvgPartHandler:notifier(nEvent, xParams)
 
-   LOCAL aPos
-   LOCAL aMenuItem
-   LOCAL nIndex
-   LOCAL nCtrlID
-   LOCAL oObj
-   LOCAL nReturn := 0
+   Local aPos
+   Local aMenuItem
+   Local nIndex
+   Local nCtrlID
+   Local oObj
+   Local nReturn := 0
 
-   SWITCH nEvent
+   Switch nEvent
 
-   CASE HB_GTE_MOUSE
+   Case HB_GTE_MOUSE
 
-      SWITCH xParams[1]
-      CASE WM_MOUSEHOVER
+      Switch xParams[1]
+      Case WM_MOUSEHOVER
          aPos := {xParams[3], xParams[4]}
-         EXIT
-      CASE WM_MOUSELEAVE
+         Exit
+      Case WM_MOUSELEAVE
          // Nothing
-         EXIT
-      OTHERWISE
+         Exit
+      Otherwise
          aPos := IIf(::mouseMode == 2, {xParams[3], xParams[4]}, {xParams[5], xParams[6]})
-      ENDSWITCH
+      EndSwitch
 
-      SWITCH xParams[1]
-      CASE WM_MOUSEHOVER
-         IF hb_IsBlock(::sl_enter)
+      Switch xParams[1]
+      Case WM_MOUSEHOVER
+         If hb_IsBlock(::sl_enter)
             Eval(::sl_enter, aPos, , Self)
-         ENDIF
-         EXIT
-      CASE WM_MOUSELEAVE
-         IF hb_IsBlock(::sl_leave)
+         EndIf
+         Exit
+      Case WM_MOUSELEAVE
+         If hb_IsBlock(::sl_leave)
             Eval(::sl_leave, aPos, , Self)
-         ENDIF
-         EXIT
-      CASE WM_RBUTTONDOWN
-         IF hb_IsBlock(::sl_rbDown)
+         EndIf
+         Exit
+      Case WM_RBUTTONDOWN
+         If hb_IsBlock(::sl_rbDown)
             Eval(::sl_rbDown, aPos, , Self)
-         ENDIF
-         EXIT
-      CASE WM_LBUTTONDOWN
-         IF hb_IsBlock(::sl_lbDown)
+         EndIf
+         Exit
+      Case WM_LBUTTONDOWN
+         If hb_IsBlock(::sl_lbDown)
             Eval(::sl_lbDown, aPos, , Self)
-         ENDIF
-         EXIT
-      CASE WM_RBUTTONUP
-         IF hb_IsBlock(::sl_rbUp)
+         EndIf
+         Exit
+      Case WM_RBUTTONUP
+         If hb_IsBlock(::sl_rbUp)
             Eval(::sl_rbUp, aPos, , Self)
-         ENDIF
-         EXIT
-      CASE WM_LBUTTONUP
-         IF hb_IsBlock(::sl_lbUp)
+         EndIf
+         Exit
+      Case WM_LBUTTONUP
+         If hb_IsBlock(::sl_lbUp)
             Eval(::sl_lbUp, aPos, , Self)
-         ENDIF
-         EXIT
-      CASE WM_RBUTTONDBLCLK
-         IF hb_IsBlock(::sl_rbDblClick)
+         EndIf
+         Exit
+      Case WM_RBUTTONDBLCLK
+         If hb_IsBlock(::sl_rbDblClick)
             Eval(::sl_rbDblClick, aPos, , Self)
-         ENDIF
-         EXIT
-      CASE WM_LBUTTONDBLCLK
-         IF hb_IsBlock(::sl_lbDblClick)
+         EndIf
+         Exit
+      Case WM_LBUTTONDBLCLK
+         If hb_IsBlock(::sl_lbDblClick)
             Eval(::sl_lbDblClick, aPos, , Self)
-         ENDIF
-         EXIT
-      CASE WM_MBUTTONDOWN
-         IF hb_IsBlock(::sl_mbDown)
+         EndIf
+         Exit
+      Case WM_MBUTTONDOWN
+         If hb_IsBlock(::sl_mbDown)
             Eval(::sl_mbDown, aPos, , Self)
-         ENDIF
-         EXIT
-      CASE WM_MBUTTONUP
-         IF hb_IsBlock(::sl_mbClick)
+         EndIf
+         Exit
+      Case WM_MBUTTONUP
+         If hb_IsBlock(::sl_mbClick)
             Eval(::sl_mbClick, aPos, , Self)
-         ENDIF
-         EXIT
-      CASE WM_MBUTTONDBLCLK
-         IF hb_IsBlock(::sl_mbDblClick)
+         EndIf
+         Exit
+      Case WM_MBUTTONDBLCLK
+         If hb_IsBlock(::sl_mbDblClick)
             Eval(::sl_mbDblClick, aPos, , Self)
-         ENDIF
-         EXIT
-      CASE WM_MOUSEMOVE
-         IF hb_IsBlock(::sl_motion)
+         EndIf
+         Exit
+      Case WM_MOUSEMOVE
+         If hb_IsBlock(::sl_motion)
             Eval(::sl_motion, aPos, , Self)
-         ENDIF
-         EXIT
-      CASE WM_MOUSEWHEEL
-         IF hb_IsBlock(::sl_wheel)
+         EndIf
+         Exit
+      Case WM_MOUSEWHEEL
+         If hb_IsBlock(::sl_wheel)
             Eval(::sl_wheel, aPos, , Self)
-         ENDIF
-         EXIT
-      CASE WM_NCMOUSEMOVE
-         EXIT
-      ENDSWITCH
-      EXIT
+         EndIf
+         Exit
+      Case WM_NCMOUSEMOVE
+         Exit
+      EndSwitch
+      Exit
 
-   CASE HB_GTE_KEYBOARD
-      IF hb_IsBlock(::keyboard)
+   Case HB_GTE_KEYBOARD
+      If hb_IsBlock(::keyboard)
          Eval(::keyboard, xParams, , Self)
-      ENDIF
-      EXIT
+      EndIf
+      Exit
 
-   CASE HB_GTE_SETFOCUS
+   Case HB_GTE_SETFOCUS
 #if 0
       AEval(::aChildren, {|o|wvg_InvalidateRect(o:hWnd)})
 #endif
 
-      IF hb_IsBlock(::sl_setInputFocus)
+      If hb_IsBlock(::sl_setInputFocus)
          Eval(::sl_setInputFocus, , , Self)
-      ENDIF
-      ::lHasInputFocus := TRUE
-      EXIT
+      EndIf
+      ::lHasInputFocus := True
+      Exit
 
-   CASE HB_GTE_KILLFOCUS
-      IF hb_IsBlock(::sl_killInputFocus)
+   Case HB_GTE_KILLFOCUS
+      If hb_IsBlock(::sl_killInputFocus)
          Eval(::sl_killInputFocus, , , Self)
-      ENDIF
-      ::lHasInputFocus := FALSE
-      EXIT
+      EndIf
+      ::lHasInputFocus := False
+      Exit
 
-   CASE HB_GTE_PAINT
+   Case HB_GTE_PAINT
 #if 0
       AEval(::aChildren, {|o|wvg_InvalidateRect(o:hWnd)})
 #endif
-      EXIT
+      Exit
 
-   CASE HB_GTE_GUIPARTS
+   Case HB_GTE_GUIPARTS
       // Eventually every window be checked if it falls within returned rectangle or not
       // then it will avoid a lot of flickering
       AEval(::aChildren, {|o|wvg_InvalidateRect(o:hWnd)})
-      EXIT
+      Exit
 
-   CASE HB_GTE_CLOSE
-      IF hb_IsBlock(::close)
+   Case HB_GTE_CLOSE
+      If hb_IsBlock(::close)
          nReturn := Eval(::close, , , Self)
-      ENDIF
-      EXIT
+      EndIf
+      Exit
 
-   CASE HB_GTE_MENU
-      DO CASE
-      CASE xParams[1] == 0                             // menu selected
-         IF hb_IsObject(::oMenu)
-            IF !Empty(aMenuItem := ::oMenu:FindMenuItemById(xParams[2]))
-               DO CASE
-               CASE hb_IsBlock(aMenuItem[2])
+   Case HB_GTE_MENU
+      Do Case
+      Case xParams[1] == 0                             // menu selected
+         If hb_IsObject(::oMenu)
+            If !Empty(aMenuItem := ::oMenu:FindMenuItemById(xParams[2]))
+               Do Case
+               Case hb_IsBlock(aMenuItem[2])
                   Eval(aMenuItem[2], aMenuItem[1], , aMenuItem[4])
-               CASE hb_IsBlock(aMenuItem[3])
+               Case hb_IsBlock(aMenuItem[3])
                   Eval(aMenuItem[3], aMenuItem[1], , aMenuItem[4])
-               ENDCASE
-            ENDIF
-         ENDIF
+               EndCase
+            EndIf
+         EndIf
 
-      CASE xParams[1] == 1 .AND. hb_IsObject(::oMenu) // enter menu loop
-         IF hb_IsBlock(::oMenu:sl_beginMenu)
+      Case xParams[1] == 1 .And. hb_IsObject(::oMenu) // enter menu loop
+         If hb_IsBlock(::oMenu:sl_beginMenu)
             Eval(::oMenu:sl_beginMenu, , , Self)
-         ENDIF
+         EndIf
 
-      CASE xParams[1] == 2 .AND. hb_IsObject(::oMenu) // exit menu loop
-         IF hb_IsBlock(::oMenu:sl_endMenu)
+      Case xParams[1] == 2 .And. hb_IsObject(::oMenu) // exit menu loop
+         If hb_IsBlock(::oMenu:sl_endMenu)
             Eval(::oMenu:sl_endMenu, , , Self)
-         ENDIF
+         EndIf
 
-      ENDCASE
-      EXIT
+      EndCase
+      Exit
 
-   CASE HB_GTE_NOTIFY
+   Case HB_GTE_NOTIFY
       nCtrlID := xParams[1]
-      IF (nIndex := AScan(::aChildren, {|o|o:nID == nCtrlID})) > 0
-         RETURN ::aChildren[nIndex]:handleEvent(HB_GTE_NOTIFY, xParams)
-      ENDIF
-      EXIT
+      If (nIndex := AScan(::aChildren, {|o|o:nID == nCtrlID})) > 0
+         Return ::aChildren[nIndex]:handleEvent(HB_GTE_NOTIFY, xParams)
+      EndIf
+      Exit
 
-   CASE HB_GTE_COMMAND
+   Case HB_GTE_COMMAND
       nCtrlID := xParams[2]
-      IF (nIndex := AScan(::aChildren, {|o|o:nID == nCtrlID})) > 0
-         RETURN ::aChildren[nIndex]:handleEvent(HB_GTE_COMMAND, xParams)
-      ENDIF
-      EXIT
+      If (nIndex := AScan(::aChildren, {|o|o:nID == nCtrlID})) > 0
+         Return ::aChildren[nIndex]:handleEvent(HB_GTE_COMMAND, xParams)
+      EndIf
+      Exit
 
-   CASE HB_GTE_CTLCOLOR
+   Case HB_GTE_CTLCOLOR
       oObj := ::findObjectByHandle(xParams[2])
-      IF hb_IsObject(oObj)
-         RETURN oObj:handleEvent(HB_GTE_CTLCOLOR, xParams)
-      ENDIF
-      EXIT
+      If hb_IsObject(oObj)
+         Return oObj:handleEvent(HB_GTE_CTLCOLOR, xParams)
+      EndIf
+      Exit
 
-   CASE HB_GTE_HSCROLL
-      IF xParams[3] == ::hWnd
-         RETURN ::handleEvent(HB_GTE_VSCROLL, xParams)
-      ELSE
+   Case HB_GTE_HSCROLL
+      If xParams[3] == ::hWnd
+         Return ::handleEvent(HB_GTE_VSCROLL, xParams)
+      Else
          oObj := ::findObjectByHandle(xParams[3])
-         IF hb_IsObject(oObj)
-            RETURN oObj:handleEvent(HB_GTE_VSCROLL, xParams)
-         ENDIF
-      ENDIF
-      EXIT
+         If hb_IsObject(oObj)
+            Return oObj:handleEvent(HB_GTE_VSCROLL, xParams)
+         EndIf
+      EndIf
+      Exit
 
-   CASE HB_GTE_VSCROLL
-      IF xParams[3] == ::hWnd
-         RETURN ::handleEvent(HB_GTE_VSCROLL, xParams)
-      ELSE
+   Case HB_GTE_VSCROLL
+      If xParams[3] == ::hWnd
+         Return ::handleEvent(HB_GTE_VSCROLL, xParams)
+      Else
          oObj := ::findObjectByHandle(xParams[3])
-         IF hb_IsObject(oObj)
-            RETURN oObj:handleEvent(HB_GTE_VSCROLL, xParams)
-         ENDIF
-      ENDIF
-      EXIT
+         If hb_IsObject(oObj)
+            Return oObj:handleEvent(HB_GTE_VSCROLL, xParams)
+         EndIf
+      EndIf
+      Exit
 
-   CASE HB_GTE_RESIZED
-      IF ::objType == objTypeDialog
-         IF ::drawingArea:objType == objTypeDA
-            ::drawingArea:setPosAndSize({0, 0}, ::currentSize(), FALSE)
-         ENDIF
-      ENDIF
-      IF hb_IsBlock(::sl_resize)
+   Case HB_GTE_RESIZED
+      If ::objType == objTypeDialog
+         If ::drawingArea:objType == objTypeDA
+            ::drawingArea:setPosAndSize({0, 0}, ::currentSize(), False)
+         EndIf
+      EndIf
+      If hb_IsBlock(::sl_resize)
          Eval(::sl_resize, {xParams[1], xParams[2]}, {xParams[3], xParams[4]}, Self)
-      ENDIF
+      EndIf
       AEval(::aChildren, {|o|o:handleEvent(HB_GTE_RESIZED, {0, 0, 0, 0, 0})})
-      EXIT
+      Exit
 
-   CASE HB_GTE_KEYTOITEM
-      IF xParams[3] == ::hWnd
-         RETURN ::handleEvent(HB_GTE_KEYTOITEM, xParams)
-      ELSE
+   Case HB_GTE_KEYTOITEM
+      If xParams[3] == ::hWnd
+         Return ::handleEvent(HB_GTE_KEYTOITEM, xParams)
+      Else
          oObj := ::findObjectByHandle(xParams[3])
-         IF hb_IsObject(oObj)
-            RETURN oObj:handleEvent(HB_GTE_KEYTOITEM, xParams)
-         ENDIF
-      ENDIF
+         If hb_IsObject(oObj)
+            Return oObj:handleEvent(HB_GTE_KEYTOITEM, xParams)
+         EndIf
+      EndIf
 
-   ENDSWITCH
+   EndSwitch
 
-   RETURN nReturn
+   Return nReturn
 
 // This will be called if a control is assigned its own WndProc via ::SetWindowProcCallback()
 METHOD WvgPartHandler:controlWndProc(hWnd, nMessage, nwParam, nlParam)
 
-   LOCAL nCtrlID
-   LOCAL nNotifctn
-   LOCAL hWndCtrl
-   LOCAL nObj
-   LOCAL aMenuItem
-   LOCAL oObj
-   LOCAL nReturn
+   Local nCtrlID
+   Local nNotifctn
+   Local hWndCtrl
+   Local nObj
+   Local aMenuItem
+   Local oObj
+   Local nReturn
 
-   SWITCH nMessage
+   Switch nMessage
 
-   CASE WM_ERASEBKGND
-      IF ::objType == objTypeDA .AND. !Empty(::hBrushBG)
+   Case WM_ERASEBKGND
+      If ::objType == objTypeDA .And. !Empty(::hBrushBG)
          ::handleEvent(HB_GTE_CTLCOLOR, {nwParam, nlParam})
-      ENDIF
-      EXIT
+      EndIf
+      Exit
 
-   CASE WM_COMMAND
+   Case WM_COMMAND
       nCtrlID := wvg_LOWORD(nwParam)
       nNotifctn := wvg_HIWORD(nwParam)
       hWndCtrl := nlParam
 
-      IF hWndCtrl == 0                            // It is menu
-         IF hb_IsObject(::oMenu)
-            IF !Empty(aMenuItem := ::oMenu:FindMenuItemById(nCtrlID))
-               DO CASE
-               CASE hb_IsBlock(aMenuItem[2])
+      If hWndCtrl == 0                            // It is menu
+         If hb_IsObject(::oMenu)
+            If !Empty(aMenuItem := ::oMenu:FindMenuItemById(nCtrlID))
+               Do Case
+               Case hb_IsBlock(aMenuItem[2])
                   Eval(aMenuItem[2], aMenuItem[1], , aMenuItem[4])
-               CASE hb_IsBlock(aMenuItem[3])
+               Case hb_IsBlock(aMenuItem[3])
                   Eval(aMenuItem[3], aMenuItem[1], , aMenuItem[4])
-               ENDCASE
-            ENDIF
-         ENDIF
-         RETURN 0
-      ELSE
-         IF (nObj := AScan(::aChildren, {|o|o:nID == nCtrlID})) > 0
+               EndCase
+            EndIf
+         EndIf
+         Return 0
+      Else
+         If (nObj := AScan(::aChildren, {|o|o:nID == nCtrlID})) > 0
             nReturn := ::aChildren[nObj]:handleEvent(HB_GTE_COMMAND, {nNotifctn, nCtrlID, hWndCtrl})
-            IF hb_IsNumeric(nReturn) .AND. nReturn == 0
-               RETURN 0
-            ENDIF
-         ENDIF
-      ENDIF
-      EXIT
+            If hb_IsNumeric(nReturn) .And. nReturn == 0
+               Return 0
+            EndIf
+         EndIf
+      EndIf
+      Exit
 
-   CASE WM_NOTIFY
-      IF (nObj := AScan(::aChildren, {|o|o:nID == nwParam})) > 0
+   Case WM_NOTIFY
+      If (nObj := AScan(::aChildren, {|o|o:nID == nwParam})) > 0
          nReturn := ::aChildren[nObj]:handleEvent(HB_GTE_NOTIFY, {nwParam, nlParam})
-         DO CASE
-         CASE hb_IsNumeric(nReturn) .AND. nReturn == EVENT_HANDELLED
-            RETURN 0
-         CASE hb_IsLogical(nReturn)
-            RETURN nReturn
-         ENDCASE
-      ENDIF
-      EXIT
+         Do Case
+         Case hb_IsNumeric(nReturn) .And. nReturn == EVENT_HANDELLED
+            Return 0
+         Case hb_IsLogical(nReturn)
+            Return nReturn
+         EndCase
+      EndIf
+      Exit
 
-   CASE WM_CTLCOLORLISTBOX
-   CASE WM_CTLCOLORMSGBOX
-   CASE WM_CTLCOLOREDIT
-   CASE WM_CTLCOLORBTN
-   CASE WM_CTLCOLORDLG
-   CASE WM_CTLCOLORSCROLLBAR
-   CASE WM_CTLCOLORSTATIC
+   Case WM_CTLCOLORLISTBOX
+   Case WM_CTLCOLORMSGBOX
+   Case WM_CTLCOLOREDIT
+   Case WM_CTLCOLORBTN
+   Case WM_CTLCOLORDLG
+   Case WM_CTLCOLORSCROLLBAR
+   Case WM_CTLCOLORSTATIC
       oObj := ::findObjectByHandle(nlParam)
-      IF hb_IsObject(oObj)
+      If hb_IsObject(oObj)
          nReturn := oObj:handleEvent(HB_GTE_CTLCOLOR, {nwParam, nlParam})
-         IF nReturn == EVENT_UNHANDELLED
-            RETURN wvg_CallWindowProc(::nOldProc, hWnd, nMessage, nwParam, nlParam)
-         ELSE
-            RETURN nReturn
-         ENDIF
-      ENDIF
-      EXIT
+         If nReturn == EVENT_UNHANDELLED
+            Return wvg_CallWindowProc(::nOldProc, hWnd, nMessage, nwParam, nlParam)
+         Else
+            Return nReturn
+         EndIf
+      EndIf
+      Exit
 
-   CASE WM_HSCROLL
+   Case WM_HSCROLL
       ::handleEvent(HB_GTE_HSCROLL, {wvg_LOWORD(nwParam), wvg_HIWORD(nwParam), nlParam})
-      RETURN 0
+      Return 0
 
-   CASE WM_VSCROLL
-      IF ::handleEvent(HB_GTE_VSCROLL, {wvg_LOWORD(nwParam), wvg_HIWORD(nwParam), nlParam}) == EVENT_HANDELLED
-         RETURN 0
-      ENDIF
-      EXIT
+   Case WM_VSCROLL
+      If ::handleEvent(HB_GTE_VSCROLL, {wvg_LOWORD(nwParam), wvg_HIWORD(nwParam), nlParam}) == EVENT_HANDELLED
+         Return 0
+      EndIf
+      Exit
 
-   CASE WM_CAPTURECHANGED
-      EXIT
+   Case WM_CAPTURECHANGED
+      Exit
 #if 0
-   CASE WM_MOUSEMOVE
-      IF ::objType == objTypeScrollBar
-         IF !::lTracking
+   Case WM_MOUSEMOVE
+      If ::objType == objTypeScrollBar
+         If !::lTracking
             ::lTracking := wvg_BeginMouseTracking(::hWnd)
-         ENDIF
-      ENDIF
-      EXIT
+         EndIf
+      EndIf
+      Exit
 
-   CASE WM_MOUSEHOVER
-      IF ::objType == objTypeScrollBar
-         IF ::oParent:objType == objTypeCrt
+   Case WM_MOUSEHOVER
+      If ::objType == objTypeScrollBar
+         If ::oParent:objType == objTypeCrt
             wapi_SetFocus(::oParent:pWnd)
-         ENDIF
-         RETURN 0
-      ENDIF
-      EXIT
+         EndIf
+         Return 0
+      EndIf
+      Exit
 
-   CASE WM_MOUSELEAVE
-      IF ::objType == objTypeScrollBar
-         ::lTracking := FALSE
-         IF ::oParent:objType == objTypeCrt
+   Case WM_MOUSELEAVE
+      If ::objType == objTypeScrollBar
+         ::lTracking := False
+         If ::oParent:objType == objTypeCrt
             wapi_SetFocus(::oParent:pWnd)
-         ENDIF
-      ENDIF
-      EXIT
+         EndIf
+      EndIf
+      Exit
 #endif
 
-   CASE WM_VKEYTOITEM
-   CASE WM_CHARTOITEM
+   Case WM_VKEYTOITEM
+   Case WM_CHARTOITEM
       ::handleEvent(HB_GTE_ANY, {nMessage, nwParam, nlParam})
-      EXIT
+      Exit
 
-   OTHERWISE
-      IF ::handleEvent(HB_GTE_ANY, {nMessage, nwParam, nlParam}) == EVENT_HANDELLED
-         RETURN 0
-      ENDIF
-      EXIT
+   Otherwise
+      If ::handleEvent(HB_GTE_ANY, {nMessage, nwParam, nlParam}) == EVENT_HANDELLED
+         Return 0
+      EndIf
+      Exit
 
-   ENDSWITCH
+   EndSwitch
 
-   RETURN wvg_CallWindowProc(::nOldProc, hWnd, nMessage, nwParam, nlParam)
+   Return wvg_CallWindowProc(::nOldProc, hWnd, nMessage, nwParam, nlParam)

@@ -59,7 +59,7 @@
 CREATE CLASS WvgStatusBar INHERIT WvgWindow // WvgActiveXControl
 
    VAR caption INIT ""
-   VAR sizeGrip INIT TRUE
+   VAR sizeGrip INIT True
 
    VAR aItems INIT {}
 
@@ -88,15 +88,15 @@ METHOD WvgStatusBar:new(oParent, oOwner, aPos, aSize, aPresParams, lVisible)
    ::className := STATUSCLASSNAME
    ::objType := objTypeStatusBar
 
-   RETURN Self
+   Return Self
 
 METHOD WvgStatusBar:create(oParent, oOwner, aPos, aSize, aPresParams, lVisible)
 
    ::wvgWindow:create(oParent, oOwner, aPos, aSize, aPresParams, lVisible)
 
-   IF ::sizeGrip
+   If ::sizeGrip
       ::style += SBARS_SIZEGRIP
-   ENDIF
+   EndIf
 
    ::oParent:AddChild(Self)
 
@@ -104,92 +104,92 @@ METHOD WvgStatusBar:create(oParent, oOwner, aPos, aSize, aPresParams, lVisible)
 
    ::SetWindowProcCallback()
 
-   IF ::visible
+   If ::visible
       ::show()
-   ENDIF
+   EndIf
 
    ::addItem(, , , , , -1)
 
-   RETURN Self
+   Return Self
 
 METHOD WvgStatusBar:handleEvent(nMessage, aNM)
 
-   LOCAL nHandled := 1
-   LOCAL nObj
-   LOCAL aNMH
+   Local nHandled := 1
+   Local nObj
+   Local aNMH
 
-   SWITCH nMessage
+   Switch nMessage
 
-   CASE HB_GTE_RESIZED
+   Case HB_GTE_RESIZED
       ::sendMessage(WM_SIZE, 0, 0)
-      RETURN 0
+      Return 0
 
-   CASE HB_GTE_COMMAND
-      IF hb_IsBlock(::sl_lbClick)
+   Case HB_GTE_COMMAND
+      If hb_IsBlock(::sl_lbClick)
          Eval(::sl_lbClick, , , Self)
-         RETURN 0
-      ENDIF
-      EXIT
+         Return 0
+      EndIf
+      Exit
 
-   CASE HB_GTE_NOTIFY
+   Case HB_GTE_NOTIFY
       aNMH := wvg_GetNMMouseInfo(aNM[2])
 
-      DO CASE
-      CASE aNMH[NMH_code] == NM_CLICK
+      Do Case
+      Case aNMH[NMH_code] == NM_CLICK
 
-         IF hb_IsBlock(::sl_lbClick)
-            IF aNMH[NMH_dwItemSpec] >= 0
+         If hb_IsBlock(::sl_lbClick)
+            If aNMH[NMH_dwItemSpec] >= 0
                nObj := aNMH[NMH_dwItemSpec] + 1
 
                Eval(::sl_lbClick, ::aItems[nObj], , Self)
-            ENDIF
+            EndIf
 
             nHandled := 0
-         ENDIF
+         EndIf
 
-      ENDCASE
-      EXIT
+      EndCase
+      Exit
 
-   CASE HB_GTE_CTLCOLOR
-      IF hb_IsNumeric(::clr_FG)
+   Case HB_GTE_CTLCOLOR
+      If hb_IsNumeric(::clr_FG)
          wvg_SetTextColor(aNM[1], ::clr_FG)
-      ENDIF
-      IF hb_IsNumeric(::hBrushBG)
+      EndIf
+      If hb_IsNumeric(::hBrushBG)
          wvg_SetBkMode(aNM[1], 1)
-         RETURN ::hBrushBG
-      ELSE
-         RETURN wvg_GetCurrentBrush(aNM[1])
-      ENDIF
+         Return ::hBrushBG
+      Else
+         Return wvg_GetCurrentBrush(aNM[1])
+      EndIf
 
-   ENDSWITCH
+   EndSwitch
 
-   RETURN nHandled
+   Return nHandled
 
 METHOD PROCEDURE WvgStatusBar:destroy()
 
-   LOCAL i
-   LOCAL nItems
+   Local i
+   Local nItems
 
-   IF (nItems := Len(::aItems)) > 0
-      FOR i := 1 TO nItems
+   If (nItems := Len(::aItems)) > 0
+      For i := 1 To nItems
 
-      NEXT
-   ENDIF
+      Next
+   EndIf
 
    ::wvgWindow:destroy()
 
-   RETURN
+   Return
 
 METHOD WvgStatusBar:configure(oParent, oOwner, aPos, aSize, aPresParams, lVisible)
 
    ::Initialize(oParent, oOwner, aPos, aSize, aPresParams, lVisible)
 
-   RETURN Self
+   Return Self
 
 METHOD WvgStatusBar:addItem(cCaption, xImage, cDLL, nStyle, cKey, nMode)
 
-   LOCAL oPanel
-   LOCAL lSuccess
+   Local oPanel
+   Local lSuccess
 
    __defaultNIL(@nMode, 0)
 
@@ -203,74 +203,74 @@ METHOD WvgStatusBar:addItem(cCaption, xImage, cDLL, nStyle, cKey, nMode)
 
    lSuccess := wvg_StatusBarCreatePanel(::hWnd, nMode)
 
-   IF lSuccess
+   If lSuccess
       AAdd(::aItems, oPanel)
-   ELSE
-      RETURN NIL
-   ENDIF
+   Else
+      Return Nil
+   EndIf
 
-   RETURN oPanel
+   Return oPanel
 
 METHOD WvgStatusBar:delItem(nItemORcKey)
 
-   LOCAL nIndex := 0
+   Local nIndex := 0
 
-   DO CASE
-   CASE hb_IsNumeric(nItemORcKey)
+   Do Case
+   Case hb_IsNumeric(nItemORcKey)
       nIndex := AScan(::aItems, {|o|o:key == nItemORcKey})
-   CASE hb_IsNumeric(nItemORcKey)
+   Case hb_IsNumeric(nItemORcKey)
       nIndex := nItemORcKey
-   ENDCASE
+   EndCase
 
-   IF nIndex > 0
+   If nIndex > 0
       // Delete panel by window
-      hb_ADel(::aItems, nIndex, TRUE)
-   ENDIF
+      hb_ADel(::aItems, nIndex, True)
+   EndIf
 
-   RETURN Self
+   Return Self
 
 METHOD WvgStatusBar:getItem(nItemORcKey)
 
-   LOCAL nIndex := 0
-   LOCAL oPanel
+   Local nIndex := 0
+   Local oPanel
 
-   DO CASE
-   CASE hb_IsString(nItemORcKey)
+   Do Case
+   Case hb_IsString(nItemORcKey)
       nIndex := AScan(::aItems, {|o|o:key == nItemORcKey})
-   CASE hb_IsNumeric(nItemORcKey)
+   Case hb_IsNumeric(nItemORcKey)
       nIndex := nItemORcKey
-   ENDCASE
+   EndCase
 
-   IF nIndex > 0
+   If nIndex > 0
       oPanel := ::aItems[nIndex]
-   ENDIF
+   EndIf
 
-   RETURN oPanel
+   Return oPanel
 
 METHOD WvgStatusBar:clear()
 
-   LOCAL i
+   Local i
 
-   FOR i := 1 TO ::numItems
+   For i := 1 To ::numItems
       // Remove off window
-   NEXT
+   Next
 
    ::aItems := {}
 
-   RETURN Self
+   Return Self
 
 METHOD WvgStatusBar:panelClick(xParam)
 
-   IF hb_IsBlock(xParam) .OR. xParam == NIL
+   If hb_IsBlock(xParam) .Or. xParam == Nil
       ::sl_lbClick := xParam
-   ENDIF
+   EndIf
 
-   RETURN Self
+   Return Self
 
 METHOD WvgStatusBar:panelDblClick(xParam)
 
-   IF hb_IsBlock(xParam) .OR. xParam == NIL
+   If hb_IsBlock(xParam) .Or. xParam == Nil
       ::sl_lbDblClick := xParam
-   ENDIF
+   EndIf
 
-   RETURN Self
+   Return Self

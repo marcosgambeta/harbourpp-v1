@@ -59,17 +59,17 @@
 // WvgToolBarButton() Class compatible with XbpToolbarButton()
 CREATE CLASS WvgToolBarButton
 
-   VAR enabled INIT TRUE
+   VAR enabled INIT True
    VAR index INIT 0
    VAR key INIT ""
    VAR style INIT WVGTOOLBAR_BUTTON_DEFAULT
    VAR caption INIT ""
-   VAR image INIT NIL
-   VAR disabledImage INIT NIL
-   VAR hotImage INIT NIL
-   VAR mixedState INIT FALSE
-   VAR pressed INIT FALSE
-   VAR visible INIT TRUE
+   VAR image INIT Nil
+   VAR disabledImage INIT Nil
+   VAR hotImage INIT Nil
+   VAR mixedState INIT False
+   VAR pressed INIT False
+   VAR visible INIT True
    VAR left INIT 0
    VAR bottom INIT 0
    VAR top INIT 0
@@ -93,4 +93,4 @@ METHOD WvgToolBarButton:new(cCaption, nStyle, cKey)
    ::style := nStyle
    ::key := cKey
 
-   RETURN Self
+   Return Self

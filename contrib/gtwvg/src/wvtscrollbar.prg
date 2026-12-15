@@ -109,7 +109,7 @@ CREATE CLASS WvtScrollBar INHERIT WvtObject
    VAR bBtnScroll
    VAR bTotal
    VAR bCurrent
-   VAR lHidden INIT TRUE
+   VAR lHidden INIT True
 
    VAR aPxlBtnTop INIT {0, 0, 0, 0}
    VAR aPxlBtnLft INIT {0, 0, 0, 0}
@@ -117,10 +117,10 @@ CREATE CLASS WvtScrollBar INHERIT WvtObject
    VAR aPxlBtnRgt INIT {0, 0, 0, 0}
    VAR aPxlScroll INIT {0, 0, 0, 0}
 
-   VAR lLeftDown INIT FALSE
-   VAR lOnThumb INIT FALSE
-   VAR lAnchored INIT FALSE
-   VAR lOnLeftDown INIT FALSE
+   VAR lLeftDown INIT False
+   VAR lOnThumb INIT False
+   VAR lAnchored INIT False
+   VAR lOnLeftDown INIT False
 
    VAR nScrollUnits INIT 0
 
@@ -140,15 +140,15 @@ METHOD wvtScrollbar:New(oParent, nID, nTop, nLeft, nBottom, nRight)
 
    ::Super:New(oParent, DLG_OBJ_SCROLLBAR, nID, nTop, nLeft, nBottom, nRight)
 
-   RETURN Self
+   Return Self
 
 METHOD wvtScrollbar:Create()
 
-   IF ::nTop == NIL .OR. ::nLeft == NIL
-      RETURN NIL
-   ENDIF
+   If ::nTop == Nil .Or. ::nLeft == Nil
+      Return Nil
+   EndIf
 
-   IF ::nBarType == WVT_SCROLLBAR_VERT
+   If ::nBarType == WVT_SCROLLBAR_VERT
       __defaultNIL(@::nBottom, ::nTop + 5)
       __defaultNIL(@::nRight, ::nLeft + 1)
 
@@ -179,10 +179,10 @@ METHOD wvtScrollbar:Create()
       ::bBtnLeftTop := {||wvt_DrawScrollButton(::nBtn1Top, ::nBtn1Left, ::nBtn1Bottom, ::nBtn1Right, ::aPxlBtnTop, 1)}
       ::bBtnRightBottom := {||wvt_DrawScrollButton(::nBtn2Top, ::nBtn2Left, ::nBtn2Bottom, ::nBtn2Right, ::aPxlBtnBtm, 3)}
       ::bBtnScroll := {||wvt_DrawScrollThumbVert(::nSTop, ::nSLeft, ::nSBottom, ::nSRight, ::aPxlScroll, ::nThumbPos)}
-      ::bBtnLeftTopDep := {||wvt_DrawScrollButton(::nBtn1Top, ::nBtn1Left, ::nBtn1Bottom, ::nBtn1Right, ::aPxlBtnTop, 1, TRUE)}
-      ::bBtnRightBottomDep := {||wvt_DrawScrollButton(::nBtn2Top, ::nBtn2Left, ::nBtn2Bottom, ::nBtn2Right, ::aPxlBtnBtm, 3, TRUE)}
+      ::bBtnLeftTopDep := {||wvt_DrawScrollButton(::nBtn1Top, ::nBtn1Left, ::nBtn1Bottom, ::nBtn1Right, ::aPxlBtnTop, 1, True)}
+      ::bBtnRightBottomDep := {||wvt_DrawScrollButton(::nBtn2Top, ::nBtn2Left, ::nBtn2Bottom, ::nBtn2Right, ::aPxlBtnBtm, 3, True)}
 
-   ELSE
+   Else
       __defaultNIL(@::nBottom, ::nTop)
       __defaultNIL(@::nRight, ::nLeft + 11)
 
@@ -214,13 +214,13 @@ METHOD wvtScrollbar:Create()
       ::bBtnLeftTop := {||wvt_DrawScrollButton(::nBtn1Top, ::nBtn1Left, ::nBtn1Bottom, ::nBtn1Right, ::aPxlBtnLft, 2)}
       ::bBtnRightBottom := {||wvt_DrawScrollButton(::nBtn2Top, ::nBtn2Left, ::nBtn2Bottom, ::nBtn2Right, ::aPxlBtnRgt, 4)}
       ::bBtnScroll := {||wvt_DrawScrollThumbHorz(::nSTop, ::nSLeft, ::nSBottom, ::nSRight, ::aPxlScroll, ::nThumbPos)}
-      ::bBtnLeftTopDep := {||wvt_DrawScrollButton(::nBtn1Top, ::nBtn1Left, ::nBtn1Bottom, ::nBtn1Right, ::aPxlBtnLft, 2, TRUE)}
-      ::bBtnRightBottomDep := {||wvt_DrawScrollButton(::nBtn2Top, ::nBtn2Left, ::nBtn2Bottom, ::nBtn2Right, ::aPxlBtnRgt, 4, TRUE)}
+      ::bBtnLeftTopDep := {||wvt_DrawScrollButton(::nBtn1Top, ::nBtn1Left, ::nBtn1Bottom, ::nBtn1Right, ::aPxlBtnLft, 2, True)}
+      ::bBtnRightBottomDep := {||wvt_DrawScrollButton(::nBtn2Top, ::nBtn2Left, ::nBtn2Bottom, ::nBtn2Right, ::aPxlBtnRgt, 4, True)}
 
-   ENDIF
+   EndIf
 
    ::bOnLeftUp := {||::HandleEvent(K_LBUTTONUP)}
-   ::bOnLeftDown := {||::HandleEvent(K_LBUTTONDOWN), FALSE}
+   ::bOnLeftDown := {||::HandleEvent(K_LBUTTONDOWN), False}
    ::bOnMMLeftDown := {||::HandleEvent(K_MMLEFTDOWN)}
    ::bOnLeftPressed := {||::HandleEvent(K_LBUTTONPRESSED)}
 
@@ -229,7 +229,7 @@ METHOD wvtScrollbar:Create()
 
    ::Super:Create()
 
-   RETURN Self
+   Return Self
 
 METHOD wvtScrollbar:Configure(nTop, nLeft, nBottom, nRight)
 
@@ -238,7 +238,7 @@ METHOD wvtScrollbar:Configure(nTop, nLeft, nBottom, nRight)
    ::nBottom := nBottom
    ::nRight := nRight
 
-   IF ::nBarType == WVT_SCROLLBAR_VERT
+   If ::nBarType == WVT_SCROLLBAR_VERT
       ::nRight := ::nLeft + 1
       ::nBottom := Max(7, ::nBottom)
 
@@ -262,7 +262,7 @@ METHOD wvtScrollbar:Configure(nTop, nLeft, nBottom, nRight)
       ::nTotal := Eval(::bTotal)
       ::nCurrent := Eval(::bCurrent)
       ::ThumbPos()
-   ELSE
+   Else
       ::nBottom := ::nTop
       ::nRight := Max(11, ::nRight)
 
@@ -287,17 +287,17 @@ METHOD wvtScrollbar:Configure(nTop, nLeft, nBottom, nRight)
       ::nCurrent := Eval(::bCurrent)
 
       ::ThumbPos()
-   ENDIF
+   EndIf
 
    ::Refresh()
 
-   RETURN Self
+   Return Self
 
 METHOD wvtScrollbar:Refresh()
 
    Eval(::bBtnScroll)
 
-   RETURN Self
+   Return Self
 
 METHOD wvtScrollbar:SetPos(nTotal, nCurrent)
 
@@ -310,65 +310,65 @@ METHOD wvtScrollbar:SetPos(nTotal, nCurrent)
    ::ThumbPos()
    ::Refresh()
 
-   RETURN Self
+   Return Self
 
 METHOD wvtScrollbar:ThumbPos()
 
-   LOCAL nNewPos
-   LOCAL nRecPerUnit
-   LOCAL nCurUnit
+   Local nNewPos
+   Local nRecPerUnit
+   Local nCurUnit
 
-   IF ::nBarType == WVT_SCROLLBAR_VERT
+   If ::nBarType == WVT_SCROLLBAR_VERT
       nRecPerUnit := ::nTotal / ::nScrollUnits
       nCurUnit := Int(::nCurrent / nRecPerUnit)
 
-      DO CASE
-      CASE ::nCurrent == 1
+      Do Case
+      Case ::nCurrent == 1
          nCurUnit := 0
-      CASE ::nCurrent == ::nTotal
+      Case ::nCurrent == ::nTotal
          nCurUnit := ::nScrollUnits
-      ENDCASE
+      EndCase
       nNewPos := ::nSTop + nCurUnit
 
-      DO CASE
-      CASE nNewPos < ::nSTop
+      Do Case
+      Case nNewPos < ::nSTop
          nNewPos := ::nSTop
-      CASE nNewPos > ::nSBottom
+      Case nNewPos > ::nSBottom
          nNewPos := ::nSBottom
-      ENDCASE
+      EndCase
 
-   ELSE
-      IF ::nTotal < ::nScrollUnits
+   Else
+      If ::nTotal < ::nScrollUnits
          nCurUnit := ::nCurrent * Int(::nScrollUnits / ::nTotal)
-      ELSE
+      Else
          nRecPerUnit := ::nTotal / ::nScrollUnits
          nCurUnit := Int(::nCurrent / nRecPerUnit)
-      ENDIF
+      EndIf
 
-      DO CASE
-      CASE ::nCurrent == 1
+      Do Case
+      Case ::nCurrent == 1
          nCurUnit := 0
-      CASE ::nCurrent == ::nTotal
+      Case ::nCurrent == ::nTotal
          nCurUnit := ::nScrollUnits
-      ENDCASE
+      EndCase
 
       nNewPos := ::nSLeft + nCurUnit
 
-      DO CASE
-      CASE nNewPos < ::nSLeft
+      Do Case
+      Case nNewPos < ::nSLeft
          nNewPos := ::nSLeft
-      CASE nNewPos > ::nSRight - 1
+      Case nNewPos > ::nSRight - 1
          nNewPos := ::nSRight - 1
-      ENDCASE
+      EndCase
 
-   ENDIF
+   EndIf
 
    ::nThumbPos := nNewPos
 
-   RETURN Self
+   Return Self
 
 METHOD wvtScrollbar:GetPos()
-   RETURN ::nCurrent
+   Return ::nCurrent
 
 METHOD wvtScrollbar:SetTooltip()
 
@@ -376,217 +376,217 @@ METHOD wvtScrollbar:SetTooltip()
 
    wvt_SetToolTip(::nTop, ::nLeft, ::nBottom, ::nRight, ::Tooltip)
 
-   RETURN Self
+   Return Self
 
 METHOD wvtScrollbar:HandleEvent(nKey)
 
-   LOCAL nmRow
-   LOCAL nmCol
-   LOCAL nOff
-   LOCAL lHit := FALSE
-   LOCAL mKeys_ := {K_LBUTTONDOWN, K_LBUTTONUP, K_MMLEFTDOWN, K_LBUTTONPRESSED}
+   Local nmRow
+   Local nmCol
+   Local nOff
+   Local lHit := False
+   Local mKeys_ := {K_LBUTTONDOWN, K_LBUTTONUP, K_MMLEFTDOWN, K_LBUTTONPRESSED}
 
-   IF AScan(mKeys_, nKey) == 0
-      RETURN FALSE
-   ENDIF
+   If AScan(mKeys_, nKey) == 0
+      Return False
+   EndIf
 
    nmRow := MRow()
    nmCol := MCol()
 
-   DO CASE
+   Do Case
 
-   CASE ::nBarType == WVT_SCROLLBAR_VERT
-      lHit := TRUE
+   Case ::nBarType == WVT_SCROLLBAR_VERT
+      lHit := True
 
-      DO CASE
-      CASE ::lAnchored .AND. nKey == K_MMLEFTDOWN
-         IF nmRow != ::nThumbPos
+      Do Case
+      Case ::lAnchored .And. nKey == K_MMLEFTDOWN
+         If nmRow != ::nThumbPos
             nOff := ::nThumbPos - nmRow
-            IF nOff > 0
+            If nOff > 0
                ::nThumbPos := Max(::nTop + 1, nmRow)
-            ELSE
+            Else
                ::nThumbPos := Min(::nBottom - 1, nmRow)
-            ENDIF
+            EndIf
             ::nCurrent := (::nTotal * (::nThumbPos - ::nTop) / ::nScrollUnits)
 
-            IF ::nCurrent > ::nTotal
+            If ::nCurrent > ::nTotal
                ::nCurrent := ::nTotal
-            ENDIF
-            IF ::nCurrent < 1
+            EndIf
+            If ::nCurrent < 1
                ::nCurrent := 1
-            ENDIF
+            EndIf
 
             ::SetPos(::nTotal, ::nCurrent)
 
             ::SetTooltip()
             wvt_Keyboard(K_SBTHUMBTRACKVERT)
-         ELSE
-            lHit := FALSE
-         ENDIF
+         Else
+            lHit := False
+         EndIf
 
-      CASE ::lAnchored .AND. nKey == K_LBUTTONUP
-         ::lAnchored := FALSE
+      Case ::lAnchored .And. nKey == K_LBUTTONUP
+         ::lAnchored := False
 
-      OTHERWISE
-         lHit := FALSE
+      Otherwise
+         lHit := False
 
-         IF nmCol >= ::nLeft .AND. nmCol <= ::nRight
-            lHit := TRUE
+         If nmCol >= ::nLeft .And. nmCol <= ::nRight
+            lHit := True
 
-            DO CASE
-            CASE nmRow == ::nThumbPos .AND. nKey == K_LBUTTONDOWN
-               ::lAnchored := TRUE
+            Do Case
+            Case nmRow == ::nThumbPos .And. nKey == K_LBUTTONDOWN
+               ::lAnchored := True
 
-            CASE nKey == K_LBUTTONUP
-               IF (lHit := ::lOnLeftDown)
-                  DO CASE
-                  CASE nmRow == ::nTop
+            Case nKey == K_LBUTTONUP
+               If (lHit := ::lOnLeftDown)
+                  Do Case
+                  Case nmRow == ::nTop
                      Eval(::bBtnLeftTop)
-                  CASE nmRow == ::nBottom
+                  Case nmRow == ::nBottom
                      Eval(::bBtnRightBottom)
-                  CASE nmRow < ::nThumbPos .AND. nmRow > ::nTop
-                  CASE nmRow > ::nThumbPos .AND. nmRow < ::nBottom
-                  OTHERWISE
-                     lHit := FALSE
-                  ENDCASE
-                  IF lHit
-                     ::lOnLeftDown := FALSE
-                  ENDIF
-               ENDIF
+                  Case nmRow < ::nThumbPos .And. nmRow > ::nTop
+                  Case nmRow > ::nThumbPos .And. nmRow < ::nBottom
+                  Otherwise
+                     lHit := False
+                  EndCase
+                  If lHit
+                     ::lOnLeftDown := False
+                  EndIf
+               EndIf
 
-            CASE nKey == K_LBUTTONPRESSED
-               IF (lHit := ::lOnLeftDown)
-                  DO CASE
-                  CASE nmRow == ::nTop
+            Case nKey == K_LBUTTONPRESSED
+               If (lHit := ::lOnLeftDown)
+                  Do Case
+                  Case nmRow == ::nTop
                      wvt_Keyboard(K_SBLINEUP)
-                  CASE nmRow == ::nBottom
+                  Case nmRow == ::nBottom
                      wvt_Keyboard(K_SBLINEDOWN)
-                  CASE nmRow < ::nThumbPos .AND. nmRow > ::nTop
+                  Case nmRow < ::nThumbPos .And. nmRow > ::nTop
                      wvt_Keyboard(K_SBPAGEUP)
-                  CASE nmRow > ::nThumbPos .AND. nmRow < ::nBottom
+                  Case nmRow > ::nThumbPos .And. nmRow < ::nBottom
                      wvt_Keyboard(K_SBPAGEDOWN)
-                  OTHERWISE
-                     lHit := FALSE
-                  ENDCASE
-               ENDIF
+                  Otherwise
+                     lHit := False
+                  EndCase
+               EndIf
 
-            CASE nKey == K_LBUTTONDOWN
-               DO CASE
-               CASE nmRow == ::nTop
+            Case nKey == K_LBUTTONDOWN
+               Do Case
+               Case nmRow == ::nTop
                   Eval(::bBtnLeftTopDep)
                   wvt_Keyboard(K_SBLINEUP)
-               CASE nmRow == ::nBottom
+               Case nmRow == ::nBottom
                   Eval(::bBtnRightBottomDep)
                   wvt_Keyboard(K_SBLINEDOWN)
-               CASE nmRow < ::nThumbPos .AND. nmRow > ::nTop
+               Case nmRow < ::nThumbPos .And. nmRow > ::nTop
                   wvt_Keyboard(K_SBPAGEUP)
-               CASE nmRow > ::nThumbPos .AND. nmRow < ::nBottom
+               Case nmRow > ::nThumbPos .And. nmRow < ::nBottom
                   wvt_Keyboard(K_SBPAGEDOWN)
-               OTHERWISE
-                  lHit := FALSE
-               ENDCASE
-               IF lHit
-                  ::lOnLeftDown := TRUE
-               ENDIF
-            ENDCASE
-         ENDIF
+               Otherwise
+                  lHit := False
+               EndCase
+               If lHit
+                  ::lOnLeftDown := True
+               EndIf
+            EndCase
+         EndIf
 
-      ENDCASE
+      EndCase
 
-   CASE ::nBarType == WVT_SCROLLBAR_HORZ
-      DO CASE
-      CASE ::lAnchored .AND. nKey == K_MMLEFTDOWN
-         IF (lHit := (nmCol < ::nThumbPos .OR. nmCol > ::nThumbPos + 1))
+   Case ::nBarType == WVT_SCROLLBAR_HORZ
+      Do Case
+      Case ::lAnchored .And. nKey == K_MMLEFTDOWN
+         If (lHit := (nmCol < ::nThumbPos .Or. nmCol > ::nThumbPos + 1))
 
             nOff := ::nThumbPos - nmCol
-            IF nOff > 0
+            If nOff > 0
                ::nThumbPos := Max(::nLeft + 2, nmCol)
-            ELSE
+            Else
                ::nThumbPos := Min(::nRight - 2, nmCol)
-            ENDIF
+            EndIf
 
             ::nCurrent := (::nTotal * (::nThumbPos - ::nLeft + 1) / ::nScrollUnits)
 
-            IF ::nCurrent > ::nTotal
+            If ::nCurrent > ::nTotal
                ::nCurrent := ::nTotal
-            ENDIF
-            IF ::nCurrent < 1
+            EndIf
+            If ::nCurrent < 1
                ::nCurrent := 1
-            ENDIF
+            EndIf
 
             ::SetPos(::nTotal, ::nCurrent)
 
             wvt_Keyboard(K_SBTHUMBTRACKHORZ)
-         ENDIF
+         EndIf
 
-      CASE ::lAnchored .AND. nKey == K_LBUTTONUP
-         ::lAnchored := FALSE
-         lHit := TRUE
+      Case ::lAnchored .And. nKey == K_LBUTTONUP
+         ::lAnchored := False
+         lHit := True
 
-      OTHERWISE
+      Otherwise
 
-         IF (lHit := nmRow == ::nTop .AND. nmCol >= ::nLeft .AND. nmCol <= ::nRight)
+         If (lHit := nmRow == ::nTop .And. nmCol >= ::nLeft .And. nmCol <= ::nRight)
 
-            DO CASE
-            CASE nKey == K_LBUTTONDOWN .AND. nmCol >= ::nThumbPos .AND. nmCol <= ::nThumbPos + 1
-               ::lAnchored := TRUE
+            Do Case
+            Case nKey == K_LBUTTONDOWN .And. nmCol >= ::nThumbPos .And. nmCol <= ::nThumbPos + 1
+               ::lAnchored := True
 
-            CASE nKey == K_LBUTTONUP
+            Case nKey == K_LBUTTONUP
 
-               IF (lHit := ::lOnLeftDown)
-                  DO CASE
-                  CASE nmCol >= ::nLeft    .AND. nmCol <= ::nLeft + 1
+               If (lHit := ::lOnLeftDown)
+                  Do Case
+                  Case nmCol >= ::nLeft    .And. nmCol <= ::nLeft + 1
                      Eval(::bBtnLeftTop)
-                  CASE nmCol >= ::nRight - 1 .AND. nmCol <= ::nRight
+                  Case nmCol >= ::nRight - 1 .And. nmCol <= ::nRight
                      Eval(::bBtnRightBottom)
-                  CASE nmCol <  ::nThumbPos
-                  CASE nmCol >  ::nThumbPos + 1
-                  OTHERWISE
-                     lHit := FALSE
-                  ENDCASE
-                  IF lHit
-                     ::lOnLeftDown := FALSE
-                  ENDIF
-               ENDIF
+                  Case nmCol <  ::nThumbPos
+                  Case nmCol >  ::nThumbPos + 1
+                  Otherwise
+                     lHit := False
+                  EndCase
+                  If lHit
+                     ::lOnLeftDown := False
+                  EndIf
+               EndIf
 
-            CASE nKey == K_LBUTTONPRESSED
-               IF (lHit := ::lOnLeftDown)
-                  DO CASE
-                  CASE nmCol == ::nLeft  .OR. nmCol == ::nLeft + 1
+            Case nKey == K_LBUTTONPRESSED
+               If (lHit := ::lOnLeftDown)
+                  Do Case
+                  Case nmCol == ::nLeft  .Or. nmCol == ::nLeft + 1
                      wvt_Keyboard(K_SBLINELEFT)
-                  CASE nmCol == ::nRight .OR. nmCol == ::nRight - 1
+                  Case nmCol == ::nRight .Or. nmCol == ::nRight - 1
                      wvt_Keyboard(K_SBLINERIGHT)
-                  CASE nmCol < ::nThumbPos
+                  Case nmCol < ::nThumbPos
                      wvt_Keyboard(K_SBPAGELEFT)
-                  CASE nmCol > ::nThumbPos + 1
+                  Case nmCol > ::nThumbPos + 1
                      wvt_Keyboard(K_SBPAGERIGHT)
-                  OTHERWISE
-                     lHit := FALSE
-                  ENDCASE
-               ENDIF
+                  Otherwise
+                     lHit := False
+                  EndCase
+               EndIf
 
-            CASE nKey == K_LBUTTONDOWN
-               DO CASE
-               CASE nmCol == ::nLeft  .OR. nmCol == ::nLeft + 1
+            Case nKey == K_LBUTTONDOWN
+               Do Case
+               Case nmCol == ::nLeft  .Or. nmCol == ::nLeft + 1
                   Eval(::bBtnLeftTopDep)
                   wvt_Keyboard(K_SBLINELEFT)
-               CASE nmCol == ::nRight .OR. nmCol == ::nRight - 1
+               Case nmCol == ::nRight .Or. nmCol == ::nRight - 1
                   Eval(::bBtnRightBottomDep)
                   wvt_Keyboard(K_SBLINERIGHT)
-               CASE nmCol < ::nThumbPos
+               Case nmCol < ::nThumbPos
                   wvt_Keyboard(K_SBPAGELEFT)
-               CASE nmCol > ::nThumbPos + 1
+               Case nmCol > ::nThumbPos + 1
                   wvt_Keyboard(K_SBPAGERIGHT)
-               OTHERWISE
-                  lHit := FALSE
-               ENDCASE
-               IF lHit
-                  ::lOnLeftDown := TRUE
-               ENDIF
-            ENDCASE
-         ENDIF
-      ENDCASE
+               Otherwise
+                  lHit := False
+               EndCase
+               If lHit
+                  ::lOnLeftDown := True
+               EndIf
+            EndCase
+         EndIf
+      EndCase
 
-   ENDCASE
+   EndCase
 
-   RETURN lHit
+   Return lHit

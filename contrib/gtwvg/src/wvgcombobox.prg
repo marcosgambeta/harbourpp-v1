@@ -62,7 +62,7 @@ CREATE CLASS WvgComboBox INHERIT WvgWindow, WvgDataRef
    VAR drawMode INIT WVG_DRAW_NORMAL
    VAR nCurSelected INIT 0
 
-   VAR aInfo INIT NIL
+   VAR aInfo INIT Nil
 
    METHOD new(oParent, oOwner, aPos, aSize, aPresParams, lVisible)
    METHOD create(oParent, oOwner, aPos, aSize, aPresParams, lVisible)
@@ -110,7 +110,7 @@ METHOD WvgComboBox:new(oParent, oOwner, aPos, aSize, aPresParams, lVisible)
    ::className := "COMBOBOX"
    ::objType := objTypeComboBox
 
-   RETURN Self
+   Return Self
 
 METHOD WvgComboBox:create(oParent, oOwner, aPos, aSize, aPresParams, lVisible)
 
@@ -118,16 +118,16 @@ METHOD WvgComboBox:create(oParent, oOwner, aPos, aSize, aPresParams, lVisible)
 
    ::oParent:AddChild(Self)
 
-   SWITCH ::type
-   CASE WVGCOMBO_DROPDOWNLIST
+   Switch ::type
+   Case WVGCOMBO_DROPDOWNLIST
       ::style += CBS_DROPDOWNLIST
-      EXIT
-   CASE WVGCOMBO_SIMPLE
+      Exit
+   Case WVGCOMBO_SIMPLE
       ::style += CBS_SIMPLE
-      EXIT
-   OTHERWISE
+      Exit
+   Otherwise
       ::style += CBS_DROPDOWN
-   ENDSWITCH
+   EndSwitch
 
    ::createControl()
 
@@ -135,13 +135,13 @@ METHOD WvgComboBox:create(oParent, oOwner, aPos, aSize, aPresParams, lVisible)
    ::SetWindowProcCallback()   // Let parent control the events - WM_COMMAND
 #endif
 
-   IF ::visible
+   If ::visible
       ::show()
-   ENDIF
+   EndIf
    ::setPosAndSize()
 
    // Build SLE and ListBox Part - May not be available for all Windows Versions - How to handle then ?
-   IF !Empty(::aInfo := ::sendCBMessage(CB_GETCOMBOBOXINFO))
+   If !Empty(::aInfo := ::sendCBMessage(CB_GETCOMBOBOXINFO))
       ::oSLE := WvgSLE():new()
       ::oSLE:oParent := Self
       ::oSLE:hWnd := ::aInfo[5]
@@ -151,183 +151,183 @@ METHOD WvgComboBox:create(oParent, oOwner, aPos, aSize, aPresParams, lVisible)
       ::oListBox:oParent := Self
       ::oListBox:hWnd := ::aInfo[6]
       ::oListBox:pWnd := win_N2P(::aInfo[6])
-   ENDIF
+   EndIf
 
-   RETURN Self
+   Return Self
 
 METHOD WvgComboBox:configure(oParent, oOwner, aPos, aSize, aPresParams, lVisible)
 
    ::Initialize(oParent, oOwner, aPos, aSize, aPresParams, lVisible)
 
-   RETURN Self
+   Return Self
 
 METHOD PROCEDURE WvgComboBox:destroy()
 
 #if 0
-   IF hb_IsObject(::oSLE)
+   If hb_IsObject(::oSLE)
       ::oSLE:destroy()
-   ENDIF
-   IF hb_IsObject(::oListBox)
+   EndIf
+   If hb_IsObject(::oListBox)
       ::oListBox:destroy()
-   ENDIF
+   EndIf
 #endif
    ::wvgWindow:destroy()
 
-   RETURN
+   Return
 
 METHOD WvgComboBox:handleEvent(nMessage, aNM)
 
-   SWITCH nMessage
+   Switch nMessage
 
-   CASE HB_GTE_RESIZED
-      IF ::isParentCrt()
+   Case HB_GTE_RESIZED
+      If ::isParentCrt()
          ::rePosition()
-      ENDIF
+      EndIf
       ::sendMessage(WM_SIZE, 0, 0)
-      EXIT
+      Exit
 
-   CASE HB_GTE_COMMAND
-      SWITCH aNM[1]
+   Case HB_GTE_COMMAND
+      Switch aNM[1]
 
-      CASE CBN_SELCHANGE
+      Case CBN_SELCHANGE
          ::nCurSelected := ::editBuffer := wvg_lbGetCurSel(::hWnd) + 1
-         IF ::isParentCrt()
+         If ::isParentCrt()
             ::oParent:setFocus()
-         ENDIF
+         EndIf
          ::itemMarked()
-         IF ::isParentCrt()
-            IF ::pointerFocus
+         If ::isParentCrt()
+            If ::pointerFocus
                ::setFocus()
-            ENDIF
-         ENDIF
-         EXIT
+            EndIf
+         EndIf
+         Exit
 
-      CASE CBN_DBLCLK
+      Case CBN_DBLCLK
          ::editBuffer := ::nCurSelected
-         IF ::isParentCrt()
+         If ::isParentCrt()
             ::oParent:setFocus()
-         ENDIF
+         EndIf
          ::itemSelected()
-         IF ::isParentCrt()
-            IF ::pointerFocus
+         If ::isParentCrt()
+            If ::pointerFocus
                ::setFocus()
-            ENDIF
-         ENDIF
-         EXIT
+            EndIf
+         EndIf
+         Exit
 
-      CASE CBN_KILLFOCUS
+      Case CBN_KILLFOCUS
          ::killInputFocus()
-         EXIT
+         Exit
 
-      CASE CBN_SETFOCUS
+      Case CBN_SETFOCUS
          ::setInputFocus()
 
-      ENDSWITCH
+      EndSwitch
 
-      EXIT
+      Exit
 
-   CASE HB_GTE_KEYTOITEM
-      IF aNM[1] == K_ENTER
-         IF ::isParentCrt()
+   Case HB_GTE_KEYTOITEM
+      If aNM[1] == K_ENTER
+         If ::isParentCrt()
             ::oParent:setFocus()
-         ENDIF
+         EndIf
          ::itemSelected()
-         IF ::isParentCrt()
-            IF ::pointerFocus
+         If ::isParentCrt()
+            If ::pointerFocus
                ::setFocus()
-            ENDIF
-         ENDIF
-      ENDIF
-      EXIT
+            EndIf
+         EndIf
+      EndIf
+      Exit
 
-   CASE HB_GTE_CTLCOLOR
-      IF hb_IsNumeric(::clr_FG)
+   Case HB_GTE_CTLCOLOR
+      If hb_IsNumeric(::clr_FG)
          wvg_SetTextColor(aNM[1], ::clr_FG)
-      ENDIF
-      IF hb_IsNumeric(::hBrushBG)
+      EndIf
+      If hb_IsNumeric(::hBrushBG)
          wvg_SetBkMode(aNM[1], 1)
-         RETURN ::hBrushBG
-      ELSE
-         RETURN wvg_GetCurrentBrush(aNM[1])
-      ENDIF
+         Return ::hBrushBG
+      Else
+         Return wvg_GetCurrentBrush(aNM[1])
+      EndIf
 
-   ENDSWITCH
+   EndSwitch
 
-   RETURN EVENT_UNHANDELLED
+   Return EVENT_UNHANDELLED
 
 METHOD WvgComboBox:addItem(cItem)
 
-   IF hb_IsString(cItem)
-      RETURN ::sendCBMessage(CB_ADDSTRING, cItem)
-   ENDIF
+   If hb_IsString(cItem)
+      Return ::sendCBMessage(CB_ADDSTRING, cItem)
+   EndIf
 
-   RETURN -1
+   Return -1
 
 METHOD WvgComboBox:listBoxFocus(lFocus)
 
-   LOCAL lOldFocus := ::sendCBMessage(CB_GETDROPPEDSTATE)
+   Local lOldFocus := ::sendCBMessage(CB_GETDROPPEDSTATE)
 
-   IF hb_IsLogical(lFocus)
+   If hb_IsLogical(lFocus)
       ::sendCBMessage(CB_SHOWDROPDOWN, lFocus)
-   ENDIF
+   EndIf
 
-   RETURN lOldFocus
+   Return lOldFocus
 
 METHOD WvgComboBox:sleSize()
 
-   IF hb_IsObject(::oSLE)
-      RETURN ::oSLE:currentSize()
-   ENDIF
+   If hb_IsObject(::oSLE)
+      Return ::oSLE:currentSize()
+   EndIf
 
-   RETURN {0, 0}
+   Return {0, 0}
 
 METHOD WvgComboBox:listBoxSize()
 
-   IF hb_IsObject(::oListBox)
-      RETURN ::oListBox:currentSize()
-   ENDIF
+   If hb_IsObject(::oListBox)
+      Return ::oListBox:currentSize()
+   EndIf
 
-   RETURN {0, 0}
+   Return {0, 0}
 
 METHOD WvgComboBox:setIcon(nItem, cIcon)
 
    HB_SYMBOL_UNUSED(nItem)
    HB_SYMBOL_UNUSED(cIcon)
 
-   RETURN Self
+   Return Self
 
 METHOD WvgComboBox:itemMarked(...)
 
-   LOCAL a_ := hb_AParams()
+   Local a_ := hb_AParams()
 
-   IF Len(a_) == 1 .AND. hb_IsBlock(a_[1])
+   If Len(a_) == 1 .And. hb_IsBlock(a_[1])
       ::sl_itemMarked := a_[1]
-   ELSEIF Len(a_) >= 0 .AND. hb_IsBlock(::sl_itemMarked)
+   ElseIf Len(a_) >= 0 .And. hb_IsBlock(::sl_itemMarked)
       Eval(::sl_itemMarked, , , Self)
-   ENDIF
+   EndIf
 
-   RETURN Self
+   Return Self
 
 METHOD WvgComboBox:itemSelected(...)
 
-   LOCAL a_ := hb_AParams()
+   Local a_ := hb_AParams()
 
-   IF Len(a_) == 1 .AND. hb_IsBlock(a_[1])
+   If Len(a_) == 1 .And. hb_IsBlock(a_[1])
       ::sl_itemSelected := a_[1]
-   ELSEIF Len(a_) >= 0 .AND. hb_IsBlock(::sl_itemSelected)
+   ElseIf Len(a_) >= 0 .And. hb_IsBlock(::sl_itemSelected)
       Eval(::sl_itemSelected, , , Self)
-   ENDIF
+   EndIf
 
-   RETURN Self
+   Return Self
 
 METHOD WvgComboBox:drawItem(...)
 
-   LOCAL a_ := hb_AParams()
+   Local a_ := hb_AParams()
 
-   IF Len(a_) == 1 .AND. hb_IsBlock(a_[1])
+   If Len(a_) == 1 .And. hb_IsBlock(a_[1])
       ::sl_xbePDrawItem := a_[1]
-   ELSEIF Len(a_) >= 2 .AND. hb_IsBlock(::sl_xbePDrawItem)
+   ElseIf Len(a_) >= 2 .And. hb_IsBlock(::sl_xbePDrawItem)
       Eval(::sl_xbePDrawItem, a_[1], a_[2], Self)
-   ENDIF
+   EndIf
 
-   RETURN Self
+   Return Self

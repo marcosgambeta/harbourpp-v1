@@ -83,7 +83,7 @@ CREATE CLASS WvtToolBar INHERIT WvtObject
 
    VAR nPaintID
    VAR aObjects INIT {}
-   VAR lHidden INIT FALSE
+   VAR lHidden INIT False
    VAR nCurButton INIT 0
    VAR lActive
    VAR lFloating
@@ -113,18 +113,18 @@ METHOD WvtToolBar:New(oParent, nID, nTop, nLeft, nBottom, nRight)
 
    ::Super:New(oParent, DLG_OBJ_TOOLBAR, nID, nTop, nLeft, nBottom, nRight)
 
-   ::lActive := TRUE
-   ::lFloating := FALSE
+   ::lActive := True
+   ::lFloating := False
    ::nPaintID := ::oParent:nPaintID++
 
-   RETURN Self
+   Return Self
 
 METHOD WvtToolBar:Create()
 
-   IF ::lFloating
-      ::lActive := FALSE
-      ::lHidden := TRUE
-   ENDIF
+   If ::lFloating
+      ::lActive := False
+      ::lHidden := True
+   EndIf
 
    AEval(::aObjects, {|o|o:lActive := ::lActive})
 
@@ -133,30 +133,30 @@ METHOD WvtToolBar:Create()
 
    ::Super:Create()
 
-   RETURN Self
+   Return Self
 
 METHOD WvtToolBar:Refresh()
 
-   IF ::lFloating
+   If ::lFloating
       hb_DispBox(::nTop, ::nLeft, ::nBottom, ::nRight, "         ", "n/w")
-   ELSE
+   Else
       wvt_InvalidateRect(::nTop, ::nLeft, ::nTop, ::nLeft)
-   ENDIF
+   EndIf
 
-   RETURN Self
+   Return Self
 
 METHOD WvtToolBar:PaintToolBar()
 
-   IF ::lActive
+   If ::lActive
       wvt_DrawLine(::nTop, ::nLeft, ::nBottom, ::nRight, 0, 1, 2, , , ::nRGBSep)
-   ENDIF
+   EndIf
 
-   RETURN Self
+   Return Self
 
 METHOD WvtToolBar:AddButton(cFileImage, bBlock, cTooltip)
 
-   LOCAL oObj
-   LOCAL nCol
+   Local oObj
+   Local nCol
 
    nCol := (::nBottom - ::nTop + 1) * 2
 
@@ -167,16 +167,16 @@ METHOD WvtToolBar:AddButton(cFileImage, bBlock, cTooltip)
    oObj:nLeft := ::nBtnLeft + 1
    oObj:nBottom := ::nBottom
 
-   IF hb_IsString(cFileImage)
+   If hb_IsString(cFileImage)
       oObj:nBtnType := TLB_BUTTON_TYPE_IMAGE
       oObj:nRight := oObj:nLeft + nCol - 1
       oObj:cFileImage := cFileImage
       oObj:bOnLeftUp := bBlock
       oObj:Tooltip := cTooltip
-   ELSE
+   Else
       oObj:nBtnType := TLB_BUTTON_TYPE_SEPARATOR
       oObj:nRight := oObj:nLeft
-   ENDIF
+   EndIf
 
    AAdd(::aObjects, oObj)
 
@@ -185,13 +185,13 @@ METHOD WvtToolBar:AddButton(cFileImage, bBlock, cTooltip)
 
    ::oParent:AddObject(oObj)
 
-   RETURN Self
+   Return Self
 
 METHOD WvtToolBar:HoverOn()
 
-   IF ::lFloating .AND. ::lHidden
-      ::lHidden := FALSE
-      ::lActive := TRUE
+   If ::lFloating .And. ::lHidden
+      ::lHidden := False
+      ::lActive := True
 #if 0
       ::cScreen := SaveScreen(::nTop, ::nLeft, ::nBottom, ::nRight)
       ::wScreen := wvt_SaveScreen(::nTop, ::nLeft, ::nBottom, ::nRight)
@@ -199,21 +199,21 @@ METHOD WvtToolBar:HoverOn()
       AEval(::aObjects, {|o|o:lActive := ::lActive})
 
       ::Refresh()
-   ENDIF
+   EndIf
 
-   RETURN Self
+   Return Self
 
 METHOD WvtToolBar:HoverOff()
 
-   IF ::lFloating .AND. !::lHidden
-      ::lHidden := TRUE
-      ::lActive := FALSE
+   If ::lFloating .And. !::lHidden
+      ::lHidden := True
+      ::lActive := False
       AEval(::aObjects, {|o|o:lActive := ::lActive})
 #if 0
       RestScreen(::nTop, ::nLeft, ::nBottom, ::nRight, ::cScreen)
-      wvt_RestScreen(::nTop, ::nLeft, ::nBottom, ::nRight, ::wScreen, FALSE)
+      wvt_RestScreen(::nTop, ::nLeft, ::nBottom, ::nRight, ::wScreen, False)
 #endif
       ::Refresh()
-   ENDIF
+   EndIf
 
-   RETURN Self
+   Return Self

@@ -108,13 +108,13 @@ CREATE CLASS WvtObject
    VAR xSettings
    VAR cText
    VAR cToolTip
-   VAR lActive INIT TRUE
-   VAR lAnimate INIT FALSE
-   VAR lTabStop INIT TRUE
+   VAR lActive INIT True
+   VAR lAnimate INIT False
+   VAR lTabStop INIT True
    VAR hFont
 
    VAR aPopup INIT {}
-   VAR hPopup INIT NIL
+   VAR hPopup INIT Nil
    VAR nPopupItemID INIT 700000
 
    VAR nMRow INIT 0
@@ -142,23 +142,23 @@ CREATE CLASS WvtObject
    VAR nAlignVert
    VAR nAngle
 
-   ACCESS ToolTip INLINE IIf(::cTooltip == NIL, "", ::cTooltip)
+   ACCESS ToolTip INLINE IIf(::cTooltip == Nil, "", ::cTooltip)
    ASSIGN ToolTip(cTip) INLINE ::cToolTip := cTip
 
    VAR bHandleEvent
-   VAR bOnCreate INIT {||NIL}
-   VAR bOnSelect INIT {||NIL}
-   VAR bOnFocus INIT {||NIL}
-   VAR bOnRefresh INIT {||NIL}
-   VAR bOnLeftUp INIT {||NIL}
-   VAR bOnLeftDown INIT {||FALSE}
-   VAR bOnMMLeftDown INIT {||NIL}
-   VAR bOnLeftPressed INIT {||NIL}
-   VAR bTooltip INIT {||NIL}
-   VAR bSaveSettings INIT {||NIL}
-   VAR bRestSettings INIT {||NIL}
-   VAR bOnHilite INIT {||NIL}
-   VAR bOnDeHilite INIT {||NIL}
+   VAR bOnCreate INIT {||Nil}
+   VAR bOnSelect INIT {||Nil}
+   VAR bOnFocus INIT {||Nil}
+   VAR bOnRefresh INIT {||Nil}
+   VAR bOnLeftUp INIT {||Nil}
+   VAR bOnLeftDown INIT {||False}
+   VAR bOnMMLeftDown INIT {||Nil}
+   VAR bOnLeftPressed INIT {||Nil}
+   VAR bTooltip INIT {||Nil}
+   VAR bSaveSettings INIT {||Nil}
+   VAR bRestSettings INIT {||Nil}
+   VAR bOnHilite INIT {||Nil}
+   VAR bOnDeHilite INIT {||Nil}
 
    ACCESS nChildren INLINE Len(::aChildren)
    VAR nIndexOrder
@@ -171,34 +171,34 @@ CREATE CLASS WvtObject
 
    METHOD SetToolTip() INLINE wvt_SetToolTip(::nTop, ::nLeft, ::nBottom, ::nRight, ::Tooltip)
    METHOD Refresh() INLINE wvt_InvalidateRect(::nTop, ::nLeft, ::nTop, ::nLeft)
-   METHOD Eval(bBlock) INLINE IIf(hb_IsEvalItem(bBlock), Eval(bBlock, Self), NIL)
+   METHOD Eval(bBlock) INLINE IIf(hb_IsEvalItem(bBlock), Eval(bBlock, Self), Nil)
    METHOD AddChild(aChild) INLINE AAdd(::aChildren, aChild)
    METHOD AddParent(aParent) INLINE AAdd(::aParent, aParent)
 
-   METHOD PaintBlock() INLINE NIL
-   METHOD Hilite() INLINE NIL
-   METHOD DeHilite() INLINE NIL
-   METHOD HandleEvent() INLINE FALSE
-   METHOD LeftDown() INLINE FALSE
-   METHOD LeftUp() INLINE FALSE
-   METHOD MMLeftDown() INLINE FALSE
-   METHOD LeftPressed() INLINE FALSE
-   METHOD HoverOn() INLINE NIL
-   METHOD HoverOff() INLINE NIL
-   METHOD OnTimer() INLINE NIL
-   METHOD SaveSettings() INLINE NIL
-   METHOD RestSettings() INLINE NIL
-   METHOD Activate() INLINE NIL
-   METHOD DeActivate() INLINE NIL
-   METHOD NotifyChild(/* nChild */) INLINE NIL
+   METHOD PaintBlock() INLINE Nil
+   METHOD Hilite() INLINE Nil
+   METHOD DeHilite() INLINE Nil
+   METHOD HandleEvent() INLINE False
+   METHOD LeftDown() INLINE False
+   METHOD LeftUp() INLINE False
+   METHOD MMLeftDown() INLINE False
+   METHOD LeftPressed() INLINE False
+   METHOD HoverOn() INLINE Nil
+   METHOD HoverOff() INLINE Nil
+   METHOD OnTimer() INLINE Nil
+   METHOD SaveSettings() INLINE Nil
+   METHOD RestSettings() INLINE Nil
+   METHOD Activate() INLINE Nil
+   METHOD DeActivate() INLINE Nil
+   METHOD NotifyChild(/* nChild */) INLINE Nil
 
 ENDCLASS
 
 METHOD WvtObject:New(oParent, nType, nID, nTop, nLeft, nBottom, nRight)
 
-   IF !hb_IsNumeric(nID)
+   If !hb_IsNumeric(nID)
       nID := ++::nObjID
-   ENDIF
+   EndIf
 
    ::oParent := oParent
    ::nType := nType
@@ -208,135 +208,135 @@ METHOD WvtObject:New(oParent, nType, nID, nTop, nLeft, nBottom, nRight)
    ::nBottom := nBottom
    ::nRight := nRight
 
-   SWITCH nType
+   Switch nType
 
-   CASE DLG_OBJ_BROWSE
+   Case DLG_OBJ_BROWSE
       ::ClassName := "WVTBROWSE"
-      EXIT
+      Exit
 
-   CASE DLG_OBJ_STATIC
+   Case DLG_OBJ_STATIC
       ::ClassName := "WVTSTATIC"
-      ::lTabStop := FALSE
-      EXIT
+      ::lTabStop := False
+      Exit
 
-   CASE DLG_OBJ_GETS
+   Case DLG_OBJ_GETS
       ::ClassName := "WVTGETS"
-      EXIT
+      Exit
 
-   CASE DLG_OBJ_IMAGE
+   Case DLG_OBJ_IMAGE
       ::ClassName := "WVTIMAGE"
-      ::lTabStop := FALSE
-      EXIT
+      ::lTabStop := False
+      Exit
 
-   CASE DLG_OBJ_PUSHBUTTON
+   Case DLG_OBJ_PUSHBUTTON
       ::ClassName := "WVTPUSHBUTTON"
-      EXIT
+      Exit
 
-   CASE DLG_OBJ_BUTTON
+   Case DLG_OBJ_BUTTON
       ::ClassName := "WVTBUTTON"
-      ::lTabStop := FALSE
-      EXIT
+      ::lTabStop := False
+      Exit
 
-   CASE DLG_OBJ_TOOLBAR
+   Case DLG_OBJ_TOOLBAR
       ::ClassName := "WVTTOOLBAR"
-      ::lTabStop := FALSE
-      EXIT
+      ::lTabStop := False
+      Exit
 
-   CASE DLG_OBJ_LABEL
+   Case DLG_OBJ_LABEL
       ::ClassName := "WVTLABEL"
-      ::lTabStop := FALSE
-      EXIT
+      ::lTabStop := False
+      Exit
 
-   CASE DLG_OBJ_SCROLLBAR
+   Case DLG_OBJ_SCROLLBAR
       ::ClassName := "WVTSCROLLBAR"
-      ::lTabStop := FALSE
-      EXIT
+      ::lTabStop := False
+      Exit
 
-   CASE DLG_OBJ_STATUSBAR
+   Case DLG_OBJ_STATUSBAR
       ::ClassName := "WVTSTATUSBAR"
-      ::lTabStop := FALSE
-      EXIT
+      ::lTabStop := False
+      Exit
 
-   CASE DLG_OBJ_BANNER
+   Case DLG_OBJ_BANNER
       ::ClassName := "WVTBANNER"
-      ::lTabStop := FALSE
-      EXIT
+      ::lTabStop := False
+      Exit
 
-   CASE DLG_OBJ_TEXTBOX
+   Case DLG_OBJ_TEXTBOX
       ::ClassName := "WVTTEXTBOX"
-      ::lTabStop := FALSE
-      EXIT
+      ::lTabStop := False
+      Exit
 
-   CASE DLG_OBJ_PROGRESSBAR
+   Case DLG_OBJ_PROGRESSBAR
       ::ClassName := "WVTPROGRESSBAR"
-      ::lTabStop := FALSE
-      EXIT
+      ::lTabStop := False
+      Exit
 
-   ENDSWITCH
+   EndSwitch
 
-   RETURN Self
+   Return Self
 
 METHOD WvtObject:Create()
 
    ::Eval(::bOnCreate)
    ::CreatePopup()
 
-   RETURN Self
+   Return Self
 
 METHOD WvtObject:Destroy()
 
-   IF ::hFont != NIL
+   If ::hFont != Nil
       wvg_DeleteObject(::hFont)
-      ::hFont := NIL
-   ENDIF
+      ::hFont := Nil
+   EndIf
 
-   IF ::hPopup != NIL
+   If ::hPopup != Nil
       wvt_DestroyMenu(::hPopup)
-      ::hPopup := NIL
-   ENDIF
+      ::hPopup := Nil
+   EndIf
 
-   RETURN NIL
+   Return Nil
 
 METHOD WvtObject:CreatePopup()
 
-   LOCAL i
-   LOCAL nID
+   Local i
+   Local nID
 
-   IF !Empty(::aPopup) .AND. ::hPopup == NIL
+   If !Empty(::aPopup) .And. ::hPopup == Nil
       ::hPopup := wvt_CreatePopupMenu()
 
-      FOR i := 1 TO Len(::aPopup)
+      For i := 1 To Len(::aPopup)
 
          ASize(::aPopup[i], 3)
          nID := ::nPopupItemID++
          ::aPopup[i][3] := nID
 
          wvt_AppendMenu(::hPopup, MF_ENABLED + MF_STRING, nID, ::aPopup[i][1])
-      NEXT
-   ENDIF
+      Next
+   EndIf
 
-   RETURN Self
+   Return Self
 
 METHOD WvtObject:ShowPopup()
 
-   LOCAL lRet := FALSE
-   LOCAL nRet
-   LOCAL n
-   LOCAL aPos
+   Local lRet := False
+   Local nRet
+   Local n
+   Local aPos
 
-   IF ::hPopup != NIL
+   If ::hPopup != Nil
       aPos := wvt_GetCursorPos()
 
       nRet := wvt_TrackPopupMenu(::hPopup, TPM_CENTERALIGN + TPM_RETURNCMD, aPos[1], aPos[2], 0, wvt_GetWindowHandle())
-      IF nRet > 0
-         IF (n := AScan(::aPopup, {|e_|e_[3] == nRet})) > 0
-            lRet := TRUE
+      If nRet > 0
+         If (n := AScan(::aPopup, {|e_|e_[3] == nRet})) > 0
+            lRet := True
 
-            IF hb_IsBlock(::aPopup[n][2])
+            If hb_IsBlock(::aPopup[n][2])
                Eval(::aPopup[n][2])
-            ENDIF
-         ENDIF
-      ENDIF
-   ENDIF
+            EndIf
+         EndIf
+      EndIf
+   EndIf
 
-   RETURN lRet
+   Return lRet

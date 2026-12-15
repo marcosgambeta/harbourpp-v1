@@ -62,44 +62,44 @@ CREATE CLASS WvgCrt INHERIT WvgWindow, WvgPartHandler
    VAR oMenu
 
    // Configuration
-   VAR alwaysOnTop INIT FALSE        // Determines whether the dialog can be covered by other windows
+   VAR alwaysOnTop INIT False        // Determines whether the dialog can be covered by other windows
    VAR border INIT 0          // Border type for the XbpCrt window
-   VAR clipChildren INIT FALSE
-   VAR closable INIT TRUE
+   VAR clipChildren INIT False
+   VAR closable INIT True
    VAR fontHeight INIT 16
    VAR fontWidth INIT 10
    VAR fontName INIT "Courier New"
-   VAR gridMove INIT FALSE
+   VAR gridMove INIT False
    VAR icon INIT 0
-   VAR minMax INIT TRUE
-   VAR sysMenu INIT TRUE
-   VAR taskList INIT TRUE
+   VAR minMax INIT True
+   VAR sysMenu INIT True
+   VAR taskList INIT True
    VAR title INIT " "
-   VAR titleBar INIT TRUE
-   VAR visible INIT TRUE
+   VAR titleBar INIT True
+   VAR visible INIT True
 
-   VAR autoFocus INIT TRUE
-   VAR autoMark INIT TRUE
-   VAR dropFont INIT TRUE
-   VAR dropZone INIT FALSE
+   VAR autoFocus INIT True
+   VAR autoMark INIT True
+   VAR dropFont INIT True
+   VAR dropZone INIT False
    VAR helpLink
    VAR maxCol INIT 79
    VAR maxRow INIT 24
    VAR mouseMode INIT 1          // Determines whether mouse coordinates are given as graphics or text coordinates.
    VAR modalResult                                           // Specifies the result of a modal dialog.
-   VAR aSyncFlush INIT FALSE        // Determines the display behavior of text-mode output.
+   VAR aSyncFlush INIT False        // Determines the display behavior of text-mode output.
    VAR tooltipText INIT ""
-   VAR useShortCuts INIT FALSE        // Enables shortcut keys for the system menu
+   VAR useShortCuts INIT False        // Enables shortcut keys for the system menu
    VAR xSize INIT 640 READONLY
    VAR ySize INIT 400 READONLY
 
    // GUI Specifics
-   VAR animate INIT FALSE
-   VAR clipParent INIT FALSE
-   VAR clipSiblings INIT TRUE
+   VAR animate INIT False
+   VAR clipParent INIT False
+   VAR clipSiblings INIT True
    VAR group INIT 0          // XBP_NO_GROUP
-   VAR sizeRedraw INIT FALSE
-   VAR tabStop INIT FALSE
+   VAR sizeRedraw INIT False
+   VAR tabStop INIT False
 
    // Callback slots
    VAR sl_enter
@@ -136,11 +136,11 @@ CREATE CLASS WvgCrt INHERIT WvgWindow, WvgPartHandler
    VAR sl_dragDrop
 
    // Harbour implementation
-   VAR resizable INIT TRUE
+   VAR resizable INIT True
    VAR resizeMode INIT HB_GTI_RESIZEMODE_FONT
    VAR style INIT (WS_OVERLAPPED + WS_CAPTION + WS_SYSMENU + WS_SIZEBOX + WS_MINIMIZEBOX + WS_MAXIMIZEBOX)
    VAR exStyle INIT 0
-   VAR lModal INIT FALSE
+   VAR lModal INIT False
    VAR pGTp
    VAR pGT
    VAR objType INIT objTypeCrt
@@ -150,10 +150,10 @@ CREATE CLASS WvgCrt INHERIT WvgWindow, WvgPartHandler
    VAR aPos INIT {0, 0}
    VAR aSize INIT {24, 79}
    VAR aPresParams INIT {}
-   VAR lHasInputFocus INIT FALSE
+   VAR lHasInputFocus INIT False
    VAR nFrameState INIT 0  // normal
 
-   VAR isGT INIT FALSE
+   VAR isGT INIT False
 
    METHOD setTitle(cTitle) INLINE ::title := cTitle, hb_gtInfo(HB_GTI_WINTITLE, cTitle)
    METHOD getTitle() INLINE hb_gtInfo(HB_GTI_WINTITLE)
@@ -242,27 +242,27 @@ METHOD WvgCrt:new(oParent, oOwner, aPos, aSize, aPresParams, lVisible)
 
    ::WvgWindow:new(oParent, oOwner, aPos, aSize, aPresParams, lVisible)
 
-   IF hb_IsArray(aPos)
+   If hb_IsArray(aPos)
       ::aPos := aPos
-   ENDIF
-   IF hb_IsArray(aSize)
+   EndIf
+   If hb_IsArray(aSize)
       ::aSize := aSize
-   ENDIF
-   IF hb_IsArray(aPresParams)
+   EndIf
+   If hb_IsArray(aPresParams)
       ::aPresParams := aPresParams
-   ENDIF
-   IF hb_IsLogical(lVisible)
+   EndIf
+   If hb_IsLogical(lVisible)
       ::visible := lVisible
-   ENDIF
+   EndIf
 
    // Drawing Area of oCrt will point to itself
    ::drawingArea := Self
 
-   RETURN Self
+   Return Self
 
 METHOD WvgCrt:create(oParent, oOwner, aPos, aSize, aPresParams, lVisible)
 
-   LOCAL lRowCol := TRUE
+   Local lRowCol := True
 
    __defaultNIL(@oParent    , ::oParent)
    __defaultNIL(@oOwner     , ::oOwner)
@@ -283,35 +283,35 @@ METHOD WvgCrt:create(oParent, oOwner, aPos, aSize, aPresParams, lVisible)
 
    ::WvgWindow:create(oParent, oOwner, aPos, aSize, aPresParams, lVisible)
 
-   IF ::lModal
+   If ::lModal
       ::pGT := hb_gtCreate("WVG")
       ::pGTp := hb_gtSelect(::pGT)
-   ELSE
+   Else
       hb_gtReload("WVG")
       ::pGT := hb_gtSelect()
-   ENDIF
+   EndIf
 
    hb_gtInfo(HB_GTI_NOTIFIERBLOCKGUI, {|nEvent, ...|::notifier(nEvent, ...)})
    hb_gtInfo(HB_GTI_NOTIFIERBLOCK, {|nEvent, ...|::notifierBlock(nEvent, ...)})
 
-   IF ::lModal
+   If ::lModal
       ::style := WS_POPUP + WS_CAPTION + WS_SYSMENU
-      IF ::resizable
+      If ::resizable
          ::style += WS_MINIMIZEBOX + WS_MAXIMIZEBOX + WS_THICKFRAME
-      ENDIF
-   ENDIF
+      EndIf
+   EndIf
 
    hb_gtInfo(HB_GTI_RESIZABLE, ::resizable)
-   hb_gtInfo(HB_GTI_PRESPARAMS, {::exStyle, ::style, ::aPos[1], ::aPos[2], ::maxRow + 1, ::maxCol + 1, ::pGTp, FALSE, lRowCol, HB_WNDTYPE_CRT})
+   hb_gtInfo(HB_GTI_PRESPARAMS, {::exStyle, ::style, ::aPos[1], ::aPos[2], ::maxRow + 1, ::maxCol + 1, ::pGTp, False, lRowCol, HB_WNDTYPE_CRT})
    hb_gtInfo(HB_GTI_SETFONT, {::fontName, ::fontHeight, ::fontWidth})
 
-   IF hb_IsNumeric(::icon)
+   If hb_IsNumeric(::icon)
       hb_gtInfo(HB_GTI_ICONRES, ::icon)
-   ELSEIF ".ico" $ Lower(::icon)
+   ElseIf ".ico" $ Lower(::icon)
       hb_gtInfo(HB_GTI_ICONFILE, ::icon)
-   ELSE
+   Else
       hb_gtInfo(HB_GTI_ICONRES, ::icon)
-   ENDIF
+   EndIf
 
    // CreateWindow() be forced to execute
    CLS
@@ -322,16 +322,16 @@ METHOD WvgCrt:create(oParent, oOwner, aPos, aSize, aPresParams, lVisible)
    hb_gtInfo(HB_GTI_WINTITLE, ::title)
    hb_gtInfo(HB_GTI_RESIZEMODE, IIf(::resizeMode == HB_GTI_RESIZEMODE_ROWS, HB_GTI_RESIZEMODE_ROWS, HB_GTI_RESIZEMODE_FONT))
 
-   IF ::lModal
+   If ::lModal
       hb_gtInfo(HB_GTI_DISABLE, ::pGTp)
-   ENDIF
+   EndIf
 
-   IF ::visible
+   If ::visible
       hb_gtInfo(HB_GTI_SPEC, HB_GTS_SHOWWINDOW, SW_NORMAL)
-      ::lHasInputFocus := TRUE
-   ENDIF
+      ::lHasInputFocus := True
+   EndIf
 
-   RETURN Self
+   Return Self
 
 METHOD WvgCrt:configure(oParent, oOwner, aPos, aSize, aPresParams, lVisible)
 
@@ -349,83 +349,83 @@ METHOD WvgCrt:configure(oParent, oOwner, aPos, aSize, aPresParams, lVisible)
    ::aPresParams := aPresParams
    ::visible := lVisible
 
-   RETURN Self
+   Return Self
 
 METHOD WvgCrt:destroy()
 
-   IF hb_IsObject(::oMenu)
+   If hb_IsObject(::oMenu)
       ::oMenu:destroy()
-   ENDIF
+   EndIf
 
-   IF Len(::aChildren) > 0
+   If Len(::aChildren) > 0
       AEval(::aChildren, {|o|o:destroy()})
       ::aChildren := {}
-   ENDIF
+   EndIf
 
-   IF !::isGT
-      IF ::lModal
+   If !::isGT
+      If ::lModal
          hb_gtInfo(HB_GTI_ENABLE, ::pGTp)
          hb_gtSelect(::pGTp)
          hb_gtInfo(HB_GTI_SETFOCUS, ::pGTp)
-      ENDIF
-      ::pGT := NIL
-      ::pGTp := NIL
-   ENDIF
+      EndIf
+      ::pGT := Nil
+      ::pGTp := Nil
+   EndIf
 
    ::WvgWindow:destroy()
 
-   RETURN Self
+   Return Self
 
 METHOD WvgCrt:currentPos()
-   RETURN Self
+   Return Self
 
 METHOD WvgCrt:currentSize()
-   RETURN {hb_gtInfo(HB_GTI_SCREENWIDTH), hb_gtInfo(HB_GTI_SCREENHEIGHT)}
+   Return {hb_gtInfo(HB_GTI_SCREENWIDTH), hb_gtInfo(HB_GTI_SCREENHEIGHT)}
 
 METHOD WvgCrt:captureMouse()
-   RETURN Self
+   Return Self
 
 METHOD WvgCrt:disable()
 
    hb_gtInfo(HB_GTI_DISABLE, ::pGT)
 
-   RETURN Self
+   Return Self
 
 METHOD WvgCrt:enable()
 
    hb_gtInfo(HB_GTI_ENABLE, ::pGT)
 
-   RETURN Self
+   Return Self
 
 METHOD WvgCrt:getFrameState()
 
-   IF wvg_IsIconic(::hWnd)
-      RETURN WVGDLG_FRAMESTAT_MINIMIZED
-   ENDIF
-   IF wvg_IsZoomed(::hWnd)
-      RETURN WVGDLG_FRAMESTAT_MAXIMIZED
-   ENDIF
+   If wvg_IsIconic(::hWnd)
+      Return WVGDLG_FRAMESTAT_MINIMIZED
+   EndIf
+   If wvg_IsZoomed(::hWnd)
+      Return WVGDLG_FRAMESTAT_MAXIMIZED
+   EndIf
 
-   RETURN WVGDLG_FRAMESTAT_NORMALIZED
+   Return WVGDLG_FRAMESTAT_NORMALIZED
 
 METHOD WvgCrt:getHWND()
-   RETURN ::hWnd
+   Return ::hWnd
 
 METHOD WvgCrt:getModalState()
-   RETURN Self
+   Return Self
 
 METHOD WvgCrt:hasInputFocus()
-   RETURN ::lHasInputFocus
+   Return ::lHasInputFocus
 
 METHOD WvgCrt:hide()
 
    hb_gtInfo(HB_GTI_SPEC, HB_GTS_SHOWWINDOW, HB_GTS_SW_HIDE)
 
-   RETURN Self
+   Return Self
 
 METHOD WvgCrt:refreshEx()
    wvg_InvalidateRect(::hWnd)
-   RETURN Self
+   Return Self
 
 METHOD WvgCrt:invalidateRect(nTop, nLeft, nBottom, nRight)
 
@@ -436,540 +436,540 @@ METHOD WvgCrt:invalidateRect(nTop, nLeft, nBottom, nRight)
 
    wvt_InvalidateRect(nTop, nLeft, nBottom, nRight)
 
-   RETURN Self
+   Return Self
 
 METHOD WvgCrt:isEnabled()
-   RETURN Self
+   Return Self
 
 METHOD WvgCrt:isVisible()
-   RETURN Self
+   Return Self
 
 METHOD WvgCrt:lockPS()
-   RETURN Self
+   Return Self
 
 METHOD WvgCrt:lockUpdate()
-   RETURN Self
+   Return Self
 
 METHOD WvgCrt:menuBar()
 
-   IF !hb_IsObject(::oMenu)
+   If !hb_IsObject(::oMenu)
       ::oMenu := WvgMenuBar():New(Self):create()
-   ENDIF
+   EndIf
 
-   RETURN ::oMenu
+   Return ::oMenu
 
 METHOD WvgCrt:setColorBG()
-   RETURN Self
+   Return Self
 
 METHOD WvgCrt:setColorFG()
-   RETURN Self
+   Return Self
 
 METHOD WvgCrt:setFont()
-   RETURN Self
+   Return Self
 
 METHOD WvgCrt:setFontCompoundName()
-   RETURN ""
+   Return ""
 
 METHOD WvgCrt:setFrameState(nState)
 
-   LOCAL lSuccess := FALSE
+   Local lSuccess := False
 
-   SWITCH nState
+   Switch nState
 
-   CASE WVGDLG_FRAMESTAT_MINIMIZED
+   Case WVGDLG_FRAMESTAT_MINIMIZED
       lSuccess := ::sendMessage(WM_SYSCOMMAND, SC_MINIMIZE, 0)
-      EXIT
+      Exit
 
-   CASE WVGDLG_FRAMESTAT_MAXIMIZED
+   Case WVGDLG_FRAMESTAT_MAXIMIZED
       lSuccess := ::sendMessage(WM_SYSCOMMAND, SC_MAXIMIZE, 0)
-      EXIT
+      Exit
 
-   CASE WVGDLG_FRAMESTAT_NORMALIZED
+   Case WVGDLG_FRAMESTAT_NORMALIZED
       lSuccess := ::sendMessage(WM_SYSCOMMAND, SC_RESTORE, 0)
 
-   ENDSWITCH
+   EndSwitch
 
-   RETURN lSuccess
+   Return lSuccess
 
 METHOD WvgCrt:setModalState()
-   RETURN Self
+   Return Self
 
 METHOD WvgCrt:setPointer()
-   RETURN Self
+   Return Self
 
 METHOD WvgCrt:setTrackPointer()
-   RETURN Self
+   Return Self
 
 METHOD WvgCrt:setPos()
-   RETURN Self
+   Return Self
 
 METHOD WvgCrt:setPosAndSize()
-   RETURN Self
+   Return Self
 
 METHOD WvgCrt:setPresParam()
-   RETURN Self
+   Return Self
 
 METHOD WvgCrt:setSize(aSize, lPaint)
 
-   IF hb_IsArray(aSize)
-      __defaultNIL(@lPaint, TRUE)
+   If hb_IsArray(aSize)
+      __defaultNIL(@lPaint, True)
 
       hb_gtInfo(HB_GTI_SCREENHEIGHT, aSize[1])
       hb_gtInfo(HB_GTI_SCREENWIDTH, aSize[2])
-   ENDIF
+   EndIf
 
-   RETURN Self
+   Return Self
 
 METHOD WvgCrt:show()
 
    hb_gtInfo(HB_GTI_SPEC, HB_GTS_SHOWWINDOW, SW_NORMAL)
-   ::lHasInputFocus := TRUE
+   ::lHasInputFocus := True
 
-   RETURN Self
+   Return Self
 
 METHOD WvgCrt:showModal()
-   RETURN Self
+   Return Self
 
 METHOD WvgCrt:toBack()
-   RETURN Self
+   Return Self
 
 METHOD WvgCrt:toFront()
-   RETURN wvg_SetWindowPosToTop(::hWnd)
+   Return wvg_SetWindowPosToTop(::hWnd)
 
 METHOD WvgCrt:unlockPS()
-   RETURN Self
+   Return Self
 
 METHOD WvgCrt:winDevice()
-   RETURN Self
+   Return Self
 
 METHOD WvgCrt:enter(xParam)
 
-   IF hb_IsArray(xParam) .AND. hb_IsBlock(::sl_enter)
+   If hb_IsArray(xParam) .And. hb_IsBlock(::sl_enter)
       Eval(::sl_enter, xParam, , Self)
-      RETURN Self
-   ENDIF
+      Return Self
+   EndIf
 
-   IF hb_IsBlock(xParam) .OR. xParam == NIL
+   If hb_IsBlock(xParam) .Or. xParam == Nil
       ::sl_enter := xParam
-      RETURN NIL
-   ENDIF
+      Return Nil
+   EndIf
 
-   RETURN Self
+   Return Self
 
 METHOD WvgCrt:leave(xParam)
 
-   IF hb_IsArray(xParam) .AND. hb_IsBlock(::sl_leave)
+   If hb_IsArray(xParam) .And. hb_IsBlock(::sl_leave)
       Eval(::sl_leave, , , Self)
-      RETURN Self
-   ENDIF
+      Return Self
+   EndIf
 
-   IF hb_IsBlock(xParam) .OR. xParam == NIL
+   If hb_IsBlock(xParam) .Or. xParam == Nil
       ::sl_leave := xParam
-      RETURN NIL
-   ENDIF
+      Return Nil
+   EndIf
 
-   RETURN Self
+   Return Self
 
 METHOD WvgCrt:lbClick(xParam)
 
-   IF hb_IsArray(xParam) .AND. hb_IsBlock(::sl_lbClick)
+   If hb_IsArray(xParam) .And. hb_IsBlock(::sl_lbClick)
       Eval(::sl_lbClick, xParam, , Self)
-      RETURN Self
-   ENDIF
+      Return Self
+   EndIf
 
-   IF hb_IsBlock(xParam) .OR. xParam == NIL
+   If hb_IsBlock(xParam) .Or. xParam == Nil
       ::sl_lbClick := xParam
-      RETURN NIL
-   ENDIF
+      Return Nil
+   EndIf
 
-   RETURN Self
+   Return Self
 
 METHOD WvgCrt:lbDblClick(xParam)
 
-   IF hb_IsArray(xParam) .AND. hb_IsBlock(::sl_lbDblClick)
+   If hb_IsArray(xParam) .And. hb_IsBlock(::sl_lbDblClick)
       Eval(::sl_lbDblClick, xParam, , Self)
-      RETURN Self
-   ENDIF
+      Return Self
+   EndIf
 
-   IF hb_IsBlock(xParam) .OR. xParam == NIL
+   If hb_IsBlock(xParam) .Or. xParam == Nil
       ::sl_lbDblClick := xParam
-      RETURN NIL
-   ENDIF
+      Return Nil
+   EndIf
 
-   RETURN Self
+   Return Self
 
 METHOD WvgCrt:lbDown(xParam)
 
-   IF hb_IsArray(xParam) .AND. hb_IsBlock(::sl_lbDown)
+   If hb_IsArray(xParam) .And. hb_IsBlock(::sl_lbDown)
       Eval(::sl_lbDown, xParam, , Self)
-      RETURN Self
-   ENDIF
+      Return Self
+   EndIf
 
-   IF hb_IsBlock(xParam) .OR. xParam == NIL
+   If hb_IsBlock(xParam) .Or. xParam == Nil
       ::sl_lbDown := xParam
-      RETURN NIL
-   ENDIF
+      Return Nil
+   EndIf
 
-   RETURN Self
+   Return Self
 
 METHOD WvgCrt:lbUp(xParam)
 
-   IF hb_IsArray(xParam) .AND. hb_IsBlock(::sl_lbUp)
+   If hb_IsArray(xParam) .And. hb_IsBlock(::sl_lbUp)
       Eval(::sl_lbUp, xParam, , Self)
-      RETURN Self
-   ENDIF
+      Return Self
+   EndIf
 
-   IF hb_IsBlock(xParam) .OR. xParam == NIL
+   If hb_IsBlock(xParam) .Or. xParam == Nil
       ::sl_lbUp := xParam
-      RETURN NIL
-   ENDIF
+      Return Nil
+   EndIf
 
-   RETURN Self
+   Return Self
 
 METHOD WvgCrt:mbClick(xParam)
 
-   IF hb_IsArray(xParam) .AND. hb_IsBlock(::sl_mbClick)
+   If hb_IsArray(xParam) .And. hb_IsBlock(::sl_mbClick)
       Eval(::sl_mbClick, xParam, , Self)
-      RETURN Self
-   ENDIF
+      Return Self
+   EndIf
 
-   IF hb_IsBlock(xParam) .OR. xParam == NIL
+   If hb_IsBlock(xParam) .Or. xParam == Nil
       ::sl_mbClick := xParam
-      RETURN NIL
-   ENDIF
+      Return Nil
+   EndIf
 
-   RETURN Self
+   Return Self
 
 METHOD WvgCrt:mbDblClick(xParam)
 
-   IF hb_IsArray(xParam) .AND. hb_IsBlock(::sl_mbDblClick)
+   If hb_IsArray(xParam) .And. hb_IsBlock(::sl_mbDblClick)
       Eval(::sl_mbDblClick, xParam, , Self)
-      RETURN Self
-   ENDIF
+      Return Self
+   EndIf
 
-   IF hb_IsBlock(xParam) .OR. xParam == NIL
+   If hb_IsBlock(xParam) .Or. xParam == Nil
       ::sl_mbDblClick := xParam
-      RETURN NIL
-   ENDIF
+      Return Nil
+   EndIf
 
-   RETURN Self
+   Return Self
 
 METHOD WvgCrt:mbDown(xParam)
 
-   IF hb_IsArray(xParam) .AND. hb_IsBlock(::sl_mbDown)
+   If hb_IsArray(xParam) .And. hb_IsBlock(::sl_mbDown)
       Eval(::sl_mbDown, xParam, , Self)
-      RETURN Self
-   ENDIF
+      Return Self
+   EndIf
 
-   IF hb_IsBlock(xParam) .OR. xParam == NIL
+   If hb_IsBlock(xParam) .Or. xParam == Nil
       ::sl_mbDown := xParam
-      RETURN NIL
-   ENDIF
+      Return Nil
+   EndIf
 
-   RETURN Self
+   Return Self
 
 METHOD WvgCrt:mbUp(xParam)
 
-   IF hb_IsArray(xParam) .AND. hb_IsBlock(::sl_mbUp)
+   If hb_IsArray(xParam) .And. hb_IsBlock(::sl_mbUp)
       Eval(::sl_mbUp, xParam, , Self)
-      RETURN Self
-   ENDIF
+      Return Self
+   EndIf
 
-   IF hb_IsBlock(xParam) .OR. xParam == NIL
+   If hb_IsBlock(xParam) .Or. xParam == Nil
       ::sl_mbUp := xParam
-      RETURN NIL
-   ENDIF
+      Return Nil
+   EndIf
 
-   RETURN Self
+   Return Self
 
 METHOD WvgCrt:motion(xParam)
 
-   IF hb_IsArray(xParam) .AND. hb_IsBlock(::sl_motion)
+   If hb_IsArray(xParam) .And. hb_IsBlock(::sl_motion)
       Eval(::sl_motion, xParam, , Self)
-      RETURN Self
-   ENDIF
+      Return Self
+   EndIf
 
-   IF hb_IsBlock(xParam) .OR. xParam == NIL
+   If hb_IsBlock(xParam) .Or. xParam == Nil
       ::sl_motion := xParam
-      RETURN NIL
-   ENDIF
+      Return Nil
+   EndIf
 
-   RETURN Self
+   Return Self
 
 METHOD WvgCrt:rbClick(xParam)
 
-   IF hb_IsArray(xParam) .AND. hb_IsBlock(::sl_rbClick)
+   If hb_IsArray(xParam) .And. hb_IsBlock(::sl_rbClick)
       Eval(::sl_rbClick, xParam, , Self)
-      RETURN Self
-   ENDIF
+      Return Self
+   EndIf
 
-   IF hb_IsBlock(xParam) .OR. xParam == NIL
+   If hb_IsBlock(xParam) .Or. xParam == Nil
       ::sl_rbClick := xParam
-      RETURN NIL
-   ENDIF
+      Return Nil
+   EndIf
 
-   RETURN Self
+   Return Self
 
 METHOD WvgCrt:rbDblClick(xParam)
 
-   IF hb_IsArray(xParam) .AND. hb_IsBlock(::sl_rbDblClick)
+   If hb_IsArray(xParam) .And. hb_IsBlock(::sl_rbDblClick)
       Eval(::sl_rbDblClick, xParam, , Self)
-      RETURN Self
-   ENDIF
+      Return Self
+   EndIf
 
-   IF hb_IsBlock(xParam) .OR. xParam == NIL
+   If hb_IsBlock(xParam) .Or. xParam == Nil
       ::sl_rbDblClick := xParam
-      RETURN NIL
-   ENDIF
+      Return Nil
+   EndIf
 
-   RETURN Self
+   Return Self
 
 METHOD WvgCrt:rbDown(xParam)
 
-   IF hb_IsArray(xParam) .AND. hb_IsBlock(::sl_rbDown)
+   If hb_IsArray(xParam) .And. hb_IsBlock(::sl_rbDown)
       Eval(::sl_rbDown, xParam, , Self)
-      RETURN Self
-   ENDIF
+      Return Self
+   EndIf
 
-   IF hb_IsBlock(xParam) .OR. xParam == NIL
+   If hb_IsBlock(xParam) .Or. xParam == Nil
       ::sl_rbDown := xParam
-      RETURN NIL
-   ENDIF
+      Return Nil
+   EndIf
 
-   RETURN Self
+   Return Self
 
 METHOD WvgCrt:rbUp(xParam)
 
-   IF hb_IsArray(xParam) .AND. hb_IsBlock(::sl_rbUp)
+   If hb_IsArray(xParam) .And. hb_IsBlock(::sl_rbUp)
       Eval(::sl_rbUp, xParam, , Self)
-      RETURN Self
-   ENDIF
+      Return Self
+   EndIf
 
-   IF hb_IsBlock(xParam) .OR. xParam == NIL
+   If hb_IsBlock(xParam) .Or. xParam == Nil
       ::sl_rbUp := xParam
-      RETURN NIL
-   ENDIF
+      Return Nil
+   EndIf
 
-   RETURN Self
+   Return Self
 
 METHOD WvgCrt:wheel(xParam)
 
-   IF hb_IsArray(xParam) .AND. hb_IsBlock(::sl_wheel)
+   If hb_IsArray(xParam) .And. hb_IsBlock(::sl_wheel)
       Eval(::sl_wheel, xParam, , Self)
-      RETURN Self
-   ENDIF
+      Return Self
+   EndIf
 
-   IF hb_IsBlock(xParam) .OR. xParam == NIL
+   If hb_IsBlock(xParam) .Or. xParam == Nil
       ::sl_wheel := xParam
-      RETURN NIL
-   ENDIF
+      Return Nil
+   EndIf
 
-   RETURN Self
+   Return Self
 
 METHOD WvgCrt:close(xParam)
 
-   IF xParam == NIL .AND. hb_IsBlock(::sl_close)
+   If xParam == Nil .And. hb_IsBlock(::sl_close)
       Eval(::sl_close, , , Self)
-      RETURN Self
-   ENDIF
+      Return Self
+   EndIf
 
-   IF hb_IsBlock(xParam) .OR. xParam == NIL
+   If hb_IsBlock(xParam) .Or. xParam == Nil
       ::sl_close := xParam
-      RETURN NIL
-   ENDIF
+      Return Nil
+   EndIf
 
-   RETURN Self
+   Return Self
 
 METHOD WvgCrt:helpRequest(xParam)
 
-   IF xParam == NIL .AND. hb_IsBlock(::sl_helpRequest)
+   If xParam == Nil .And. hb_IsBlock(::sl_helpRequest)
       Eval(::sl_helpRequest, , , Self)
-      RETURN Self
-   ENDIF
+      Return Self
+   EndIf
 
-   IF hb_IsBlock(xParam) .OR. xParam == NIL
+   If hb_IsBlock(xParam) .Or. xParam == Nil
       ::sl_helpRequest := xParam
-      RETURN NIL
-   ENDIF
+      Return Nil
+   EndIf
 
-   RETURN Self
+   Return Self
 
 METHOD WvgCrt:keyboard(xParam)
 
-   IF hb_IsNumeric(xParam) .AND. hb_IsBlock(::sl_keyboard)
+   If hb_IsNumeric(xParam) .And. hb_IsBlock(::sl_keyboard)
       Eval(::sl_keyboard, xParam, , Self)
-      RETURN Self
-   ENDIF
+      Return Self
+   EndIf
 
-   IF hb_IsBlock(xParam) .OR. xParam == NIL
+   If hb_IsBlock(xParam) .Or. xParam == Nil
       ::sl_keyboard := xParam
-      RETURN NIL
-   ENDIF
+      Return Nil
+   EndIf
 
-   RETURN Self
+   Return Self
 
 METHOD WvgCrt:killDisplayFocus(xParam)
 
-   IF xParam == NIL .AND. hb_IsBlock(::sl_killDisplayFocus)
+   If xParam == Nil .And. hb_IsBlock(::sl_killDisplayFocus)
       Eval(::sl_killDisplayFocus, , , Self)
-      RETURN Self
-   ENDIF
+      Return Self
+   EndIf
 
-   IF hb_IsBlock(xParam) .OR. xParam == NIL
+   If hb_IsBlock(xParam) .Or. xParam == Nil
       ::sl_killDisplayFocus := xParam
-      RETURN NIL
-   ENDIF
+      Return Nil
+   EndIf
 
-   RETURN Self
+   Return Self
 
 METHOD WvgCrt:killInputFocus(xParam)
 
-   IF xParam == NIL .AND. hb_IsBlock(::sl_killInputFocus)
+   If xParam == Nil .And. hb_IsBlock(::sl_killInputFocus)
       Eval(::sl_killInputFocus, , , Self)
-      RETURN Self
-   ENDIF
+      Return Self
+   EndIf
 
-   IF hb_IsBlock(xParam) .OR. xParam == NIL
+   If hb_IsBlock(xParam) .Or. xParam == Nil
       ::sl_killInputFocus := xParam
-      RETURN NIL
-   ENDIF
+      Return Nil
+   EndIf
 
-   RETURN Self
+   Return Self
 
 METHOD WvgCrt:move(xParam)
 
-   IF hb_IsArray(xParam) .AND. hb_IsBlock(::sl_move)
+   If hb_IsArray(xParam) .And. hb_IsBlock(::sl_move)
       Eval(::sl_move, xParam, , Self)
-      RETURN Self
-   ENDIF
+      Return Self
+   EndIf
 
-   IF hb_IsBlock(xParam) .OR. xParam == NIL
+   If hb_IsBlock(xParam) .Or. xParam == Nil
       ::sl_move := xParam
-      RETURN NIL
-   ENDIF
+      Return Nil
+   EndIf
 
-   RETURN Self
+   Return Self
 
 METHOD WvgCrt:paint(xParam)
 
-   IF hb_IsArray(xParam) .AND. hb_IsBlock(::sl_paint)
+   If hb_IsArray(xParam) .And. hb_IsBlock(::sl_paint)
       Eval(::sl_paint, xParam, , Self)
-      RETURN Self
-   ENDIF
+      Return Self
+   EndIf
 
-   IF hb_IsBlock(xParam) .OR. xParam == NIL
+   If hb_IsBlock(xParam) .Or. xParam == Nil
       ::sl_paint := xParam
-      RETURN NIL
-   ENDIF
+      Return Nil
+   EndIf
 
-   RETURN Self
+   Return Self
 
 METHOD WvgCrt:quit(xParam, xParam1)
 
-   IF hb_IsNumeric(xParam) .AND. hb_IsBlock(::sl_quit)
+   If hb_IsNumeric(xParam) .And. hb_IsBlock(::sl_quit)
       Eval(::sl_quit, xParam, xParam1, Self)
-      RETURN Self
-   ENDIF
+      Return Self
+   EndIf
 
-   IF hb_IsBlock(xParam) .OR. xParam == NIL
+   If hb_IsBlock(xParam) .Or. xParam == Nil
       ::sl_quit := xParam
-      RETURN NIL
-   ENDIF
+      Return Nil
+   EndIf
 
-   RETURN Self
+   Return Self
 
 METHOD WvgCrt:resize(xParam)
 
-   IF hb_IsBlock(xParam) // .OR. xParam == NIL
+   If hb_IsBlock(xParam) // .Or. xParam == Nil
       ::sl_resize := xParam
-      RETURN NIL
-   ENDIF
-   IF Empty(xParam)
+      Return Nil
+   EndIf
+   If Empty(xParam)
       ::sendMessage(WM_SIZE, 0, 0)
-   ENDIF
+   EndIf
 
-   RETURN Self
+   Return Self
 
 METHOD WvgCrt:setDisplayFocus(xParam)
 
-   IF xParam == NIL .AND. hb_IsBlock(::setDisplayFocus)
+   If xParam == Nil .And. hb_IsBlock(::setDisplayFocus)
       Eval(::setDisplayFocus, , , Self)
-      RETURN Self
-   ENDIF
+      Return Self
+   EndIf
 
-   IF hb_IsBlock(xParam) .OR. xParam == NIL
+   If hb_IsBlock(xParam) .Or. xParam == Nil
       ::setDisplayFocus := xParam
-      RETURN NIL
-   ENDIF
+      Return Nil
+   EndIf
 
-   RETURN Self
+   Return Self
 
 METHOD WvgCrt:setInputFocus(xParam)
 
-   IF xParam == NIL .AND. hb_IsBlock(::sl_setInputFocus)
+   If xParam == Nil .And. hb_IsBlock(::sl_setInputFocus)
       Eval(::sl_setInputFocus, , , Self)
-      RETURN Self
-   ENDIF
+      Return Self
+   EndIf
 
-   IF hb_IsBlock(xParam) .OR. xParam == NIL
+   If hb_IsBlock(xParam) .Or. xParam == Nil
       ::sl_setInputFocus := xParam
-      RETURN NIL
-   ENDIF
+      Return Nil
+   EndIf
 
-   RETURN Self
+   Return Self
 
 METHOD WvgCrt:dragEnter(xParam, xParam1)
 
-   IF hb_IsArray(xParam) .AND. hb_IsBlock(::sl_dragEnter)
+   If hb_IsArray(xParam) .And. hb_IsBlock(::sl_dragEnter)
       Eval(::sl_dragEnter, xParam, xParam1, Self)
-      RETURN Self
-   ENDIF
+      Return Self
+   EndIf
 
-   IF hb_IsBlock(xParam) .OR. xParam == NIL
+   If hb_IsBlock(xParam) .Or. xParam == Nil
       ::sl_dragEnter := xParam
-      RETURN NIL
-   ENDIF
+      Return Nil
+   EndIf
 
-   RETURN Self
+   Return Self
 
 METHOD WvgCrt:dragMotion(xParam)
 
-   IF hb_IsArray(xParam) .AND. hb_IsBlock(::sl_dragMotion)
+   If hb_IsArray(xParam) .And. hb_IsBlock(::sl_dragMotion)
       Eval(::sl_dragMotion, xParam, , Self)
-      RETURN Self
-   ENDIF
+      Return Self
+   EndIf
 
-   IF hb_IsBlock(xParam) .OR. xParam == NIL
+   If hb_IsBlock(xParam) .Or. xParam == Nil
       ::sl_dragMotion := xParam
-      RETURN NIL
-   ENDIF
+      Return Nil
+   EndIf
 
-   RETURN Self
+   Return Self
 
 METHOD WvgCrt:dragLeave(xParam)
 
-   IF xParam == NIL .AND. hb_IsBlock(::sl_dragLeave)
+   If xParam == Nil .And. hb_IsBlock(::sl_dragLeave)
       Eval(::sl_dragLeave, , , Self)
-      RETURN Self
-   ENDIF
+      Return Self
+   EndIf
 
-   IF hb_IsBlock(xParam) .OR. xParam == NIL
+   If hb_IsBlock(xParam) .Or. xParam == Nil
       ::sl_dragLeave := xParam
-      RETURN NIL
-   ENDIF
+      Return Nil
+   EndIf
 
-   RETURN Self
+   Return Self
 
 METHOD WvgCrt:dragDrop(xParam, xParam1)
 
-   IF hb_IsArray(xParam) .AND. hb_IsBlock(::sl_dragDrop)
+   If hb_IsArray(xParam) .And. hb_IsBlock(::sl_dragDrop)
       Eval(::sl_dragDrop, xParam, xParam1, Self)
-      RETURN Self
-   ENDIF
+      Return Self
+   EndIf
 
-   IF hb_IsBlock(xParam) .OR. xParam == NIL
+   If hb_IsBlock(xParam) .Or. xParam == Nil
       ::sl_dragDrop := xParam
-      RETURN NIL
-   ENDIF
+      Return Nil
+   EndIf
 
-   RETURN Self
+   Return Self

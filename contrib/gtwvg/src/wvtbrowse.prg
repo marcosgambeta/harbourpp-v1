@@ -83,8 +83,8 @@ CREATE CLASS WvtBrowse INHERIT WvtObject
 
    VAR cAlias
    VAR oBrw
-   VAR lHSBar INIT TRUE
-   VAR lVSBar INIT TRUE
+   VAR lHSBar INIT True
+   VAR lVSBar INIT True
    VAR oHBar
    VAR oVBar
    VAR bTotalRecords
@@ -92,7 +92,7 @@ CREATE CLASS WvtBrowse INHERIT WvtObject
    VAR bTotalColumns
    VAR bCurrentColumn
 
-   ACCESS cDesc INLINE IIf(::cText == NIL, "", ::cText)
+   ACCESS cDesc INLINE IIf(::cText == Nil, "", ::cText)
    ASSIGN cDesc(cText) INLINE ::cText := cText
 
    METHOD New(oParent, nID, nTop, nLeft, nBottom, nRight)
@@ -115,7 +115,7 @@ METHOD WvtBrowse:New(oParent, nID, nTop, nLeft, nBottom, nRight)
 
    ::Super:New(oParent, DLG_OBJ_BROWSE, nID, nTop, nLeft, nBottom, nRight)
 
-   RETURN Self
+   Return Self
 
 METHOD WvtBrowse:Create()
 
@@ -149,11 +149,11 @@ METHOD WvtBrowse:Create()
    ::oBrw:ForceStable()
    ::DeHilite()
 
-   RETURN Self
+   Return Self
 
 METHOD WvtBrowse:SetVBar()
 
-   IF ::lVSBar
+   If ::lVSBar
       ::oVBar := WvtScrollBar():New(Self, 999991, ::oBrw:nTop, ::oBrw:nRight + 1, ::oBrw:nBottom, ::oBrw:nRight + 2)
       ::oVBar:nBarType := WVT_SCROLLBAR_VERT
       ::oVBar:bTotal := ::bTotalRecords
@@ -170,13 +170,13 @@ METHOD WvtBrowse:SetVBar()
       AAdd(::aPaint, {::oVBar:bBtnScroll, {WVT_BLOCK_BUTTON, ::oVBar:nSTop, ::oVBar:nSLeft, ::oVBar:nSBottom, ::oVBar:nSRight}})
 
       ::oParent:AddObject(::oVBar)
-   ENDIF
+   EndIf
 
-   RETURN Self
+   Return Self
 
 METHOD WvtBrowse:SetHBar()
 
-   IF ::lHSBar
+   If ::lHSBar
       ::oHBar := WvtScrollBar():New(Self, 999990, ::oBrw:nBottom + 1, ::oBrw:nLeft, ::oBrw:nBottom + 1, ::oBrw:nRight)
       ::oHBar:nBarType := 2
       ::oHBar:bTotal := ::bTotalColumns
@@ -191,46 +191,46 @@ METHOD WvtBrowse:SetHBar()
       AAdd(::aPaint, {::oHBar:bBtnScroll, {WVT_BLOCK_BUTTON, ::oHBar:nSTop, ::oHBar:nSLeft, ::oHBar:nSBottom, ::oHBar:nSRight}})
 
       ::oParent:AddObject(::oHBar)
-   ENDIF
+   EndIf
 
-   RETURN Self
+   Return Self
 
 METHOD WvtBrowse:Refresh()
 
-   LOCAL nWorkArea := Select()
+   Local nWorkArea := Select()
 
-   IF hb_IsBlock(::bOnRefresh)
+   If hb_IsBlock(::bOnRefresh)
       Eval(::bOnRefresh, Self)
-   ELSE
+   Else
       Select(::cAlias)
 
       ::oBrw:RefreshAll()
       ::oBrw:ForceStable()
 
       Select(nWorkArea)
-   ENDIF
+   EndIf
 
-   RETURN Self
+   Return Self
 
 METHOD WvtBrowse:HandleEvent(nKey)
 
-   LOCAL lRet := FALSE
+   Local lRet := False
 
-   IF hb_IsBlock(::bHandleEvent)
+   If hb_IsBlock(::bHandleEvent)
       lRet := Eval(::bHandleEvent, Self, ::oParent:cPaintBlockID, ::oBrw, nKey)
-   ENDIF
+   EndIf
 
-   RETURN lRet
+   Return lRet
 
 METHOD WvtBrowse:NotifyChild(nIndex, nKey, oCurObj)
 
-   LOCAL xData
-   LOCAL i
+   Local xData
+   Local i
 
-   IF nIndex > 0 .AND. nIndex <= Len(::aChildren)
-      IF hb_IsBlock(::aChildren[nIndex][OBJ_CHILD_DATABLOCK])
+   If nIndex > 0 .And. nIndex <= Len(::aChildren)
+      If hb_IsBlock(::aChildren[nIndex][OBJ_CHILD_DATABLOCK])
          xData := Eval(::aChildren[nIndex][OBJ_CHILD_DATABLOCK])
-      ENDIF
+      EndIf
 
       Eval(::aChildren[nIndex][OBJ_CHILD_REFRESHBLOCK], ;
          ::aChildren[nIndex][OBJ_CHILD_OBJ], ;
@@ -239,43 +239,43 @@ METHOD WvtBrowse:NotifyChild(nIndex, nKey, oCurObj)
          nKey, ;
          xData)
 
-      IF ::aChildren[nIndex][OBJ_CHILD_OBJ]:nChildren > 0
+      If ::aChildren[nIndex][OBJ_CHILD_OBJ]:nChildren > 0
          // Pretend IF focus is current on this object
          Eval(::aChildren[nIndex][OBJ_CHILD_OBJ]:bOnFocus, ::aChildren[nIndex][OBJ_CHILD_OBJ])
 
-         FOR i := 1 to ::aChildren[nIndex][OBJ_CHILD_OBJ]:nChildren
+         For i := 1 To ::aChildren[nIndex][OBJ_CHILD_OBJ]:nChildren
             ::aChildren[nIndex][OBJ_CHILD_OBJ]:NotifyChild(i, nKey, ::aChildren[nIndex][OBJ_CHILD_OBJ])
-         NEXT
+         Next
 
          // Restore previous environments
          Eval(oCurObj:bOnFocus, oCurObj)
-      ENDIF
-   ENDIF
+      EndIf
+   EndIf
 
-   RETURN Self
+   Return Self
 
 METHOD WvtBrowse:Hilite()
 
-   LOCAL b := ::oBrw
+   Local b := ::oBrw
 
    hb_DispOutAt(b:nTop - 2, b:nLeft - 2, PadR(" " + ::cDesc, b:nRight - b:nLeft + 5), ::cColorHilite)
 
-   RETURN Self
+   Return Self
 
 METHOD WvtBrowse:DeHilite()
 
-   LOCAL b := ::oBrw
+   Local b := ::oBrw
 
    hb_DispOutAt(b:nTop - 2, b:nLeft - 2, PadR(" " + ::cDesc, b:nRight - b:nLeft + 5), ::cColorDeHilite)
 
-   RETURN Self
+   Return Self
 
 METHOD WvtBrowse:SetTooltip()
 
-   LOCAL cTip
-   LOCAL nArea
+   Local cTip
+   Local nArea
 
-   IF hb_IsBlock(::bTooltip)
+   If hb_IsBlock(::bTooltip)
       ::SaveSettings()
       nArea := Select(::cAlias)
 
@@ -286,59 +286,59 @@ METHOD WvtBrowse:SetTooltip()
       Select(nArea)
 
       ::RestSettings()
-   ENDIF
+   EndIf
 
-   IF cTip != NIL
+   If cTip != Nil
       ::Tooltip := cTip
-   ENDIF
+   EndIf
 
    wvt_SetToolTip(::nTop, ::nLeft, ::nBottom, ::nRight, ::Tooltip)
 
-   RETURN Self
+   Return Self
 
 METHOD WvtBrowse:SaveSettings()
 
-   IF hb_IsBlock(::bSaveSettings)
+   If hb_IsBlock(::bSaveSettings)
       ::xSettings := Eval(::bSaveSettings, Self)
-   ENDIF
+   EndIf
 
-   RETURN Self
+   Return Self
 
 METHOD WvtBrowse:RestSettings()
 
-   IF ::xSettings != NIL .AND. hb_IsBlock(::bRestSettings)
+   If ::xSettings != Nil .And. hb_IsBlock(::bRestSettings)
       Eval(::bRestSettings, Self)
-   ENDIF
+   EndIf
 
-   RETURN Self
+   Return Self
 
 METHOD WvtBrowse:PaintBlock(nPaintObj)
 
-   LOCAL bBlock
-   LOCAL b := ::oBrw
+   Local bBlock
+   Local b := ::oBrw
 
-   SWITCH nPaintObj
+   Switch nPaintObj
 
-   CASE 1
+   Case 1
       bBlock := {||wvt_DrawBoxRaised(b:nTop - 2, b:nLeft - 2, b:nBottom + 1, b:nRight + 2)}
       AAdd(::aPaint, {bBlock, {WVT_BLOCK_BOX, b:nTop - 3, b:nLeft - 3, b:nBottom + 2, b:nRight + 3}})
-      EXIT
+      Exit
 
-   CASE 2
+   Case 2
       bBlock := {||wvt_DrawBoxRecessed(b:nTop, b:nLeft, b:nBottom, b:nRight)}
       AAdd(::aPaint, {bBlock, {WVT_BLOCK_BOX, b:nTop - 1, b:nLeft - 1, b:nBottom + 1, b:nRight + 1}})
-      EXIT
+      Exit
 
-   CASE 3
+   Case 3
       bBlock := {||wvt_DrawGridHorz(b:nTop + 3, b:nLeft, b:nRight, b:nBottom - b:nTop - 2)}
       AAdd(::aPaint, {bBlock, {WVT_BLOCK_GRID_H, b:nTop + 4, b:nLeft + 1, b:nBottom - 1, b:nRight - 1}})
-      EXIT
+      Exit
 
-   CASE 4
+   Case 4
       bBlock := {||wvt_DrawGridVert(b:nTop, b:nBottom, b:aColumnsSep, Len(b:aColumnsSep))}
       AAdd(::aPaint, {bBlock, {WVT_BLOCK_GRID_V, b:nTop + 1, b:nLeft + 1, b:nBottom - 1, b:nRight - 1, b}})
-      EXIT
+      Exit
 
-   ENDSWITCH
+   EndSwitch
 
-   RETURN Self
+   Return Self

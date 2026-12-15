@@ -112,92 +112,92 @@ METHOD WvtStatic:New(oParent, nID, nTop, nLeft, nBottom, nRight)
 
    ::Super:New(oParent, DLG_OBJ_STATIC, nID, nTop, nLeft, nBottom, nRight)
 
-   RETURN Self
+   Return Self
 
 METHOD WvtStatic:Create()
 
-   LOCAL lInside := FALSE
+   Local lInside := False
 
-   SWITCH ::nStatic
+   Switch ::nStatic
 
-   CASE WVT_STATIC_LINE
-      lInside := TRUE
+   Case WVT_STATIC_LINE
+      lInside := True
       ::bPaint := {||wvt_DrawLine(::nTop, ::nLeft, ::nBottom, ::nRight, ::nOrient, ::nFormat, ::nAlign, ::nStyle, ::nThick, ::nColor)}
-      EXIT
+      Exit
 
-   CASE WVT_STATIC_BOXRAISED
+   Case WVT_STATIC_BOXRAISED
       ::bPaint := {||wvt_DrawBoxRaised(::nTop, ::nLeft, ::nBottom, ::nRight, ::aPxlOffSet)}
-      EXIT
+      Exit
 
-   CASE WVT_STATIC_BOXRECESSED
+   Case WVT_STATIC_BOXRECESSED
       ::bPaint := {||wvt_DrawBoxRecessed(::nTop, ::nLeft, ::nBottom, ::nRight, ::aPxlOffSet)}
-      EXIT
+      Exit
 
-   CASE WVT_STATIC_BOXGROUP
+   Case WVT_STATIC_BOXGROUP
       ::bPaint := {||wvt_DrawBoxGroup(::nTop, ::nLeft, ::nBottom, ::nRight, ::aPxlOffSet)}
-      EXIT
+      Exit
 
-   CASE WVT_STATIC_BOXGROUPRAISED
+   Case WVT_STATIC_BOXGROUPRAISED
       ::bPaint := {||wvt_DrawBoxGroupRaised(::nTop, ::nLeft, ::nBottom, ::nRight, ::aPxlOffSet)}
-      EXIT
+      Exit
 
-   CASE WVT_STATIC_OUTLINE
+   Case WVT_STATIC_OUTLINE
       ::bPaint := {||wvt_DrawOutline(::nTop, ::nLeft, ::nBottom, ::nRight, ::aPxlOffSet)}
-      EXIT
+      Exit
 
-   CASE WVT_STATIC_RECTANGLE
-      lInside := TRUE
+   Case WVT_STATIC_RECTANGLE
+      lInside := True
       ::bPaint := {||wvt_DrawRectangle(::nTop, ::nLeft, ::nBottom, ::nRight, ::aPxlOffSet)}
-      EXIT
+      Exit
 
-   CASE WVT_STATIC_ROUNDRECT
-      lInside := TRUE
+   Case WVT_STATIC_ROUNDRECT
+      lInside := True
       ::bPaint := {||wvt_DrawRoundRect(::nTop, ::nLeft, ::nBottom, ::nRight, ::aPxlOffSet)}
-      EXIT
+      Exit
 
-   CASE WVT_STATIC_FOCUSRECT
-      lInside := TRUE
+   Case WVT_STATIC_FOCUSRECT
+      lInside := True
       ::bPaint := {||wvt_DrawFocusRect(::nTop, ::nLeft, ::nBottom, ::nRight, ::aPxlOffSet)}
-      EXIT
+      Exit
 
-   CASE WVT_STATIC_ELLIPSE
-      lInside := TRUE
+   Case WVT_STATIC_ELLIPSE
+      lInside := True
       ::bPaint := {||wvt_DrawEllipse(::nTop, ::nLeft, ::nBottom, ::nRight, ::aPxlOffSet)}
-      EXIT
+      Exit
 
-   CASE WVT_STATIC_SHADEDRECT
-      lInside := TRUE
+   Case WVT_STATIC_SHADEDRECT
+      lInside := True
       ::bPaint := {||wvt_DrawShadedRect(::nTop, ::nLeft, ::nBottom, ::nRight, ::aPxlOffSet, ::nHorzVert, ::aRGBb, ::aRGBe)}
-      EXIT
+      Exit
 
-   ENDSWITCH
+   EndSwitch
 
-   IF lInside
+   If lInside
       ::nfTop := ::nTop
       ::nfLeft := ::nLeft
       ::nfBottom := ::nBottom
       ::nfRight := ::nRight
-   ELSE
+   Else
       ::nfTop := ::nTop - 1
       ::nfLeft := ::nLeft - 1
       ::nfBottom := ::nBottom + 1
       ::nfRight := ::nRight + 1
-   ENDIF
+   EndIf
 
    AAdd(::aPaint, {::bPaint, {WVT_BLOCK_STATIC, ::nfTop, ::nfLeft, ::nfBottom, ::nfRight}})
 
    ::Super:Create()
 
-   RETURN Self
+   Return Self
 
 METHOD WvtStatic:HoverOn()
-   RETURN Self
+   Return Self
 
 METHOD WvtStatic:HoverOff()
-   RETURN Self
+   Return Self
 
 METHOD WvtStatic:Refresh()
 
    Eval(::bPaint)
 
-   RETURN Self
+   Return Self

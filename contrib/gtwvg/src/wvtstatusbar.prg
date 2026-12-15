@@ -106,7 +106,7 @@ METHOD WvtStatusBar:New(oParent, nID, nTop, nLeft, nBottom, nRight)
 
    ::cColor := "N/W"
 
-   RETURN Self
+   Return Self
 
 METHOD WvtStatusBar:Create()
 
@@ -115,12 +115,12 @@ METHOD WvtStatusBar:Create()
 
    ::Super:Create()
 
-   RETURN Self
+   Return Self
 
 METHOD WvtStatusBar:PaintBlock()
 
-   LOCAL a_ := {}
-   LOCAL nPanels
+   Local a_ := {}
+   Local nPanels
 
    AEval(::aPanels, {|o|AAdd(a_, o:nTop), AAdd(a_, o:nLeft), AAdd(a_, o:nBottom), AAdd(a_, o:nRight)})
 
@@ -130,14 +130,14 @@ METHOD WvtStatusBar:PaintBlock()
    ::bPaint := {||wvt_DrawStatusBar(nPanels, a_)}
    AAdd(::aPaint, {::bPaint, {WVT_BLOCK_STATUSBAR, ::nTop, ::nLeft, ::nBottom, ::nRight}})
 
-   RETURN Self
+   Return Self
 
 METHOD WvtStatusBar:SetPanels(aPanels)
 
-   LOCAL i
-   LOCAL oPanel
-   LOCAL nID
-   LOCAL nLastCol := ::oParent:MaxCol()
+   Local i
+   Local oPanel
+   Local nID
+   Local nLastCol := ::oParent:MaxCol()
 
    nID := 200000
 
@@ -147,66 +147,66 @@ METHOD WvtStatusBar:SetPanels(aPanels)
 
    AAdd(::aPanels, oPanel)
 
-   IF aPanels != NIL
-      FOR i := 1 TO Len(aPanels)
-         IF ::oParent:MaxCol() > aPanels[i]
+   If aPanels != Nil
+      For i := 1 To Len(aPanels)
+         If ::oParent:MaxCol() > aPanels[i]
             oPanel := WvtPanel():New(::oParent, ++nID, ::nTop, aPanels[i])
             AAdd(::aPanels, oPanel)
-         ENDIF
-      NEXT
-   ENDIF
+         EndIf
+      Next
+   EndIf
 
    ATail(::aPanels):nRight := nLastCol
 
-   FOR i := Len(::aPanels) - 1 TO 1 STEP -1
+   For i := Len(::aPanels) - 1 To 1 Step -1
       oPanel := ::aPanels[i]
       oPanel:nRight := ::aPanels[i + 1]:nLeft
       oPanel:cColor := ::cColor
-   NEXT
+   Next
 
-   RETURN Self
+   Return Self
 
 METHOD WvtStatusBar:Update(nPanel, cText, cColor)
 
-   LOCAL oPanel
+   Local oPanel
 
-   IF nPanel > 0 .AND. nPanel <= Len(::aPanels)
+   If nPanel > 0 .And. nPanel <= Len(::aPanels)
       oPanel := ::aPanels[nPanel]
       oPanel:Text := cText
-      oPanel:cColor := IIf(cColor == NIL, "N/W", cColor)
+      oPanel:cColor := IIf(cColor == Nil, "N/W", cColor)
       oPanel:Refresh()
-   ENDIF
+   EndIf
 
-   RETURN Self
+   Return Self
 
 METHOD WvtStatusBar:SetText(nPanel, cText, cColor)
 
-   LOCAL oPanel
+   Local oPanel
 
    __defaultNIL(@cColor, ::cColor)
 
-   IF nPanel > 0 .AND. nPanel <= Len(::aPanels)
+   If nPanel > 0 .And. nPanel <= Len(::aPanels)
       oPanel := ::aPanels[nPanel]
       oPanel:Text := cText
       oPanel:cColor := cColor
-   ENDIF
+   EndIf
 
-   RETURN Self
+   Return Self
 
 METHOD WvtStatusBar:SetIcon(nPanel, cIconFile)
 
-   IF nPanel > 0 .AND. nPanel <= Len(::aPanels)
+   If nPanel > 0 .And. nPanel <= Len(::aPanels)
       ::aPanels[nPanel]:cIconFile := cIconFile
-   ENDIF
+   EndIf
 
-   RETURN Self
+   Return Self
 
 METHOD WvtStatusBar:Refresh()
 
-   LOCAL i
+   Local i
 
-   FOR i := 1 TO Len(::aPanels)
+   For i := 1 To Len(::aPanels)
       ::aPanels[i]:Refresh()
-   NEXT
+   Next
 
-   RETURN NIL
+   Return Nil

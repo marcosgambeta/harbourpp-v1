@@ -62,14 +62,14 @@ CREATE CLASS WvgStatusBarPanel
    VAR alignment INIT WVGALIGN_LEFT
    VAR autosize INIT WVGSTATUSBAR_AUTOSIZE_NONE
    VAR bevel INIT WVGSTATUSBAR_BEVEL_INSET
-   VAR enabled INIT TRUE
+   VAR enabled INIT True
    VAR index INIT 0
    VAR key INIT ""
    VAR style INIT WVGSTATUSBAR_PANEL_TEXT
    VAR sl_caption INIT ""
-   VAR image INIT NIL
+   VAR image INIT Nil
    VAR tooltipText INIT ""
-   VAR visible INIT TRUE
+   VAR visible INIT True
    VAR left INIT 0
    VAR width INIT 0
    VAR minWidth INIT 0
@@ -91,18 +91,18 @@ METHOD WvgStatusBarPanel:new(cCaption, nStyle, cKey)
    ::style := nStyle
    ::key := cKey
 
-   RETURN Self
+   Return Self
 
 METHOD WvgStatusBarPanel:caption(cCaption)
 
-   IF cCaption == NIL
-      RETURN ::sl_caption
-   ELSE
+   If cCaption == Nil
+      Return ::sl_caption
+   Else
       __defaultNIL(@cCaption, ::sl_caption)
 
       ::sl_caption := cCaption
 
       wvg_StatusBarSetText(::oParent:hWnd, ::index, cCaption)
-   ENDIF
+   EndIf
 
-   RETURN Self
+   Return Self

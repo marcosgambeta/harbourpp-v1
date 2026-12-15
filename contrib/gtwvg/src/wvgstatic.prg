@@ -58,10 +58,10 @@
 
 CREATE CLASS WvgStatic INHERIT WvgWindow
 
-   VAR autoSize INIT FALSE
+   VAR autoSize INIT False
    VAR caption INIT ""
-   VAR clipParent INIT TRUE
-   VAR clipSiblings INIT FALSE
+   VAR clipParent INIT True
+   VAR clipSiblings INIT False
    VAR options INIT -1 // WVGSTATIC_TEXT_LEFT
    VAR TYPE INIT -1 // WVGSTATIC_TYPE_TEXT
 
@@ -87,7 +87,7 @@ METHOD WvgStatic:new(oParent, oOwner, aPos, aSize, aPresParams, lVisible)
    ::className := "STATIC"
    ::objType := objTypeStatic
 
-   RETURN Self
+   Return Self
 
 METHOD WvgStatic:create(oParent, oOwner, aPos, aSize, aPresParams, lVisible)
 
@@ -106,95 +106,95 @@ METHOD WvgStatic:create(oParent, oOwner, aPos, aSize, aPresParams, lVisible)
    SS_RIGHTJUST
 #endif
 
-   SWITCH ::type
-   CASE WVGSTATIC_TYPE_TEXT
-      IF hb_bitAnd(::options, WVGSTATIC_TEXT_LEFT) == WVGSTATIC_TEXT_LEFT
+   Switch ::type
+   Case WVGSTATIC_TYPE_TEXT
+      If hb_bitAnd(::options, WVGSTATIC_TEXT_LEFT) == WVGSTATIC_TEXT_LEFT
          ::style += SS_LEFT //+ SS_LEFTNOWORDWRAP
-      ENDIF
-      IF hb_bitAnd(::options, WVGSTATIC_TEXT_RIGHT) == WVGSTATIC_TEXT_RIGHT
+      EndIf
+      If hb_bitAnd(::options, WVGSTATIC_TEXT_RIGHT) == WVGSTATIC_TEXT_RIGHT
          ::style += SS_RIGHT
-      ENDIF
-      IF hb_bitAnd(::options, WVGSTATIC_TEXT_CENTER) == WVGSTATIC_TEXT_CENTER
+      EndIf
+      If hb_bitAnd(::options, WVGSTATIC_TEXT_CENTER) == WVGSTATIC_TEXT_CENTER
          ::style += SS_CENTER
-      ENDIF
-      IF hb_bitAnd(::options, WVGSTATIC_TEXT_WORDBREAK) == WVGSTATIC_TEXT_WORDBREAK
+      EndIf
+      If hb_bitAnd(::options, WVGSTATIC_TEXT_WORDBREAK) == WVGSTATIC_TEXT_WORDBREAK
          ::style -= SS_LEFTNOWORDWRAP
-      ENDIF
-      EXIT
+      EndIf
+      Exit
 
-   CASE WVGSTATIC_TYPE_GROUPBOX
-      EXIT
-   CASE WVGSTATIC_TYPE_ICON
+   Case WVGSTATIC_TYPE_GROUPBOX
+      Exit
+   Case WVGSTATIC_TYPE_ICON
       ::style += SS_ICON
-      EXIT
-   CASE WVGSTATIC_TYPE_SYSICON
-      EXIT
-   CASE WVGSTATIC_TYPE_BITMAP
+      Exit
+   Case WVGSTATIC_TYPE_SYSICON
+      Exit
+   Case WVGSTATIC_TYPE_BITMAP
       ::style += SS_BITMAP
-      DO CASE
-      CASE ::options == WVGSTATIC_BITMAP_TILED
+      Do Case
+      Case ::options == WVGSTATIC_BITMAP_TILED
          ::style += SS_CENTERIMAGE
-      CASE ::options == WVGSTATIC_BITMAP_SCALED
+      Case ::options == WVGSTATIC_BITMAP_SCALED
 
-      OTHERWISE
+      Otherwise
 
-      ENDCASE
-      EXIT
+      EndCase
+      Exit
 
-   CASE WVGSTATIC_TYPE_FGNDRECT
+   Case WVGSTATIC_TYPE_FGNDRECT
       ::style += SS_WHITERECT
-      EXIT
-   CASE WVGSTATIC_TYPE_BGNDRECT
+      Exit
+   Case WVGSTATIC_TYPE_BGNDRECT
       ::style += SS_BLACKRECT
-      EXIT
-   CASE WVGSTATIC_TYPE_HALFTONERECT
+      Exit
+   Case WVGSTATIC_TYPE_HALFTONERECT
       ::style += SS_GRAYRECT
-      EXIT
-   CASE WVGSTATIC_TYPE_FGNDFRAME
+      Exit
+   Case WVGSTATIC_TYPE_FGNDFRAME
       ::style += SS_WHITEFRAME
-      EXIT
-   CASE WVGSTATIC_TYPE_BGNDFRAME
+      Exit
+   Case WVGSTATIC_TYPE_BGNDFRAME
       ::style += SS_BLACKFRAME
-      EXIT
-   CASE WVGSTATIC_TYPE_HALFTONEFRAME
+      Exit
+   Case WVGSTATIC_TYPE_HALFTONEFRAME
       ::style += SS_GRAYFRAME
-      EXIT
-   CASE WVGSTATIC_TYPE_RAISEDBOX
+      Exit
+   Case WVGSTATIC_TYPE_RAISEDBOX
       ::style += SS_ETCHEDFRAME
-      EXIT
+      Exit
 
-   CASE WVGSTATIC_TYPE_RECESSEDBOX
-      EXIT
-   CASE WVGSTATIC_TYPE_RAISEDRECT
-      EXIT
-   CASE WVGSTATIC_TYPE_RECESSEDRECT
-      EXIT
-   CASE WVGSTATIC_TYPE_RAISEDLINE
-      EXIT
-   CASE WVGSTATIC_TYPE_RECESSEDLINE
-      EXIT
-   ENDSWITCH  // ::type
+   Case WVGSTATIC_TYPE_RECESSEDBOX
+      Exit
+   Case WVGSTATIC_TYPE_RAISEDRECT
+      Exit
+   Case WVGSTATIC_TYPE_RECESSEDRECT
+      Exit
+   Case WVGSTATIC_TYPE_RAISEDLINE
+      Exit
+   Case WVGSTATIC_TYPE_RECESSEDLINE
+      Exit
+   EndSwitch  // ::type
 
 #if 1
    // Options
-   IF AScan({WVGSTATIC_TYPE_FGNDFRAME, WVGSTATIC_TYPE_BGNDFRAME, WVGSTATIC_TYPE_HALFTONEFRAME}, ::type) > 0
-      DO CASE
-      CASE hb_bitAnd(::options, WVGSTATIC_FRAMETHIN) == WVGSTATIC_FRAMETHIN
+   If AScan({WVGSTATIC_TYPE_FGNDFRAME, WVGSTATIC_TYPE_BGNDFRAME, WVGSTATIC_TYPE_HALFTONEFRAME}, ::type) > 0
+      Do Case
+      Case hb_bitAnd(::options, WVGSTATIC_FRAMETHIN) == WVGSTATIC_FRAMETHIN
          ::style += WS_BORDER
-      CASE hb_bitAnd(::options, WVGSTATIC_FRAMETHICK) == WVGSTATIC_FRAMETHICK
+      Case hb_bitAnd(::options, WVGSTATIC_FRAMETHICK) == WVGSTATIC_FRAMETHICK
          ::style += WS_DLGFRAME
-      ENDCASE
-   ENDIF
+      EndCase
+   EndIf
 #endif
 #if 0
-   IF ::type == WVGSTATIC_TYPE_TEXT
-      DO CASE
-      CASE ::options == WVGSTATIC_FRAMETHIN
+   If ::type == WVGSTATIC_TYPE_TEXT
+      Do Case
+      Case ::options == WVGSTATIC_FRAMETHIN
          ::style += WS_BORDER
-      CASE ::options == WVGSTATIC_FRAMETHICK
+      Case ::options == WVGSTATIC_FRAMETHICK
          ::style += WS_DLGFRAME
-      ENDCASE
-   ENDIF
+      EndCase
+   EndIf
 #endif
 
    ::oParent:addChild(Self)
@@ -203,63 +203,63 @@ METHOD WvgStatic:create(oParent, oOwner, aPos, aSize, aPresParams, lVisible)
 
    ::SetWindowProcCallback()  // Static must not be subject to GT dependent
 
-   IF ::visible
+   If ::visible
       ::show()
-   ENDIF
+   EndIf
    ::setPosAndSize()
 
    ::setCaption(::caption)
 
-   RETURN Self
+   Return Self
 
 METHOD WvgStatic:handleEvent(nMessage, aNM)
 
-   SWITCH nMessage
+   Switch nMessage
 
-   CASE HB_GTE_RESIZED
-      IF ::isParentCrt()
+   Case HB_GTE_RESIZED
+      If ::isParentCrt()
          ::rePosition()
-      ENDIF
-      IF hb_IsBlock(::sl_resize)
+      EndIf
+      If hb_IsBlock(::sl_resize)
          Eval(::sl_resize, , , Self)
-      ENDIF
+      EndIf
       AEval(::aChildren, {|o|o:handleEvent(HB_GTE_RESIZED, {0, 0, 0, 0, 0})})
-      RETURN EVENT_HANDELLED
+      Return EVENT_HANDELLED
 
-   CASE HB_GTE_CTLCOLOR
-      IF hb_IsNumeric(::clr_FG)
+   Case HB_GTE_CTLCOLOR
+      If hb_IsNumeric(::clr_FG)
          wvg_SetTextColor(aNM[1], ::clr_FG)
-      ENDIF
-      IF hb_IsNumeric(::hBrushBG)
+      EndIf
+      If hb_IsNumeric(::hBrushBG)
          wvg_SetBkMode(aNM[1], 1)
-         RETURN ::hBrushBG
-      ELSE
-         RETURN wvg_GetCurrentBrush(aNM[1])
-      ENDIF
-      EXIT
+         Return ::hBrushBG
+      Else
+         Return wvg_GetCurrentBrush(aNM[1])
+      EndIf
+      Exit
 
-   CASE HB_GTE_ANY
-      IF ::isParentCrt()
-      ENDIF
+   Case HB_GTE_ANY
+      If ::isParentCrt()
+      EndIf
 
-   ENDSWITCH
+   EndSwitch
 
-   RETURN EVENT_UNHANDELLED
+   Return EVENT_UNHANDELLED
 
 METHOD PROCEDURE WvgStatic:destroy()
 
-   IF ::hBitmap != NIL
+   If ::hBitmap != Nil
       wvg_DeleteObject(::hBitmap)
-   ENDIF
+   EndIf
    ::wvgWindow:destroy()
 
-   RETURN
+   Return
 
 METHOD WvgStatic:configure(oParent, oOwner, aPos, aSize, aPresParams, lVisible)
 
    ::Initialize(oParent, oOwner, aPos, aSize, aPresParams, lVisible)
 
-   RETURN Self
+   Return Self
 
 METHOD WvgStatic:setCaption(xCaption, cDll)
 
@@ -268,19 +268,19 @@ METHOD WvgStatic:setCaption(xCaption, cDll)
    __defaultNIL(@xCaption, ::caption)
    ::caption := xCaption
 
-   DO CASE
-   CASE ::type == WVGSTATIC_TYPE_TEXT
+   Do Case
+   Case ::type == WVGSTATIC_TYPE_TEXT
       wvg_SendMessageText(::hWnd, WM_SETTEXT, 0, ::caption)
 
-   CASE ::type == WVGSTATIC_TYPE_BITMAP
-      IF ::hBitmap != nil
+   Case ::type == WVGSTATIC_TYPE_BITMAP
+      If ::hBitmap != nil
          wvg_DeleteObject(::hBitmap)
-      ENDIF
+      EndIf
 
       ::hBitmap := wvg_LoadImage(::caption, IIf(hb_IsNumeric(::caption), 1, 2))
 
       wvg_SendMessage(::hWnd, STM_SETIMAGE, IMAGE_BITMAP, ::hBitmap)
 
-   ENDCASE
+   EndCase
 
-   RETURN Self
+   Return Self

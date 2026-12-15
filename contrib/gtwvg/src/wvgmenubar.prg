@@ -130,7 +130,7 @@ METHOD WvgMenuBar:new(oParent, aPresParams, lVisible)
 
    ::wvgWindow:new(::oParent, , , , ::aPresParams, ::visible)
 
-   RETURN Self
+   Return Self
 
 METHOD WvgMenuBar:create(oParent, aPresParams, lVisible)
 
@@ -146,7 +146,7 @@ METHOD WvgMenuBar:create(oParent, aPresParams, lVisible)
 
    ::hMenu := wvg_CreateMenu()
 
-   IF ::hMenu != 0
+   If ::hMenu != 0
       // TODO: check for if the parent already has a menu
       //       we need to destroy that first
       // finally set the menu
@@ -156,18 +156,18 @@ METHOD WvgMenuBar:create(oParent, aPresParams, lVisible)
 
 #if 0
       // how to make menu invisible ?
-      IF ::visible
+      If ::visible
          wvg_ShowWindow(::oParent:getHWND(), SW_MINIMIZE)
          wvg_ShowWindow(::oParent:getHWND(), SW_NORMAL)
-      ENDIF
+      EndIf
 #endif
 
       ::oParent:oMenu := Self
 
       ::pMenu := win_N2P(::hMenu)
-   ENDIF
+   EndIf
 
-   RETURN Self
+   Return Self
 
 METHOD WvgMenuBar:configure(oParent, aPresParams, lVisible)
 
@@ -179,90 +179,90 @@ METHOD WvgMenuBar:configure(oParent, aPresParams, lVisible)
    ::aPresParams := aPresParams
    ::visible := lVisible
 
-   RETURN Self
+   Return Self
 
 METHOD WvgMenuBar:destroy()
 
-   IF !Empty(::hMenu)
+   If !Empty(::hMenu)
       ::DelAllItems()
 
-      IF !wvg_DestroyMenu(::hMenu)
+      If !wvg_DestroyMenu(::hMenu)
 #if 0
          Throw(ErrorNew("wvtMenu", 1000, "wvtMenu:Destroy()", "Destroy menu FAILED", {}))
 #endif
-      ENDIF
+      EndIf
 
       ::hMenu := 0
-   ENDIF
+   EndIf
 
-   RETURN TRUE
+   Return True
 
 METHOD WvgMenuBar:delAllItems()
 
-   LOCAL lResult := TRUE
-   LOCAL nItems
+   Local lResult := True
+   Local nItems
 
    nItems := ::numItems()
-   DO WHILE nItems > 0 .AND. lResult
+   Do While nItems > 0 .And. lResult
       lResult := ::DelItem(nItems)
       nItems--
-   ENDDO
+   EndDo
 
-   RETURN lResult
+   Return lResult
 
 METHOD WvgMenuBar:delItem(nItemNum)
 
-   LOCAL lResult := FALSE
+   Local lResult := False
 
-   IF nItemNum > 0 .AND. nItemNum <= ::numItems()
-      IF ::aMenuItems[nItemNum][WVT_MENU_TYPE] == MF_POPUP
+   If nItemNum > 0 .And. nItemNum <= ::numItems()
+      If ::aMenuItems[nItemNum][WVT_MENU_TYPE] == MF_POPUP
          ::aMenuItems[nItemNum][WVT_MENU_MENUOBJ]:Destroy()
-      ENDIF
+      EndIf
 
-      IF (lResult := wvg_DeleteMenu(::hMenu, nItemNum - 1, MF_BYPOSITION)) // Remember ZERO base
-         hb_ADel(::aMenuItems, nItemNum, TRUE)
-      ELSE
+      If (lResult := wvg_DeleteMenu(::hMenu, nItemNum - 1, MF_BYPOSITION)) // Remember ZERO base
+         hb_ADel(::aMenuItems, nItemNum, True)
+      Else
 #if 0
          Throw(ErrorNew("wvtMenu", 1000, "wvtMenu:DelItem()", "Delete menu item FAILED", {nItemNum}))
 #endif
-      ENDIF
-   ENDIF
+      EndIf
+   EndIf
 
-   RETURN lResult
+   Return lResult
 
 // {xCaption, bAction, nStyle, nAttrb}
 METHOD WvgMenuBar:addItem(aItem, p2, p3, p4)
 
-   LOCAL xCaption
-   LOCAL bAction
-   LOCAL nStyle
-   LOCAL nAttrib
+   Local xCaption
+   Local bAction
+   Local nStyle
+   Local nAttrib
 
-   IF PCount() == 1 .AND. hb_IsArray(aItem)
+   If PCount() == 1 .And. hb_IsArray(aItem)
       ASize(aItem, 4)
       xCaption := aItem[1]
       bAction := aItem[2]
       nStyle := aItem[3]
       nAttrib := aItem[4]
-   ELSE
+   Else
       xCaption := aItem
       bAction := p2
       nStyle := p3
       nAttrib := p4
-   ENDIF
+   EndIf
 
-   RETURN ::putItem({xCaption, bAction, nStyle, nAttrib}, -1, TRUE)
+   Return ::putItem({xCaption, bAction, nStyle, nAttrib}, -1, True)
 
 METHOD WvgMenuBar:putItem(aItem, nPos, lInsert)
 
-   LOCAL nItemIndex
-   LOCAL cCaption
-   LOCAL xCaption
-   LOCAL bAction
-   LOCAL nStyle
-   LOCAL nAttrib
+   Local nItemIndex
+   Local cCaption
+   Local xCaption
+   Local bAction
+   Local nStyle
+   Local nAttrib
 
-   __defaultNIL(@lInsert, TRUE)
+   __defaultNIL(@lInsert, True)
 
    ASize(aItem, 4)
 
@@ -271,221 +271,221 @@ METHOD WvgMenuBar:putItem(aItem, nPos, lInsert)
    nStyle := aItem[3]
    nAttrib := aItem[4]
 
-   // xCaption : NIL | cPrompt | ncResource | oMenu
-   SWITCH ValType(xCaption)
-   CASE "U"  // Separator
+   // xCaption : Nil | cPrompt | ncResource | oMenu
+   Switch ValType(xCaption)
+   Case "U"  // Separator
       aItem := {MF_SEPARATOR, 0, 0, , nStyle, nAttrib}
-      EXIT
+      Exit
 
-   CASE "C"
-      IF Left(xCaption, 1) == "-"
+   Case "C"
+      If Left(xCaption, 1) == "-"
          aItem := {MF_SEPARATOR, 0, 0, , nStyle, nAttrib}
-      ELSE
+      Else
          aItem := {MF_STRING, ++::nMenuItemID, xCaption, bAction, nStyle, nAttrib}
-      ENDIF
-      EXIT
+      EndIf
+      Exit
 
-   CASE "O"
-      cCaption := IIf(bAction == NIL, xCaption:title, bAction)
+   Case "O"
+      cCaption := IIf(bAction == Nil, xCaption:title, bAction)
       aItem := {MF_POPUP, xCaption:hMenu, cCaption, xCaption, nStyle, nAttrib}
-      EXIT
+      Exit
 
-   CASE "N"  // Resource ID
-      EXIT
+   Case "N"  // Resource ID
+      Exit
 
-   ENDSWITCH
+   EndSwitch
 
-   IF nPos <= 0
+   If nPos <= 0
       AAdd(::aMenuItems, aItem)
       nItemIndex := Len(::aMenuItems)
       wvg_AppendMenu(::hMenu, aItem[1], aItem[2], IIf(hb_IsString(aItem[3]), StrTran(aItem[3], "~", "&"), aItem[3]))
-   ELSE
+   Else
       nItemIndex := nPos
-      IF lInsert
-         ::aMenuItems := hb_AIns(::aMenuItems, nPos, aItem, TRUE)
+      If lInsert
+         ::aMenuItems := hb_AIns(::aMenuItems, nPos, aItem, True)
          wvg_InsertMenu(::hMenu, nItemIndex - 1, aItem[1] + MF_BYPOSITION, aItem[2], IIf(hb_IsString(aItem[3]), StrTran(aItem[3], "~", "&"), aItem[3]))
-      ELSE
-         IF hb_IsString(xCaption)
+      Else
+         If hb_IsString(xCaption)
             aItem[2] := ::aMenuItems[nItemIndex][2]
-         ENDIF
+         EndIf
          ::aMenuItems[nItemIndex] := aItem
          wvg_SetMenuItem(::hMenu, nItemIndex - 1, aItem[2], IIf(hb_IsString(aItem[3]), StrTran(aItem[3], "~", "&"), aItem[3]), hb_IsString(xCaption))
-      ENDIF
-   ENDIF
+      EndIf
+   EndIf
 
-   IF ++::nPass == 1
-      IF ::oParent:className() $ "WVGCRT,WVGDIALOG"
+   If ++::nPass == 1
+      If ::oParent:className() $ "WVGCRT,WVGDIALOG"
          wvg_SetMenu(::oParent:getHWND(), ::hMenu)
-      ENDIF
-   ELSE
-      IF ::oParent:className() $ "WVGCRT,WVGDIALOG"
+      EndIf
+   Else
+      If ::oParent:className() $ "WVGCRT,WVGDIALOG"
          wvg_DrawMenuBar(::oParent:getHWND())
-      ENDIF
-   ENDIF
+      EndIf
+   EndIf
 
-   RETURN nItemIndex
+   Return nItemIndex
 
 METHOD WvgMenuBar:findMenuItemById(nId)
 
-   LOCAL x
-   LOCAL aResult := {}
+   Local x
+   Local aResult := {}
 
-   IF !Empty(nId)
+   If !Empty(nId)
       x := ::numItems()
 
-      DO WHILE x > 0 .AND. Empty(aResult)
-         IF ::aMenuItems[x][WVT_MENU_TYPE] == MF_POPUP
+      Do While x > 0 .And. Empty(aResult)
+         If ::aMenuItems[x][WVT_MENU_TYPE] == MF_POPUP
             aResult := ::aMenuItems[x][WVT_MENU_MENUOBJ]:findMenuItemById(nId)
 
-         ELSEIF ::aMenuItems[x][WVT_MENU_IDENTIFIER] == nId
+         ElseIf ::aMenuItems[x][WVT_MENU_IDENTIFIER] == nId
             aResult := {x, ::aMenuItems[x][WVT_MENU_ACTION], ::sl_itemSelected, Self}
 
-         ENDIF
+         EndIf
          x--
-      ENDDO
-   ENDIF
+      EndDo
+   EndIf
 
-   RETURN aResult
+   Return aResult
 
 METHOD WvgMenuBar:findMenuPosById(nId)
 
-   LOCAL x
-   LOCAL nPos
+   Local x
+   Local nPos
 
-   IF !Empty(nId)
+   If !Empty(nId)
       x := ::numItems()
 
-      DO WHILE x > 0 .AND. Empty(nPos)
-         IF ::aMenuItems[x][WVT_MENU_TYPE] == MF_POPUP
+      Do While x > 0 .And. Empty(nPos)
+         If ::aMenuItems[x][WVT_MENU_TYPE] == MF_POPUP
             nPos := ::aMenuItems[x][WVT_MENU_MENUOBJ]:findMenuPosById(nId)
 
-         ELSEIF ::aMenuItems[x][WVT_MENU_IDENTIFIER] == nId
+         ElseIf ::aMenuItems[x][WVT_MENU_IDENTIFIER] == nId
             nPos := x
 
-         ENDIF
+         EndIf
          x--
-      ENDDO
-   ENDIF
+      EndDo
+   EndIf
 
-   RETURN nPos
+   Return nPos
 
 METHOD WvgMenuBar:checkItem(nItemNum, lCheck)
 
-   LOCAL nRet := -1
+   Local nRet := -1
 
-   __defaultNIL(@lCheck, TRUE)
+   __defaultNIL(@lCheck, True)
 
-   IF !Empty(::hMenu) .AND. hb_IsNumeric(nItemNum)
+   If !Empty(::hMenu) .And. hb_IsNumeric(nItemNum)
       nRet := wvg_CheckMenuItem(::hMenu, nItemNum - 1, MF_BYPOSITION + IIf(lCheck, MF_CHECKED, MF_UNCHECKED))
-   ENDIF
+   EndIf
 
-   RETURN IIf(nRet == -1, FALSE, TRUE)
+   Return IIf(nRet == -1, False, True)
 
 METHOD WvgMenuBar:enableItem(nItemNum)
 
-   LOCAL lSuccess := FALSE
+   Local lSuccess := False
 
-   IF !Empty(::hMenu) .AND. hb_IsNumeric(nItemNum)
+   If !Empty(::hMenu) .And. hb_IsNumeric(nItemNum)
       lSuccess := wvg_EnableMenuItem(::hMenu, nItemNum - 1, MF_BYPOSITION + MF_ENABLED)
-   ENDIF
+   EndIf
 
-   RETURN lSuccess
+   Return lSuccess
 
 METHOD WvgMenuBar:disableItem(nItemNum)
 
-   LOCAL lSuccess := FALSE
+   Local lSuccess := False
 
-   IF !Empty(::hMenu) .AND. !Empty(nItemNum)
+   If !Empty(::hMenu) .And. !Empty(nItemNum)
       lSuccess := wvg_EnableMenuItem(::hMenu, nItemNum - 1, MF_BYPOSITION + MF_GRAYED)
-   ENDIF
+   EndIf
 
-   RETURN lSuccess
+   Return lSuccess
 
 METHOD WvgMenuBar:getItem(nItemNum)
 
-   IF hb_IsNumeric(nItemNum) .AND. nItemNum > 0 .AND. nItemNum <= Len(::aMenuItems)
-      RETURN {::aMenuItems[nItemNum][3], ::aMenuItems[nItemNum][4], ::aMenuItems[nItemNum][5], ::aMenuItems[nItemNum][6]}
-   ENDIF
+   If hb_IsNumeric(nItemNum) .And. nItemNum > 0 .And. nItemNum <= Len(::aMenuItems)
+      Return {::aMenuItems[nItemNum][3], ::aMenuItems[nItemNum][4], ::aMenuItems[nItemNum][5], ::aMenuItems[nItemNum][6]}
+   EndIf
 
-   RETURN NIL
+   Return Nil
 
 METHOD WvgMenuBar:insItem(nItemNum, aItem)
 
-   ::putItem(aItem, nItemNum, TRUE)
+   ::putItem(aItem, nItemNum, True)
 
-   RETURN Self
+   Return Self
 
 METHOD WvgMenuBar:isItemChecked(nItemNum)
-   RETURN wvg_IsMenuItemChecked(::hMenu, nItemNum - 1)
+   Return wvg_IsMenuItemChecked(::hMenu, nItemNum - 1)
 
 METHOD WvgMenuBar:isItemEnabled(nItemNum)
-   RETURN wvg_IsMenuItemEnabled(::hMenu, nItemNum - 1)
+   Return wvg_IsMenuItemEnabled(::hMenu, nItemNum - 1)
 
 METHOD WvgMenuBar:selectItem(nItemNum)
-   RETURN !hb_IsNumeric(nItemNum)
+   Return !hb_IsNumeric(nItemNum)
 
 METHOD WvgMenuBar:setItem(nItemNum, aItem)
-   RETURN ::putItem(aItem, nItemNum, FALSE)
+   Return ::putItem(aItem, nItemNum, False)
 
 METHOD WvgMenuBar:beginMenu(xParam)
 
-   IF hb_IsBlock(xParam) .OR. xParam == NIL
+   If hb_IsBlock(xParam) .Or. xParam == Nil
       ::sl_beginMenu := xParam
-      RETURN NIL
-   ENDIF
+      Return Nil
+   EndIf
 
-   RETURN Self
+   Return Self
 
 METHOD WvgMenuBar:endMenu(xParam)
 
-   IF hb_IsBlock(xParam) .OR. xParam == NIL
+   If hb_IsBlock(xParam) .Or. xParam == Nil
       ::sl_endMenu := xParam
-      RETURN NIL
-   ENDIF
+      Return Nil
+   EndIf
 
-   RETURN Self
+   Return Self
 
 METHOD WvgMenuBar:itemMarked(xParam)
 
-   IF hb_IsBlock(xParam) .OR. xParam == NIL
+   If hb_IsBlock(xParam) .Or. xParam == Nil
       ::sl_itemMarked := xParam
-      RETURN NIL
-   ENDIF
+      Return Nil
+   EndIf
 
-   RETURN Self
+   Return Self
 
 METHOD WvgMenuBar:itemSelected(xParam)
 
-   IF hb_IsBlock(xParam) .OR. xParam == NIL
+   If hb_IsBlock(xParam) .Or. xParam == Nil
       ::sl_itemSelected := xParam
-      RETURN NIL
-   ENDIF
+      Return Nil
+   EndIf
 
-   RETURN Self
+   Return Self
 
 METHOD WvgMenuBar:drawItem(xParam)
 
-   IF hb_IsBlock(xParam) .OR. xParam == NIL
+   If hb_IsBlock(xParam) .Or. xParam == Nil
       ::sl_drawItem := xParam
-      RETURN NIL
-   ENDIF
+      Return Nil
+   EndIf
 
-   RETURN Self
+   Return Self
 
 METHOD WvgMenuBar:measureItem(xParam)
 
-   IF hb_IsBlock(xParam) .OR. xParam == NIL
+   If hb_IsBlock(xParam) .Or. xParam == Nil
       ::sl_measureItem := xParam
-      RETURN NIL
-   ENDIF
+      Return Nil
+   EndIf
 
-   RETURN Self
+   Return Self
 
 METHOD WvgMenuBar:onMenuKey(xParam)
 
-   IF hb_IsBlock(xParam) .OR. xParam == NIL
+   If hb_IsBlock(xParam) .Or. xParam == Nil
       ::sl_onMenuKey := xParam
-      RETURN NIL
-   ENDIF
+      Return Nil
+   EndIf
 
-   RETURN Self
+   Return Self

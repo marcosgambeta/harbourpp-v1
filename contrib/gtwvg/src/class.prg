@@ -105,29 +105,29 @@ ENDCLASS
 
 METHOD TBrowseWvg:SetVisible()
 
-   LOCAL lFirst
-   LOCAL aCol
-   LOCAL nColPos
+   Local lFirst
+   Local aCol
+   Local nColPos
 
    ::Super:SetVisible()
    ::aColumnsSep := {}
 
-   lFirst := TRUE
-   FOR EACH aCol IN ::aColData
-      IF aCol[_TBCI_COLPOS] != NIL
-         IF lFirst
-            lFirst := FALSE
+   lFirst := True
+   For Each aCol In ::aColData
+      If aCol[_TBCI_COLPOS] != Nil
+         If lFirst
+            lFirst := False
 
-         ELSE
+         Else
             nColPos := aCol[_TBCI_COLPOS]
 
-            IF aCol[_TBCI_SEPWIDTH] > 0
+            If aCol[_TBCI_SEPWIDTH] > 0
                nColPos += Int(aCol[_TBCI_SEPWIDTH] / 2)
-            ENDIF
+            EndIf
 
             AAdd(::aColumnsSep, nColPos)
-         ENDIF
-      ENDIF
-   NEXT
+         EndIf
+      EndIf
+   Next
 
-   RETURN Self
+   Return Self

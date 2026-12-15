@@ -101,7 +101,7 @@ METHOD WvtToolButton:New(oParent)
 
    ::Super:New(oParent, DLG_OBJ_BUTTON)
 
-   RETURN Self
+   Return Self
 
 METHOD WvtToolButton:Create()
 
@@ -110,67 +110,67 @@ METHOD WvtToolButton:Create()
 
    ::Super:Create()
 
-   RETURN Self
+   Return Self
 
 METHOD WvtToolButton:Refresh()
 
-   IF ::lActive
+   If ::lActive
       Eval(::bPaint)
-   ENDIF
+   EndIf
 
-   RETURN Self
+   Return Self
 
 METHOD WvtToolButton:PaintButton()
 
-   IF ::lActive
-      IF ::nBtnType == TLB_BUTTON_TYPE_IMAGE
+   If ::lActive
+      If ::nBtnType == TLB_BUTTON_TYPE_IMAGE
          wvt_DrawImage(::nTop, ::nLeft, ::nBottom, ::nRight, ::cFileImage, {4, 4, -6, -4})
-      ELSE
+      Else
          wvt_DrawLine(::nTop, ::nLeft, ::nBottom, ::nRight, 1, 1, , , , ::oParent:nRGBSep)
-      ENDIF
-   ENDIF
+      EndIf
+   EndIf
 
-   RETURN Self
+   Return Self
 
 METHOD WvtToolButton:LeftDown()
 
-   LOCAL lRet := FALSE
+   Local lRet := False
 
-   IF ::lActive .AND. ::nBtnType == TLB_BUTTON_TYPE_IMAGE
+   If ::lActive .And. ::nBtnType == TLB_BUTTON_TYPE_IMAGE
       wvt_DrawToolButtonState(::nTop, ::nLeft, ::nBottom, ::nRight, ::aPxlOffSet, 2)
-      lRet := TRUE
-   ENDIF
+      lRet := True
+   EndIf
 
-   RETURN lRet
+   Return lRet
 
 METHOD WvtToolButton:LeftUp()
 
-   LOCAL lRet := FALSE
+   Local lRet := False
 
-   IF ::lActive .AND. ::nBtnType == TLB_BUTTON_TYPE_IMAGE
+   If ::lActive .And. ::nBtnType == TLB_BUTTON_TYPE_IMAGE
       wvt_DrawToolButtonState(::nTop, ::nLeft, ::nBottom, ::nRight, ::aPxlOffSet, 1)
       Eval(::bOnLeftUp)
-      lRet := TRUE
-   ENDIF
+      lRet := True
+   EndIf
 
-   RETURN lRet
+   Return lRet
 
 METHOD WvtToolButton:HoverOn()
 
    ::oParent:HoverOn()
 
-   IF ::lActive .AND. ::nBtnType == TLB_BUTTON_TYPE_IMAGE
+   If ::lActive .And. ::nBtnType == TLB_BUTTON_TYPE_IMAGE
       wvt_DrawToolButtonState(::nTop, ::nLeft, ::nBottom, ::nRight, ::aPxlOffSet, 1)
-   ENDIF
+   EndIf
 
-   RETURN Self
+   Return Self
 
 METHOD WvtToolButton:HoverOff()
 
    ::oParent:HoverOff()
 
-   IF ::lActive .AND. ::nBtnType == TLB_BUTTON_TYPE_IMAGE
+   If ::lActive .And. ::nBtnType == TLB_BUTTON_TYPE_IMAGE
       wvt_DrawToolButtonState(::nTop, ::nLeft, ::nBottom, ::nRight, ::aPxlOffSet, 0)
-   ENDIF
+   EndIf
 
-   RETURN Self
+   Return Self

@@ -81,8 +81,8 @@
 // Class WvtLabel
 CREATE CLASS WvtLabel INHERIT WvtObject
 
-   ACCESS TEXT INLINE IIf(::cText == NIL, "", ::cText)
-   ASSIGN TEXT(cTxt) INLINE ::cText := IIf(cTxt == NIL, "", cTxt)
+   ACCESS TEXT INLINE IIf(::cText == Nil, "", ::cText)
+   ASSIGN TEXT(cTxt) INLINE ::cText := IIf(cTxt == Nil, "", cTxt)
 
    METHOD New(oParent, nID, nTop, nLeft, nBottom, nRight)
    METHOD create(lConfg)
@@ -100,11 +100,11 @@ METHOD WvtLabel:New(oParent, nID, nTop, nLeft, nBottom, nRight)
 
    ::Super:New(oParent, DLG_OBJ_LABEL, nID, nTop, nLeft, nBottom, nRight)
 
-   RETURN Self
+   Return Self
 
 METHOD WvtLabel:Create(lConfg)
 
-   __defaultNIL(@lConfg, FALSE)
+   __defaultNIL(@lConfg, False)
 
    __defaultNIL(@::nBottom, ::nTop)
    __defaultNIL(@::nRight, ::nLeft + Len(::Text))
@@ -114,99 +114,99 @@ METHOD WvtLabel:Create(lConfg)
    ::nBackColorHoverOff := ::nBackColor
 
    ::hFont := wvt_CreateFont(::cFont, ::nFontHeight, ::nFontWidth, ::nFontWeight, ::lItalic, ::lUnderline, ::lStrikeout, ::nCharSet, ::nFontQuality, ::nAngle)
-   IF ::hFont != 0
-      IF !lConfg
+   If ::hFont != 0
+      If !lConfg
          ::bPaint := {||wvt_DrawLabelObj(::nTop, ::nLeft, ::nBottom, ::nRight, ::Text, ::nAlignHorz, ::nAlignVert, ::nTextColor, ::nBackColor, ::hFont)}
          AAdd(::aPaint, {::bPaint, {WVT_BLOCK_LABEL, ::nTop, ::nLeft, ::nBottom, ::nRight}})
-      ENDIF
-   ENDIF
+      EndIf
+   EndIf
 
    ::Super:Create()
 
-   RETURN Self
+   Return Self
 
 METHOD WvtLabel:Refresh()
 
    Eval(::bPaint)
 
-   RETURN Self
+   Return Self
 
 METHOD WvtLabel:SetText(cTxt)
 
-   IF hb_IsString(cTxt)
+   If hb_IsString(cTxt)
       ::Text := cTxt
       ::Refresh()
-   ENDIF
+   EndIf
 
-   RETURN Self
+   Return Self
 
 METHOD WvtLabel:SetTextColor(nRGB)
 
-   IF hb_IsNumeric(nRGB)
+   If hb_IsNumeric(nRGB)
       ::nTextColor := nRGB
       ::nTextColorHoverOff := nRGB
       ::Refresh()
-   ENDIF
+   EndIf
 
-   RETURN Self
+   Return Self
 
 METHOD WvtLabel:SetBackColor(nRGB)
 
-   IF hb_IsNumeric(nRGB)
+   If hb_IsNumeric(nRGB)
       ::nBackColor := nRGB
       ::nBackColorHoverOff := nRGB
       ::Refresh()
-   ENDIF
+   EndIf
 
-   RETURN Self
+   Return Self
 
 METHOD WvtLabel:Configure()
 
    ::nTextColorHoverOff := ::nTextColor
    ::nBackColorHoverOff := ::nBackColor
 
-   IF ::hFont != 0
+   If ::hFont != 0
       wvg_DeleteObject(::hFont)
-   ENDIF
+   EndIf
 
    ::hFont := wvt_CreateFont(::cFont, ::nFontHeight, ::nFontWidth, ::nFontWeight, ::lItalic, ::lUnderline, ::lStrikeout, ::nCharSet, ::nFontQuality, ::nAngle)
 
-   RETURN Self
+   Return Self
 
 METHOD WvtLabel:HoverOn()
 
-   LOCAL lOn := FALSE
+   Local lOn := False
 
-   IF ::nTextColorHoverOn != NIL
-      lOn := TRUE
+   If ::nTextColorHoverOn != Nil
+      lOn := True
       ::nTextColor := ::nTextColorHoverOn
-   ENDIF
-   IF ::nBackColorHoverOn != NIL
-      lOn := TRUE
+   EndIf
+   If ::nBackColorHoverOn != Nil
+      lOn := True
       ::nBackColor := ::nBackColorHoverOn
-   ENDIF
+   EndIf
 
-   IF lOn
+   If lOn
       ::Refresh()
-   ENDIF
+   EndIf
 
-   RETURN Self
+   Return Self
 
 METHOD WvtLabel:HoverOff()
 
-   LOCAL lOn := FALSE
+   Local lOn := False
 
-   IF ::nTextColorHoverOn != NIL
-      lOn := TRUE
+   If ::nTextColorHoverOn != Nil
+      lOn := True
       ::nTextColor := ::nTextColorHoverOff
-   ENDIF
-   IF ::nBackColorHoverOn != NIL
-      lOn := TRUE
+   EndIf
+   If ::nBackColorHoverOn != Nil
+      lOn := True
       ::nBackColor := ::nBackColorHoverOff
-   ENDIF
+   EndIf
 
-   IF lOn
+   If lOn
       ::Refresh()
-   ENDIF
+   EndIf
 
-   RETURN Self
+   Return Self

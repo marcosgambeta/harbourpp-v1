@@ -58,12 +58,12 @@
 
 CREATE CLASS WvgMLE INHERIT WvgWindow, WvgDataRef
 
-   VAR border INIT TRUE
-   VAR editable INIT TRUE
-   VAR horizScroll INIT TRUE
-   VAR vertScroll INIT TRUE
-   VAR wordWrap INIT TRUE
-   VAR ignoreTab INIT FALSE
+   VAR border INIT True
+   VAR editable INIT True
+   VAR horizScroll INIT True
+   VAR vertScroll INIT True
+   VAR wordWrap INIT True
+   VAR ignoreTab INIT False
 
    VAR bufferLength INIT 32000
 
@@ -88,8 +88,8 @@ CREATE CLASS WvgMLE INHERIT WvgWindow, WvgDataRef
    METHOD lineFromChar() VIRTUAL
    METHOD pos() VIRTUAL
 
-   VAR sl_undo INIT TRUE
-   ACCESS undo INLINE IIf(::sl_undo, NIL, NIL)
+   VAR sl_undo INIT True
+   ACCESS undo INLINE IIf(::sl_undo, Nil, Nil)
    ASSIGN undo(lUndo) INLINE ::sl_undo := lUndo
 
    METHOD setEditable() VIRTUAL
@@ -116,33 +116,33 @@ METHOD WvgMLE:new(oParent, oOwner, aPos, aSize, aPresParams, lVisible)
    ::className := "EDIT"
    ::objType := objTypeMLE
 
-   RETURN Self
+   Return Self
 
 METHOD WvgMLE:create(oParent, oOwner, aPos, aSize, aPresParams, lVisible)
 
    ::wvgWindow:create(oParent, oOwner, aPos, aSize, aPresParams, lVisible)
 
-   IF ::tabStop
+   If ::tabStop
       ::style += WS_TABSTOP
-   ENDIF
-   IF !::editable
+   EndIf
+   If !::editable
       ::style += ES_READONLY
-   ENDIF
-   IF ::border
+   EndIf
+   If ::border
       ::style += WS_BORDER
-   ENDIF
-   IF !::wordWrap
-      IF ::horizScroll
+   EndIf
+   If !::wordWrap
+      If ::horizScroll
          ::style += WS_HSCROLL
-      ELSE
+      Else
          ::style += ES_AUTOHSCROLL
-      ENDIF
-   ENDIF
-   IF ::vertScroll
+      EndIf
+   EndIf
+   If ::vertScroll
       ::style += WS_VSCROLL
-   ELSE
+   Else
       ::style += ES_AUTOVSCROLL
-   ENDIF
+   EndIf
 
    ::oParent:addChild(Self)
 
@@ -150,148 +150,148 @@ METHOD WvgMLE:create(oParent, oOwner, aPos, aSize, aPresParams, lVisible)
 
    ::SetWindowProcCallback()
 
-   IF ::visible
+   If ::visible
       ::show()
-   ENDIF
+   EndIf
    ::setPosAndSize()
 
-   RETURN Self
+   Return Self
 
 METHOD WvgMLE:handleEvent(nMessage, aNM)
 
-   SWITCH nMessage
+   Switch nMessage
 
-   CASE HB_GTE_COMMAND
-      SWITCH aNM[NMH_code]
-      CASE EN_KILLFOCUS
-         IF hb_IsBlock(::sl_killInputFocus)
+   Case HB_GTE_COMMAND
+      Switch aNM[NMH_code]
+      Case EN_KILLFOCUS
+         If hb_IsBlock(::sl_killInputFocus)
             Eval(::sl_killInputFocus, , , Self)
-         ENDIF
-         EXIT
-      CASE EN_SETFOCUS
-         IF hb_IsBlock(::sl_setInputFocus)
+         EndIf
+         Exit
+      Case EN_SETFOCUS
+         If hb_IsBlock(::sl_setInputFocus)
             Eval(::sl_setInputFocus, , , Self)
-         ENDIF
-         EXIT
-      CASE EN_HSCROLL
-         IF hb_IsBlock(::sl_hScroll)
+         EndIf
+         Exit
+      Case EN_HSCROLL
+         If hb_IsBlock(::sl_hScroll)
             Eval(::sl_hScroll, , , Self)
-         ENDIF
-         EXIT
-      CASE EN_VSCROLL
-         IF hb_IsBlock(::sl_vScroll)
+         EndIf
+         Exit
+      Case EN_VSCROLL
+         If hb_IsBlock(::sl_vScroll)
             Eval(::sl_vScroll, , , Self)
-         ENDIF
-         EXIT
-      CASE EN_CHANGE
-         EXIT
-      CASE EN_UPDATE
-         EXIT
-      CASE EN_MAXTEXT
-      ENDSWITCH
-      EXIT
+         EndIf
+         Exit
+      Case EN_CHANGE
+         Exit
+      Case EN_UPDATE
+         Exit
+      Case EN_MAXTEXT
+      EndSwitch
+      Exit
 
-   CASE HB_GTE_CTLCOLOR
-      IF hb_IsNumeric(::clr_FG)
+   Case HB_GTE_CTLCOLOR
+      If hb_IsNumeric(::clr_FG)
          wvg_SetTextColor(aNM[1], ::clr_FG)
-      ENDIF
-      IF hb_IsNumeric(::hBrushBG)
+      EndIf
+      If hb_IsNumeric(::hBrushBG)
          wvg_SetBkMode(aNM[1], 1)
-         RETURN ::hBrushBG
-      ELSE
-         RETURN wvg_GetCurrentBrush(aNM[1])
-      ENDIF
-      EXIT
+         Return ::hBrushBG
+      Else
+         Return wvg_GetCurrentBrush(aNM[1])
+      EndIf
+      Exit
 
-   CASE HB_GTE_ANY
-      IF ::isParentCrt()
-         SWITCH aNM[NMH_code]
-         CASE WM_KEYDOWN
-            IF aNM[2] == VK_TAB
+   Case HB_GTE_ANY
+      If ::isParentCrt()
+         Switch aNM[NMH_code]
+         Case WM_KEYDOWN
+            If aNM[2] == VK_TAB
                ::oParent:setFocus()
-               RETURN EVENT_HANDELLED
-            ENDIF
-            EXIT
-         CASE WM_KILLFOCUS
-            IF hb_IsBlock(::sl_killInputFocus)
+               Return EVENT_HANDELLED
+            EndIf
+            Exit
+         Case WM_KILLFOCUS
+            If hb_IsBlock(::sl_killInputFocus)
                Eval(::sl_killInputFocus, , , Self)
-            ENDIF
-            EXIT
-         CASE WM_SETFOCUS
-            IF hb_IsBlock(::sl_setInputFocus)
+            EndIf
+            Exit
+         Case WM_SETFOCUS
+            If hb_IsBlock(::sl_setInputFocus)
                Eval(::sl_setInputFocus, , , Self)
-            ENDIF
-            EXIT
-         CASE WM_HSCROLL
-            IF hb_IsBlock(::sl_hScroll)
+            EndIf
+            Exit
+         Case WM_HSCROLL
+            If hb_IsBlock(::sl_hScroll)
                Eval(::sl_hScroll, , , Self)
-            ENDIF
-            EXIT
-         CASE WM_VSCROLL
-            IF hb_IsBlock(::sl_vScroll)
+            EndIf
+            Exit
+         Case WM_VSCROLL
+            If hb_IsBlock(::sl_vScroll)
                Eval(::sl_vScroll, , , Self)
-            ENDIF
-         ENDSWITCH
-      ENDIF
+            EndIf
+         EndSwitch
+      EndIf
 
-   ENDSWITCH
+   EndSwitch
 
-   RETURN EVENT_UNHANDELLED
+   Return EVENT_UNHANDELLED
 
 METHOD PROCEDURE WvgMLE:destroy()
 
    ::wvgWindow:destroy()
 
-   RETURN
+   Return
 
 METHOD WvgMLE:changed(lChanged)
 
-   LOCAL lChg := ::sendMessage(EM_GETMODIFY, 0, 0)
+   Local lChg := ::sendMessage(EM_GETMODIFY, 0, 0)
 
-   IF hb_IsLogical(lChanged)
+   If hb_IsLogical(lChanged)
       ::sendMessage(EM_SETMODIFY, IIf(lChanged, 0, 1), 0)
-   ENDIF
+   EndIf
 
-   RETURN lChg
+   Return lChg
 
 METHOD WvgMLE:clear()
 
-   LOCAL cText := ::getData()
+   Local cText := ::getData()
 
    ::setData("")
 
-   RETURN Len(cText)
+   Return Len(cText)
 
 METHOD WvgMLE:copyMarked()
 
-   LOCAL n
-   LOCAL nB
-   LOCAL nE
+   Local n
+   Local nB
+   Local nE
 
    n := ::sendMessage(EM_GETSEL)
    nB := wvg_LOWORD(n)
    nE := wvg_HIWORD(n)
 
-   IF (n := nE - nB) > 0
+   If (n := nE - nB) > 0
       wvt_SetClipboard(SubStr(::getData(), nB, n))
-   ENDIF
+   EndIf
 
-   RETURN n
+   Return n
 
 METHOD WvgMLE:cutMarked()
 
-   LOCAL n
-   LOCAL nB
-   LOCAL nE
-   LOCAL cText
+   Local n
+   Local nB
+   Local nE
+   Local cText
 
    n := ::sendMessage(EM_GETSEL)
    nB := wvg_LOWORD(n)
    nE := wvg_HIWORD(n)
 
-   IF (n := nE - nB) > 0
+   If (n := nE - nB) > 0
       cText := ::getData()
       ::setData(SubStr(cText, 1, nB - 1) + SubStr(cText, nE))
-   ENDIF
+   EndIf
 
-   RETURN n
+   Return n

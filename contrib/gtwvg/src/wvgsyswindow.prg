@@ -105,7 +105,7 @@ METHOD WvgSysWindow:new(oParent, oOwner, aPos)
 
    ::WvgPartHandler:new(oParent, oOwner)
 
-   RETURN Self
+   Return Self
 
 METHOD WvgSysWindow:create(oParent, oOwner, aPos)
 
@@ -119,44 +119,44 @@ METHOD WvgSysWindow:create(oParent, oOwner, aPos)
 
    ::WvgPartHandler:create(oParent, oOwner)
 
-   RETURN Self
+   Return Self
 
 METHOD WvgSysWindow:configure()
-   RETURN Self
+   Return Self
 
 METHOD WvgSysWindow:destroy()
-   RETURN Self
+   Return Self
 
 METHOD WvgSysWindow:disable()
-   RETURN Self
+   Return Self
 
 METHOD WvgSysWindow:enable()
-   RETURN Self
+   Return Self
 
 METHOD WvgSysWindow:hide()
-   RETURN Self
+   Return Self
 
 METHOD WvgSysWindow:show()
-   RETURN Self
+   Return Self
 
 METHOD WvgSysWindow:SetPos(aPos)
 
-   wvg_SetWindowPosition(::hWnd, aPos[1], aPos[2], FALSE)
+   wvg_SetWindowPosition(::hWnd, aPos[1], aPos[2], False)
 
-   RETURN Self
+   Return Self
 
 METHOD WvgSysWindow:currentPos()
 
-   LOCAL aRect
+   Local aRect
 
    aRect := wvg_GetWindowRect(::hWnd)
 
-   RETURN {aRect[1], aRect[2]}
+   Return {aRect[1], aRect[2]}
 
 METHOD WvgSysWindow:currentSize()
 
-   LOCAL aRect
+   Local aRect
 
    aRect := wvg_GetClientRect(::hWnd)
 
-   RETURN {aRect[3] - aRect[1], aRect[4] - aRect[2]}
+   Return {aRect[3] - aRect[1], aRect[4] - aRect[2]}

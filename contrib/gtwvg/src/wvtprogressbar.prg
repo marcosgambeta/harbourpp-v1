@@ -84,8 +84,8 @@ CREATE CLASS WvtProgressBar INHERIT WvtObject
    VAR cImage
    VAR nDirection INIT 0      // 0-Left-Right,Top-Bottom  1-Right-Left,Bottom-Top
    VAR nStyle INIT 0
-   VAR lVertical INIT FALSE
-   VAR lActive INIT FALSE
+   VAR lVertical INIT False
+   VAR lActive INIT False
 
    VAR nBarColor INIT RGB(0, 0, 128)
    VAR nCurrent INIT 0
@@ -107,7 +107,7 @@ METHOD WvtProgressBar:New(oParent, nID, nTop, nLeft, nBottom, nRight)
 
    ::Super:New(oParent, DLG_OBJ_PROGRESSBAR, nID, nTop, nLeft, nBottom, nRight)
 
-   RETURN Self
+   Return Self
 
 METHOD WvtProgressBar:Create()
 
@@ -123,13 +123,13 @@ METHOD WvtProgressBar:Create()
 
    ::Super:Create()
 
-   RETURN Self
+   Return Self
 
 METHOD WvtProgressBar:Display(nCurrent, nTotal)
 
-   IF !::lActive
-      RETURN Self
-   ENDIF
+   If !::lActive
+      Return Self
+   EndIf
 
    __defaultNIL(@nCurrent, ::nCurrent)
    __defaultNIL(@nTotal, ::nTotal)
@@ -137,30 +137,30 @@ METHOD WvtProgressBar:Display(nCurrent, nTotal)
    ::nCurrent := nCurrent
    ::nTotal := nTotal
 
-   IF ::nCurrent > ::nTotal
+   If ::nCurrent > ::nTotal
       ::nCurrent := ::nTotal
-   ENDIF
+   EndIf
 
    ::nPercent := Int(::nCurrent / ::nTotal * 100)
 
    wvt_DrawProgressBar(::nTop, ::nLeft, ::nBottom, ::nRight, ::aPxlTLBR, ::nPercent, ::nBackColor, ::nBarColor, ::cImage, ::lVertical, ::nDirection)
 
-   RETURN Self
+   Return Self
 
 METHOD WvtProgressBar:Activate()
 
    ::cScreen := SaveScreen(::nTop, ::nLeft, ::nBottom, ::nRight)
    hb_DispBox(::nTop, ::nLeft, ::nBottom, ::nRight, "         ", ::cBackColor)
-   ::lActive := TRUE
+   ::lActive := True
 
-   RETURN Self
+   Return Self
 
 METHOD WvtProgressBar:DeActivate()
 
-   ::lActive := FALSE
+   ::lActive := False
    ::nCurrent := 0
    ::nTotal := 1
    RestScreen(::nTop, ::nLeft, ::nBottom, ::nRight, ::cScreen)
-   ::cScreen := NIL
+   ::cScreen := Nil
 
-   RETURN Self
+   Return Self

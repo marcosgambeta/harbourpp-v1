@@ -59,7 +59,7 @@
 CREATE CLASS WvgTreeViewItem
 
    VAR caption INIT ""
-   VAR dllName INIT NIL
+   VAR dllName INIT Nil
    VAR expandedImage INIT -1
    VAR image INIT -1
    VAR markedImage INIT -1
@@ -77,7 +77,7 @@ CREATE CLASS WvgTreeViewItem
    METHOD configure()
    METHOD destroy()
 
-   METHOD Expand(lExpand) INLINE wvg_TreeView_Expand(::hTree, ::hItem, IIf(hb_IsLogical(lExpand), lExpand, TRUE))
+   METHOD Expand(lExpand) INLINE wvg_TreeView_Expand(::hTree, ::hItem, IIf(hb_IsLogical(lExpand), lExpand, True))
    METHOD isExpanded()
    METHOD setCaption(cCaption)
    METHOD setExpandedImage(nResIdoBitmap)
@@ -93,48 +93,48 @@ CREATE CLASS WvgTreeViewItem
 ENDCLASS
 
 METHOD WvgTreeViewItem:new()
-   RETURN Self
+   Return Self
 
 METHOD WvgTreeViewItem:create()
-   RETURN Self
+   Return Self
 
 METHOD WvgTreeViewItem:configure()
-   RETURN Self
+   Return Self
 
 METHOD PROCEDURE WvgTreeViewItem:destroy()
-   RETURN
+   Return
 
 METHOD PROCEDURE WvgTreeViewItem:isExpanded()
-   RETURN
+   Return
 
 METHOD PROCEDURE WvgTreeViewItem:setCaption(cCaption)
 
    HB_SYMBOL_UNUSED(cCaption)
 
-   RETURN
+   Return
 
 METHOD PROCEDURE WvgTreeViewItem:setExpandedImage(nResIdoBitmap)
 
    HB_SYMBOL_UNUSED(nResIdoBitmap)
 
-   RETURN
+   Return
 
 METHOD PROCEDURE WvgTreeViewItem:setImage(nResIdoBitmap)
 
    HB_SYMBOL_UNUSED(nResIdoBitmap)
 
-   RETURN
+   Return
 
 METHOD PROCEDURE WvgTreeViewItem:setMarkedImage(nResIdoBitmap)
 
    HB_SYMBOL_UNUSED(nResIdoBitmap)
 
-   RETURN
+   Return
 
 METHOD WvgTreeViewItem:addItem(cCaption)
 
-   LOCAL oItem
-   LOCAL hParent
+   Local oItem
+   Local hParent
 
    oItem := WvgTreeViewItem():New()
 
@@ -143,22 +143,22 @@ METHOD WvgTreeViewItem:addItem(cCaption)
    oItem:caption := cCaption
    oItem:oWnd := ::oWnd
 
-   hParent := IIf(hb_IsObject(oItem:oParent), oItem:oParent:hItem, NIL)
+   hParent := IIf(hb_IsObject(oItem:oParent), oItem:oParent:hItem, Nil)
 
    oItem:hItem := wvg_TreeView_AddItem(oItem:hTree, hParent, oItem:caption)
 
    AAdd(oItem:oWnd:aItems, oItem)
 
-   RETURN oItem
+   Return oItem
 
 METHOD PROCEDURE WvgTreeViewItem:delItem()
-   RETURN
+   Return
 
 METHOD PROCEDURE WvgTreeViewItem:getChildItems()
-   RETURN
+   Return
 
 METHOD PROCEDURE WvgTreeViewItem:getParentItem()
-   RETURN
+   Return
 
 METHOD PROCEDURE WvgTreeViewItem:insItem()
-   RETURN
+   Return

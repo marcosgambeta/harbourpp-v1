@@ -97,12 +97,12 @@ METHOD WvtPanel:New(oParent, nId, nTop, nLeft)
 
    ::Super:New(oParent, DLG_OBJ_PANEL, nId, nTop, nLeft, nTop)
 
-   RETURN Self
+   Return Self
 
 METHOD WvtPanel:Refresh()
 
-   IF ::Text != NIL
+   If ::Text != Nil
       hb_DispOutAt(::nTop, ::nLeft + 1, ::Text, ::cColor)
-   ENDIF
+   EndIf
 
-   RETURN Self
+   Return Self

@@ -96,7 +96,7 @@ METHOD WvtImage:New(oParent, nID, nTop, nLeft, nBottom, nRight)
 
    ::Super:New(oParent, DLG_OBJ_IMAGE, nId, nTop, nLeft, nBottom, nRight)
 
-   RETURN Self
+   Return Self
 
 METHOD WvtImage:Create()
 
@@ -106,13 +106,13 @@ METHOD WvtImage:Create()
 
    ::Super:Create()
 
-   RETURN Self
+   Return Self
 
 METHOD WvtImage:SetImage(cImage)
 
-   IF cImage != NIL .AND. hb_FileExists(cImage)
+   If cImage != Nil .And. hb_FileExists(cImage)
       ::cImageFile := cImage
       ::Refresh()
-   ENDIF
+   EndIf
 
-   RETURN Self
+   Return Self

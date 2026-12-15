@@ -58,10 +58,10 @@
 
 CREATE CLASS WvgRadioButton INHERIT WvgWindow, WvgDataRef
 
-   VAR autosize INIT FALSE
+   VAR autosize INIT False
    VAR caption INIT ""
-   VAR pointerFocus INIT TRUE
-   VAR selection INIT FALSE
+   VAR pointerFocus INIT True
+   VAR selection INIT False
 
    METHOD new(oParent, oOwner, aPos, aSize, aPresParams, lVisible)
    METHOD create(oParent, oOwner, aPos, aSize, aPresParams, lVisible)
@@ -84,7 +84,7 @@ METHOD WvgRadioButton:new(oParent, oOwner, aPos, aSize, aPresParams, lVisible)
    ::className := "BUTTON"
    ::objType := objTypeRadioButton
 
-   RETURN Self
+   Return Self
 
 METHOD WvgRadioButton:create(oParent, oOwner, aPos, aSize, aPresParams, lVisible)
 
@@ -96,54 +96,54 @@ METHOD WvgRadioButton:create(oParent, oOwner, aPos, aSize, aPresParams, lVisible
 
    ::SetWindowProcCallback()
 
-   IF ::visible
+   If ::visible
       ::show()
-   ENDIF
+   EndIf
 
    ::setCaption(::caption)
 
-   IF ::selection
+   If ::selection
       ::sendMessage(BM_SETCHECK, BST_CHECKED, 0)
-   ENDIF
+   EndIf
 
-   RETURN Self
+   Return Self
 
 METHOD WvgRadioButton:handleEvent(nMessage, aNM)
 
-   SWITCH nMessage
+   Switch nMessage
 
-   CASE HB_GTE_COMMAND
-      IF aNM[NMH_code] == BN_CLICKED
+   Case HB_GTE_COMMAND
+      If aNM[NMH_code] == BN_CLICKED
          ::editBuffer := (wvg_Button_GetCheck(::hWnd) == BST_CHECKED)
 
-         IF hb_IsBlock(::sl_lbClick)
+         If hb_IsBlock(::sl_lbClick)
             Eval(::sl_lbClick, ::editBuffer, , Self)
-            RETURN 0
-         ENDIF
-      ENDIF
-      EXIT
+            Return 0
+         EndIf
+      EndIf
+      Exit
 
-   ENDSWITCH
+   EndSwitch
 
-   RETURN 1
+   Return 1
 
 METHOD PROCEDURE WvgRadioButton:destroy()
 
    ::wvgWindow:destroy()
 
-   RETURN
+   Return
 
 METHOD WvgRadioButton:configure(oParent, oOwner, aPos, aSize, aPresParams, lVisible)
 
    ::Initialize(oParent, oOwner, aPos, aSize, aPresParams, lVisible)
 
-   RETURN Self
+   Return Self
 
 METHOD WvgRadioButton:setCaption(xCaption)
 
-   IF hb_IsString(xCaption)
+   If hb_IsString(xCaption)
       ::caption := xCaption
       wvg_SendMessageText(::hWnd, WM_SETTEXT, 0, ::caption)
-   ENDIF
+   EndIf
 
-   RETURN Self
+   Return Self

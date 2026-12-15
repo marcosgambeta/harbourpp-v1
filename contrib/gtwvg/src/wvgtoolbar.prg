@@ -60,11 +60,11 @@ CREATE CLASS WvgToolBar INHERIT WvgWindow //WvgActiveXControl
 
    VAR appearance
    VAR style INIT WVGTOOLBAR_STYLE_STANDARD
-   VAR allowCustomize INIT TRUE
-   VAR enabled INIT TRUE
-   VAR showToolTips INIT TRUE
+   VAR allowCustomize INIT True
+   VAR enabled INIT True
+   VAR showToolTips INIT True
    VAR borderStyle INIT WVGFRAME_NONE
-   VAR wrappable INIT TRUE
+   VAR wrappable INIT True
    VAR buttonWidth INIT 0
    VAR buttonHeight INIT 0
    VAR textAlign INIT WVGALIGN_BOTTOM
@@ -74,7 +74,7 @@ CREATE CLASS WvgToolBar INHERIT WvgWindow //WvgActiveXControl
 
    VAR aItems INIT {}
    VAR hImageList
-   VAR lSized INIT FALSE
+   VAR lSized INIT False
 
    VAR sl_change
    VAR sl_buttonMenuClick
@@ -120,33 +120,33 @@ METHOD WvgToolBar:new(oParent, oOwner, aPos, aSize, aPresParams, lVisible)
    ::className := TOOLBARCLASSNAME
    ::objType := objTypeToolBar
 
-   RETURN Self
+   Return Self
 
 METHOD WvgToolBar:create(oParent, oOwner, aPos, aSize, aPresParams, lVisible)
 
    ::wvgWindow:create(oParent, oOwner, aPos, aSize, aPresParams, lVisible)
 
-   IF ::style == WVGTOOLBAR_STYLE_FLAT
+   If ::style == WVGTOOLBAR_STYLE_FLAT
       ::style := TBSTYLE_FLAT
-   ELSEIF ::style == WVGTOOLBAR_STYLE_VERTICAL
+   ElseIf ::style == WVGTOOLBAR_STYLE_VERTICAL
       ::style := CCS_VERT
-   ELSE
+   Else
       ::style := 0
-   ENDIF
+   EndIf
    ::style += WS_CHILD
 
-   IF ::wrappable
+   If ::wrappable
       ::style += TBSTYLE_WRAPABLE
-   ENDIF
-   IF ::showToolTips
+   EndIf
+   If ::showToolTips
       ::style += TBSTYLE_TOOLTIPS
-   ENDIF
-   IF ::borderStyle == WVGFRAME_RECT
+   EndIf
+   If ::borderStyle == WVGFRAME_RECT
       ::style += WS_BORDER
-   ENDIF
+   EndIf
 #if 0
-   IF ::appearance == WVG_APPEARANCE_3D
-   ENDIF
+   If ::appearance == WVG_APPEARANCE_3D
+   EndIf
 #endif
 
    ::oParent:AddChild(Self)
@@ -160,7 +160,7 @@ METHOD WvgToolBar:create(oParent, oOwner, aPos, aSize, aPresParams, lVisible)
    ::SetWindowProcCallback()
 #endif
 
-   IF !Empty(::hWnd)
+   If !Empty(::hWnd)
       ::SendToolbarMessage(TB_BUTTONSTRUCTSIZE)
       ::hImageList := wapi_ImageList_Create(::imageWidth, ::imageHeight, ILC_COLOR32 + ILC_MASK, 0, 1)
       ::SendToolbarMessage(TB_SETIMAGELIST, ::hImageList)
@@ -169,151 +169,151 @@ METHOD WvgToolBar:create(oParent, oOwner, aPos, aSize, aPresParams, lVisible)
 #if 0
       ::SendToolbarMessage(TB_SETINDENT, 10)
 #endif
-   ENDIF
+   EndIf
 
-   IF ::visible
+   If ::visible
       ::show()
-   ENDIF
+   EndIf
 
-   RETURN Self
+   Return Self
 
 METHOD WvgToolBar:handleEvent(nMessage, aNM)
 
-   LOCAL nObj
-   LOCAL aNMMouse
+   Local nObj
+   Local aNMMouse
 
-   SWITCH nMessage
+   Switch nMessage
 
-   CASE HB_GTE_RESIZED
-      IF ::isParentCrt()
+   Case HB_GTE_RESIZED
+      If ::isParentCrt()
          ::rePosition()
-      ENDIF
+      EndIf
       ::sendMessage(WM_SIZE, 0, 0)
-      RETURN EVENT_HANDELLED
+      Return EVENT_HANDELLED
 
-   CASE HB_GTE_COMMAND
-      EXIT
+   Case HB_GTE_COMMAND
+      Exit
 
-   CASE HB_GTE_NOTIFY
+   Case HB_GTE_NOTIFY
       aNMMouse := wvg_GetNMMouseInfo(aNM[2])
 
-      DO CASE
+      Do Case
 
-      CASE aNMMouse[NMH_code] == NM_CLICK
-         IF (nObj := AScan(::aItems, {|e_|e_[1] == aNMMouse[NMH_dwItemSpec]})) > 0
-            IF hb_IsBlock(::sl_lbClick)
-               IF ::isParentCrt()
+      Case aNMMouse[NMH_code] == NM_CLICK
+         If (nObj := AScan(::aItems, {|e_|e_[1] == aNMMouse[NMH_dwItemSpec]})) > 0
+            If hb_IsBlock(::sl_lbClick)
+               If ::isParentCrt()
                   ::oParent:setFocus()
-               ENDIF
+               EndIf
                Eval(::sl_lbClick, ::aItems[nObj][2], , Self)
 
-            ENDIF
-         ENDIF
-         RETURN EVENT_HANDELLED
+            EndIf
+         EndIf
+         Return EVENT_HANDELLED
 
-      OTHERWISE
-         RETURN EVENT_UNHANDELLED
+      Otherwise
+         Return EVENT_UNHANDELLED
 
-      ENDCASE
+      EndCase
 
-      EXIT
-   ENDSWITCH
+      Exit
+   EndSwitch
 
-   RETURN EVENT_UNHANDELLED
+   Return EVENT_UNHANDELLED
 
 METHOD PROCEDURE WvgToolBar:destroy()
 
-   LOCAL i
-   LOCAL nItems
+   Local i
+   Local nItems
 
-   IF (nItems := Len(::aItems)) > 0
-      FOR i := 1 TO nItems
-         IF ::aItems[i, 2]:image != NIL
+   If (nItems := Len(::aItems)) > 0
+      For i := 1 To nItems
+         If ::aItems[i, 2]:image != Nil
             wvg_DeleteObject(::aItems[i, 2]:image)
-         ENDIF
-         IF ::aItems[i, 2]:disabledImage != NIL
+         EndIf
+         If ::aItems[i, 2]:disabledImage != Nil
             wvg_DeleteObject(::aItems[i, 2]:disabledImage)
-         ENDIF
-         IF ::aItems[i, 2]:hotImage != NIL
+         EndIf
+         If ::aItems[i, 2]:hotImage != Nil
             wvg_DeleteObject(::aItems[i, 2]:hotImage)
-         ENDIF
-      NEXT
-   ENDIF
+         EndIf
+      Next
+   EndIf
 
-   IF !Empty(::hImageList)
+   If !Empty(::hImageList)
       wapi_ImageList_Destroy(::hImageList)
-   ENDIF
+   EndIf
 
    ::wvgWindow:destroy()
 
-   RETURN
+   Return
 
 METHOD WvgToolBar:configure(oParent, oOwner, aPos, aSize, aPresParams, lVisible)
 
    ::Initialize(oParent, oOwner, aPos, aSize, aPresParams, lVisible)
 
-   RETURN Self
+   Return Self
 
 METHOD WvgToolBar:sendToolbarMessage(nMsg, p1, p2)
-   RETURN wvg_SendToolBarMessage(::pWnd, nMsg, p1, p2)
+   Return wvg_SendToolBarMessage(::pWnd, nMsg, p1, p2)
 
 METHOD WvgToolBar:addItem(cCaption, xImage, xDisabledImage, xHotImage, cDLL, nStyle, cKey, nMapRGB)
 
-   LOCAL oBtn
-   LOCAL pBitmap
-   LOCAL nBtn
+   Local oBtn
+   Local pBitmap
+   Local nBtn
 
    HB_SYMBOL_UNUSED(xDisabledImage)
    HB_SYMBOL_UNUSED(xHotImage)
    HB_SYMBOL_UNUSED(cDLL)
 
    // Issue this at the beginning of first item
-   IF !::lSized
+   If !::lSized
 #if 0
       ::SendToolbarMessage(TB_SETBUTTONWIDTH, ::buttonWidth, ::buttonWidth)
 #endif
-      ::lSized := TRUE
-   ENDIF
+      ::lSized := True
+   EndIf
 
    oBtn := WvgToolBarButton():new(cCaption, nStyle, cKey)
 
    oBtn:index := ::numItems + 1
    oBtn:command := 100 + oBtn:index
 
-   SWITCH ValType(xImage)
-   CASE "C"
-      IF      "." $ xImage ;
-         .OR. "/" $ xImage ;
-         .OR. "\" $ xImage ;
-         .OR. ":" $ xImage ;
-         .OR. hb_FileExists(xImage)
-         pBitmap := wvg_PrepareBitmapFromFile(xImage, ::imageWidth, ::imageHeight, TRUE, ::hWnd)
-      ELSE
-         pBitmap := wvg_PrepareBitmapFromResourceName(xImage, ::imageWidth, ::imageHeight, TRUE, ::hWnd)
-      ENDIF
-      EXIT
+   Switch ValType(xImage)
+   Case "C"
+      If      "." $ xImage ;
+         .Or. "/" $ xImage ;
+         .Or. "\" $ xImage ;
+         .Or. ":" $ xImage ;
+         .Or. hb_FileExists(xImage)
+         pBitmap := wvg_PrepareBitmapFromFile(xImage, ::imageWidth, ::imageHeight, True, ::hWnd)
+      Else
+         pBitmap := wvg_PrepareBitmapFromResourceName(xImage, ::imageWidth, ::imageHeight, True, ::hWnd)
+      EndIf
+      Exit
 
-   CASE "N"
-      pBitmap := wvg_PrepareBitmapFromResourceId(xImage, ::imageWidth, ::imageHeight, TRUE, ::hWnd)
-      EXIT
+   Case "N"
+      pBitmap := wvg_PrepareBitmapFromResourceId(xImage, ::imageWidth, ::imageHeight, True, ::hWnd)
+      Exit
 
-   CASE "P"
+   Case "P"
       pBitmap := xImage
-      EXIT
+      Exit
 
-   ENDSWITCH
+   EndSwitch
 
-   IF !Empty(pBitmap)
+   If !Empty(pBitmap)
       // oBtn:image := pBitmap
 
-      IF hb_IsNumeric(nMapRGB)
+      If hb_IsNumeric(nMapRGB)
          nBtn := wapi_ImageList_AddMasked(::hImageList, pBitmap, nMapRGB)
-      ELSE
+      Else
          nBtn := wapi_ImageList_Add(::hImageList, pBitmap)
-      ENDIF
-      IF !hb_IsPointer(xImage)
+      EndIf
+      If !hb_IsPointer(xImage)
          wvg_DeleteObject(pBitmap)
-      ENDIF
+      EndIf
 
       wvg_AddToolBarButton(::pWnd, nBtn, oBtn:caption, oBtn:command, 1, ::showToolTips)
 
@@ -324,73 +324,73 @@ METHOD WvgToolBar:addItem(cCaption, xImage, xDisabledImage, xHotImage, cDLL, nSt
       ::sendToolbarMessage(TB_SETPADDING, 10, 10)
 #endif
       ::sendToolbarMessage(TB_AUTOSIZE)
-   ELSE
-      wvg_AddToolBarButton(::pWnd, , , oBtn:command, 3, FALSE)
+   Else
+      wvg_AddToolBarButton(::pWnd, , , oBtn:command, 3, False)
 
-   ENDIF
+   EndIf
 
    AAdd(::aItems, {oBtn:command, oBtn})
 
-   RETURN oBtn
+   Return oBtn
 
 METHOD WvgToolBar:delItem()
-   RETURN Self
+   Return Self
 
 METHOD WvgToolBar:getItem()
-   RETURN Self
+   Return Self
 
 METHOD WvgToolBar:clear()
-   RETURN Self
+   Return Self
 
 METHOD WvgToolBar:customize()
-   RETURN Self
+   Return Self
 
 METHOD WvgToolBar:loadImageSet()
-   RETURN Self
+   Return Self
 
 METHOD WvgToolBar:saveToolbar()
-   RETURN Self
+   Return Self
 
 METHOD WvgToolBar:restToolbar()
-   RETURN Self
+   Return Self
 
 METHOD WvgToolBar:setPosAndSize()
-   RETURN Self
+   Return Self
 
 METHOD WvgToolBar:setSize()
 
    ::sendMessage(TB_AUTOSIZE, 0, 0)
 
-   RETURN Self
+   Return Self
 
 METHOD WvgToolBar:buttonClick(xParam)
 
-   IF hb_IsBlock(xParam) .OR. xParam == NIL
+   If hb_IsBlock(xParam) .Or. xParam == Nil
       ::sl_lbClick := xParam
-   ENDIF
+   EndIf
 
-   RETURN Self
+   Return Self
 
 METHOD WvgToolBar:change(xParam)
 
-   IF hb_IsBlock(xParam) .OR. xParam == NIL
+   If hb_IsBlock(xParam) .Or. xParam == Nil
       ::sl_change := xParam
-   ENDIF
+   EndIf
 
-   RETURN Self
+   Return Self
 
 METHOD WvgToolBar:buttonMenuClick(xParam)
 
-   IF hb_IsBlock(xParam) .OR. xParam == NIL
+   If hb_IsBlock(xParam) .Or. xParam == Nil
       ::sl_buttonMenuClick := xParam
-   ENDIF
+   EndIf
 
-   RETURN Self
+   Return Self
 
 METHOD WvgToolBar:buttonDropDown(xParam)
 
-   IF hb_IsBlock(xParam) .OR. xParam == NIL
+   If hb_IsBlock(xParam) .Or. xParam == Nil
       ::sl_buttonDropDown := xParam
-   ENDIF
+   EndIf
 
-   RETURN Self
+   Return Self

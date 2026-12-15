@@ -49,224 +49,224 @@
 
 #include <hbgtinfo.ch>
 
-THREAD STATIC t_paint_ := {{"", {}}}
+Thread Static t_paint_ := {{"", {}}}
 
 // This function must have to be defined in your applications
 #if 0
 
-PROCEDURE wvt_Paint()
+Procedure wvt_Paint()
 
    WvtPaintObjects()  // Call this function from this function
 
-   RETURN
+   Return
 
 #endif
 
-FUNCTION WvtPaintObjects()
+Function WvtPaintObjects()
 
-   LOCAL i
-   LOCAL lExe
-   LOCAL nLeft
-   LOCAL nRight
-   LOCAL b
-   LOCAL tlbr_
-   LOCAL aBlocks
-   LOCAL nBlocks
+   Local i
+   Local lExe
+   Local nLeft
+   Local nRight
+   Local b
+   Local tlbr_
+   Local aBlocks
+   Local nBlocks
 
    aBlocks := WvtSetPaint()
 
-   IF (nBlocks := Len(aBlocks)) > 0
+   If (nBlocks := Len(aBlocks)) > 0
       tlbr_ := wvt_GetPaintRect()
 
-      FOR i := 1 TO nBlocks
-         lExe := TRUE
+      For i := 1 To nBlocks
+         lExe := True
 
-         IF aBlocks[i][3] != NIL .AND. !Empty(aBlocks[i][3])
+         If aBlocks[i][3] != Nil .And. !Empty(aBlocks[i][3])
             // Check parameters against tlbr_ depending upon the
             // type of object and attributes contained in aAttr
-            SWITCH aBlocks[i][3][1]
-            CASE WVT_BLOCK_GRID_V
+            Switch aBlocks[i][3][1]
+            Case WVT_BLOCK_GRID_V
                b := aBlocks[i][3][6]
-               IF Len(b:aColumnsSep) == 0
-                  lExe := FALSE
-               ELSE
+               If Len(b:aColumnsSep) == 0
+                  lExe := False
+               Else
                   nLeft := b:aColumnsSep[1]
                   nRight := b:aColumnsSep[Len(b:aColumnsSep)]
-                  IF      tlbr_[1] > aBlocks[i][3][4] ; // top    > bottom
-                     .OR. tlbr_[3] < aBlocks[i][3][2] ; // bottom < top
-                     .OR. tlbr_[2] > nRight + 1       ; // left   > right
-                     .OR. tlbr_[4] < nLeft - 2          // right  < left
-                     lExe := FALSE
-                  ENDIF
-               ENDIF
-               EXIT
-            CASE WVT_BLOCK_GETS
-               IF      tlbr_[1] > aBlocks[i][3][4] ;  // top    > bottom
-                  .OR. tlbr_[3] < aBlocks[i][3][2] ;  // bottom < top
-                  .OR. tlbr_[2] > aBlocks[i][3][5] ;  // left   > right
-                  .OR. tlbr_[4] < aBlocks[i][3][3]    // right  < left
-                  lExe := FALSE
-               ENDIF
-               EXIT
-            OTHERWISE
+                  If      tlbr_[1] > aBlocks[i][3][4] ; // top    > bottom
+                     .Or. tlbr_[3] < aBlocks[i][3][2] ; // bottom < top
+                     .Or. tlbr_[2] > nRight + 1       ; // left   > right
+                     .Or. tlbr_[4] < nLeft - 2          // right  < left
+                     lExe := False
+                  EndIf
+               EndIf
+               Exit
+            Case WVT_BLOCK_GETS
+               If      tlbr_[1] > aBlocks[i][3][4] ;  // top    > bottom
+                  .Or. tlbr_[3] < aBlocks[i][3][2] ;  // bottom < top
+                  .Or. tlbr_[2] > aBlocks[i][3][5] ;  // left   > right
+                  .Or. tlbr_[4] < aBlocks[i][3][3]    // right  < left
+                  lExe := False
+               EndIf
+               Exit
+            Otherwise
                // If refreshing rectangle's top is less than objects' bottom
                // and left is less than objects' right
-               IF      tlbr_[1] > aBlocks[i][3][4] ; // top    > bottom
-                  .OR. tlbr_[3] < aBlocks[i][3][2] ; // bottom < top
-                  .OR. tlbr_[2] > aBlocks[i][3][5] ; // left   > right
-                  .OR. tlbr_[4] < aBlocks[i][3][3]   // right  < left
-                  lExe := FALSE
-               ENDIF
-            ENDSWITCH
-         ENDIF
+               If      tlbr_[1] > aBlocks[i][3][4] ; // top    > bottom
+                  .Or. tlbr_[3] < aBlocks[i][3][2] ; // bottom < top
+                  .Or. tlbr_[2] > aBlocks[i][3][5] ; // left   > right
+                  .Or. tlbr_[4] < aBlocks[i][3][3]   // right  < left
+                  lExe := False
+               EndIf
+            EndSwitch
+         EndIf
 
-         IF lExe
+         If lExe
             Eval(aBlocks[i][2])
-         ENDIF
-      NEXT
-   ENDIF
+         EndIf
+      Next
+   EndIf
 
-   RETURN 0
+   Return 0
 
-FUNCTION WvtSetPaint(a_)
+Function WvtSetPaint(a_)
 
-   THREAD STATIC t
+   Thread Static t
 
-   LOCAL o
+   Local o
 
-   IF t == NIL
+   If t == Nil
       t := {}
-   ENDIF
+   EndIf
 
    o := t
 
-   IF a_ != NIL
+   If a_ != Nil
       t := a_
-   ENDIF
+   EndIf
 
-   RETURN o
+   Return o
 
-FUNCTION wvg_SetPaint(cID, nAction, xData, aAttr)
+Function wvg_SetPaint(cID, nAction, xData, aAttr)
 
-   LOCAL n
-   LOCAL n1
-   LOCAL oldData
+   Local n
+   Local n1
+   Local oldData
 
-   IF xData != NIL
-      IF (n := AScan(t_paint_, {|e_|e_[1] == cID})) > 0
-         IF (n1 := AScan(t_paint_[n][2], {|e_|e_[1] == nAction})) > 0
+   If xData != Nil
+      If (n := AScan(t_paint_, {|e_|e_[1] == cID})) > 0
+         If (n1 := AScan(t_paint_[n][2], {|e_|e_[1] == nAction})) > 0
             oldData := t_paint_[n][2][n1][2]
             t_paint_[n][2][n1][2] := xData
             t_paint_[n][2][n1][3] := aAttr
-         ELSE
+         Else
             AAdd(t_paint_[n][2], {nAction, xData, aAttr})
-         ENDIF
-      ELSE
+         EndIf
+      Else
          AAdd(t_paint_, {cID, {}})
          n := Len(t_paint_)
          AAdd(t_paint_[n][2], {nAction, xData, aAttr})
-      ENDIF
-   ENDIF
+      EndIf
+   EndIf
 
-   RETURN oldData
+   Return oldData
 
-FUNCTION wvg_GetPaint(cID)
+Function wvg_GetPaint(cID)
 
-   LOCAL n
+   Local n
 
-   IF (n := AScan(t_paint_, {|e_|e_[1] == cID})) > 0
-      RETURN t_paint_[n][2]
-   ENDIF
+   If (n := AScan(t_paint_, {|e_|e_[1] == cID})) > 0
+      Return t_paint_[n][2]
+   EndIf
 
-   RETURN {}
+   Return {}
 
-FUNCTION wvg_DelPaint(cID, nAction)
+Function wvg_DelPaint(cID, nAction)
 
-   LOCAL xData
-   LOCAL n1
-   LOCAL n
+   Local xData
+   Local n1
+   Local n
 
-   IF (n := AScan(t_paint_, {|e_|e_[1] == cID})) > 0
-      IF (n1 := AScan(t_paint_[n][2], {|e_|e_[1] == nAction})) > 0
+   If (n := AScan(t_paint_, {|e_|e_[1] == cID})) > 0
+      If (n1 := AScan(t_paint_[n][2], {|e_|e_[1] == nAction})) > 0
          xData := t_paint_[n][2][n1][2]
-         t_paint_[n][2][n1][2] := {||TRUE}
-      ENDIF
-   ENDIF
+         t_paint_[n][2][n1][2] := {||True}
+      EndIf
+   EndIf
 
-   RETURN xData
+   Return xData
 
-FUNCTION wvg_PurgePaint(cID, lDummy)
+Function wvg_PurgePaint(cID, lDummy)
 
-   LOCAL n
-   LOCAL aPaint
+   Local n
+   Local aPaint
 
-   __defaultNIL(@lDummy, FALSE)
+   __defaultNIL(@lDummy, False)
 
-   IF (n := AScan(t_paint_, {|e_|e_[1] == cID})) > 0
+   If (n := AScan(t_paint_, {|e_|e_[1] == cID})) > 0
       aPaint := t_paint_[n]
-      hb_ADel(t_paint_, n, TRUE)
-   ENDIF
+      hb_ADel(t_paint_, n, True)
+   EndIf
 
-   IF lDummy
+   If lDummy
       WvtSetPaint({})
-   ENDIF
+   EndIf
 
-   RETURN aPaint
+   Return aPaint
 
-PROCEDURE wvg_InsertPaint(cID, aPaint, lSet)
+Procedure wvg_InsertPaint(cID, aPaint, lSet)
 
-   LOCAL n
+   Local n
 
-   __defaultNIL(@lSet, FALSE)
+   __defaultNIL(@lSet, False)
 
-   IF (n := AScan(t_paint_, {|e_|e_[1] == cID})) > 0
+   If (n := AScan(t_paint_, {|e_|e_[1] == cID})) > 0
       t_paint_[n] := aPaint
-   ELSE
+   Else
       AAdd(t_paint_, aPaint)
-   ENDIF
+   EndIf
 
-   IF lSet
+   If lSet
       WvtSetPaint(aPaint)
-   ENDIF
+   EndIf
 
-   RETURN
+   Return
 
 // RunTime Dialog Generation Routines
 // Courtesy hbwhat library
 
 // nMode : 0 == Rows/cols - DEFAULT    1 == DlagUnits as from any standard dialog definition
-FUNCTION wvt_SetDlgCoMode(nMode)
+Function wvt_SetDlgCoMode(nMode)
 
-   STATIC sMode := 0
+   Static sMode := 0
 
-   LOCAL nOldMode
+   Local nOldMode
 
    nOldMode := sMode
-   IF hb_IsNumeric(nMode) .AND. nMode <= 1 .AND. nMode >= 0
+   If hb_IsNumeric(nMode) .And. nMode <= 1 .And. nMode >= 0
       sMode := nMode
-   ENDIF
+   EndIf
 
-   RETURN nOldMode
+   Return nOldMode
 
-FUNCTION wvt_MakeDlgTemplate(nTop, nLeft, nRows, nCols, aOffSet, cTitle, nStyle, cFaceName, nPointSize, nWeight, lItalic, nHelpId, nExStyle)
+Function wvt_MakeDlgTemplate(nTop, nLeft, nRows, nCols, aOffSet, cTitle, nStyle, cFaceName, nPointSize, nWeight, lItalic, nHelpId, nExStyle)
 
-   LOCAL aDlg := {{}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}}
-   LOCAL aXY
-   LOCAL nX
-   LOCAL nY
-   LOCAL nW
-   LOCAL nH
-   LOCAL nXM
-   LOCAL nYM
-   LOCAL nBaseUnits
-   LOCAL nBaseUnitsX
-   LOCAL nBaseUnitsY
-   LOCAL aFont
-   LOCAL nMode := wvt_SetDlgCoMode()
+   Local aDlg := {{}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}}
+   Local aXY
+   Local nX
+   Local nY
+   Local nW
+   Local nH
+   Local nXM
+   Local nYM
+   Local nBaseUnits
+   Local nBaseUnitsX
+   Local nBaseUnitsY
+   Local aFont
+   Local nMode := wvt_SetDlgCoMode()
 
    aFont := wvt_GetFontInfo()
 
-   IF nMode == 0
+   If nMode == 0
       __defaultNIL(@aOffSet, {})
       ASize(aOffSet, 4)
       __defaultNIL(@aOffSet[1], 0)
@@ -298,16 +298,16 @@ FUNCTION wvt_MakeDlgTemplate(nTop, nLeft, nRows, nCols, aOffSet, cTitle, nStyle,
       nY := nY * nYM / nBaseUnitsY
       nW := nW * nXM / nBaseUnitsX
       nH := nH * nYM / nBaseUnitsY
-   ELSE
+   Else
       nX := nLeft
       nY := nTop
       nW := nCols
       nH := nRows
-   ENDIF
+   EndIf
 
-   IF !hb_IsNumeric(nStyle)
+   If !hb_IsNumeric(nStyle)
       nStyle := WS_CAPTION + WS_SYSMENU + WS_GROUP + WS_TABSTOP + DS_SETFONT + WS_THICKFRAME + WS_VISIBLE + WS_POPUP + DS_3DLOOK
-   ENDIF
+   EndIf
 
    AAdd(aDlg[1], IIf(Empty(nHelpId), 0, nHelpId))
    AAdd(aDlg[1], IIf(Empty(nExStyle), 0, nExStyle))
@@ -321,32 +321,32 @@ FUNCTION wvt_MakeDlgTemplate(nTop, nLeft, nRows, nCols, aOffSet, cTitle, nStyle,
    AAdd(aDlg[1], 0)
    AAdd(aDlg[1], IIf(hb_IsString(cTitle), cTitle, ""))
 
-   IF hb_bitAnd(nStyle, DS_SETFONT) == DS_SETFONT
+   If hb_bitAnd(nStyle, DS_SETFONT) == DS_SETFONT
       AAdd(aDlg[1], IIf(hb_IsNumeric(nPointSize), nPointSize, 8))
       AAdd(aDlg[1], IIf(hb_IsNumeric(nWeight), nWeight, 400))
-      AAdd(aDlg[1], IIf(hb_IsLogical(lItalic), lItalic, FALSE))
+      AAdd(aDlg[1], IIf(hb_IsLogical(lItalic), lItalic, False))
       AAdd(aDlg[1], IIf(hb_IsString(cFaceName), cFaceName, "MS Sans Serif"))
-   ENDIF
+   EndIf
 
-   RETURN aDlg
+   Return aDlg
 
-FUNCTION wvt_AddDlgItem(aDlg, nTop, nLeft, nRows, nCols, aOffSet, cnId, cnDlgClass, nStyle, cText, nHelpId, nExStyle)
+Function wvt_AddDlgItem(aDlg, nTop, nLeft, nRows, nCols, aOffSet, cnId, cnDlgClass, nStyle, cText, nHelpId, nExStyle)
 
-   LOCAL aXY
-   LOCAL nX
-   LOCAL nY
-   LOCAL nW
-   LOCAL nH
-   LOCAL nXM
-   LOCAL nYM
-   LOCAL nBaseUnits
-   LOCAL nBaseUnitsX
-   LOCAL nBaseUnitsY
-   LOCAL nBottom
-   LOCAL nRight
-   LOCAL nMode := wvt_SetDlgCoMode()
+   Local aXY
+   Local nX
+   Local nY
+   Local nW
+   Local nH
+   Local nXM
+   Local nYM
+   Local nBaseUnits
+   Local nBaseUnitsX
+   Local nBaseUnitsY
+   Local nBottom
+   Local nRight
+   Local nMode := wvt_SetDlgCoMode()
 
-   IF nMode == 0
+   If nMode == 0
       nBottom := nTop  + nRows - 1
       nRight := nLeft + nCols - 1
 
@@ -378,12 +378,12 @@ FUNCTION wvt_AddDlgItem(aDlg, nTop, nLeft, nRows, nCols, aOffSet, cnId, cnDlgCla
       nY := nY * nYM / nBaseUnitsY
       nW := nW * nXM / nBaseUnitsX
       nH := nH * nYM / nBaseUnitsY
-   ELSE
+   Else
       nX := nLeft
       nY := nTop
       nW := nCols
       nH := nRows
-   ENDIF
+   EndIf
 
    aDlg[1][4]++  // item count
 
@@ -399,71 +399,71 @@ FUNCTION wvt_AddDlgItem(aDlg, nTop, nLeft, nRows, nCols, aOffSet, cnId, cnDlgCla
    AAdd(aDlg[11], IIf(hb_IsString(cText), cText, IIf(hb_IsNumeric(cText), cText, "")))
    AAdd(aDlg[12], 0)
 
-   RETURN aDlg
+   Return aDlg
 
-FUNCTION wvt_CreateDialog(acnDlg, lOnTop, cbDlgProc, ncIcon, nTimerTicks, hMenu)
+Function wvt_CreateDialog(acnDlg, lOnTop, cbDlgProc, ncIcon, nTimerTicks, hMenu)
 
-   LOCAL hDlg
-   LOCAL cType
-   LOCAL xTemplate
-   LOCAL nDlgMode
+   Local hDlg
+   Local cType
+   Local xTemplate
+   Local nDlgMode
 
-   IF hb_IsString(cbDlgProc)
+   If hb_IsString(cbDlgProc)
       cbDlgProc := Upper(cbDlgProc)
-   ENDIF
+   EndIf
 
    cType := ValType(acnDlg)
    nDlgMode := IIf(cType == "C", 0, IIf(cType == "N", 1, 2))
 
-   IF cType == "A"
+   If cType == "A"
       xTemplate := wvt__MakeDlgTemplate(acnDlg[1], acnDlg[2], acnDlg[3], acnDlg[4], acnDlg[5], acnDlg[6], acnDlg[7], acnDlg[8], acnDlg[9], acnDlg[10], acnDlg[11], acnDlg[12])
-   ELSE
+   Else
       xTemplate := acnDlg
-   ENDIF
+   EndIf
 
    hDlg := wvt_CreateDialogDynamic(xTemplate, lOnTop, cbDlgProc, nDlgMode)
 
-   IF hDlg != 0
-      IF ncIcon != NIL
+   If hDlg != 0
+      If ncIcon != Nil
          wvt_DlgSetIcon(hDlg, ncIcon)
-      ENDIF
+      EndIf
 
-      IF hb_IsNumeric(nTimerTicks)
+      If hb_IsNumeric(nTimerTicks)
          wvg_SetTimer(hDlg, 1001, nTimerTicks)
-      ENDIF
+      EndIf
 
-      IF hMenu != NIL
+      If hMenu != Nil
          wvg_SetMenu(hDlg, hMenu)
-      ENDIF
-   ENDIF
+      EndIf
+   EndIf
 
-   RETURN hDlg
+   Return hDlg
 
-FUNCTION wvt_DialogBox(acnDlg, cbDlgProc, hWndParent)
+Function wvt_DialogBox(acnDlg, cbDlgProc, hWndParent)
 
-   LOCAL nResult
-   LOCAL cType
-   LOCAL xTemplate
-   LOCAL nDlgMode
+   Local nResult
+   Local cType
+   Local xTemplate
+   Local nDlgMode
 
-   IF hb_IsString(cbDlgProc)
+   If hb_IsString(cbDlgProc)
       cbDlgProc := Upper(cbDlgProc)
-   ENDIF
+   EndIf
 
    cType := ValType(acnDlg)
    nDlgMode := IIf(cType == "C", 0, IIf(cType == "N", 1, 2))
 
-   IF cType == "A"
+   If cType == "A"
       xTemplate := wvt__MakeDlgTemplate(acnDlg[1], acnDlg[2], acnDlg[3], acnDlg[4], acnDlg[5], acnDlg[6], acnDlg[7], acnDlg[8], acnDlg[9], acnDlg[10], acnDlg[11], acnDlg[12])
-   ELSE
+   Else
       xTemplate := acnDlg
-   ENDIF
+   EndIf
 
-   nResult := wvt_CreateDialogModal(xTemplate, FALSE, cbDlgProc, nDlgMode, hWndParent)
+   nResult := wvt_CreateDialogModal(xTemplate, False, cbDlgProc, nDlgMode, hWndParent)
 
    wvg_SetFocus(hWndParent)
 
-   RETURN nResult
+   Return nResult
 
 // wvt_GetOpenFileName(hWnd, @cPath, cTitle, aFilter, nFlags, cInitDir, cDefExt, nIndex)
 //
@@ -478,12 +478,12 @@ FUNCTION wvt_DialogBox(acnDlg, cbDlgProc, hWndParent)
 // cDefName: DEFAULT file name
 //
 // Returns:  If OFN_ALLOWMULTISELECT ?  Array of files selected : FileName.
-FUNCTION wvt_GetOpenFileName(hWnd, cPath, cTitle, acFilter, nFlags, cInitDir, cDefExt, nFilterIndex, cDefName)
+Function wvt_GetOpenFileName(hWnd, cPath, cTitle, acFilter, nFlags, cInitDir, cDefExt, nFilterIndex, cDefName)
 
-   LOCAL cRet
-   LOCAL aTmp
-   LOCAL xRet
-   LOCAL i
+   Local cRet
+   Local aTmp
+   Local xRet
+   Local i
 
    HB_SYMBOL_UNUSED(hWnd)
 
@@ -494,19 +494,19 @@ FUNCTION wvt_GetOpenFileName(hWnd, cPath, cTitle, acFilter, nFlags, cInitDir, cD
 //    --> <cFilePath> | <cPath> + e"\0" + <cFile1> [ + e"\0" + <cFileN> ] | ""
    cRet := win_GetOpenFileName(@nFlags, cTitle, cInitDir, cDefExt, acFilter, @nFilterIndex, /* nBufferSize */, cDefName)
 
-   IF wvg_And(nFlags, OFN_ALLOWMULTISELECT) > 0
+   If wvg_And(nFlags, OFN_ALLOWMULTISELECT) > 0
       xRet := {}
-      IF !Empty(aTmp := hb_ATokens(cRet, Chr(0)))
+      If !Empty(aTmp := hb_ATokens(cRet, Chr(0)))
          cPath := aTmp[1]
-         FOR i := 2 TO Len(aTmp)
+         For i := 2 To Len(aTmp)
             AAdd(xRet, cPath + "\" + aTmp[i])
-         NEXT
-      ENDIF
-   ELSE
+         Next
+      EndIf
+   Else
       xRet := cRet
-   ENDIF
+   EndIf
 
-   RETURN xRet
+   Return xRet
 
 // wvt_GetSaveFileName(hWnd, cDefFile, cTitle, acFilter, nFlags, cInitDir, cDefExt, @nFilterIndex)
 //
@@ -520,13 +520,13 @@ FUNCTION wvt_GetOpenFileName(hWnd, cPath, cTitle, acFilter, nFlags, cInitDir, cD
 // nIndex:   Index position of types
 //
 // Returns:  FileName.
-FUNCTION wvt_GetSaveFileName(hWnd, cDefName, cTitle, acFilter, nFlags, cInitDir, cDefExt, nFilterIndex)
+Function wvt_GetSaveFileName(hWnd, cDefName, cTitle, acFilter, nFlags, cInitDir, cDefExt, nFilterIndex)
 
-   LOCAL cRet
-   LOCAL aTmp
-   LOCAL xRet
-   LOCAL i
-   LOCAL cPath
+   Local cRet
+   Local aTmp
+   Local xRet
+   Local i
+   Local cPath
 
    HB_SYMBOL_UNUSED(hWnd)
 
@@ -536,47 +536,47 @@ FUNCTION wvt_GetSaveFileName(hWnd, cDefName, cTitle, acFilter, nFlags, cInitDir,
 //    --> <cFilePath> | <cPath> + e"\0" + <cFile1> [ + e"\0" + <cFileN> ] | ""
    cRet := win_GetSaveFileName(@nFlags, cTitle, cInitDir, cDefExt, acFilter, @nFilterIndex, /*nBufferSize*/, cDefName)
 
-   IF wvg_And(nFlags, OFN_ALLOWMULTISELECT) > 0
+   If wvg_And(nFlags, OFN_ALLOWMULTISELECT) > 0
       xRet := {}
-      IF !Empty(aTmp := hb_ATokens(cRet, Chr(0)))
+      If !Empty(aTmp := hb_ATokens(cRet, Chr(0)))
          cPath := aTmp[1]
-         FOR i := 2 TO Len(aTmp)
+         For i := 2 To Len(aTmp)
             AAdd(xRet, cPath + "\" + aTmp[i])
-         NEXT
-      ENDIF
-   ELSE
+         Next
+      EndIf
+   Else
       xRet := cRet
-   ENDIF
+   EndIf
 
-   RETURN xRet
+   Return xRet
 
 // C functions to PRG Ports
 
 #include <hbgtinfo.ch>
 #include "hbgtwvg.ch"
 
-FUNCTION wvt_SetTitle(cTitle)
-   RETURN hb_gtInfo(HB_GTI_WINTITLE, cTitle)
+Function wvt_SetTitle(cTitle)
+   Return hb_gtInfo(HB_GTI_WINTITLE, cTitle)
 
-FUNCTION wvt_GetTitle()
-   RETURN hb_gtInfo(HB_GTI_WINTITLE)
+Function wvt_GetTitle()
+   Return hb_gtInfo(HB_GTI_WINTITLE)
 
-FUNCTION wvt_SetIcon(ncIconRes, cIconName)
+Function wvt_SetIcon(ncIconRes, cIconName)
 
-   IF hb_IsNumeric(ncIconRes)
+   If hb_IsNumeric(ncIconRes)
       hb_gtInfo(HB_GTI_ICONRES, ncIconRes)
 
-   ELSEIF hb_IsString(cIconName)
+   ElseIf hb_IsString(cIconName)
       hb_gtInfo(HB_GTI_ICONRES, cIconName)
 
-   ELSEIF hb_IsString(ncIconRes)
+   ElseIf hb_IsString(ncIconRes)
       hb_gtInfo(HB_GTI_ICONFILE, ncIconRes)
 
-   ENDIF
+   EndIf
 
-   RETURN NIL
+   Return Nil
 
-FUNCTION wvt_SetFont(cFontName, nSize, nWidth, nWeight, nQuality)
+Function wvt_SetFont(cFontName, nSize, nWidth, nWeight, nQuality)
 
    __defaultNIL(@cFontName, hb_gtInfo(HB_GTI_FONTNAME))
    __defaultNIL(@nWidth, hb_gtInfo(HB_GTI_FONTWIDTH))
@@ -584,19 +584,19 @@ FUNCTION wvt_SetFont(cFontName, nSize, nWidth, nWeight, nQuality)
    __defaultNIL(@nQuality, hb_gtInfo(HB_GTI_FONTQUALITY))
    __defaultNIL(@nSize, hb_gtInfo(HB_GTI_FONTSIZE))
 
-   RETURN hb_gtInfo(HB_GTI_SETFONT, {cFontName, nSize, nWidth, nWeight, nQuality})
+   Return hb_gtInfo(HB_GTI_SETFONT, {cFontName, nSize, nWidth, nWeight, nQuality})
 
-FUNCTION wvt_SetCodepage(nCodePage)
-   RETURN hb_gtInfo(HB_GTI_CODEPAGE, nCodePage)
+Function wvt_SetCodepage(nCodePage)
+   Return hb_gtInfo(HB_GTI_CODEPAGE, nCodePage)
 
-FUNCTION wvt_GetPalette()
-   RETURN hb_gtInfo(HB_GTI_PALETTE)
+Function wvt_GetPalette()
+   Return hb_gtInfo(HB_GTI_PALETTE)
 
-FUNCTION wvt_SetPalette(aRGB)
-   RETURN hb_gtInfo(HB_GTI_PALETTE, aRGB)
+Function wvt_SetPalette(aRGB)
+   Return hb_gtInfo(HB_GTI_PALETTE, aRGB)
 
-FUNCTION wvt_GetRGBColor(nIndex)
-   RETURN hb_gtInfo(HB_GTI_PALETTE, nIndex)
+Function wvt_GetRGBColor(nIndex)
+   Return hb_gtInfo(HB_GTI_PALETTE, nIndex)
 
 #define BLACK               RGB(0x00, 0x00, 0x00)
 #define BLUE                RGB(0x00, 0x00, 0x85)
@@ -615,139 +615,139 @@ FUNCTION wvt_GetRGBColor(nIndex)
 #define YELLOW              RGB(0xFF, 0xFF, 0x00)
 #define WHITE               RGB(0xFF, 0xFF, 0xFF)
 
-FUNCTION wvt_GetRGBColorByString(cColor, nForeBack)
+Function wvt_GetRGBColorByString(cColor, nForeBack)
 
-   LOCAL s
-   LOCAL n
-   LOCAL lEnh
-   LOCAL nIndex := 0
-   LOCAL a_ := {"N", "B", "G", "BG", "R", "RB", "GR", "W"}
+   Local s
+   Local n
+   Local lEnh
+   Local nIndex := 0
+   Local a_ := {"N", "B", "G", "BG", "R", "RB", "GR", "W"}
 
    nForeBack := IIf(hb_IsNumeric(nForeBack), nForeBack, 0)
 
-   IF hb_IsString(cColor)
-      IF (n := At("/", cColor)) > 0
-         IF nForeBack == 0
+   If hb_IsString(cColor)
+      If (n := At("/", cColor)) > 0
+         If nForeBack == 0
             s := SubStr(cColor, 1, n - 1)
-         ELSE
+         Else
             s := SubStr(cColor, n + 1)
-            IF "," $ s
+            If "," $ s
                s := Substr(s, 1, At(",", s) - 1)
-            ENDIF
-         ENDIF
-      ELSE
+            EndIf
+         EndIf
+      Else
          s := cColor
-      ENDIF
+      EndIf
       s := Upper(s)
-      lEnh := ("*" $ s) .OR. ("+" $ s)
-      IF lEnh
+      lEnh := ("*" $ s) .Or. ("+" $ s)
+      If lEnh
          s := StrTran(s, "*")
          s := StrTran(s, "+")
-      ENDIF
+      EndIf
       nIndex := AScan(a_, {|e|e == s})
-      IF nIndex > 0
-         IF lEnh
+      If nIndex > 0
+         If lEnh
             nIndex += 8
-         ENDIF
+         EndIf
          nIndex--
-      ELSEIF Val(s) > 0 .AND. Val(s) < 16
+      ElseIf Val(s) > 0 .And. Val(s) < 16
          nIndex := Val(s)
-      ENDIF
-   ENDIF
+      EndIf
+   EndIf
 
-   RETURN hb_gtInfo(HB_GTI_PALETTE, nIndex)
+   Return hb_gtInfo(HB_GTI_PALETTE, nIndex)
 
-FUNCTION wvt_SetAltF4Close(lSetClose)
-   RETURN hb_gtInfo(HB_GTI_CLOSABLE, lSetClose)
+Function wvt_SetAltF4Close(lSetClose)
+   Return hb_gtInfo(HB_GTI_CLOSABLE, lSetClose)
 
-FUNCTION wvt_GetScreenWidth()
-   RETURN hb_gtInfo(HB_GTI_DESKTOPWIDTH)
+Function wvt_GetScreenWidth()
+   Return hb_gtInfo(HB_GTI_DESKTOPWIDTH)
 
-FUNCTION wvt_GetScreenHeight()
-   RETURN hb_gtInfo(HB_GTI_DESKTOPHEIGHT)
+Function wvt_GetScreenHeight()
+   Return hb_gtInfo(HB_GTI_DESKTOPHEIGHT)
 
-FUNCTION wvt_GetWindowHandle()
-   RETURN hb_gtInfo(HB_GTI_SPEC, HB_GTS_WINDOWHANDLE)
+Function wvt_GetWindowHandle()
+   Return hb_gtInfo(HB_GTI_SPEC, HB_GTS_WINDOWHANDLE)
 
-FUNCTION wvt_CenterWindow(lCenter, lRePaint)
+Function wvt_CenterWindow(lCenter, lRePaint)
 
-   __defaultNIL(@lCenter, TRUE)
-   __defaultNIL(@lRePaint, FALSE)
+   __defaultNIL(@lCenter, True)
+   __defaultNIL(@lRePaint, False)
 
-   RETURN hb_gtInfo(HB_GTI_SPEC, HB_GTS_CENTERWINDOW, {lCenter, lRePaint})
+   Return hb_gtInfo(HB_GTI_SPEC, HB_GTS_CENTERWINDOW, {lCenter, lRePaint})
 
-FUNCTION wvt_WindowCentre(lCenter, lRePaint)
+Function wvt_WindowCentre(lCenter, lRePaint)
 
-   __defaultNIL(@lCenter, TRUE)
-   __defaultNIL(@lRePaint, FALSE)
+   __defaultNIL(@lCenter, True)
+   __defaultNIL(@lRePaint, False)
 
-   RETURN hb_gtInfo(HB_GTI_SPEC, HB_GTS_CENTERWINDOW, {lCenter, lRePaint})
+   Return hb_gtInfo(HB_GTI_SPEC, HB_GTS_CENTERWINDOW, {lCenter, lRePaint})
 
-FUNCTION wvt_ProcessMessages()
+Function wvt_ProcessMessages()
 
    hb_gtInfo(HB_GTI_SPEC, HB_GTS_PROCESSMESSAGES)
 
-   RETURN TRUE
+   Return True
 
-PROCEDURE wvt_Keyboard(nKey)
+Procedure wvt_Keyboard(nKey)
 
    hb_gtInfo(HB_GTI_SPEC, HB_GTS_KEYBOARD, nKey)
 
-   RETURN
+   Return
 
-FUNCTION wvt_GetClipboard()
-   RETURN hb_gtInfo(HB_GTI_CLIPBOARDDATA)
+Function wvt_GetClipboard()
+   Return hb_gtInfo(HB_GTI_CLIPBOARDDATA)
 
-FUNCTION wvt_SetClipboard(cText)
-   RETURN hb_gtInfo(HB_GTI_CLIPBOARDDATA, cText)
+Function wvt_SetClipboard(cText)
+   Return hb_gtInfo(HB_GTI_CLIPBOARDDATA, cText)
 
-PROCEDURE wvt_PasteFromClipboard()
+Procedure wvt_PasteFromClipboard()
 
-   LOCAL cText
-   LOCAL nLen
-   LOCAL i
+   Local cText
+   Local nLen
+   Local i
 
    cText := hb_gtInfo(HB_GTI_CLIPBOARDDATA)
-   IF (nLen := Len(cText)) > 0
-      FOR i := 1 TO nLen
+   If (nLen := Len(cText)) > 0
+      For i := 1 To nLen
          wvt_Keyboard(Asc(SubStr(cText, i, 1)))
-      NEXT
-   ENDIF
+      Next
+   EndIf
 
-   RETURN
+   Return
 
-FUNCTION wvt_ResetWindow()
-   RETURN hb_gtInfo(HB_GTI_SPEC, HB_GTS_RESETWINDOW)
+Function wvt_ResetWindow()
+   Return hb_gtInfo(HB_GTI_SPEC, HB_GTS_RESETWINDOW)
 
-FUNCTION wvt_SetTimer(nTimerID, nMiliSeconds)
-   RETURN hb_gtInfo(HB_GTI_SPEC, HB_GTS_SETTIMER, {nTimerID, nMiliSeconds})
+Function wvt_SetTimer(nTimerID, nMiliSeconds)
+   Return hb_gtInfo(HB_GTI_SPEC, HB_GTS_SETTIMER, {nTimerID, nMiliSeconds})
 
-FUNCTION wvt_KillTimer(nTimerID)
-   RETURN hb_gtInfo(HB_GTI_SPEC, HB_GTS_KILLTIMER, nTimerID)
+Function wvt_KillTimer(nTimerID)
+   Return hb_gtInfo(HB_GTI_SPEC, HB_GTS_KILLTIMER, nTimerID)
 
-FUNCTION wvt_SetOnTop()
-   RETURN hb_gtInfo(HB_GTI_SPEC, HB_GTS_WNDSTATE, HB_GTS_WS_SETONTOP)
+Function wvt_SetOnTop()
+   Return hb_gtInfo(HB_GTI_SPEC, HB_GTS_WNDSTATE, HB_GTS_WS_SETONTOP)
 
-FUNCTION wvt_SetAsNormal()
-   RETURN hb_gtInfo(HB_GTI_SPEC, HB_GTS_WNDSTATE, HB_GTS_WS_SETASNORMAL)
+Function wvt_SetAsNormal()
+   Return hb_gtInfo(HB_GTI_SPEC, HB_GTS_WNDSTATE, HB_GTS_WS_SETASNORMAL)
 
-FUNCTION wvt_Minimize()
-   RETURN hb_gtInfo(HB_GTI_SPEC, HB_GTS_WNDSTATE, HB_GTS_WS_MINIMIZED)
+Function wvt_Minimize()
+   Return hb_gtInfo(HB_GTI_SPEC, HB_GTS_WNDSTATE, HB_GTS_WS_MINIMIZED)
 
-FUNCTION wvt_Maximize()
-   RETURN hb_gtInfo(HB_GTI_SPEC, HB_GTS_WNDSTATE, HB_GTS_WS_MAXIMIZED)
+Function wvt_Maximize()
+   Return hb_gtInfo(HB_GTI_SPEC, HB_GTS_WNDSTATE, HB_GTS_WS_MAXIMIZED)
 
-FUNCTION wvt_Hide()
-   RETURN hb_gtInfo(HB_GTI_SPEC, HB_GTS_WNDSTATE, HB_GTS_WS_HIDDEN)
+Function wvt_Hide()
+   Return hb_gtInfo(HB_GTI_SPEC, HB_GTS_WNDSTATE, HB_GTS_WS_HIDDEN)
 
-FUNCTION wvt_Show()
-   RETURN hb_gtInfo(HB_GTI_SPEC, HB_GTS_WNDSTATE, HB_GTS_WS_NORMAL)
+Function wvt_Show()
+   Return hb_gtInfo(HB_GTI_SPEC, HB_GTS_WNDSTATE, HB_GTS_WS_NORMAL)
 
-FUNCTION wvt_SetWindowPos(nX, nY)
-   RETURN hb_gtInfo(HB_GTI_SPEC, HB_GTS_SETPOSITION, {nX, nY})
+Function wvt_SetWindowPos(nX, nY)
+   Return hb_gtInfo(HB_GTI_SPEC, HB_GTS_SETPOSITION, {nX, nY})
 
-FUNCTION wvt_ShowWindow(nState)
-   RETURN hb_gtInfo(HB_GTI_SPEC, HB_GTS_SHOWWINDOW, nState)
+Function wvt_ShowWindow(nState)
+   Return hb_gtInfo(HB_GTI_SPEC, HB_GTS_SHOWWINDOW, nState)
 
-FUNCTION wvt_Update()
-   RETURN hb_gtInfo(HB_GTI_SPEC, HB_GTS_UPDATEWINDOW)
+Function wvt_Update()
+   Return hb_gtInfo(HB_GTI_SPEC, HB_GTS_UPDATEWINDOW)

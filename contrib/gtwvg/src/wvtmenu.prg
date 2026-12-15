@@ -106,150 +106,150 @@ METHOD wvtMenu:Create(cCaption)
 
    ::aItems := {}
 
-   IF Empty(::hMenu := wvt_CreateMenu())
+   If Empty(::hMenu := wvt_CreateMenu())
 #if 0
       Throw(ErrorNew("wvtMenu", 1000, "wvtMenu:Init()", "Create Menu Error", {cCaption, cCaption}))
 #endif
-   ENDIF
-   ::Caption := IIf(cCaption == NIL, "", cCaption)
+   EndIf
+   ::Caption := IIf(cCaption == Nil, "", cCaption)
 
-   RETURN Self
+   Return Self
 
 METHOD wvtMenu:Destroy()
 
-   IF !Empty(::hMenu)
+   If !Empty(::hMenu)
       ::DelAllItems()
 
-      IF !wvt_DestroyMenu(::hMenu)
+      If !wvt_DestroyMenu(::hMenu)
 #if 0
          Throw(ErrorNew("wvtMenu", 1000, "wvtMenu:Destroy()", "Destroy menu FAILED", {}))
 #endif
-      ENDIF
+      EndIf
       ::hMenu := 0
-   ENDIF
+   EndIf
 
-   RETURN TRUE
+   Return True
 
 METHOD wvtMenu:AddItem(cCaption, bAction)
 
-   LOCAL lResult := FALSE
-   LOCAL aItem
+   Local lResult := False
+   Local aItem
 
-   IF !Empty(::hMenu) .AND. (!Empty(cCaption) .OR. !Empty(bAction))
-      IF hb_IsObject(bAction)
+   If !Empty(::hMenu) .And. (!Empty(cCaption) .Or. !Empty(bAction))
+      If hb_IsObject(bAction)
          cCaption := IIf(!Empty(cCaption), cCaption, bAction:Caption)
          aItem := {MF_POPUP, bAction:hMenu, cCaption, bAction}   // bAction is a wvtMenu object reference
-      ELSEIF hb_IsBlock(bAction)
+      ElseIf hb_IsBlock(bAction)
          aItem := {MF_STRING, ::MenuItemId++, cCaption, bAction} // bAction is a code block to execute
-      ELSEIF Left(cCaption, 1) == "-"
-         aItem := {MF_SEPARATOR, 0, 0, NIL}
-      ELSE
+      ElseIf Left(cCaption, 1) == "-"
+         aItem := {MF_SEPARATOR, 0, 0, Nil}
+      Else
 #if 0
          Throw(ErrorNew("wvtMenu", 3101, "wvtMenu:AddItem()", "Argument Error", {cCaption, bAction}))
 #endif
-      ENDIF
+      EndIf
 
-      IF !wvt_AppendMenu(::hMenu, aItem[WVT_MENU_TYPE], aItem[WVT_MENU_IDENTIFIER], aItem[WVT_MENU_CAPTION])
+      If !wvt_AppendMenu(::hMenu, aItem[WVT_MENU_TYPE], aItem[WVT_MENU_IDENTIFIER], aItem[WVT_MENU_CAPTION])
 #if 0
          Throw(ErrorNew("wvtMenu", 1000, "wvtMenu:AddItem()", "Add menu item", {cCaption, bAction}))
 #endif
-      ENDIF
+      EndIf
 
       AAdd(::aItems, aItem)
 
-      lResult := TRUE
-   ENDIF
+      lResult := True
+   EndIf
 
-   RETURN lResult
+   Return lResult
 
 METHOD wvtMenu:DelAllItems()
 
-   LOCAL lResult := TRUE
-   LOCAL nItems
+   Local lResult := True
+   Local nItems
 
    nItems := ::NumItems()
-   DO WHILE nItems > 0 .AND. lResult
+   Do While nItems > 0 .And. lResult
       lResult := ::DelItem(nItems)
       nItems--
-   ENDDO
+   EndDo
 
-   RETURN lResult
+   Return lResult
 
 METHOD wvtMenu:DelItem(nItemNum)
 
-   LOCAL lResult := FALSE
+   Local lResult := False
 
-   IF nItemNum > 0 .AND. nItemNum <= ::NumItems()
-      IF ::aItems[nItemNum][WVT_MENU_TYPE] == MF_POPUP
+   If nItemNum > 0 .And. nItemNum <= ::NumItems()
+      If ::aItems[nItemNum][WVT_MENU_TYPE] == MF_POPUP
          ::aItems[nItemNum][WVT_MENU_MENUOBJ]:Destroy()
-      ENDIF
+      EndIf
 
-      IF (lResult := wvt_DeleteMenu(::hMenu, nItemNum - 1, MF_BYPOSITION)) // Remember ZERO base
-         hb_ADel(::aItems, nItemNum, TRUE)
-      ELSE
+      If (lResult := wvt_DeleteMenu(::hMenu, nItemNum - 1, MF_BYPOSITION)) // Remember ZERO base
+         hb_ADel(::aItems, nItemNum, True)
+      Else
 #if 0
          Throw(ErrorNew("wvtMenu", 1000, "wvtMenu:DelItem()", "Delete menu item FAILED", {nItemNum}))
 #endif
-      ENDIF
-   ENDIF
+      EndIf
+   EndIf
 
-   RETURN lResult
+   Return lResult
 
 METHOD wvtMenu:EnableItem(nItemNum)
 
-   LOCAL nPrevious := -1
+   Local nPrevious := -1
 
-   IF !Empty(::hMenu) .AND. !Empty(nItemNum)
+   If !Empty(::hMenu) .And. !Empty(nItemNum)
       nPrevious := wvt_EnableMenuItem(::hMenu, nItemNum - 1, MF_BYPOSITION + MF_ENABLED)
-   ENDIF
+   EndIf
 
-   RETURN nPrevious
+   Return nPrevious
 
 METHOD wvtMenu:DisableItem(nItemNum)
 
-   LOCAL nPrevious := -1
+   Local nPrevious := -1
 
-   IF !Empty(::hMenu) .AND. !Empty(nItemNum)
+   If !Empty(::hMenu) .And. !Empty(nItemNum)
       nPrevious := wvt_EnableMenuItem(::hMenu, nItemNum - 1, MF_BYPOSITION + MF_GRAYED)
-   ENDIF
+   EndIf
 
-   RETURN nPrevious
+   Return nPrevious
 
 METHOD wvtMenu:NumItems()
-   RETURN Len(::aItems)
+   Return Len(::aItems)
 
 METHOD wvtMenu:GetItem(nItemNum)
 
-   LOCAL nItems := ::NumItems()
-   LOCAL aResult := NIL
+   Local nItems := ::NumItems()
+   Local aResult := Nil
 
-   IF nItemNum > 0 .AND. nItemNum <= nItems
+   If nItemNum > 0 .And. nItemNum <= nItems
       aResult := ::aItems[nItemNum]
-   ENDIF
+   EndIf
 
-   RETURN aResult
+   Return aResult
 
 METHOD wvtMenu:FindMenuItemById(nId)
 
-   LOCAL x
-   LOCAL aResult := {}
+   Local x
+   Local aResult := {}
 
-   IF !Empty(nId)
+   If !Empty(nId)
       x := ::NumItems()
-      DO WHILE x > 0 .AND. Empty(aResult)
-         IF ::aItems[x][WVT_MENU_TYPE] == MF_POPUP
+      Do While x > 0 .And. Empty(aResult)
+         If ::aItems[x][WVT_MENU_TYPE] == MF_POPUP
             aResult := ::aItems[x][WVT_MENU_MENUOBJ]:FindMenuItemById(nId)
-         ELSEIF ::aItems[x][WVT_MENU_IDENTIFIER] == nId
+         ElseIf ::aItems[x][WVT_MENU_IDENTIFIER] == nId
             aResult := ::aItems[x]
-         ENDIF
+         EndIf
          x--
-      ENDDO
-   ENDIF
+      EndDo
+   EndIf
 
-   RETURN aResult
+   Return aResult
 
 METHOD PROCEDURE wvtMenu:DrawMenuBar()
 
    wvt_DrawMenuBar()
 
-   RETURN
+   Return

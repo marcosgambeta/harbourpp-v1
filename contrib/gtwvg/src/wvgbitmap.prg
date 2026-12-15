@@ -67,7 +67,7 @@ CREATE CLASS WvgBitmap
 
    VAR hBitmap
    VAR hDCcompat
-   VAR lDCToDestroy INIT FALSE
+   VAR lDCToDestroy INIT False
 
    METHOD new()
    METHOD create(oPScompat)
@@ -89,26 +89,26 @@ CREATE CLASS WvgBitmap
 ENDCLASS
 
 METHOD WvgBitmap:new()
-   RETURN Self
+   Return Self
 
 METHOD WvgBitmap:create(oPScompat)
 
-   IF oPScompat == NIL
+   If oPScompat == Nil
       ::hDCComp := wvg_GetDC()
-      ::lDCToDestroy := TRUE
-   ELSE
+      ::lDCToDestroy := True
+   Else
       ::hDCComp := oPScompat:hDC
-   ENDIF
+   EndIf
 
-   RETURN Self
+   Return Self
 
 METHOD WvgBitmap:destroy()
 
-   IF ::hBitmap != NIL
+   If ::hBitmap != Nil
       wvg_DeleteObject(::hBitmap)
-   ENDIF
-   IF ::lDCtoDestroy
+   EndIf
+   If ::lDCtoDestroy
       wvg_ReleaseDC(::hDCcompat)
-   ENDIF
+   EndIf
 
-   RETURN Self
+   Return Self

@@ -59,8 +59,8 @@
 CREATE CLASS WvgDrawingArea INHERIT WvgWindow
 
    VAR caption INIT ""
-   VAR clipParent INIT TRUE
-   VAR clipSiblings INIT TRUE
+   VAR clipParent INIT True
+   VAR clipSiblings INIT True
 
    METHOD new(oParent, oOwner, aPos, aSize, aPresParams, lVisible)
    METHOD create(oParent, oOwner, aPos, aSize, aPresParams, lVisible)
@@ -77,15 +77,15 @@ METHOD WvgDrawingArea:new(oParent, oOwner, aPos, aSize, aPresParams, lVisible)
    ::exStyle := 0
    ::className := "DrawingArea"
    ::objType := objTypeDA
-   ::visible := TRUE
+   ::visible := True
 
-   RETURN Self
+   Return Self
 
 METHOD WvgDrawingArea:create(oParent, oOwner, aPos, aSize, aPresParams, lVisible)
 
    HB_SYMBOL_UNUSED(lVisible)
 
-   ::wvgWindow:create(oParent, oOwner, aPos, aSize, aPresParams, TRUE)
+   ::wvgWindow:create(oParent, oOwner, aPos, aSize, aPresParams, True)
 
    ::oParent:addChild(Self)
 
@@ -96,34 +96,34 @@ METHOD WvgDrawingArea:create(oParent, oOwner, aPos, aSize, aPresParams, lVisible
    ::SetWindowProcCallback()
    ::show()
 
-   RETURN Self
+   Return Self
 
 METHOD WvgDrawingArea:handleEvent(nMessage, aNM)
 
-   DO CASE
-   CASE nMessage == HB_GTE_RESIZED
-      IF hb_IsBlock(::sl_resize)
+   Do Case
+   Case nMessage == HB_GTE_RESIZED
+      If hb_IsBlock(::sl_resize)
          Eval(::sl_resize, , , Self)
-      ENDIF
+      EndIf
       AEval(::aChildren, {|o|o:handleEvent(HB_GTE_RESIZED, {0, 0, 0, 0, 0})})
-      RETURN EVENT_HANDELLED
+      Return EVENT_HANDELLED
 
-   CASE nMessage == HB_GTE_CTLCOLOR
-      IF hb_IsNumeric(::clr_FG)
+   Case nMessage == HB_GTE_CTLCOLOR
+      If hb_IsNumeric(::clr_FG)
          wvg_SetTextColor(aNM[1], ::clr_FG)
-      ENDIF
-      IF hb_IsNumeric(::hBrushBG)
+      EndIf
+      If hb_IsNumeric(::hBrushBG)
          wvg_SetBkMode(aNM[1], 1)
          wvg_FillRect(aNM[1], {0, 0, ::currentSize()[1], ::currentSize()[2]}, ::hBrushBG)
-         RETURN EVENT_HANDELLED
-      ENDIF
+         Return EVENT_HANDELLED
+      EndIf
 
-   ENDCASE
+   EndCase
 
-   RETURN EVENT_UNHANDELLED
+   Return EVENT_UNHANDELLED
 
 METHOD PROCEDURE WvgDrawingArea:destroy()
 
    ::wvgWindow:destroy()
 
-   RETURN
+   Return

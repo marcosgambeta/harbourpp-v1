@@ -125,7 +125,7 @@ METHOD WvgHTMLViewer:new(oParent, oOwner, aPos, aSize, aPresParams, lVisible)
 
    ::WvgActiveXControl:new(oParent, oOwner, aPos, aSize, aPresParams, lVisible)
 
-   RETURN Self
+   Return Self
 
 METHOD WvgHTMLViewer:create(oParent, oOwner, aPos, aSize, aPresParams, lVisible)
 
@@ -145,7 +145,7 @@ METHOD WvgHTMLViewer:create(oParent, oOwner, aPos, aSize, aPresParams, lVisible)
 
    ::WvgActiveXControl:create(oParent, oOwner, aPos, aSize, aPresParams, lVisible)
 
-   RETURN Self
+   Return Self
 
 METHOD WvgHTMLViewer:xBeforeNavigate(cURL, Flags, TFName, PData, Headers)
 
@@ -154,56 +154,56 @@ METHOD WvgHTMLViewer:xBeforeNavigate(cURL, Flags, TFName, PData, Headers)
    HB_SYMBOL_UNUSED(PData)
    HB_SYMBOL_UNUSED(Headers)
 
-   IF PCount() >= 1 .AND. hb_IsBlock(::sl_beforeNavigate)
+   If PCount() >= 1 .And. hb_IsBlock(::sl_beforeNavigate)
       Eval(::sl_beforeNavigate, cURL, , Self)
-      RETURN NIL
-   ENDIF
+      Return Nil
+   EndIf
 
-   RETURN Self
+   Return Self
 
 METHOD WvgHTMLViewer:xStatusTextChange(cText)
 
-   IF hb_IsBlock(::sl_statusTextChange)
+   If hb_IsBlock(::sl_statusTextChange)
       Eval(::sl_statusTextChange, cText, , Self)
-   ENDIF
+   EndIf
 
-   RETURN Self
+   Return Self
 
 METHOD WvgHTMLViewer:xNavigateComplete(cURL)
 
-   IF hb_IsBlock(::sl_navigateComplete)
+   If hb_IsBlock(::sl_navigateComplete)
       Eval(::sl_navigateComplete, cURL, , Self)
-   ENDIF
+   EndIf
 
-   RETURN Self
+   Return Self
 
 METHOD WvgHTMLViewer:xProgressChange(nProgress, nProgMax)
 
-   IF hb_IsBlock(::sl_progressChange)
+   If hb_IsBlock(::sl_progressChange)
       Eval(::sl_progressChange, nProgress, nProgMax, Self)
-   ENDIF
+   EndIf
 
-   RETURN Self
+   Return Self
 
 METHOD WvgHTMLViewer:xTitleChange(cTitle)
 
-   IF hb_IsBlock(::sl_titleChange)
+   If hb_IsBlock(::sl_titleChange)
       Eval(::sl_titleChange, cTitle, , Self)
-   ENDIF
+   EndIf
 
-   RETURN Self
+   Return Self
 
 METHOD WvgHTMLViewer:xDocumentComplete(cURI)
 
-   IF hb_IsBlock(::sl_documentComplete)
+   If hb_IsBlock(::sl_documentComplete)
       Eval(::sl_documentComplete, cURI, , Self)
-   ENDIF
+   EndIf
 
-   RETURN Self
+   Return Self
 
 METHOD WvgHTMLViewer:setHTML(cHTML)
 
    ::document:innerHTML := cHTML
    ::refresh()
 
-   RETURN Self
+   Return Self

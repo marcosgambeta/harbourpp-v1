@@ -65,16 +65,16 @@ CREATE CLASS WvgActiveXControl INHERIT WvgWindow
 
    VAR oOLE
    VAR CLSID INIT ""
-   VAR server INIT NIL
-   VAR license INIT NIL
+   VAR server INIT Nil
+   VAR license INIT Nil
    VAR controlFlags INIT 0
-   VAR default INIT FALSE
-   VAR cancel INIT FALSE
+   VAR default INIT False
+   VAR cancel INIT False
 
    VAR interface
    VAR interfaceName
 
-   VAR lSubStdEvents INIT FALSE
+   VAR lSubStdEvents INIT False
 
    VAR hEvents INIT {=>}
    VAR hContainer
@@ -114,12 +114,12 @@ METHOD WvgActiveXControl:new(oParent, oOwner, aPos, aSize, aPresParams, lVisible
    ::objType := objTypeActiveX
    ::className := "WIN_OLEAUTO"
 
-   RETURN Self
+   Return Self
 
 METHOD WvgActiveXControl:Create(oParent, oOwner, aPos, aSize, aPresParams, lVisible, cCLSID, cLicense)
 
-   LOCAL hObj
-   LOCAL hWnd
+   Local hObj
+   Local hWnd
 
    ::WvgWindow:create(@oParent, @oOwner, aPos, aSize, aPresParams, lVisible)
 
@@ -130,93 +130,93 @@ METHOD WvgActiveXControl:Create(oParent, oOwner, aPos, aSize, aPresParams, lVisi
    ::license := cLicense
    ::hContainer := IIf(hb_IsObject(::oParent), ::oParent:getHWND(), ::oParent)
 
-   IF !hb_IsNumeric(::hContainer) .OR. !hb_IsString(::CLSID)
-      RETURN NIL
-   ENDIF
+   If !hb_IsNumeric(::hContainer) .Or. !hb_IsString(::CLSID)
+      Return Nil
+   EndIf
 
-   ::hWnd := NIL
+   ::hWnd := Nil
    ::nID := IIf(hb_IsObject(::oParent), ::oParent:GetControlId(), ::getControlID())
    ::oOLE := win_oleAuto()
 
    win_axInit()
 
-   hWnd := wapi_CreateWindowEx(::exStyle, "AtlAxWin", ::CLSID, ::style, ::aPos[1], ::aPos[2], ::aSize[1], ::aSize[2], win_N2P(::hContainer), 0, NIL, NIL)
-   IF Empty(hWnd)
-      RETURN NIL
-   ENDIF
+   hWnd := wapi_CreateWindowEx(::exStyle, "AtlAxWin", ::CLSID, ::style, ::aPos[1], ::aPos[2], ::aSize[1], ::aSize[2], win_N2P(::hContainer), 0, Nil, Nil)
+   If Empty(hWnd)
+      Return Nil
+   EndIf
    ::hWnd := win_P2N(hWnd)
    ::pWnd := hWnd
 
    hObj := __axGetControl(::pWnd)
-   IF Empty(hObj)
-      RETURN NIL
-   ENDIF
+   If Empty(hObj)
+      Return Nil
+   EndIf
    ::oOLE:__hObj := hObj
    __axDoVerb(::pWnd, -4)
 
-   IF !Empty(::hEvents)
+   If !Empty(::hEvents)
       ::oOle:__hSink := __axRegisterHandler(::oOle:__hObj, {|nEvent, ...|::execEvent(nEvent, ...)})
-   ENDIF
+   EndIf
 
 #if 0
    ::SetWindowProcCallback()  // Is this needed to catch windowing events ? - NO
 #endif
 
-   IF hb_IsObject(::oParent)
+   If hb_IsObject(::oParent)
       ::oParent:addChild(Self)
-   ENDIF
+   EndIf
 
    ::setPosAndSize()
-   IF ::visible
+   If ::visible
       ::show()
-   ELSE
+   Else
       ::hide()
-   ENDIF
-   IF ::isParentCrt()
+   EndIf
+   If ::isParentCrt()
       ::oParent:setFocus()
-   ENDIF
+   EndIf
 
-   RETURN Self
+   Return Self
 
 METHOD PROCEDURE WvgActiveXControl:execEvent(nEvent, ...)
 
 #if 0
-   LOCAL cEvents := hb_ValToStr(nEvent) + ", "
-   LOCAL aEvents := {...}
+   Local cEvents := hb_ValToStr(nEvent) + ", "
+   Local aEvents := {...}
 
    AEval(aEvents, {|xEvent|cEvents += hb_ValToStr(xEvent) + ", "})
    hb_traceLog(cEvents)
 #endif
 
-   IF hb_HHasKey(::hEvents, nEvent)
+   If hb_HHasKey(::hEvents, nEvent)
       Eval(::hEvents[nEvent], ...)
-   ENDIF
+   EndIf
 
-   RETURN
+   Return
 
 METHOD WvgActiveXControl:handleEvent(nEvent, aNM)
 
-   LOCAL nHandled := 0
+   Local nHandled := 0
 
    HB_SYMBOL_UNUSED(aNM)
 
-   SWITCH nEvent
+   Switch nEvent
 
-   CASE HB_GTE_RESIZED
-      IF ::isParentCrt()
+   Case HB_GTE_RESIZED
+      If ::isParentCrt()
          ::rePosition()
-      ENDIF
-      IF hb_IsBlock(::sl_resize)
+      EndIf
+      If hb_IsBlock(::sl_resize)
          Eval(::sl_resize, , , Self)
-      ENDIF
-      EXIT
+      EndIf
+      Exit
 
-   CASE HB_GTE_ANY
-      EXIT
+   Case HB_GTE_ANY
+      Exit
 
-   ENDSWITCH
+   EndSwitch
 
-   RETURN nHandled
+   Return nHandled
 
 METHOD WvgActiveXControl:OnError()
 
@@ -224,61 +224,61 @@ METHOD WvgActiveXControl:OnError()
    hb_traceLog("HI: " + hb_ValToStr(__GetMessage()) + " : " + Str(Len(hb_AParams())))
 #endif
 
-   RETURN hb_ExecFromArray(::oOLE, __GetMessage(), hb_AParams())
+   Return hb_ExecFromArray(::oOLE, __GetMessage(), hb_AParams())
 
 METHOD PROCEDURE WvgActiveXControl:Destroy()
 
-   IF !Empty(::oOLE)
-      IF !Empty(::oOLE:__hObj)
-         IF wapi_IsWindow(::pWnd)
+   If !Empty(::oOLE)
+      If !Empty(::oOLE:__hObj)
+         If wapi_IsWindow(::pWnd)
             wapi_DestroyWindow(::pWnd)
-         ENDIF
-         ::oOle := NIL
-         ::hWnd := NIL
-      ENDIF
-   ENDIF
-   RETURN
+         EndIf
+         ::oOle := Nil
+         ::hWnd := Nil
+      EndIf
+   EndIf
+   Return
 
 METHOD WvgActiveXControl:mapEvent(nEvent, bBlock)
 
-   IF hb_IsNumeric(nEvent) .AND. hb_IsBlock(bBlock)
+   If hb_IsNumeric(nEvent) .And. hb_IsBlock(bBlock)
       ::hEvents[nEvent] := bBlock
-   ENDIF
+   EndIf
 
-   RETURN Self
+   Return Self
 
 METHOD WvgActiveXControl:inheritPresParams()
-   RETURN TRUE
+   Return True
 
 METHOD WvgActiveXControl:presParamsChanged()
-   RETURN Self
+   Return Self
 
 METHOD WvgActiveXControl:setInputFocus()
-   RETURN Self
+   Return Self
 
 METHOD WvgActiveXControl:subscribeStdEvents()
-   RETURN NIL
+   Return Nil
 
 METHOD WvgActiveXControl:unsubscribeStdEvents()
-   RETURN Self
+   Return Self
 
 METHOD WvgActiveXControl:keyDown()
-   RETURN Self
+   Return Self
 
 METHOD WvgActiveXControl:click()
-   RETURN Self
+   Return Self
 
 METHOD WvgActiveXControl:dblClick()
-   RETURN Self
+   Return Self
 
 METHOD WvgActiveXControl:mouseDown()
-   RETURN Self
+   Return Self
 
 METHOD WvgActiveXControl:mouseUp()
-   RETURN Self
+   Return Self
 
 METHOD WvgActiveXControl:mouseMove()
-   RETURN Self
+   Return Self
 
 METHOD WvgActiveXControl:activate()
-   RETURN Self
+   Return Self

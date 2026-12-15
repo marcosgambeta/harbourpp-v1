@@ -80,7 +80,7 @@ METHOD WvgMenu:new(oParent, aPresParams, lVisible)
    ::aPresParams := aPresParams
    ::visible := lVisible
 
-   RETURN Self
+   Return Self
 
 METHOD WvgMenu:create(oParent, aPresParams, lVisible)
 
@@ -96,18 +96,18 @@ METHOD WvgMenu:create(oParent, aPresParams, lVisible)
 
    ::hMenu := wvg_CreatePopupMenu()
 
-   RETURN Self
+   Return Self
 
 METHOD WvgMenu:getTitle()
-   RETURN ::title
+   Return ::title
 
 METHOD WvgMenu:setTitle(cTitle)
-   RETURN ::title := cTitle
+   Return ::title := cTitle
 
 METHOD WvgMenu:Popup(oXbp, aPos, nDefaultItem, nControl)
 
-   LOCAL nCmd
-   LOCAL aMenuItem
+   Local nCmd
+   Local aMenuItem
 
    HB_SYMBOL_UNUSED(nDefaultItem)
    HB_SYMBOL_UNUSED(nControl)
@@ -115,8 +115,8 @@ METHOD WvgMenu:Popup(oXbp, aPos, nDefaultItem, nControl)
    nCmd := wvg_TrackPopupMenu(::hMenu, TPM_LEFTALIGN + TPM_TOPALIGN + TPM_RETURNCMD, aPos[1], aPos[2], oXbp:hWnd)
 
    aMenuItem := ::findMenuItemById(nCmd)
-   IF hb_IsArray(aMenuItem) .AND. hb_IsBlock(aMenuItem[2])
+   If hb_IsArray(aMenuItem) .And. hb_IsBlock(aMenuItem[2])
       Eval(aMenuItem[2], aMenuItem[1], , aMenuItem[4])
-   ENDIF
+   EndIf
 
-   RETURN 0
+   Return 0

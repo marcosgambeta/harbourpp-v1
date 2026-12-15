@@ -58,10 +58,10 @@
 
 CREATE CLASS WvgCheckBox INHERIT WvgWindow, WvgDataRef
 
-   VAR autosize INIT FALSE
+   VAR autosize INIT False
    VAR caption INIT ""
-   VAR pointerFocus INIT TRUE
-   VAR selection INIT FALSE
+   VAR pointerFocus INIT True
+   VAR selection INIT False
 
    METHOD new(oParent, oOwner, aPos, aSize, aPresParams, lVisible)
    METHOD create(oParent, oOwner, aPos, aSize, aPresParams, lVisible)
@@ -89,7 +89,7 @@ METHOD WvgCheckBox:new(oParent, oOwner, aPos, aSize, aPresParams, lVisible)
    ::className := "BUTTON"
    ::objType := objTypeCheckBox
 
-   RETURN Self
+   Return Self
 
 METHOD WvgCheckBox:create(oParent, oOwner, aPos, aSize, aPresParams, lVisible)
 
@@ -103,92 +103,92 @@ METHOD WvgCheckBox:create(oParent, oOwner, aPos, aSize, aPresParams, lVisible)
    ::SetWindowProcCallback() // Left to the parent for event processing
 #endif
 
-   IF ::visible
+   If ::visible
       ::show()
-   ENDIF
+   EndIf
    ::setPosAndSize()
 
    ::setCaption(::caption)
-   IF ::selection
+   If ::selection
       ::sendMessage(BM_SETCHECK, BST_CHECKED, 0)
-   ENDIF
+   EndIf
    ::editBuffer := (wvg_Button_GetCheck(::hWnd) == BST_CHECKED)
 
-   RETURN Self
+   Return Self
 
 METHOD WvgCheckBox:handleEvent(nMessage, aNM)
 
-   SWITCH nMessage
+   Switch nMessage
 
-   CASE HB_GTE_RESIZED
-      IF ::isParentCrt()
+   Case HB_GTE_RESIZED
+      If ::isParentCrt()
          ::rePosition()
-      ENDIF
+      EndIf
       ::sendMessage(WM_SIZE, 0, 0)
-      EXIT
+      Exit
 
-   CASE HB_GTE_COMMAND
-      IF aNM[NMH_code] == BN_CLICKED
+   Case HB_GTE_COMMAND
+      If aNM[NMH_code] == BN_CLICKED
          ::editBuffer := (wvg_Button_GetCheck(::hWnd) == BST_CHECKED)
-         IF hb_IsBlock(::sl_lbClick)
-            IF ::isParentCrt()
+         If hb_IsBlock(::sl_lbClick)
+            If ::isParentCrt()
                ::oParent:setFocus()
-            ENDIF
+            EndIf
             Eval(::sl_lbClick, ::editBuffer, , Self)
-            IF ::pointerFocus
+            If ::pointerFocus
                ::setFocus()
-            ENDIF
-         ENDIF
-      ENDIF
-      EXIT
+            EndIf
+         EndIf
+      EndIf
+      Exit
 
-   CASE HB_GTE_CTLCOLOR
-      IF hb_IsNumeric(::clr_FG)
+   Case HB_GTE_CTLCOLOR
+      If hb_IsNumeric(::clr_FG)
          wvg_SetTextColor(aNM[1], ::clr_FG)
-      ENDIF
-      IF hb_IsNumeric(::hBrushBG)
+      EndIf
+      If hb_IsNumeric(::hBrushBG)
          wvg_SetBkMode(aNM[1], 1)
-         RETURN ::hBrushBG
-      ELSE
-         RETURN wvg_GetCurrentBrush(aNM[1])
-      ENDIF
-      EXIT
+         Return ::hBrushBG
+      Else
+         Return wvg_GetCurrentBrush(aNM[1])
+      EndIf
+      Exit
 
 #if 0  // This should never be reached as parent is processing the events
-   CASE HB_GTE_ANY
-      IF ::isParentCrt()
-         IF aNM[1] == WM_LBUTTONUP
-            IF hb_IsBlock(::sl_lbClick)
+   Case HB_GTE_ANY
+      If ::isParentCrt()
+         If aNM[1] == WM_LBUTTONUP
+            If hb_IsBlock(::sl_lbClick)
                ::oParent:setFocus()
                ::sendMessage(BM_SETCHECK, IIf(wvg_Button_GetCheck(::hWnd) == BST_CHECKED, BST_UNCHECKED, BST_CHECKED), 0)
                ::editBuffer := (wvg_Button_GetCheck(::hWnd) == BST_CHECKED)
                Eval(::sl_lbClick, , , Self)
-            ENDIF
-         ENDIF
-      ENDIF
+            EndIf
+         EndIf
+      EndIf
 #endif
 
-   ENDSWITCH
+   EndSwitch
 
-   RETURN EVENT_UNHANDELLED
+   Return EVENT_UNHANDELLED
 
 METHOD PROCEDURE WvgCheckBox:destroy()
 
    ::wvgWindow:destroy()
 
-   RETURN
+   Return
 
 METHOD WvgCheckBox:configure(oParent, oOwner, aPos, aSize, aPresParams, lVisible)
 
    ::Initialize(oParent, oOwner, aPos, aSize, aPresParams, lVisible)
 
-   RETURN Self
+   Return Self
 
 METHOD WvgCheckBox:setCaption(xCaption)
 
-   IF hb_IsString(xCaption)
+   If hb_IsString(xCaption)
       ::caption := xCaption
       wvg_SendMessageText(::hWnd, WM_SETTEXT, 0, ::caption)
-   ENDIF
+   EndIf
 
-   RETURN Self
+   Return Self

@@ -61,43 +61,43 @@ CREATE CLASS WvgFontDialog INHERIT WvgSysWindow
 
    // Appearance
    VAR title INIT ""
-   VAR buttonApply INIT FALSE
-   VAR buttonCancel INIT TRUE
-   VAR buttonHelp INIT FALSE
-   VAR buttonOk INIT TRUE
-   VAR buttonReset INIT FALSE
-   VAR strikeOut INIT TRUE
-   VAR underscore INIT TRUE
+   VAR buttonApply INIT False
+   VAR buttonCancel INIT True
+   VAR buttonHelp INIT False
+   VAR buttonOk INIT True
+   VAR buttonReset INIT False
+   VAR strikeOut INIT True
+   VAR underscore INIT True
 
-   VAR name INIT TRUE
-   VAR style INIT TRUE
-   VAR size INIT TRUE
+   VAR name INIT True
+   VAR style INIT True
+   VAR size INIT True
 
-   VAR displayFilter INIT TRUE
-   VAR printerFilter INIT TRUE
+   VAR displayFilter INIT True
+   VAR printerFilter INIT True
 
    VAR familyName INIT " "
    VAR nominalPointSize INIT 0
 
-   VAR bitmapOnly INIT FALSE
-   VAR fixedOnly INIT FALSE
-   VAR proportionalOnly INIT TRUE
+   VAR bitmapOnly INIT False
+   VAR fixedOnly INIT False
+   VAR proportionalOnly INIT True
 
 
-   VAR outLine INIT TRUE
+   VAR outLine INIT True
    VAR previewBGClr INIT RGB(255, 255, 255)
    VAR previewFGClr INIT RGB(0, 0, 0)
    VAR previewString INIT " "
-   VAR printerPS INIT NIL
-   VAR screenPS INIT NIL
+   VAR printerPS INIT Nil
+   VAR screenPS INIT Nil
 
-   VAR synthesizeFonts INIT TRUE
+   VAR synthesizeFonts INIT True
 
-   VAR vectorOnly INIT FALSE
+   VAR vectorOnly INIT False
    VAR vectorSizes INIT {}
 
-   VAR viewPrinterFonts INIT FALSE
-   VAR viewScreenFonts INIT TRUE
+   VAR viewPrinterFonts INIT False
+   VAR viewScreenFonts INIT True
 
    METHOD new(oParent, oOwner, oScreenPS, oPrinterPS, aPos)
    METHOD create(oParent, oOwner, oScreenPS, oPrinterPS, aPos)
@@ -123,7 +123,7 @@ CREATE CLASS WvgFontDialog INHERIT WvgSysWindow
    VAR oScreenPS
    VAR oPrinterPS
    VAR aPos INIT {0, 0}
-   VAR ok INIT FALSE
+   VAR ok INIT False
 
    METHOD wndProc(hWnd, nMessage, nwParam, nlParam)
    METHOD GetWvgFont(aFont) PROTECTED
@@ -146,7 +146,7 @@ METHOD WvgFontDialog:new(oParent, oOwner, oScreenPS, oPrinterPS, aPos)
 
    ::WvgSysWindow:new(oParent, oOwner)
 
-   RETURN Self
+   Return Self
 
 METHOD WvgFontDialog:create(oParent, oOwner, oScreenPS, oPrinterPS, aPos)
 
@@ -162,12 +162,12 @@ METHOD WvgFontDialog:create(oParent, oOwner, oScreenPS, oPrinterPS, aPos)
    ::oPrinterPS := oPrinterPS
    ::aPos := aPos
 
-   IF ::viewPrinterFonts .AND. ::oPrinterPS == NIL
-      ::viewPrinterFonts := FALSE
-   ENDIF
-   IF !::viewScreenFonts .AND. !::viewPrinterFonts
-      ::viewScreenFonts := TRUE
-   ENDIF
+   If ::viewPrinterFonts .And. ::oPrinterPS == Nil
+      ::viewPrinterFonts := False
+   EndIf
+   If !::viewScreenFonts .And. !::viewPrinterFonts
+      ::viewScreenFonts := True
+   EndIf
 
    ::WvgSysWindow:create(oParent, oOwner)
 
@@ -175,109 +175,109 @@ METHOD WvgFontDialog:create(oParent, oOwner, oScreenPS, oPrinterPS, aPos)
    ::nWndProc := hb_AsCallBack("WNDPROC", Self)
 #endif
 
-   RETURN Self
+   Return Self
 
 METHOD WvgFontDialog:wndProc(hWnd, nMessage, nwParam, nlParam)
 
-   LOCAL aRect
-   LOCAL nL
-   LOCAL nH
+   Local aRect
+   Local nL
+   Local nH
 
    HB_SYMBOL_UNUSED(nlParam)
 
-   DO CASE
+   Do Case
 
-   CASE nMessage == WM_INITDIALOG
+   Case nMessage == WM_INITDIALOG
       ::hWnd := hWnd
 
-      IF !Empty(::title)
+      If !Empty(::title)
          wvg_SetWindowText(::hWnd, ::title)
-      ENDIF
-      IF !::buttonCancel
-         wvg_EnableWindow(wvg_GetDlgItem(::hWnd, IDCANCEL), FALSE)
-      ENDIF
-      IF !::buttonApply
-         wvg_EnableWindow(wvg_GetDlgItem(::hWnd, 1026), FALSE)
-      ENDIF
-      IF !::buttonHelp
-         wvg_EnableWindow(wvg_GetDlgItem(::hWnd, 1038), FALSE)
-      ENDIF
-      IF !::strikeOut
-         wvg_EnableWindow(wvg_GetDlgItem(::hWnd, 1040), FALSE)
-      ENDIF
-      IF !::underscore
-         wvg_EnableWindow(wvg_GetDlgItem(::hWnd, 1041), FALSE)
-      ENDIF
-      IF !::name
-         wvg_EnableWindow(wvg_GetDlgItem(::hWnd, 1136), FALSE)
-      ENDIF
-      IF !::style
-         wvg_EnableWindow(wvg_GetDlgItem(::hWnd, 1137), FALSE)
-      ENDIF
-      IF !::size
-         wvg_EnableWindow(wvg_GetDlgItem(::hWnd, 1138), FALSE)
-      ENDIF
+      EndIf
+      If !::buttonCancel
+         wvg_EnableWindow(wvg_GetDlgItem(::hWnd, IDCANCEL), False)
+      EndIf
+      If !::buttonApply
+         wvg_EnableWindow(wvg_GetDlgItem(::hWnd, 1026), False)
+      EndIf
+      If !::buttonHelp
+         wvg_EnableWindow(wvg_GetDlgItem(::hWnd, 1038), False)
+      EndIf
+      If !::strikeOut
+         wvg_EnableWindow(wvg_GetDlgItem(::hWnd, 1040), False)
+      EndIf
+      If !::underscore
+         wvg_EnableWindow(wvg_GetDlgItem(::hWnd, 1041), False)
+      EndIf
+      If !::name
+         wvg_EnableWindow(wvg_GetDlgItem(::hWnd, 1136), False)
+      EndIf
+      If !::style
+         wvg_EnableWindow(wvg_GetDlgItem(::hWnd, 1137), False)
+      EndIf
+      If !::size
+         wvg_EnableWindow(wvg_GetDlgItem(::hWnd, 1138), False)
+      EndIf
 
-      IF ::aPos[1] > 0 .OR. ::aPos[2] > 0
+      If ::aPos[1] > 0 .Or. ::aPos[2] > 0
          aRect := wvg_GetWindowRect(::hWnd)
-         wvg_MoveWindow(::hWnd, ::aPos[1], ::aPos[2], aRect[3] - aRect[1], aRect[4] - aRect[2], FALSE)
-      ENDIF
+         wvg_MoveWindow(::hWnd, ::aPos[1], ::aPos[2], aRect[3] - aRect[1], aRect[4] - aRect[2], False)
+      EndIf
 
-      RETURN 1
+      Return 1
 
-   CASE nMessage == WM_COMMAND
+   Case nMessage == WM_COMMAND
       nL := wvg_LOWORD(nwParam)
       nH := wvg_HIWORD(nwParam)
 
       HB_SYMBOL_UNUSED(nH)
 
-      SWITCH nL
+      Switch nL
 
-      CASE IDOK
-         ::ok := TRUE
-         IF hb_IsBlock(::sl_activateOk)
+      Case IDOK
+         ::ok := True
+         If hb_IsBlock(::sl_activateOk)
             Eval(::sl_activateOk, ::GetWvgFont(), , Self)
-         ENDIF
-         EXIT
+         EndIf
+         Exit
 
-      CASE IDCANCEL
-         IF hb_IsBlock(::sl_activateCancel)
+      Case IDCANCEL
+         If hb_IsBlock(::sl_activateCancel)
             Eval(::sl_activateCancel, , , Self)
-         ENDIF
-         EXIT
+         EndIf
+         Exit
 
-      CASE 1026
-         IF hb_IsBlock(::sl_activateApply)
+      Case 1026
+         If hb_IsBlock(::sl_activateApply)
             Eval(::sl_activateApply, ::GetWvgFont(), , Self)
-         ENDIF
-         EXIT
+         EndIf
+         Exit
 
-      CASE 1038  // Help
+      Case 1038  // Help
 
-      ENDSWITCH
+      EndSwitch
 
-   ENDCASE
+   EndCase
 
-   RETURN 0
+   Return 0
 
 METHOD WvgFontDialog:display(nMode)
 
-   LOCAL hWnd
-   LOCAL aInfo
+   Local hWnd
+   Local aInfo
 
-   IF nMode == 0
+   If nMode == 0
       hWnd := ::oParent:hWnd
-   ELSE
+   Else
       hWnd := wvg_GetDesktopWindow()
-   ENDIF
+   EndIf
 
-   ::ok := FALSE
+   ::ok := False
    aInfo := wvg_ChooseFont(hWnd, {|h, m, w, l|::wndProc(h, m, w, l)}, ::familyName, ::nominalPointSize, ::viewScreenFonts, ::viewPrinterFonts)
-   IF !::ok
-      RETURN NIL
-   ENDIF
+   If !::ok
+      Return Nil
+   EndIf
 
-   RETURN ::GetWvgFont(aInfo)
+   Return ::GetWvgFont(aInfo)
 
 METHOD WvgFontDialog:destroy()
 
@@ -285,16 +285,16 @@ METHOD WvgFontDialog:destroy()
    hb_FreeCallBack(::nWndProc)
 #endif
 
-   RETURN Self
+   Return Self
 
 // Only callable from ::activateOK and ::activateApply
 METHOD WvgFontDialog:GetWvgFont(aFont)
 
-   LOCAL oWvgFont
+   Local oWvgFont
 
-   IF !hb_IsArray(aFont)
+   If !hb_IsArray(aFont)
       aFont := wvg_ChooseFont_GetLogFont(::hWnd)
-   ENDIF
+   EndIf
 
    oWvgFont := WvgFont():new()
 
@@ -310,4 +310,4 @@ METHOD WvgFontDialog:GetWvgFont(aFont)
    oWvgFont:setCompoundName(RTrim(aFont[1] + " " + IIf(oWvgFont:bold, "Bold ", "") + IIf(oWvgFont:italic, "Italic", "")))
    oWvgFont:create()
 
-   RETURN oWvgFont
+   Return oWvgFont

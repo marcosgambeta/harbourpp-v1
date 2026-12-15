@@ -97,7 +97,7 @@ METHOD WvtTextBox:New(oParent, nID, nTop, nLeft, nBottom, nRight)
 
    ::Super:New(oParent, DLG_OBJ_TEXTBOX, nID, nTop, nLeft, nBottom, nRight)
 
-   RETURN Self
+   Return Self
 
 METHOD WvtTextBox:Create()
 
@@ -105,48 +105,48 @@ METHOD WvtTextBox:Create()
 
    ::hFont := wvt_CreateFont(::cFont, ::nFontHeight, ::nFontWidth, ::nFontWeight, ::lItalic, ::lUnderline, ::lStrikeout, ::nCharSet, ::nFontQuality, 0)
 
-   IF ::hFont != 0
+   If ::hFont != 0
       ::bPaint := {||wvt_DrawTextBox(::nTop, ::nLeft, ::nBottom, ::nRight, ::aPxlTLBR, ::cText, ::nAlignHorz, ::nAlignVert, ::nTextColor, ::nBackColor, ::nBackMode, ::hFont)}
 
       AAdd(::aPaint, {::bPaint, {WVT_BLOCK_LABEL, ::nTop, ::nLeft, ::nBottom, ::nRight}})
-   ENDIF
+   EndIf
 
    ::Super:Create()
 
-   RETURN Self
+   Return Self
 
 METHOD WvtTextBox:Refresh()
 
    Eval(::bPaint)
 
-   RETURN Self
+   Return Self
 
 METHOD WvtTextBox:Configure()
-   RETURN Self
+   Return Self
 
 METHOD WvtTextBox:SetText(cText)
 
-   IF cText != NIL
+   If cText != Nil
       ::cText := cText
       ::Refresh()
-   ENDIF
+   EndIf
 
-   RETURN Self
+   Return Self
 
 METHOD WvtTextBox:HoverOn(/* cText */)
 
-   IF ::nTextColorHoverOn != NIL
+   If ::nTextColorHoverOn != Nil
       ::nTextColor := ::nTextColorHoverOn
       ::Refresh()
-   ENDIF
+   EndIf
 
-   RETURN Self
+   Return Self
 
 METHOD WvtTextBox:HoverOff(/* cText */)
 
-   IF ::nTextColorHoverOn != NIL
+   If ::nTextColorHoverOn != Nil
       ::nTextColor := ::nTextColorHoverOff
       ::Refresh()
-   ENDIF
+   EndIf
 
-   RETURN Self
+   Return Self

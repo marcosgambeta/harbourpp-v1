@@ -138,7 +138,7 @@ CREATE CLASS WvtDialog
    VAR nKey
    VAR hFonts INIT {}
    VAR lEventHandled
-   VAR lTabStops INIT FALSE
+   VAR lTabStops INIT False
    VAR bOnCreate
 
    ACCESS nObjects INLINE Len(::aObjects)
@@ -164,7 +164,7 @@ ENDCLASS
 
 METHOD WvtDialog:New(nRows, nCols, cTitle, cFont, nFontHeight, nFontWidth, nFontBold, nFontQuality)
 
-   LOCAL fnt_ := wvt_GetFontInfo()
+   Local fnt_ := wvt_GetFontInfo()
 
    __defaultNIL(@nRows        , 25)
    __defaultNIL(@nCols        , 80)
@@ -175,15 +175,15 @@ METHOD WvtDialog:New(nRows, nCols, cTitle, cFont, nFontHeight, nFontWidth, nFont
    __defaultNIL(@nFontBold    , fnt_[4])
    __defaultNIL(@nFontQuality , fnt_[5])
 
-   IF Empty(cFont)
+   If Empty(cFont)
       cFont := fnt_[1]
-   ENDIF
-   IF Empty(nFontHeight)
+   EndIf
+   If Empty(nFontHeight)
       nFontHeight := fnt_[2]
-   ENDIF
-   IF Empty(nFontWidth)
+   EndIf
+   If Empty(nFontWidth)
       nFontWidth := fnt_[3]
-   ENDIF
+   EndIf
 
    ::nOldRows := MaxRow() + 1
    ::nOldCols := MaxCol() + 1
@@ -214,26 +214,26 @@ METHOD WvtDialog:New(nRows, nCols, cTitle, cFont, nFontHeight, nFontWidth, nFont
    ::nKey := 0
    ::cColor := "N/W"
    ::nUseObj := 0
-   ::lGui := wvt_SetGUI(FALSE)
+   ::lGui := wvt_SetGUI(False)
 
-   RETURN Self
+   Return Self
 
 METHOD WvtDialog:Create()
 
-   LOCAL aPalette
-   LOCAL i
-   LOCAL j
+   Local aPalette
+   Local i
+   Local j
 
-   ::oldToolTipActive := wvt_SetToolTipActive(TRUE)
-   IF ::nTooltipWidth != NIL
+   ::oldToolTipActive := wvt_SetToolTipActive(True)
+   If ::nTooltipWidth != Nil
       wvt_SetToolTipWidth(::nTooltipWidth)
-   ENDIF
-   IF ::nTooltipBkColor != NIL
+   EndIf
+   If ::nTooltipBkColor != Nil
       wvt_SetToolTipBkColor(::nTooltipBkColor)
-   ENDIF
-   IF ::nTooltipTextColor != NIL
+   EndIf
+   If ::nTooltipTextColor != Nil
       wvt_SetToolTipTextColor(::nTooltipTextColor)
-   ENDIF
+   EndIf
 
    aPalette := wvt_GetPalette()
    aPalette[9] := RGB(175, 175, 175)
@@ -244,12 +244,12 @@ METHOD WvtDialog:Create()
    ::aOldPnt := WvtSetPaint({})
 
    SetMode(::nRows, ::nCols)
-   DO WHILE TRUE
-      IF wvt_SetFont(::cFont, ::nFontHeight, ::nFontWidth, ::nFontBold, ::nFontQuality)
-         EXIT
-      ENDIF
+   Do While True
+      If wvt_SetFont(::cFont, ::nFontHeight, ::nFontWidth, ::nFontBold, ::nFontQuality)
+         Exit
+      EndIf
       ::nFontHeight--
-   ENDDO
+   EndDo
 #if 0
    wvt_SetFont(::cFont, ::nFontHeight, ::nFontWidth, ::nFontBold, ::nFontQuality)
 #endif
@@ -263,38 +263,38 @@ METHOD WvtDialog:Create()
 
    ::CreateObjects()
 
-   IF Len(::aObjects) > 0
+   If Len(::aObjects) > 0
       ::oCurObj := ::aObjects[1]
-   ENDIF
+   EndIf
 
-   FOR i := 1 TO Len(::aObjects)
-      IF !Empty(::aObjects[i]:aPaint)
-         FOR j := 1 TO Len(::aObjects[i]:aPaint)
+   For i := 1 To Len(::aObjects)
+      If !Empty(::aObjects[i]:aPaint)
+         For j := 1 To Len(::aObjects[i]:aPaint)
             wvg_SetPaint(::cPaintBlockID, ::nPaintID++, ::aObjects[i]:aPaint[j][1], ::aObjects[i]:aPaint[j][2])
-         NEXT
-      ENDIF
-   NEXT
+         Next
+      EndIf
+   Next
    WvtSetPaint(wvg_GetPaint(::cPaintBlockID))
 
-   IF AScan(::aObjects, {|o|o:lTabStop}) > 0
-      ::lTabStops := TRUE
-   ENDIF
+   If AScan(::aObjects, {|o|o:lTabStop}) > 0
+      ::lTabStops := True
+   EndIf
 
    ::Update()
 
-   IF hb_IsObject(::oMenu)
+   If hb_IsObject(::oMenu)
       wvt_SetMenu(::oMenu:hMenu)
       wvt_DrawMenuBar()
       SetKey(wvt_SetMenuKeyEvent(), {||::ActivateMenu(::oMenu)})
-   ENDIF
+   EndIf
 
-   RETURN Self
+   Return Self
 
 METHOD PROCEDURE WvtDialog:Destroy()
 
-   IF hb_IsObject(::oMenu)
+   If hb_IsObject(::oMenu)
       ::oMenu:Destroy()
-   ENDIF
+   EndIf
 
    AEval(::aObjects, {|o|o:destroy()})
 
@@ -315,9 +315,9 @@ METHOD PROCEDURE WvtDialog:Destroy()
    SetColor(::cOldColor)
    SetCursor(::nOldCursor)
 
-   IF ::oldMenuHandle != NIL .AND. ::oldMenuHandle != 0
+   If ::oldMenuHandle != Nil .And. ::oldMenuHandle != 0
       wvt_SetMenu(::oldMenuHandle)
-   ENDIF
+   EndIf
    SetKey(wvt_SetMenuKeyEvent(), ::oldMenuBlock)
    RestScreen(0, 0, MaxRow(), MaxCol(), ::cScreen)
    wvt_RestScreen(0, 0, MaxRow(), MaxCol(), ::aWvtScreen)
@@ -325,352 +325,352 @@ METHOD PROCEDURE WvtDialog:Destroy()
    WvtSetPaint(::aOldPnt)
    wvt_SetGUI(::lGui)
 
-   RETURN
+   Return
 
 METHOD WvtDialog:Event()
 
-   LOCAL nKey
+   Local nKey
 
-   IF (nKey := Inkey(0.1, INKEY_ALL + HB_INKEY_GTEVENT)) == 0
-      IF wvt_IsLButtonPressed()
+   If (nKey := Inkey(0.1, INKEY_ALL + HB_INKEY_GTEVENT)) == 0
+      If wvt_IsLButtonPressed()
          nKey := K_LBUTTONPRESSED
-      ENDIF
-   ENDIF
+      EndIf
+   EndIf
 
-   RETURN nKey
+   Return nKey
 
 METHOD WvtDialog:Execute()
 
-   IF ::nObjects == 0
-      DO WHILE TRUE
-         IF Inkey(0.1, hb_bitOr(INKEY_ALL, HB_INKEY_GTEVENT)) == K_ESC
-            EXIT
-         ENDIF
-      ENDDO
-   ELSE
-      DO WHILE ::Inkey() != K_ESC
-      ENDDO
-   ENDIF
+   If ::nObjects == 0
+      Do While True
+         If Inkey(0.1, hb_bitOr(INKEY_ALL, HB_INKEY_GTEVENT)) == K_ESC
+            Exit
+         EndIf
+      EndDo
+   Else
+      Do While ::Inkey() != K_ESC
+      EndDo
+   EndIf
 
-   RETURN ::nKey
+   Return ::nKey
 
 METHOD WvtDialog:Inkey()
 
-   LOCAL n
-   LOCAL oObj
-   LOCAL nID
-   LOCAL i
+   Local n
+   Local oObj
+   Local nID
+   Local i
 
-   ::lEventHandled := FALSE
+   ::lEventHandled := False
    ::nUseObj := 0
 
    ::nKey := ::Event()
    ::OnTimer()
 
-   IF ::nKey != 0
-      IF ::nKey == K_ESC .OR. ::nKey == K_CTRL_ENTER
-         RETURN K_ESC
-      ENDIF
+   If ::nKey != 0
+      If ::nKey == K_ESC .Or. ::nKey == K_CTRL_ENTER
+         Return K_ESC
+      EndIf
 
-      SWITCH ::nKey
+      Switch ::nKey
 
-      CASE K_TAB
-         IF ::lTabStops
-            DO WHILE TRUE
+      Case K_TAB
+         If ::lTabStops
+            Do While True
                ::nCurObj++
-               IF ::nCurObj > ::nObjects
+               If ::nCurObj > ::nObjects
                   ::nCurObj := 1
-               ENDIF
-               IF ::aObjects[::nCurObj]:lTabStop
-                  EXIT
-               ENDIF
-            ENDDO
-         ENDIF
+               EndIf
+               If ::aObjects[::nCurObj]:lTabStop
+                  Exit
+               EndIf
+            EndDo
+         EndIf
 
-         ::lEventHandled := TRUE
-         
-         EXIT
+         ::lEventHandled := True
 
-      CASE K_SH_TAB
-         IF ::lTabStops
-            DO WHILE TRUE
+         Exit
+
+      Case K_SH_TAB
+         If ::lTabStops
+            Do While True
                ::nCurObj--
-               IF ::nCurObj < 1
+               If ::nCurObj < 1
                   ::nCurObj := ::nObjects
-               ENDIF
-               IF ::aObjects[::nCurObj]:lTabStop
-                  EXIT
-               ENDIF
-            ENDDO
-         ENDIF
+               EndIf
+               If ::aObjects[::nCurObj]:lTabStop
+                  Exit
+               EndIf
+            EndDo
+         EndIf
 
-         ::lEventHandled := TRUE
-         
-         EXIT
+         ::lEventHandled := True
 
-      CASE K_MOUSEMOVE
-      CASE K_MMLEFTDOWN
+         Exit
+
+      Case K_MOUSEMOVE
+      Case K_MMLEFTDOWN
          ::MouseOver()
-         IF ::nObjOver == 0
+         If ::nObjOver == 0
             wvt_SetPointer(WVT_IDC_ARROW)
-         ELSEIF ::oObjOver:nPointer != NIL .AND. ::oObjOver:lActive
+         ElseIf ::oObjOver:nPointer != Nil .And. ::oObjOver:lActive
             wvt_SetPointer(::oObjOver:nPointer)
-         ELSE
+         Else
             wvt_SetPointer(WVT_IDC_ARROW)
-         ENDIF
-         ::lEventHandled := TRUE
+         EndIf
+         ::lEventHandled := True
 
-      ENDSWITCH
+      EndSwitch
 
-      IF      ::nKey == K_LBUTTONDOWN    ;
-         .OR. ::nKey == K_LBUTTONUP      ;
-         .OR. ::nKey == K_LDBLCLK        ;
-         .OR. ::nKey == K_MMLEFTDOWN     ;
-         .OR. ::nKey == K_LBUTTONPRESSED ;
-         .OR. ::nKey == K_RBUTTONDOWN
+      If      ::nKey == K_LBUTTONDOWN    ;
+         .Or. ::nKey == K_LBUTTONUP      ;
+         .Or. ::nKey == K_LDBLCLK        ;
+         .Or. ::nKey == K_MMLEFTDOWN     ;
+         .Or. ::nKey == K_LBUTTONPRESSED ;
+         .Or. ::nKey == K_RBUTTONDOWN
 
          ::MouseOver()
 
-         IF ::nObjOver > 0
-            IF      ::aObjects[::nObjOver]:nType == DLG_OBJ_BUTTON     ;
-               .OR. ::aObjects[::nObjOver]:nType == DLG_OBJ_TOOLBAR    ;
-               .OR. ::aObjects[::nObjOver]:nType == DLG_OBJ_PUSHBUTTON ;
-               .OR. ::aObjects[::nObjOver]:nType == DLG_OBJ_SCROLLBAR
+         If ::nObjOver > 0
+            If      ::aObjects[::nObjOver]:nType == DLG_OBJ_BUTTON     ;
+               .Or. ::aObjects[::nObjOver]:nType == DLG_OBJ_TOOLBAR    ;
+               .Or. ::aObjects[::nObjOver]:nType == DLG_OBJ_PUSHBUTTON ;
+               .Or. ::aObjects[::nObjOver]:nType == DLG_OBJ_SCROLLBAR
 
                oObj := ::aObjects[::nObjOver]
-               IF oObj:oParent:className() == "WVTBROWSE"
+               If oObj:oParent:className() == "WVTBROWSE"
                   nID := oObj:oParent:nID
-                  IF (n := AScan(::aObjects, {|o|o:nID == nID})) > 0
+                  If (n := AScan(::aObjects, {|o|o:nID == nID})) > 0
                      ::nCurObj := n
-                  ENDIF
-               ENDIF
-            ELSE
+                  EndIf
+               EndIf
+            Else
                ::nCurObj := ::nObjOver
-            ENDIF
+            EndIf
             ::nUseObj := ::nObjOver
-         ELSE
-            ::lEventHandled := TRUE
-         ENDIF
-      ENDIF
+         Else
+            ::lEventHandled := True
+         EndIf
+      EndIf
 
-      IF ::nLastOver != ::nObjOver
-         IF ::nLastOver > 0
+      If ::nLastOver != ::nObjOver
+         If ::nLastOver > 0
             ::aObjects[::nLastOver]:HoverOff()
-         ENDIF
+         EndIf
 
          ::nLastOver := ::nObjOver
 
-         IF ::nObjOver > 0
+         If ::nObjOver > 0
             ::oObjOver:HoverOn()
-         ENDIF
+         EndIf
 
-         IF ::nObjOver == 0
+         If ::nObjOver == 0
             wvt_SetToolTip(0, 0, 0, 0, "")
-         ELSEIF ::oObjOver:lActive
+         ElseIf ::oObjOver:lActive
             ::oObjOver:SetTooltip()
-         ELSE
+         Else
             wvt_SetToolTip(0, 0, 0, 0, "")
-         ENDIF
-      ENDIF
+         EndIf
+      EndIf
 
-      IF ::nCurObj != ::nLastObj
-         IF ::nLastObj == 0
+      If ::nCurObj != ::nLastObj
+         If ::nLastObj == 0
             ::aObjects[::nCurObj]:Hilite()
-         ELSE
+         Else
             ::aObjects[::nLastObj]:DeHilite()
             ::aObjects[::nCurObj]:Hilite()
-         ENDIF
+         EndIf
 
          ::nLastObj := ::nCurObj
          ::oCurObj := ::aObjects[::nCurObj]
          ::oLastObj := ::aObjects[::nCurObj]
 
-         IF ::oCurObj:nType == DLG_OBJ_BROWSE
+         If ::oCurObj:nType == DLG_OBJ_BROWSE
             dbSelectArea(::oCurObj:cAlias)
-         ENDIF
+         EndIf
 
          ::Eval(::oCurObj:bOnFocus, ::oCurObj)
-      ENDIF
+      EndIf
 
-      IF ::nKey == K_LBUTTONDOWN
-         IF ::nUseObj > 0
-            IF !(::lEventHandled := ::aObjects[::nUseObj]:LeftDown())
+      If ::nKey == K_LBUTTONDOWN
+         If ::nUseObj > 0
+            If !(::lEventHandled := ::aObjects[::nUseObj]:LeftDown())
                ::lEventHandled := ::Eval(::aObjects[::nUseObj]:bOnLeftDown)
-               IF ::aObjects[::nUseObj]:className() == "WVTBROWSE"
-                  ::lEventHandled := FALSE
-               ENDIF
-            ENDIF
-         ENDIF
-      ENDIF
+               If ::aObjects[::nUseObj]:className() == "WVTBROWSE"
+                  ::lEventHandled := False
+               EndIf
+            EndIf
+         EndIf
+      EndIf
 
-      IF ::nKey == K_LBUTTONUP
-         IF ::nUseObj > 0
-            IF !(::lEventHandled := ::aObjects[::nUseObj]:LeftUp())
+      If ::nKey == K_LBUTTONUP
+         If ::nUseObj > 0
+            If !(::lEventHandled := ::aObjects[::nUseObj]:LeftUp())
                ::lEventHandled := ::Eval(::aObjects[::nUseObj]:bOnLeftUp)
-            ENDIF
-         ENDIF
-      ENDIF
+            EndIf
+         EndIf
+      EndIf
 
-      IF ::nKey == K_MMLEFTDOWN
-         IF ::nUseObj > 0
-            IF !(::lEventHandled := ::aObjects[::nUseObj]:MMLeftDown())
+      If ::nKey == K_MMLEFTDOWN
+         If ::nUseObj > 0
+            If !(::lEventHandled := ::aObjects[::nUseObj]:MMLeftDown())
                ::lEventHandled := ::Eval(::aObjects[::nUseObj]:bOnMMLeftDown)
-            ENDIF
-         ENDIF
-      ENDIF
+            EndIf
+         EndIf
+      EndIf
 
-      IF ::nKey == K_LBUTTONPRESSED
-         IF ::nUseObj > 0
-            IF !(::lEventHandled := ::aObjects[::nUseObj]:LeftPressed())
+      If ::nKey == K_LBUTTONPRESSED
+         If ::nUseObj > 0
+            If !(::lEventHandled := ::aObjects[::nUseObj]:LeftPressed())
                ::lEventHandled := ::Eval(::aObjects[::nUseObj]:bOnLeftPressed)
-            ENDIF
-         ENDIF
-      ENDIF
+            EndIf
+         EndIf
+      EndIf
 
-      IF ::nKey == K_LDBLCLK
-         IF ::nUseObj > 0
+      If ::nKey == K_LDBLCLK
+         If ::nUseObj > 0
             ::lEventHandled := ::Eval(::aObjects[::nUseObj]:bOnSelect)
-         ENDIF
-      ENDIF
+         EndIf
+      EndIf
 
-      IF ::nKey == K_RBUTTONDOWN .AND. ::nUseObj > 0
+      If ::nKey == K_RBUTTONDOWN .And. ::nUseObj > 0
          ::lEventHandled := ::aObjects[::nUseObj]:ShowPopup()
-      ENDIF
+      EndIf
 
-      IF !::lEventHandled
-         IF ::nCurObj > 0
-            IF !Empty(::aDialogKeys)
-               IF (n := AScan(::aDialogKeys, {|e_|e_[1] == ::nKey})) > 0
+      If !::lEventHandled
+         If ::nCurObj > 0
+            If !Empty(::aDialogKeys)
+               If (n := AScan(::aDialogKeys, {|e_|e_[1] == ::nKey})) > 0
                   Eval(::aDialogKeys[n][2], Self, ::oCurObj)
-               ENDIF
-            ENDIF
+               EndIf
+            EndIf
 
             ::lEventHandled := ::oCurObj:HandleEvent(::nKey)
 
-            IF ::lEventHandled
-               IF ::oCurObj:nChildren > 0
-                  FOR i := 1 to ::oCurObj:nChildren
-                     IF AScan(::oCurObj:aChildren[i][OBJ_CHILD_EVENTS], ::nKey) > 0
+            If ::lEventHandled
+               If ::oCurObj:nChildren > 0
+                  For i := 1 To ::oCurObj:nChildren
+                     If AScan(::oCurObj:aChildren[i][OBJ_CHILD_EVENTS], ::nKey) > 0
                         ::oCurObj:NotifyChild(i, ::nKey, ::oCurObj)
-                     ENDIF
-                  NEXT
-               ENDIF
-            ENDIF
-         ENDIF
-      ENDIF
+                     EndIf
+                  Next
+               EndIf
+            EndIf
+         EndIf
+      EndIf
 
-      IF !::lEventHandled
-         IF hb_IsBlock(SetKey(::nKey))
+      If !::lEventHandled
+         If hb_IsBlock(SetKey(::nKey))
             Eval(SetKey(::nKey))
-         ENDIF
-      ENDIF
-   ENDIF
+         EndIf
+      EndIf
+   EndIf
 
-   RETURN ::nKey
+   Return ::nKey
 
 METHOD WvtDialog:MouseOver()
 
-   LOCAL mRow := MRow()
-   LOCAL mCol := MCol()
-   LOCAL nObj
+   Local mRow := MRow()
+   Local mCol := MCol()
+   Local nObj
 
-   nObj := AScan(::aObjects, {|o|o:nType != DLG_OBJ_STATIC .AND. o:nType != DLG_OBJ_TOOLBAR .AND. ;
-      mRow >= o:nTop  .AND. mRow <= o:nBottom .AND. mCol >= o:nLeft .AND. mCol <= o:nRight})
+   nObj := AScan(::aObjects, {|o|o:nType != DLG_OBJ_STATIC .And. o:nType != DLG_OBJ_TOOLBAR .And. ;
+      mRow >= o:nTop  .And. mRow <= o:nBottom .And. mCol >= o:nLeft .And. mCol <= o:nRight})
 
    ::nObjOver := nObj
-   ::oObjOver := IIf(nObj > 0, ::aObjects[nObj], NIL)
-   IF nObj > 0
+   ::oObjOver := IIf(nObj > 0, ::aObjects[nObj], Nil)
+   If nObj > 0
       ::aObjects[nObj]:nmRow := mRow
       ::aObjects[nObj]:nmCol := mCol
-   ENDIF
+   EndIf
 
-   RETURN Self
+   Return Self
 
 METHOD WvtDialog:Update()
 
    wvt_InvalidateRect(0, 0, ::MaxRow(), ::MaxCol())
 
-   RETURN Self
+   Return Self
 
 METHOD WvtDialog:CreateObjects()
 
-   LOCAL i
-   LOCAL nObjs
+   Local i
+   Local nObjs
 
    nObjs := Len(::aObjects)
 
-   FOR i := 1 TO nObjs
-      SWITCH ::aObjects[i]:nType
+   For i := 1 To nObjs
+      Switch ::aObjects[i]:nType
 
-      CASE DLG_OBJ_BROWSE
+      Case DLG_OBJ_BROWSE
          ::aObjects[i]:Create()
-         EXIT
-      CASE DLG_OBJ_STATUSBAR
+         Exit
+      Case DLG_OBJ_STATUSBAR
          ::aObjects[i]:Create()
-         EXIT
-      CASE DLG_OBJ_LABEL
+         Exit
+      Case DLG_OBJ_LABEL
          ::aObjects[i]:Create()
-         EXIT
-      CASE DLG_OBJ_TOOLBAR
+         Exit
+      Case DLG_OBJ_TOOLBAR
          ::aObjects[i]:Create()
-         EXIT
-      CASE DLG_OBJ_BUTTON
+         Exit
+      Case DLG_OBJ_BUTTON
          ::aObjects[i]:Create()
-         EXIT
-      CASE DLG_OBJ_PUSHBUTTON
+         Exit
+      Case DLG_OBJ_PUSHBUTTON
          ::aObjects[i]:Create()
-         EXIT
-      CASE DLG_OBJ_IMAGE
+         Exit
+      Case DLG_OBJ_IMAGE
          ::aObjects[i]:Create()
-         EXIT
-      CASE DLG_OBJ_STATIC
+         Exit
+      Case DLG_OBJ_STATIC
          ::aObjects[i]:Create()
-         EXIT
+         Exit
 #if 0
-      CASE DLG_OBJ_SCROLLBAR
+      Case DLG_OBJ_SCROLLBAR
          ::aObjects[i]:Create()
-         EXIT
+         Exit
 #endif
-      CASE DLG_OBJ_GETS
+      Case DLG_OBJ_GETS
          ::aObjects[i]:Create()
-         EXIT
-      CASE DLG_OBJ_BANNER
+         Exit
+      Case DLG_OBJ_BANNER
          ::aObjects[i]:Create()
-         EXIT
-      CASE DLG_OBJ_TEXTBOX
+         Exit
+      Case DLG_OBJ_TEXTBOX
          ::aObjects[i]:Create()
-         EXIT
-      CASE DLG_OBJ_PROGRESSBAR
+         Exit
+      Case DLG_OBJ_PROGRESSBAR
          ::aObjects[i]:Create()
-         EXIT
-      ENDSWITCH
-   NEXT
+         Exit
+      EndSwitch
+   Next
 
-   RETURN Self
+   Return Self
 
 METHOD WvtDialog:Eval(bBlock, p1, p2, p3, p4, p5)
 
-   LOCAL lRet
+   Local lRet
 
-   IF (lRet := hb_IsBlock(bBlock))
+   If (lRet := hb_IsBlock(bBlock))
       Eval(bBlock, p1, p2, p3, p4, p5)
-   ENDIF
+   EndIf
 
-   RETURN lRet
+   Return lRet
 
 METHOD WvtDialog:ActivateMenu()
 
-   LOCAL nMenu := wvt_GetLastMenuEvent()
-   LOCAL aMenuItem
+   Local nMenu := wvt_GetLastMenuEvent()
+   Local aMenuItem
 
-   IF !Empty(nMenu)
-      IF hb_IsObject(::oMenu)
-         IF !Empty(aMenuItem := ::oMenu:FindMenuItemById(nMenu))
-            IF hb_IsBlock(aMenuItem[WVT_MENU_ACTION])
+   If !Empty(nMenu)
+      If hb_IsObject(::oMenu)
+         If !Empty(aMenuItem := ::oMenu:FindMenuItemById(nMenu))
+            If hb_IsBlock(aMenuItem[WVT_MENU_ACTION])
                Eval(aMenuItem[WVT_MENU_ACTION])
-            ENDIF
-         ENDIF
-      ENDIF
-   ENDIF
+            EndIf
+         EndIf
+      EndIf
+   EndIf
 
-   RETURN Self
+   Return Self

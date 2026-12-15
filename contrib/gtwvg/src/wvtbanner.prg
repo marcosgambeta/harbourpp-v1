@@ -112,7 +112,7 @@ METHOD WvtBanner:New(oParent, nID, nTop, nLeft, nBottom, nRight)
 
    ::Super:New(oParent, DLG_OBJ_BANNER, nID, nTop, nLeft, nBottom, nRight)
 
-   RETURN Self
+   Return Self
 
 METHOD WvtBanner:Create()
 
@@ -144,80 +144,80 @@ METHOD WvtBanner:Create()
 
    ::Super:Create()
 
-   RETURN Self
+   Return Self
 
 METHOD WvtBanner:Destroy()
 
    wvg_DeleteObject(::oLabel:hFont)
 
-   RETURN NIL
+   Return Nil
 
 METHOD WvtBanner:Configure()
-   RETURN Self
+   Return Self
 
 METHOD WvtBanner:OnTimer()
 
    ::Refresh()
 
-   RETURN Self
+   Return Self
 
 METHOD WvtBanner:SetText(cText)
 
-   IF cText != NIL
+   If cText != Nil
       ::cText := cText
       ::Refresh()
-   ENDIF
+   EndIf
 
-   RETURN Self
+   Return Self
 
 METHOD WvtBanner:Refresh()
 
-   LOCAL nNewTime
+   Local nNewTime
 
-   IF Abs((nNewTime := Seconds()) - ::nCurSeconds) >= ::nTimeDelay
+   If Abs((nNewTime := Seconds()) - ::nCurSeconds) >= ::nTimeDelay
       ::nCurSeconds := nNewTime
 
-      IF ::nDirection == 0
+      If ::nDirection == 0
          ::nTextIndex++
-         IF ::nTextIndex > ::nTextLen
+         If ::nTextIndex > ::nTextLen
             ::nTextIndex := 1
             ::nCurAlign := IIf(::nCurAlign == 0, 1, 0)
-         ENDIF
+         EndIf
 
-         IF ::nCurAlign == 0   // Left
+         If ::nCurAlign == 0   // Left
             ::cDispText := SubStr(::cText, ::nTextIndex)
-         ELSE                  // Right
+         Else                  // Right
             ::cDispText := SubStr(::cText, 1, ::nTextIndex)
-         ENDIF
-      ELSE
+         EndIf
+      Else
          ::nTextIndex--
-         IF ::nTextIndex < 0
+         If ::nTextIndex < 0
             ::nTextIndex := ::nTextLen
             ::nCurAlign := IIf(::nCurAlign == 0, 1, 0)
-         ENDIF
+         EndIf
 
-         IF ::nCurAlign == 0   // Left
+         If ::nCurAlign == 0   // Left
             ::cDispText := SubStr(::cText, ::nTextIndex)
-         ELSE                  // Right
+         Else                  // Right
             ::cDispText := SubStr(::cText, 1, ::nTextIndex)
-         ENDIF
-      ENDIF
+         EndIf
+      EndIf
 
       ::oLabel:nAlignHorz := ::nCurAlign
       ::oLabel:SetText(::cDispText)
       ::oLabel:Refresh()
-   ENDIF
+   EndIf
 
-   RETURN Self
+   Return Self
 
 METHOD WvtBanner:HoverOn()
 
    ::oLabel:HoverOn()
 
-   RETURN Self
+   Return Self
 
 METHOD WvtBanner:HoverOff()
 
    ::oLabel:HoverOff()
 
-   RETURN Self
+   Return Self

@@ -106,36 +106,36 @@ METHOD WvtGets:New(oParent, nID, nTop, nLeft, nBottom, nRight)
 
    ::Super:New(oParent, DLG_OBJ_GETS, nID, nTop, nLeft, nBottom, nRight)
 
-   RETURN Self
+   Return Self
 
 METHOD WvtGets:Create()
 
-   LOCAL i
-   LOCAL nCurRow := Row()
-   LOCAL nCurCol := Col()
+   Local i
+   Local nCurRow := Row()
+   Local nCurCol := Col()
 
-   FOR i := 1 TO Len(::aGetList)
+   For i := 1 To Len(::aGetList)
 
       __defaultNIL(@::aGetList[i][7], "N/W*,N/W*,,,N/GR*")
-      __defaultNIL(@::aGetList[i][5], {||TRUE})
-      __defaultNIL(@::aGetList[i][6], {||TRUE})
+      __defaultNIL(@::aGetList[i][5], {||True})
+      __defaultNIL(@::aGetList[i][6], {||True})
 
       AAdd(::GetList, Get():New(::aGetList[i][1], ::aGetList[i][2], {|v|IIf(PCount() == 0, ::aGetList[i][3], ::aGetList[i][3] := v)}, "::aGetList[i][3]", ::aGetList[i][7]))
 
       ::GetList[i]:Display()
       ::PaintBlock(i)
-   NEXT
+   Next
    SetPos(nCurRow, nCurCol)
 
    ::Super:Create()
    ::Dehilite()
 
-   RETURN Self
+   Return Self
 
 METHOD WvtGets:PaintBlock(nIndex)
 
-   LOCAL nLen
-   LOCAL bPaint
+   Local nLen
+   Local bPaint
 
    nLen := Len(Transform(::aGetList[nIndex][3], ::aGetList[nIndex][4]))
 
@@ -143,54 +143,54 @@ METHOD WvtGets:PaintBlock(nIndex)
 
    AAdd(::aPaint, {bPaint, {WVT_BLOCK_GETS, ::aGetList[nIndex][1] - 1, ::aGetList[nIndex][2] - 1, ::aGetList[nIndex][1] - 1,  ::aGetList[nIndex][2] + nLen}})
 
-   RETURN Self
+   Return Self
 
 METHOD WvtGets:SetFocus()
 
-   RETURN Self
+   Return Self
 
 METHOD WvtGets:KillFocus()
 
-   RETURN Self
+   Return Self
 
 METHOD WvtGets:AddGets(nRow, nCol, xVar, cPic, cColor, bValid, bWhen)
 
    AAdd(::aGetList, {nRow, nCol, xVar, cPic, bValid, bWhen, cColor})
 
-   RETURN Self
+   Return Self
 
 METHOD WvtGets:HandleEvent(nKey)
 
-   LOCAL lRet := FALSE
+   Local lRet := False
 
-   DO CASE
-   CASE nKey == K_LDBLCLK
+   Do Case
+   Case nKey == K_LDBLCLK
       ::Read()
-      lRet := TRUE
-   ENDCASE
+      lRet := True
+   EndCase
 
-   RETURN lRet
+   Return lRet
 
 METHOD WvtGets:Read()
 
    ReadModal(::GetList, ::nCurGet)
 
-   RETURN Self
+   Return Self
 
 METHOD WvtGets:GetData()
-   RETURN NIL
+   Return Nil
 
 METHOD WvtGets:SetData(/* aData */)
-   RETURN Self
+   Return Self
 
 METHOD WvtGets:Hilite()
 
    hb_DispOutAt(::nTop, ::nLeft, PadR(" " + ::cDesc, ::nRight - ::nLeft + 1), ::cColorHilite)
 
-   RETURN Self
+   Return Self
 
 METHOD WvtGets:DeHilite()
 
    hb_DispOutAt(::nTop, ::nLeft, PadR(" " + ::cDesc, ::nRight - ::nLeft + 1), ::cColorDeHilite)
 
-   RETURN Self
+   Return Self

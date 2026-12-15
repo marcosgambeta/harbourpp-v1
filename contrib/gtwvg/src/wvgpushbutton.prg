@@ -58,14 +58,14 @@
 
 CREATE CLASS WvgPushButton INHERIT WvgWindow
 
-   VAR autosize INIT FALSE
-   VAR border INIT TRUE
-   VAR caption INIT NIL
-   VAR pointerFocus INIT TRUE
-   VAR preSelect INIT FALSE
+   VAR autosize INIT False
+   VAR border INIT True
+   VAR caption INIT Nil
+   VAR pointerFocus INIT True
+   VAR preSelect INIT False
    VAR drawMode INIT WVG_DRAW_NORMAL
-   VAR default INIT FALSE
-   VAR cancel INIT FALSE
+   VAR default INIT False
+   VAR cancel INIT False
 
    METHOD new(oParent, oOwner, aPos, aSize, aPresParams, lVisible)
    METHOD create(oParent, oOwner, aPos, aSize, aPresParams, lVisible)
@@ -77,8 +77,8 @@ CREATE CLASS WvgPushButton INHERIT WvgWindow
    METHOD activate(xParam) SETGET
    METHOD draw(xParam) SETGET
 
-   METHOD setColorFG() INLINE NIL
-   METHOD setColorBG() INLINE NIL
+   METHOD setColorFG() INLINE Nil
+   METHOD setColorBG() INLINE Nil
 
 ENDCLASS
 
@@ -90,34 +90,34 @@ METHOD WvgPushButton:new(oParent, oOwner, aPos, aSize, aPresParams, lVisible)
    ::className := "BUTTON"
    ::objType := objTypePushButton
 
-   RETURN Self
+   Return Self
 
 METHOD WvgPushButton:create(oParent, oOwner, aPos, aSize, aPresParams, lVisible)
 
    ::wvgWindow:create(oParent, oOwner, aPos, aSize, aPresParams, lVisible)
 
-   IF hb_IsNumeric(::caption)
+   If hb_IsNumeric(::caption)
       ::style += BS_BITMAP
-   ELSEIF hb_IsString(::caption)
-      IF ".ICO" == Upper(Right(::caption, 4))
+   ElseIf hb_IsString(::caption)
+      If ".ICO" == Upper(Right(::caption, 4))
          ::style += BS_ICON
-      ELSEIF ".BMP" == Upper(Right(::caption, 4))
+      ElseIf ".BMP" == Upper(Right(::caption, 4))
          ::style += BS_BITMAP
-      ENDIF
-   ELSEIF hb_IsArray(::caption)
+      EndIf
+   ElseIf hb_IsArray(::caption)
       ASize(::caption, 3)
-      IF hb_IsNumeric(::caption[2])
-         IF ::caption[2] == WVG_IMAGE_ICONFILE .OR. ::caption[2] == WVG_IMAGE_ICONRESOURCE
+      If hb_IsNumeric(::caption[2])
+         If ::caption[2] == WVG_IMAGE_ICONFILE .Or. ::caption[2] == WVG_IMAGE_ICONRESOURCE
             ::style += BS_ICON
-         ELSEIF ::caption[2] == WVG_IMAGE_BITMAPFILE .OR. ::caption[2] == WVG_IMAGE_BITMAPRESOURCE
+         ElseIf ::caption[2] == WVG_IMAGE_BITMAPFILE .Or. ::caption[2] == WVG_IMAGE_BITMAPRESOURCE
             ::style += BS_BITMAP
-         ENDIF
-      ENDIF
-   ENDIF
+         EndIf
+      EndIf
+   EndIf
 
-   IF !::border
+   If !::border
       ::style += BS_FLAT
-   ENDIF
+   EndIf
 
    ::oParent:AddChild(Self)
 
@@ -126,155 +126,155 @@ METHOD WvgPushButton:create(oParent, oOwner, aPos, aSize, aPresParams, lVisible)
    ::SetWindowProcCallback()  // Let parent take control of it
 #endif
 
-   IF ::visible
+   If ::visible
       ::show()
-   ENDIF
+   EndIf
    ::setPosAndSize()
 
    ::setCaption(::caption)
 
-   RETURN Self
+   Return Self
 
 METHOD WvgPushButton:handleEvent(nMessage, aNM)
 
-   SWITCH nMessage
+   Switch nMessage
 
-   CASE HB_GTE_RESIZED
-      IF ::isParentCrt()
+   Case HB_GTE_RESIZED
+      If ::isParentCrt()
          ::rePosition()
-      ENDIF
+      EndIf
       ::sendMessage(WM_SIZE, 0, 0)
-      IF hb_IsBlock(::sl_resize)
+      If hb_IsBlock(::sl_resize)
          Eval(::sl_resize, , , Self)
-      ENDIF
-      EXIT
+      EndIf
+      Exit
 
-   CASE HB_GTE_COMMAND
-      IF aNM[1] == BN_CLICKED
-         IF hb_IsBlock(::sl_lbClick)
-            IF ::isParentCrt()
+   Case HB_GTE_COMMAND
+      If aNM[1] == BN_CLICKED
+         If hb_IsBlock(::sl_lbClick)
+            If ::isParentCrt()
                ::oParent:setFocus()
-            ENDIF
+            EndIf
             Eval(::sl_lbClick, , , Self)
-            IF ::pointerFocus
+            If ::pointerFocus
                ::setFocus()
-            ENDIF
-         ENDIF
-         RETURN EVENT_HANDELLED
-      ENDIF
-      EXIT
+            EndIf
+         EndIf
+         Return EVENT_HANDELLED
+      EndIf
+      Exit
 
-   CASE HB_GTE_NOTIFY
+   Case HB_GTE_NOTIFY
       // Will never be issued because pushbutton sends WM_COMMAND
-      EXIT
+      Exit
 
-   CASE HB_GTE_CTLCOLOR
-      IF hb_IsNumeric(::clr_FG)
+   Case HB_GTE_CTLCOLOR
+      If hb_IsNumeric(::clr_FG)
          wvg_SetTextColor(aNM[1], ::clr_FG)
-      ENDIF
-      IF hb_IsNumeric(::hBrushBG)
+      EndIf
+      If hb_IsNumeric(::hBrushBG)
          wvg_SetBkMode(aNM[1], 1)
-         RETURN ::hBrushBG
-      ENDIF
-      EXIT
+         Return ::hBrushBG
+      EndIf
+      Exit
 
 #if 0  // Must not reach here if WndProc is not installed
-   CASE HB_GTE_ANY
-      IF aNM[1] == WM_LBUTTONUP
-         IF hb_IsBlock(::sl_lbClick)
-            IF ::isParentCrt()
+   Case HB_GTE_ANY
+      If aNM[1] == WM_LBUTTONUP
+         If hb_IsBlock(::sl_lbClick)
+            If ::isParentCrt()
                ::oParent:setFocus()
-            ENDIF
+            EndIf
             Eval(::sl_lbClick, , , Self)
-         ENDIF
-      ENDIF
-      EXIT
+         EndIf
+      EndIf
+      Exit
 #endif
 
-   ENDSWITCH
+   EndSwitch
 
-   RETURN EVENT_UNHANDELLED
+   Return EVENT_UNHANDELLED
 
 METHOD PROCEDURE WvgPushButton:destroy()
 
    ::wvgWindow:destroy()
 
-   RETURN
+   Return
 
 METHOD WvgPushButton:configure(oParent, oOwner, aPos, aSize, aPresParams, lVisible)
 
    ::Initialize(oParent, oOwner, aPos, aSize, aPresParams, lVisible)
 
-   RETURN Self
+   Return Self
 
 METHOD WvgPushButton:setCaption(xCaption, cDll)
 
-   LOCAL nLoadFromResByIdNumber := 0
-   LOCAL nLoadFromResByIdName := 1
-   LOCAL nLoadFromDiskFile := 2
+   Local nLoadFromResByIdNumber := 0
+   Local nLoadFromResByIdName := 1
+   Local nLoadFromDiskFile := 2
 
    __defaultNIL(@xCaption, ::caption)
    HB_SYMBOL_UNUSED(cDll)
 
    ::caption := xCaption
 
-   IF hb_IsString(xCaption)
-      IF ".ICO" == Upper(Right(::caption, 4))
+   If hb_IsString(xCaption)
+      If ".ICO" == Upper(Right(::caption, 4))
          wvg_SendMessage(::hWnd, BM_SETIMAGE, IMAGE_ICON, wvg_LoadImage(::caption, nLoadFromDiskFile, IMAGE_ICON))
-      ELSEIF ".BMP" == Upper(Right(::caption, 4))
+      ElseIf ".BMP" == Upper(Right(::caption, 4))
          wvg_SendMessage(::hWnd, BM_SETIMAGE, IMAGE_BITMAP, wvg_LoadImage(::caption, nLoadFromDiskFile, IMAGE_BITMAP))
-      ELSE
+      Else
          wvg_SendMessageText(::hWnd, WM_SETTEXT, 0, ::caption)
-      ENDIF
+      EndIf
 
-   ELSEIF hb_IsNumeric(xCaption)  // Handle to the bitmap
+   ElseIf hb_IsNumeric(xCaption)  // Handle to the bitmap
       wvg_SendMessage(::hWnd, BM_SETIMAGE, IMAGE_BITMAP, ::caption)
 
-   ELSEIF hb_IsArray(xCaption)
+   ElseIf hb_IsArray(xCaption)
       ASize(xCaption, 4)
-      IF hb_IsChar(xCaption[1])
+      If hb_IsChar(xCaption[1])
          wvg_SendMessageText(::hWnd, WM_SETTEXT, 0, xCaption[1])
-      ENDIF
-      IF !Empty(xCaption[2])
-         SWITCH xCaption[2]
-         CASE WVG_IMAGE_ICONFILE
+      EndIf
+      If !Empty(xCaption[2])
+         Switch xCaption[2]
+         Case WVG_IMAGE_ICONFILE
             wvg_SendMessage(::hWnd, BM_SETIMAGE, IMAGE_ICON, wvg_LoadImage(xCaption[3], nLoadFromDiskFile, IMAGE_ICON))
-            EXIT
-         CASE WVG_IMAGE_ICONRESOURCE
-            IF hb_IsString(xCaption[3])
+            Exit
+         Case WVG_IMAGE_ICONRESOURCE
+            If hb_IsString(xCaption[3])
                wvg_SendMessage(::hWnd, BM_SETIMAGE, IMAGE_ICON, wvg_LoadImage(xCaption[3], nLoadFromResByIdName, IMAGE_ICON))
-            ELSE
+            Else
                wvg_SendMessage(::hWnd, BM_SETIMAGE, IMAGE_ICON, wvg_LoadImage(xCaption[3], nLoadFromResByIdNumber, IMAGE_ICON))
-            ENDIF
-            EXIT
-         CASE WVG_IMAGE_BITMAPFILE
+            EndIf
+            Exit
+         Case WVG_IMAGE_BITMAPFILE
             wvg_SendMessage(::hWnd, BM_SETIMAGE, IMAGE_BITMAP, wvg_LoadImage(xCaption[3], nLoadFromDiskFile, IMAGE_BITMAP))
-            EXIT
-         CASE WVG_IMAGE_BITMAPRESOURCE
-            IF hb_IsString(xCaption[3])
+            Exit
+         Case WVG_IMAGE_BITMAPRESOURCE
+            If hb_IsString(xCaption[3])
                wvg_SendMessage(::hWnd, BM_SETIMAGE, IMAGE_BITMAP, wvg_LoadImage(xCaption[3], nLoadFromResByIdName, IMAGE_BITMAP))
-            ELSE
+            Else
                wvg_SendMessage(::hWnd, BM_SETIMAGE, IMAGE_BITMAP, wvg_LoadImage(xCaption[3], nLoadFromResByIdNumber, IMAGE_BITMAP))
-            ENDIF
-            EXIT
-         ENDSWITCH
-      ENDIF
-   ENDIF
+            EndIf
+            Exit
+         EndSwitch
+      EndIf
+   EndIf
 
-   RETURN Self
+   Return Self
 
 METHOD WvgPushButton:activate(xParam)
 
-   IF hb_IsBlock(xParam) .OR. xParam == NIL
+   If hb_IsBlock(xParam) .Or. xParam == Nil
       ::sl_lbClick := xParam
-   ENDIF
+   EndIf
 
-   RETURN Self
+   Return Self
 
 METHOD WvgPushButton:draw(xParam)
 
-   IF hb_IsBlock(xParam) .OR. xParam == NIL
+   If hb_IsBlock(xParam) .Or. xParam == Nil
       ::sl_paint := xParam
-   ENDIF
+   EndIf
 
-   RETURN Self
+   Return Self
