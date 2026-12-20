@@ -57,6 +57,7 @@
 
 constexpr int HB_PP_WARN_EXPLICIT = 1; // #define HB_PP_WARN_EXPLICIT                     1     // C10??
 constexpr int HB_PP_WARN_DEFINE_REDEF = 2; // #define HB_PP_WARN_DEFINE_REDEF                 2     // C1005
+constexpr int HB_PP_WARN_DEPRECATED_COMMENT = 3;
 
 constexpr int HB_PP_ERR_ILLEGAL_CHAR = 1; // #define HB_PP_ERR_ILLEGAL_CHAR                  1     // C2004
 constexpr int HB_PP_ERR_STRING_TERMINATOR = 2; // #define HB_PP_ERR_STRING_TERMINATOR             2     // C2007
@@ -97,7 +98,8 @@ constexpr int HB_PP_ERR_WRITE_FILE = 34; // #define HB_PP_ERR_WRITE_FILE        
 static const char * const s_pp_szWarnings[] =
 {
    "1%s",                                                               // C10??
-   "1Redefinition or duplicate definition of #define %s"                // C1005
+   "1Redefinition or duplicate definition of #define %s",               // C1005
+   "1Deprecated comment style used: '%s'"                               // new/index 3
 };
 
 // error messages
@@ -1109,9 +1111,15 @@ static void hb_pp_getLine(HB_PP_STATE *pState)
         hb_pp_tokenAddNext(pState, pBuffer + 1, n - 1, HB_PP_TOKEN_STRING);
         ++n;
       } else if ((ch == '/' || ch == '&') && nLen > 1 && pBuffer[1] == ch) {
+        // TODO: change warning to error in Harbour++ v2
+        if (ch == '&') { // emit warning only for &&
+          hb_pp_error(pState, 'W', HB_PP_WARN_DEPRECATED_COMMENT, "&&");
+        }
         // strip the rest of line with // or && comment
         n = nLen;
       } else if (ch == '*' && pState->pFile->iTokens == 0) {
+        // TODO: change warning to error in Harbour++ v2
+        hb_pp_error(pState, 'W', HB_PP_WARN_DEPRECATED_COMMENT, "*");
         // strip the rest of line with * comment
         n = nLen;
       } else if (ch == '/' && nLen > 1 && pBuffer[1] == '*') {
